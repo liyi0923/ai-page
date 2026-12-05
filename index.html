@@ -1286,16 +1286,107 @@ $('seatBack').addEventListener('input',()=>{SEATS.back=$('seatBack').value;sv('s
 $('cpAddr').onclick=()=>copyText($('hotelAddr').textContent.trim(),'已複製住宿地址');
 
 /* ===== Backup & Shareable Data URL ===== */
+
+/* ===== Compact URL Payload Codec (LZW + Base64URL) ===== */
+function packCompact(str){
+  const dict=new Map();
+  for(let i=0;i<256;i++)dict.set(String.fromCharCode(i),i);
+  let code=256,w='',out=[];
+  for(let i=0;i<str.length;i++){
+    const c=str[i];
+    const wc=w+c;
+    if(dict.has(wc)){w=wc}
+    else{
+      out.push(dict.get(w));
+      if(code<65536){dict.set(wc,code++);w=c}
+      else{dict.clear();for(let j=0;j<256;j++)dict.set(String.fromCharCode(j),j);code=256;w=c}
+    }
+  }
+  if(w!=='')out.push(dict.get(w));
+  const bytes=new Uint8Array(out.length*2);
+  for(let i=0;i<out.length;i++){bytes[i*2]=(out[i]>>>8)&0xff;bytes[i*2+1]=out[i]&0xff}
+  let bin='';
+  for(let i=0;i<bytes.length;i+=0x8000){
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  }
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+function unpackCompact(b64u){
+  let b64=b64u.replace(/-/g,'+').replace(/_/g,'/');
+  while(b64.length%4)b64+='=';
+  const bin=atob(b64);
+  if(bin.length%2!==0)throw new Error('Bad compact length');
+  const codes=[];
+  for(let i=0;i<bin.length;i+=2){codes.push((bin.charCodeAt(i)<<8)|bin.charCodeAt(i+1))}
+  if(!codes.length)return '';
+  const dict=new Map();
+  for(let i=0;i<256;i++)dict.set(i,String.fromCharCode(i));
+  let code=256,w=String.fromCharCode(codes[0]),res=w;
+  for(let i=1;i<codes.length;i++){
+    const k=codes[i];
+    let entry;
+    if(dict.has(k))entry=dict.get(k);
+    else if(k===code)entry=w+w[0];
+    else throw new Error('Bad LZW code');
+    res+=entry;
+    if(code<65536){dict.set(code++,w+entry[0]);w=entry}
+    else{dict.clear();for(let j=0;j<256;j++)dict.set(j,String.fromCharCode(j));code=256;w=entry}
+  }
+  return res;
+}
+
+function slimForUrl(obj){
+  const slimWish=(obj.WISH||[]).map(w=>{
+    const copy={...w};
+    if(copy.img&&copy.img.startsWith('data:'))delete copy.img;
+    return copy;
+  });
+  const slimD=(obj.D||[]).map(day=>({
+    ...day,
+    stops:(day.stops||[]).map(s=>{
+      const c={...s};
+      if(c.img&&c.img.startsWith('data:'))delete c.img;
+      return c;
+    })
+  }));
+  const slimCk=(obj.CK||[]).map(k=>{
+    const c={...k};
+    if(c.img&&c.img.startsWith('data:'))delete c.img;
+    return c;
+  });
+  const slimTx=(obj.TX||[]).map(t=>{
+    const c={...t};
+    if(c.img&&c.img.startsWith('data:'))delete c.img;
+    return c;
+  });
+  const slimEx={
+    ...(obj.EX||{}),
+    items:((obj.EX&&obj.EX.items)||[]).map(e=>{
+      const c={...e};
+      if(c.img&&c.img.startsWith('data:'))delete c.img;
+      return c;
+    })
+  };
+  return {v:6,D:slimD,CK:slimCk,TX:slimTx,EX:slimEx,WISH:slimWish,SEATS:obj.SEATS};
+}
+
 function encodePayload(){
-  const payload=JSON.stringify({v:5,D,CK,TX,EX,WISH,SEATS});
-  return encodeURIComponent(btoa(unescape(encodeURIComponent(payload))));
+  const payload=JSON.stringify(slimForUrl({D,CK,TX,EX,WISH,SEATS}));
+  return 'z1.'+packCompact(payload);
 }
 function decodePayload(str){
   let clean=String(str||'').trim();
   const mData=/[#&]data=([^&]+)/.exec(clean);
   if(mData)clean=mData[1];
   try{clean=decodeURIComponent(clean)}catch(e){}
-  const obj=JSON.parse(decodeURIComponent(escape(atob(clean))));
+  let jsonStr='';
+  if(clean.startsWith('z1.')){
+    jsonStr=unpackCompact(clean.slice(3));
+  }else{
+    jsonStr=decodeURIComponent(escape(atob(clean)));
+  }
+  const obj=JSON.parse(jsonStr);
   if(!obj||!Array.isArray(obj.D)||obj.D.length!==8)throw new Error('格式不符');
   return obj;
 }
@@ -1316,7 +1407,7 @@ $('btnExport').onclick=()=>{
   const base=location.origin+location.pathname;
   const shareUrl=base+'#day'+(CUR+1)+'&data='+encodePayload();
   $('syncBox').value=shareUrl;
-  copyText(shareUrl,'已複製帶資料的分享連結，可直接貼到 LINE');
+  copyText(shareUrl,'已複製精簡分享連結（'+shareUrl.length+' 字元）');
 };
 $('btnImport').onclick=()=>{
   const raw=$('syncBox').value.trim();
