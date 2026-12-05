@@ -26,6 +26,7 @@
   --nav-bg:rgba(255,255,255,.95);
   --ok:#4d8b6f;
   --warn:#c47a5a;
+  --info:#2563eb;
   --shadow:0 2px 12px rgba(28,38,48,.04);
   --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
 }
@@ -46,6 +47,7 @@
   --nav-bg:rgba(24,27,30,.95);
   --ok:#6cb393;
   --warn:#d99476;
+  --info:#60a5fa;
   --shadow:0 4px 16px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -85,7 +87,7 @@ body{
 
 /* 天數選擇列（僅行程頁顯示） */
 nav.tabs{
-  position:sticky;top:52px;z-index:20;
+  position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:20;
   background:var(--nav-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   display:flex;gap:7px;overflow-x:auto;padding:9px 16px;
   border-bottom:1px solid var(--line);scrollbar-width:none;
@@ -161,6 +163,7 @@ main{padding:14px 15px 24px}
 .fx-grid{
   display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-bottom:11px;
 }
+.fx-field{min-width:0}
 .fx-field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:5px}
 .fx-field input{
   width:100%;font:inherit;font-size:15px;padding:10px 12px;
@@ -231,7 +234,7 @@ main{padding:14px 15px 24px}
 }
 .pin-hotel{
   display:flex;align-items:center;justify-content:center;
-  width:26px;height:26px;border-radius:50%;background:var(--ink);color:#ffffff;
+  width:26px;height:26px;border-radius:50%;background:#2c333a;color:#ffffff;
   font-size:13px;border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,.28);
 }
 
@@ -248,10 +251,10 @@ main{padding:14px 15px 24px}
 .stop-card.visited::before{background:var(--ok)}
 .stop-card.visited .stop-idx{background:var(--ok)}
 .stop-card.visited .stop-name-txt{text-decoration:line-through;color:var(--mute)}
-.stop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.stop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .stop-title{
   font-size:15.5px;font-weight:700;margin:0;
-  display:flex;align-items:center;gap:7px;flex:1;min-width:0;
+  display:flex;align-items:center;gap:7px;flex:1 1 170px;min-width:0;
 }
 .stop-idx{
   display:inline-flex;align-items:center;justify-content:center;
@@ -289,7 +292,7 @@ main{padding:14px 15px 24px}
   border-radius:10px;padding:7px 10px;text-align:center;font-size:15px;font-weight:700;
 }
 .stop-note{margin:7px 0 0;color:var(--mute);font-size:13.5px}
-.stop-acts{display:flex;align-items:center;gap:2px;flex:none}
+.stop-acts{display:flex;align-items:center;gap:3px;flex:none;flex-wrap:wrap;margin-left:auto}
 .btns{display:flex;gap:7px;margin-top:10px}
 .btns a,.btns button{
   flex:1;text-align:center;text-decoration:none;font:inherit;font-size:12.5px;font-weight:600;
@@ -372,6 +375,12 @@ a.tel{
   display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;
   border-radius:999px;background:var(--chip);color:var(--mute);vertical-align:middle;margin-left:5px;
 }
+.tag-btn{
+  border:1px solid var(--line);cursor:pointer;font-family:inherit;
+}
+.tag-btn.tg-ok{background:var(--ok);border-color:var(--ok);color:#ffffff}
+.tag-btn.tg-wait{background:rgba(196,122,90,.15);border-color:var(--warn);color:var(--warn)}
+.tag-btn.tg-spot{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
 .sum{background:var(--panel);border-radius:14px;padding:11px 13px;margin-top:12px;font-size:14px}
 .sum .row{border:0;padding:3px 0}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -404,7 +413,13 @@ a.tel{
   display:flex;align-items:center;justify-content:center;padding:16px;
 }
 #imgModal[hidden]{display:none}
-#imgModal img{max-width:100%;max-height:90vh;border-radius:12px}
+#imgModal img{max-width:100%;max-height:88vh;border-radius:12px}
+.img-modal-close{
+  position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:91;
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(20,24,28,.75);color:#ffffff;font-size:18px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
 .tcard a{color:var(--acc)}
 .mv-btns{display:inline-flex;gap:2px;margin-right:4px}
 .mv-btn{border:1px solid var(--line);background:var(--card-sub);color:var(--mute);border-radius:6px;font-size:11px;padding:2px 6px;cursor:pointer}
@@ -529,6 +544,7 @@ nav.bnav{
     <section class="soft-panel">
       <div class="panel-head">
         <h2 class="panel-title"><span class="ic-badge">⛅</span>現在的天氣</h2>
+        <button class="cp-btn" id="wxRefreshBtn" type="button" title="重新整理即時天氣">↻ 更新</button>
       </div>
       <div class="wx-list" id="wxList">
         <div class="wx-row"><span class="wx-city">大阪</span><span class="wx-ico">🌤️</span><span class="wx-info"><b>讀取中…</b><small>Open-Meteo</small></span></div>
@@ -814,6 +830,8 @@ nav.bnav{
         <button class="btn-sm" id="btnCloudPush" type="button">⬆️ 立即上傳到雲端</button>
         <button class="btn-sm sec" id="btnCloudPull" type="button">⬇️ 從雲端重新拉取</button>
         <button class="btn-sm sec" id="btnSaveGas" type="button">💾 儲存網址</button>
+        <button class="btn-sm sec" id="btnExportJson" type="button">📤 匯出備份</button>
+        <label class="btn-sm sec" style="display:inline-flex;align-items:center;gap:4px">📥 匯入備份<input id="importJsonInput" type="file" accept="application/json,.json" style="display:none"></label>
       </div>
       <p class="tk" id="cloudStatus">已內建雲端同步網址，準備連線中…</p>
     </section>
@@ -830,68 +848,23 @@ nav.bnav{
   </div>
 </main>
 
-<button class="fab-edit" id="fabQuickAdd" type="button" title="快速新增景點" aria-label="快速新增景點">✎</button>
+<button class="fab-edit" id="fabQuickAdd" type="button" title="快速新增景點" aria-label="快速新增景點" style="font-size:22px;font-weight:700">＋</button>
 
 <nav class="bnav" aria-label="主導覽">
-  <div class="bnav-in" id="bnav">
-    <button id="nav-home" type="button" data-v="home" aria-selected="true" onclick="window.__goTab&&window.__goTab('home')"><span class="ic">🏠</span><span class="lb">首頁</span></button>
-    <button id="nav-itin" type="button" data-v="itin" aria-selected="false" onclick="window.__goTab&&window.__goTab('itin')"><span class="ic">🗓️</span><span class="lb">行程</span></button>
-    <button id="nav-tix" type="button" data-v="tix" aria-selected="false" onclick="window.__goTab&&window.__goTab('tix')"><span class="ic">🎫</span><span class="lb">票券</span></button>
-    <button id="nav-cost" type="button" data-v="cost" aria-selected="false" onclick="window.__goTab&&window.__goTab('cost')"><span class="ic">💰</span><span class="lb">費用</span></button>
-    <button id="nav-wish" type="button" data-v="wish" aria-selected="false" onclick="window.__goTab&&window.__goTab('wish')"><span class="ic">📍</span><span class="lb">想去</span></button>
-    <button id="nav-info" type="button" data-v="info" aria-selected="false" onclick="window.__goTab&&window.__goTab('info')"><span class="ic">✈️</span><span class="lb">資訊</span></button>
+  <div class="bnav-in" id="bnav" role="tablist">
+    <button id="nav-home" type="button" role="tab" data-v="home" aria-selected="true"><span class="ic">🏠</span><span class="lb">首頁</span></button>
+    <button id="nav-itin" type="button" role="tab" data-v="itin" aria-selected="false"><span class="ic">🗓️</span><span class="lb">行程</span></button>
+    <button id="nav-tix" type="button" role="tab" data-v="tix" aria-selected="false"><span class="ic">🎫</span><span class="lb">票券</span></button>
+    <button id="nav-cost" type="button" role="tab" data-v="cost" aria-selected="false"><span class="ic">💰</span><span class="lb">費用</span></button>
+    <button id="nav-wish" type="button" role="tab" data-v="wish" aria-selected="false"><span class="ic">📍</span><span class="lb">想去</span></button>
+    <button id="nav-info" type="button" role="tab" data-v="info" aria-selected="false"><span class="ic">✈️</span><span class="lb">資訊</span></button>
   </div>
 </nav>
-<script>
-(function(){
-  var TABS=['home','itin','tix','cost','wish','info'];
-  window.__CUR_TAB='home';
-  window.__goTab=function(v,keepHash){
-    if(TABS.indexOf(v)<0)v='home';
-    window.__CUR_TAB=v;
-    for(var i=0;i<TABS.length;i++){
-      var k=TABS[i];
-      var view=document.getElementById('view-'+k);
-      if(view){
-        view.hidden=(k!==v);
-        view.style.display=(k===v)?'block':'none';
-      }
-      var btn=document.getElementById('nav-'+k);
-      if(btn)btn.setAttribute('aria-selected',k===v?'true':'false');
-    }
-    var dt=document.getElementById('dayTabs');
-    if(dt){
-      dt.hidden=(v!=='itin');
-      dt.style.display=(v==='itin')?'flex':'none';
-    }
-    var fab=document.getElementById('fabQuickAdd');
-    if(fab)fab.style.display=(v==='itin')?'flex':'none';
-    if(v==='itin'){
-      if(typeof window.renderDay==='function'){try{window.renderDay();}catch(e){}}
-      setTimeout(function(){if(typeof window.refreshItinMap==='function')try{window.refreshItinMap();}catch(e){}},60);
-    }
-    if(v==='wish'){
-      setTimeout(function(){if(typeof window.refreshWishMap==='function')try{window.refreshWishMap();}catch(e){}},60);
-    }
-    if(!keepHash){
-      var h=(v==='home')?'#home':(v==='itin'?('#day'+((typeof window.CUR==='number'?window.CUR:0)+1)):('#tab-'+v));
-      try{if(location.hash!==h)history.replaceState(null,'',h);}catch(e){}
-      try{window.scrollTo(0,0);}catch(e){}
-    }
-  };
-  TABS.forEach(function(k){
-    var btn=document.getElementById('nav-'+k);
-    if(btn){
-      btn.onclick=function(ev){
-        if(ev&&ev.preventDefault)ev.preventDefault();
-        window.__goTab(k,false);
-      };
-    }
-  });
-})();
-</script>
 
-<div id="imgModal" hidden><img id="imgModalPic" alt="放大圖片"></div>
+<div id="imgModal" hidden>
+  <button class="img-modal-close" id="imgModalClose" type="button" aria-label="關閉圖片">✕</button>
+  <img id="imgModalPic" alt="放大圖片">
+</div>
 
 <div id="driverModal" class="modal-bg" hidden aria-label="給司機看地址">
   <div class="driver-card">
@@ -920,7 +893,25 @@ var $=function(id){return document.getElementById(id)};
 var G=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
 var N=function(q){return 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q)};
 var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])})};
-var lk=function(s){return E(s).replace(/https?:\/\/[^\s<]+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'}).replace(/\n/g,'<br>')};
+function safeHref(u,fallback){
+  var s=String(u||'').trim();
+  return /^https?:\/\//i.test(s)?s:(fallback||'#');
+}
+function safeImgSrc(u){
+  var s=String(u||'').trim();
+  return /^(?:data:image\/[a-z0-9.+-]+;base64,|https?:\/\/)/i.test(s)?s:'';
+}
+var lk=function(s){
+  var raw=String(s==null?'':s),out='',last=0,re=/https?:\/\/[^\s<>"'）)」』，。、；：]+/g,m;
+  while((m=re.exec(raw))!==null){
+    out+=E(raw.slice(last,m.index));
+    var tm=/^(.*?)([.,);!?]+)$/.exec(m[0]);
+    var url=tm?tm[1]:m[0],tail=tm?tm[2]:'';
+    out+='<a href="'+E(url)+'" target="_blank" rel="noopener">'+E(url)+'</a>'+E(tail);
+    last=m.index+m[0].length;
+  }
+  return (out+E(raw.slice(last))).replace(/\n/g,'<br>');
+};
 var MEM_STORE={};
 function ld(k,d){
   try{
@@ -930,11 +921,25 @@ function ld(k,d){
   return(k in MEM_STORE)?MEM_STORE[k]:d;
 }
 var SYNC_KEYS={itin:1,chk2:1,tix:1,exp:1,wish:1,seats:1};
-var CLOUD_BUSY=false,AUTO_PUSH_TIMER=null;
-function sv(k,v){
+var CLOUD_BUSY=false,PENDING_PUSH=false,AUTO_PUSH_TIMER=null,QUOTA_WARNED=false;
+function svLocal(k,v){
   MEM_STORE[k]=v;
-  try{window.localStorage.setItem(k,JSON.stringify(v))}catch(e){}
-  if(SYNC_KEYS[k]&&!CLOUD_BUSY)scheduleAutoPush();
+  try{
+    window.localStorage.setItem(k,JSON.stringify(v));
+    QUOTA_WARNED=false;
+  }catch(e){
+    if(!QUOTA_WARNED&&(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014))){
+      QUOTA_WARNED=true;
+      toast('⚠️ 裝置儲存空間不足，請先同步至雲端或減少圖片');
+    }
+  }
+}
+function sv(k,v){
+  svLocal(k,v);
+  if(SYNC_KEYS[k]){
+    if(CLOUD_BUSY)PENDING_PUSH=true;
+    else scheduleAutoPush();
+  }
 }
 function S(n,q,o){
   o=o||{};
@@ -944,9 +949,9 @@ var toastT=null;
 function toast(msg){
   var t=$('toast');if(!t)return;
   t.textContent=msg;t.classList.add('show');
-  clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2200);
+  clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2400);
 }
-var DRAFT_IMGS={itin:[],edit:[],prep:[],tix:[],cost:[]};
+var DRAFT_IMGS={itin:[],edit:[],prep:[],tix:[],cost:[],tixEdit:[]};
 function getImgs(obj){
   if(!obj)return[];
   if(Array.isArray(obj.imgs)&&obj.imgs.length)return obj.imgs;
@@ -954,10 +959,10 @@ function getImgs(obj){
   return[];
 }
 function renderItemImgs(obj,alt){
-  var list=getImgs(obj);
+  var list=getImgs(obj).map(safeImgSrc).filter(Boolean);
   if(!list.length)return '';
   var cls=list.length>1?'img-gal multi':'img-gal';
-  return '<div class="'+cls+'">'+list.map(function(u){return '<img class="item-img" src="'+u+'" alt="'+E(alt)+'">'}).join('')+'</div>';
+  return '<div class="'+cls+'">'+list.map(function(u){return '<img class="item-img" src="'+E(u)+'" alt="'+E(alt)+'" loading="lazy">'}).join('')+'</div>';
 }
 function compressImageFile(file){
   return new Promise(function(resolve,reject){
@@ -965,15 +970,18 @@ function compressImageFile(file){
     reader.onload=function(ev){
       var img=new Image();
       img.onload=function(){
-        var maxSide=900,w=img.width,h=img.height;
+        var maxSide=1200,w=img.width,h=img.height;
         if(w>maxSide||h>maxSide){
           if(w>h){h=Math.round(h*maxSide/w);w=maxSide}
           else{w=Math.round(w*maxSide/h);h=maxSide}
         }
         var canvas=document.createElement('canvas');
         canvas.width=w;canvas.height=h;
-        canvas.getContext('2d').drawImage(img,0,0,w,h);
-        resolve(canvas.toDataURL('image/jpeg',0.7));
+        var ctx=canvas.getContext('2d');
+        ctx.fillStyle='#ffffff';
+        ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL('image/jpeg',0.78));
       };
       img.onerror=function(){reject(new Error('圖片讀取失敗'))};
       img.src=ev.target.result;
@@ -983,14 +991,14 @@ function compressImageFile(file){
   });
 }
 function prevListHtml(key){
-  var arr=DRAFT_IMGS[key]||[];
+  var arr=(DRAFT_IMGS[key]||[]).map(safeImgSrc).filter(Boolean);
   if(!arr.length)return '';
   return '<div class="img-prev-list">'+arr.map(function(src,idx){
-    return '<div class="img-prev"><img src="'+src+'" alt="預覽"><button type="button" data-imgclr="'+key+'" data-imgidx="'+idx+'">×</button></div>';
+    return '<div class="img-prev"><img src="'+E(src)+'" alt="預覽"><button type="button" data-imgclr="'+E(key)+'" data-imgidx="'+idx+'">×</button></div>';
   }).join('')+'</div>';
 }
 function imgPickerHtml(key,label){
-  return '<div class="img-row"><label class="img-pick">'+(label||'📷 插入圖片')+'<input type="file" accept="image/*" multiple data-imgkey="'+key+'"></label>'+prevListHtml(key)+'</div>';
+  return '<div class="img-row"><label class="img-pick">'+(label||'📷 插入圖片')+'<input type="file" accept="image/*" multiple data-imgkey="'+E(key)+'"></label><span id="prev-'+E(key)+'">'+prevListHtml(key)+'</span></div>';
 }
 function syncStaticImgPrev(key){
   var box=$('prev-'+key);
@@ -1175,17 +1183,29 @@ var D=ld('itin',null);if(!Array.isArray(D)||D.length!==8)D=DEF_D();
 var CK=ld('chk2',null);if(!Array.isArray(CK))CK=DEF_CK();
 var TX=ld('tix',null);if(!Array.isArray(TX))TX=DEF_TX();
 var EX=ld('exp',null);if(!EX||!Array.isArray(EX.items))EX=DEF_EX();
+function sanitizeEx(){
+  if(!(EX.rate>0&&isFinite(EX.rate)))EX.rate=0.205;
+  EX.people=Math.max(1,Math.round(EX.people)||3);
+}
+sanitizeEx();
 var SEATS=ld('seats',null)||{out:'',back:''};
-var WISH=ld('wish',null);if(!Array.isArray(WISH)||!WISH.length)WISH=DEF_WISH();
+var WISH=ld('wish',null);if(!Array.isArray(WISH))WISH=DEF_WISH();
 
-var CUR=0,EDIT_K=-1,WISH_AREA='全部',WISH_CAT='全部',WISH_Q='',CUR_VIEW='home';
+var CUR=0,EDIT_K=-1,EDIT_TX=-1,WISH_AREA='全部',WISH_CAT='全部',WISH_Q='',CUR_VIEW='home';
 var dayTabs=$('dayTabs'),box=$('day');
 var VIEWS=['home','itin','tix','cost','wish','info'];
+
+function syncDayTabActive(){
+  var tabs=dayTabs.children;
+  for(var j=0;j<tabs.length;j++)tabs[j].setAttribute('aria-selected',j===CUR?'true':'false');
+  if(tabs[CUR])dayTabs.scrollLeft=Math.max(0,tabs[CUR].offsetLeft-(dayTabs.clientWidth-tabs[CUR].offsetWidth)/2);
+}
 
 function buildDayTabs(){
   dayTabs.innerHTML='';
   D.forEach(function(x,i){
     var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');
+    b.setAttribute('aria-selected',i===CUR?'true':'false');
     b.innerHTML='<span class="kanji">'+(KANJI_NUM[i]||(i+1))+'</span>'
       +'<span class="dcode">DAY '+(i+1)+'</span>'
       +'<span class="ddate">'+E(x.d)+'</span>';
@@ -1198,10 +1218,41 @@ buildDayTabs();
 function switchView(v,keepHash){
   if(VIEWS.indexOf(v)<0)v='home';
   CUR_VIEW=v;
-  if(typeof window.__goTab==='function'){
-    window.__goTab(v,keepHash);
+  window.__CUR_TAB=v;
+  for(var i=0;i<VIEWS.length;i++){
+    var k=VIEWS[i];
+    var view=$('view-'+k);
+    if(view){
+      view.hidden=(k!==v);
+      view.style.display=(k===v)?'block':'none';
+    }
+    var btn=$('nav-'+k);
+    if(btn)btn.setAttribute('aria-selected',k===v?'true':'false');
+  }
+  if(dayTabs){
+    dayTabs.hidden=(v!=='itin');
+    dayTabs.style.display=(v==='itin')?'flex':'none';
+  }
+  var fab=$('fabQuickAdd');
+  if(fab)fab.style.display=(v==='itin')?'flex':'none';
+  if(v==='itin'){
+    syncDayTabActive();
+    renderDay();
+    setTimeout(function(){refreshItinMap();},60);
+    setTimeout(function(){if(ITIN_MAP)ITIN_MAP.invalidateSize();},220);
+  }
+  if(v==='wish'){
+    var firstWish=!WISH_MAP;
+    setTimeout(function(){refreshWishMap(firstWish);},60);
+    setTimeout(function(){if(WISH_MAP)WISH_MAP.invalidateSize();},220);
+  }
+  if(!keepHash){
+    var h=(v==='home')?'#home':(v==='itin'?('#day'+(CUR+1)):('#tab-'+v));
+    try{if(location.hash!==h)history.replaceState(null,'',h);}catch(e){}
+    try{window.scrollTo(0,0);}catch(e){}
   }
 }
+window.__goTab=switchView;
 VIEWS.forEach(function(k){
   var btn=$('nav-'+k);
   if(btn){
@@ -1214,7 +1265,10 @@ VIEWS.forEach(function(k){
 
 $('fabQuickAdd').onclick=function(){
   var inp=$('in');
-  if(inp){inp.scrollIntoView({behavior:'smooth',block:'center'});inp.focus();}
+  if(inp){
+    inp.scrollIntoView({behavior:'smooth',block:'center'});
+    try{inp.focus({preventScroll:true});}catch(e){inp.focus();}
+  }
 };
 
 if($('btnTodoToggle'))$('btnTodoToggle').onclick=function(){
@@ -1224,13 +1278,14 @@ if($('btnTodoToggle'))$('btnTodoToggle').onclick=function(){
 };
 
 function showDay(i,keepScroll){
+  if(i<0||i>=D.length)i=0;
   CUR=i;window.CUR=i;EDIT_K=-1;
   if(CUR_VIEW!=='itin')switchView('itin',true);
-  var tabs=dayTabs.children;
-  for(var j=0;j<tabs.length;j++)tabs[j].setAttribute('aria-selected',j===i);
-  if(tabs[i])dayTabs.scrollLeft=Math.max(0,tabs[i].offsetLeft-(dayTabs.clientWidth-tabs[i].offsetWidth)/2);
-  renderDay();
-  refreshItinMap();
+  else{
+    syncDayTabActive();
+    renderDay();
+    refreshItinMap();
+  }
   try{if(location.hash!=='#day'+(i+1))history.replaceState(null,'','#day'+(i+1))}catch(e){}
   if(!keepScroll)try{window.scrollTo(0,0)}catch(e){}
 }
@@ -1260,8 +1315,8 @@ function renderDay(){
     if(s.note)h+='<p class="stop-note">'+E(s.note)+'</p>';
     h+=renderItemImgs(s,s.n);
     var stopHasPin=typeof s.lat==='number'&&typeof s.lng==='number';
-    var stopMapHref=s.mapUrl||G(s.q||s.n);
-    var stopNavHref=stopHasPin?N(s.lat+','+s.lng):N(s.q||s.n);
+    var stopMapHref=E(safeHref(s.mapUrl,G(s.q||s.n)));
+    var stopNavHref=E(stopHasPin?N(s.lat+','+s.lng):N(s.q||s.n));
     h+='<div class="btns">'
       +'<button type="button" data-pin="'+k+'">📍 定位</button>'
       +'<a href="'+stopMapHref+'" target="_blank" rel="noopener">Google 地圖</a>'
@@ -1308,11 +1363,17 @@ function resolveStopCoords(s){
 function makeTileLayer(map){
   var gRoad=L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}',{subdomains:['0','1','2','3'],maxZoom:20,attribution:'Google Maps'});
   var osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'OpenStreetMap'});
-  gRoad.on('tileerror',function(){if(!map.hasLayer(osm)){map.removeLayer(gRoad);osm.addTo(map)}});
+  var errCnt=0,okLoaded=false;
+  gRoad.on('tileload',function(){okLoaded=true;errCnt=0;});
+  gRoad.on('tileerror',function(){
+    errCnt++;
+    if(!okLoaded&&errCnt>=4&&!map.hasLayer(osm)){map.removeLayer(gRoad);osm.addTo(map);}
+  });
   gRoad.addTo(map);
 }
 function refreshItinMap(){
-  if(typeof L==='undefined'||!$('itinMap'))return;
+  var el=$('itinMap');
+  if(typeof L==='undefined'||!el||el.offsetParent===null)return;
   if(!ITIN_MAP){
     ITIN_MAP=L.map('itinMap',{zoomControl:true}).setView(HOTEL_POS,13);
     makeTileLayer(ITIN_MAP);
@@ -1328,8 +1389,9 @@ function refreshItinMap(){
   stops.forEach(function(s,idx){
     var c=resolveStopCoords(s);
     if(!c)return;
+    var navU=(typeof s.lat==='number'&&typeof s.lng==='number')?N(s.lat+','+s.lng):N(s.q||s.n);
     var mk=L.marker(c,{icon:L.divIcon({className:'',html:'<div class="pin-num">'+(idx+1)+'</div>',iconSize:[24,24],iconAnchor:[12,12]})})
-      .bindPopup('<b>'+(idx+1)+'. '+E(s.n)+'</b>'+(s.tm?'<br>'+E(s.tm):'')+'<br><a href="'+N(s.q||s.n)+'" target="_blank" rel="noopener">開啟導航</a>')
+      .bindPopup('<b>'+(idx+1)+'. '+E(s.n)+'</b>'+(s.tm?'<br>'+E(s.tm):'')+'<br><a href="'+E(navU)+'" target="_blank" rel="noopener">開啟導航</a>')
       .addTo(ITIN_LAYER);
     ITIN_MARKERS[idx]=mk;
     if(c[0]>30){pts.push(c);bounds.push(c)}
@@ -1343,19 +1405,31 @@ function refreshItinMap(){
 }
 window.refreshItinMap=refreshItinMap;
 
+var MAP_RESIZE_T=null;
+window.addEventListener('resize',function(){
+  clearTimeout(MAP_RESIZE_T);
+  MAP_RESIZE_T=setTimeout(function(){
+    if(ITIN_MAP&&CUR_VIEW==='itin')ITIN_MAP.invalidateSize();
+    if(WISH_MAP&&CUR_VIEW==='wish')WISH_MAP.invalidateSize();
+  },180);
+});
+
 $('btnMapFit').onclick=function(){refreshItinMap();toast('已縮放至當日路線')};
 $('btnMapHotel').onclick=function(){if(ITIN_MAP){ITIN_MAP.setView(HOTEL_POS,16);toast('已聚焦住宿：榮-和inn401')}};
 
 /* 想去清單＋即時定位＋搜尋 */
-var WISH_MARKERS={},USER_POS=null,USER_MARKER=null,USER_CIRCLE=null,WISH_WATCH_ID=null;
+var WISH_MARKERS={},USER_POS=null,LAST_USER_POS=null,LAST_GEO_UI_TS=0,USER_MARKER=null,USER_CIRCLE=null,WISH_WATCH_ID=null;
 var WCATS=['全部','美食','購物','景點','伴手禮'];
 
+function distMeters(lat1,lng1,lat2,lng2){
+  var R=6371000,toRad=function(x){return x*Math.PI/180};
+  var dLat=toRad(lat2-lat1),dLng=toRad(lng2-lng1);
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
 function wishDistText(lat,lng){
   if(!USER_POS||typeof lat!=='number'||typeof lng!=='number')return '';
-  var R=6371000,toRad=function(x){return x*Math.PI/180};
-  var dLat=toRad(lat-USER_POS[0]),dLng=toRad(lng-USER_POS[1]);
-  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(toRad(USER_POS[0]))*Math.cos(toRad(lat))*Math.sin(dLng/2)*Math.sin(dLng/2);
-  var d=2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  var d=distMeters(USER_POS[0],USER_POS[1],lat,lng);
   return d<1000?('距離目前位置約 '+Math.round(d)+' 公尺'):('距離目前位置約 '+(d/1000).toFixed(1)+' 公里');
 }
 function matchWish(w){
@@ -1369,7 +1443,8 @@ function matchWish(w){
   return true;
 }
 function refreshWishMap(autoFit){
-  if(typeof L==='undefined'||!$('wishMap'))return;
+  var el=$('wishMap');
+  if(typeof L==='undefined'||!el||el.offsetParent===null)return;
   if(!WISH_MAP){
     WISH_MAP=L.map('wishMap',{zoomControl:true}).setView([34.6687,135.5025],14);
     makeTileLayer(WISH_MAP);
@@ -1387,8 +1462,9 @@ function refreshWishMap(autoFit){
     if(typeof w.lat==='number'&&typeof w.lng==='number'){
       var bg=w.c==='美食'?'#d97706':'#5b7c9c';
       var dStr=wishDistText(w.lat,w.lng);
+      var navU=N(w.lat+','+w.lng);
       var mk=L.marker([w.lat,w.lng],{icon:L.divIcon({className:'',html:'<div class="pin-num" style="background:'+bg+'">•</div>',iconSize:[20,20],iconAnchor:[10,10]})})
-        .bindPopup('<b>'+E(w.n)+'</b><br>'+E(w.m||'')+(dStr?'<br><span style="color:#2563eb">'+dStr+'</span>':'')+'<br><a href="'+N(w.q||w.n)+'" target="_blank" rel="noopener">導航前往</a>')
+        .bindPopup('<b>'+E(w.n)+'</b><br>'+E(w.m||'')+(dStr?'<br><span style="color:#2563eb">'+dStr+'</span>':'')+'<br><a href="'+E(navU)+'" target="_blank" rel="noopener">導航前往</a>')
         .addTo(WISH_LAYER);
       WISH_MARKERS[idx]=mk;
       bounds.push([w.lat,w.lng]);
@@ -1399,14 +1475,26 @@ function refreshWishMap(autoFit){
 }
 window.refreshWishMap=refreshWishMap;
 
+function stopWishLiveLocation(msg){
+  if(WISH_WATCH_ID!==null){
+    try{navigator.geolocation.clearWatch(WISH_WATCH_ID);}catch(e){}
+    WISH_WATCH_ID=null;
+  }
+  USER_POS=null;LAST_USER_POS=null;LAST_GEO_UI_TS=0;
+  if(WISH_MAP){
+    if(USER_MARKER){WISH_MAP.removeLayer(USER_MARKER);USER_MARKER=null;}
+    if(USER_CIRCLE){WISH_MAP.removeLayer(USER_CIRCLE);USER_CIRCLE=null;}
+  }
+  $('btnWishLoc').classList.remove('on');
+  $('btnWishLoc').textContent='📡 開啟即時定位';
+  if(msg)$('wishLocStatus').textContent=msg;
+  rw(false);
+}
+
 function toggleWishLiveLocation(){
   if(!navigator.geolocation){toast('此瀏覽器不支援 GPS 定位');return;}
   if(WISH_WATCH_ID!==null){
-    navigator.geolocation.clearWatch(WISH_WATCH_ID);
-    WISH_WATCH_ID=null;
-    $('btnWishLoc').classList.remove('on');
-    $('btnWishLoc').textContent='📡 開啟即時定位';
-    $('wishLocStatus').textContent='已關閉即時定位。';
+    stopWishLiveLocation('已關閉即時定位。');
     toast('已關閉即時定位');
     return;
   }
@@ -1423,20 +1511,24 @@ function toggleWishLiveLocation(){
           .bindPopup('<b>📍 你目前的位置</b><br>精確度約 ±'+acc+' 公尺').addTo(WISH_MAP);
         USER_CIRCLE=L.circle(USER_POS,{radius:acc,color:'#2563eb',fillColor:'#2563eb',fillOpacity:0.1,weight:1}).addTo(WISH_MAP);
       }else{
-        USER_MARKER.setLatLng(USER_POS);
+        USER_MARKER.setLatLng(USER_POS).setPopupContent('<b>📍 你目前的位置</b><br>精確度約 ±'+acc+' 公尺');
         USER_CIRCLE.setLatLng(USER_POS).setRadius(acc);
       }
-      if(firstFix){WISH_MAP.setView(USER_POS,15);firstFix=false;}
-      refreshWishMap(false);
+      if(firstFix)WISH_MAP.setView(USER_POS,15);
     }
-    $('btnWishLoc').textContent='🟢 定位中（點此關閉）';
-    $('wishLocStatus').textContent='已開啟即時定位（精確度 ±'+acc+' 公尺），下方卡片已顯示與你的距離。';
-    rw(false);
+    var now=Date.now();
+    var moved=!LAST_USER_POS||distMeters(LAST_USER_POS[0],LAST_USER_POS[1],lat,lng)>=15;
+    if(firstFix||moved||(now-LAST_GEO_UI_TS>=5000)){
+      LAST_USER_POS=[lat,lng];
+      LAST_GEO_UI_TS=now;
+      firstFix=false;
+      $('btnWishLoc').textContent='🟢 定位中（點此關閉）';
+      $('wishLocStatus').textContent='已開啟即時定位（精確度 ±'+acc+' 公尺），下方卡片已顯示與你的距離。';
+      rw(false);
+    }
   },function(err){
-    WISH_WATCH_ID=null;
-    $('btnWishLoc').classList.remove('on');
-    $('btnWishLoc').textContent='📡 開啟即時定位';
-    $('wishLocStatus').textContent=(err&&err.code===1)?'未取得位置權限，請到手機設定開啟瀏覽器定位權限。':'目前無法取得 GPS 訊號，請稍後再試。';
+    var errMsg=(err&&err.code===1)?'未取得位置權限，請到手機設定開啟瀏覽器定位權限。':'目前無法取得 GPS 訊號，請稍後再試。';
+    stopWishLiveLocation(errMsg);
     toast('無法取得定位');
   },{enableHighAccuracy:true,maximumAge:5000,timeout:15000});
 }
@@ -1534,18 +1626,28 @@ async function resolveMapsInput(raw){
 }
 
 function geocodeWishPlace(query){
-  var url='https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(query+' Osaka Japan');
-  return fetch(url,{headers:{'Accept-Language':'ja,zh-TW'}}).then(function(r){return r.json()}).then(function(arr){
-    if(Array.isArray(arr)&&arr[0])return{lat:parseFloat(arr[0].lat),lng:parseFloat(arr[0].lon)};
-    return null;
-  }).catch(function(){return null});
+  function queryNom(qStr){
+    var url='https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(qStr);
+    return fetch(url,{headers:{'Accept-Language':'ja,zh-TW'}}).then(function(r){return r.json()}).then(function(arr){
+      if(Array.isArray(arr)&&arr[0])return{lat:parseFloat(arr[0].lat),lng:parseFloat(arr[0].lon)};
+      return null;
+    }).catch(function(){return null});
+  }
+  var hasRegion=/大阪|京都|奈良|神戶|神戸|宇治|兵庫|関西|Japan|Osaka|Kyoto|Nara/i.test(query);
+  var primary=hasRegion?(query+' Japan'):(query+' Osaka Japan');
+  return queryNom(primary).then(function(res){
+    if(res||hasRegion)return res;
+    return queryNom(query+' Japan');
+  });
 }
 
 var WISH_PARSE_T=null;
 $('wn').addEventListener('input',function(){
   var val=$('wn').value.trim();
   if(!/https?:\/\/[^\s]+/i.test(val)){
-    if(!val){DRAFT_WISH_GEO=null;setWishParseStatus('');}
+    if(!val||(DRAFT_WISH_GEO&&val!==DRAFT_WISH_GEO.appliedName)){
+      DRAFT_WISH_GEO=null;setWishParseStatus('');
+    }
     return;
   }
   clearTimeout(WISH_PARSE_T);
@@ -1553,6 +1655,7 @@ $('wn').addEventListener('input',function(){
   WISH_PARSE_T=setTimeout(async function(){
     var p=await resolveMapsInput(val);
     if(!p)return;
+    p.appliedName=p.name||'';
     DRAFT_WISH_GEO=p;
     if(p.name)$('wn').value=p.name;
     if(p.area&&$('wa'))$('wa').value=p.area;
@@ -1580,7 +1683,9 @@ document.addEventListener('input',function(ev){
   if(!ev.target||ev.target.id!=='in')return;
   var val=ev.target.value.trim();
   if(!/https?:\/\/[^\s]+/i.test(val)){
-    if(!val){DRAFT_ITIN_GEO=null;setItinParseStatus('');}
+    if(!val||(DRAFT_ITIN_GEO&&val!==DRAFT_ITIN_GEO.appliedName)){
+      DRAFT_ITIN_GEO=null;setItinParseStatus('');
+    }
     return;
   }
   clearTimeout(ITIN_PARSE_T);
@@ -1588,6 +1693,7 @@ document.addEventListener('input',function(ev){
   ITIN_PARSE_T=setTimeout(async function(){
     var p=await resolveMapsInput(val);
     if(!p)return;
+    p.appliedName=p.name||'';
     DRAFT_ITIN_GEO=p;
     if($('in')&&p.name)$('in').value=p.name;
     if(typeof p.lat==='number'&&typeof p.lng==='number'){
@@ -1615,65 +1721,77 @@ function rw(autoFit){
   $('wishCount').textContent=isFiltering?('符合 '+filtered.length+' / 共 '+WISH.length+' 處'):('共 '+filtered.length+' 處');
   if(!filtered.length){
     $('wishList').innerHTML='<p class="tk">找不到符合條件的想去地點。</p>';
-    sv('wish',WISH);refreshWishMap(autoFit);return;
+    refreshWishMap(autoFit);return;
   }
   $('wishList').innerHTML=filtered.map(function(w){
     var q=w.q||(w.n+' 大阪');
     var hasPin=typeof w.lat==='number'&&typeof w.lng==='number';
     var dStr=hasPin?wishDistText(w.lat,w.lng):'';
-    var mapHref=w.mapUrl||G(q);
-    var navHref=hasPin?N(w.lat+','+w.lng):N(q);
+    var mapHref=E(safeHref(w.mapUrl,G(q)));
+    var navHref=E(hasPin?N(w.lat+','+w.lng):N(q));
     return '<div class="wcard">'
       +'<div style="display:flex;align-items:flex-start;gap:6px">'
       +'<span class="nm" style="flex:1">'+E(w.n)+' <span class="tag">'+E(w.c)+'</span> <span class="tag">'+E(w.a)+'</span></span>'
-      +'<button class="x" data-wx="'+w.i+'" type="button">×</button></div>'
+      +'<button class="x" data-wx="'+w.i+'" type="button" title="刪除">×</button></div>'
       +(w.m?'<div class="cv" style="margin-top:4px">'+E(w.m)+'</div>':'')
-      +(dStr?'<div class="cv" style="margin-top:4px;color:#2563eb;font-weight:500">📍 '+E(dStr)+'</div>':'')
+      +(dStr?'<div class="cv" style="margin-top:4px;color:var(--info);font-weight:500">📍 '+E(dStr)+'</div>':'')
       +'<div class="btns">'
       +'<button type="button" data-wadd="'+w.i+'" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button>'
       +(hasPin?'<button type="button" data-wpin="'+w.i+'">定位</button>':'')
       +'<a href="'+mapHref+'" target="_blank" rel="noopener">地圖</a>'
       +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">導航</a></div></div>';
   }).join('');
-  sv('wish',WISH);
   refreshWishMap(autoFit);
 }
 
+var WB_BUSY=false;
 $('wb').onclick=async function(){
+  if(WB_BUSY)return;
   var raw=$('wn').value.trim();if(!raw)return;
-  var geo=DRAFT_WISH_GEO;
-  if(/https?:\/\/[^\s]+/i.test(raw)){
-    setWishParseStatus('🔗 正在解析 Google Maps 連結…');
-    geo=await resolveMapsInput(raw);
-    if(geo&&geo.name)raw=geo.name;
-    else if(geo&&geo.lat!==null)raw='Google Maps 地點';
-    else{
-      toast('無法解析此連結，請確認已更新 Apps Script 或手動輸入店名');
-      return;
-    }
-    if(geo&&geo.area&&$('wa'))$('wa').value=geo.area;
-  }
-  var lat=(geo&&typeof geo.lat==='number')?geo.lat:null;
-  var lng=(geo&&typeof geo.lng==='number')?geo.lng:null;
-  var mapUrl=(geo&&geo.mapUrl)?geo.mapUrl:'';
-  var item={n:raw,a:$('wa').value,c:$('wc').value,m:$('wm').value.trim(),q:raw+' 大阪',mapUrl:mapUrl,lat:lat,lng:lng};
-  WISH.unshift(item);
-  DRAFT_WISH_GEO=null;setWishParseStatus('');
-  $('wn').value=$('wm').value='';WISH_AREA='全部';WISH_CAT='全部';WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;
-  if(lat!==null&&lng!==null){
-    rw(false);
-    if(WISH_MAP&&WISH_MARKERS[0]){WISH_MAP.setView([lat,lng],16);WISH_MARKERS[0].openPopup();}
-    toast('✅ 已從連結匯入並標記到地圖！');
-  }else{
-    rw(true);toast('已加入清單，正在搜尋座標…');
-    geocodeWishPlace(raw).then(function(coords){
-      if(coords){
-        item.lat=coords.lat;item.lng=coords.lng;
-        sv('wish',WISH);rw(false);
-        if(WISH_MAP&&WISH_MARKERS[0]){WISH_MAP.setView([coords.lat,coords.lng],16);WISH_MARKERS[0].openPopup();}
-        toast('已自動標記到地圖上！');
+  WB_BUSY=true;
+  var btn=$('wb'),origTxt=btn.textContent;
+  btn.disabled=true;btn.textContent='處理中…';
+  try{
+    var geo=DRAFT_WISH_GEO;
+    if(/https?:\/\/[^\s]+/i.test(raw)){
+      setWishParseStatus('🔗 正在解析 Google Maps 連結…');
+      geo=await resolveMapsInput(raw);
+      if(geo&&geo.name)raw=geo.name;
+      else if(geo&&geo.lat!==null)raw='Google Maps 地點';
+      else{
+        toast('無法解析此連結，請確認已更新 Apps Script 或手動輸入店名');
+        return;
       }
-    });
+      if(geo&&geo.area&&$('wa'))$('wa').value=geo.area;
+    }
+    var lat=(geo&&typeof geo.lat==='number')?geo.lat:null;
+    var lng=(geo&&typeof geo.lng==='number')?geo.lng:null;
+    var mapUrl=(geo&&geo.mapUrl)?safeHref(geo.mapUrl,''):'';
+    var qHint=/大阪|京都|奈良|神戶|神戸|宇治/i.test(raw)?raw:(raw+' 大阪');
+    var item={n:raw,a:$('wa').value,c:$('wc').value,m:$('wm').value.trim(),q:qHint,mapUrl:mapUrl,lat:lat,lng:lng};
+    WISH.unshift(item);
+    sv('wish',WISH);
+    DRAFT_WISH_GEO=null;setWishParseStatus('');
+    $('wn').value=$('wm').value='';WISH_AREA='全部';WISH_CAT='全部';WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;
+    if(lat!==null&&lng!==null){
+      rw(false);
+      var idx=WISH.indexOf(item);
+      if(WISH_MAP&&idx>=0&&WISH_MARKERS[idx]){WISH_MAP.setView([lat,lng],16);WISH_MARKERS[idx].openPopup();}
+      toast('✅ 已從連結匯入並標記到地圖！');
+    }else{
+      rw(true);toast('已加入清單，正在搜尋座標…');
+      geocodeWishPlace(raw).then(function(coords){
+        var idx=WISH.indexOf(item);
+        if(coords&&idx>=0){
+          item.lat=coords.lat;item.lng=coords.lng;
+          sv('wish',WISH);rw(false);
+          if(WISH_MAP&&WISH_MARKERS[idx]){WISH_MAP.setView([coords.lat,coords.lng],16);WISH_MARKERS[idx].openPopup();}
+          toast('已自動標記到地圖上！');
+        }
+      });
+    }
+  }finally{
+    WB_BUSY=false;btn.disabled=false;btn.textContent=origTxt;
   }
 };
 
@@ -1686,19 +1804,25 @@ function rk(){
     return '<div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start">'
       +'<input type="checkbox" data-k="'+i+'"'+(k.d?' checked':'')+'>'
       +'<span style="flex:1">'+E(k.t)+renderItemImgs(k,k.t)+'</span></label>'
-      +'<button class="x" data-kx="'+i+'" type="button">×</button></div>';
+      +'<button class="x" data-kx="'+i+'" type="button" title="刪除">×</button></div>';
   }).join('');
-  sv('chk2',CK);
 }
 $('kb').onclick=function(){
   var t=$('kn').value.trim();if(!t)return;
   CK.push({t:t,d:false,imgs:DRAFT_IMGS.prep.slice()});
-  DRAFT_IMGS.prep=[];syncStaticImgPrev('prep');$('kn').value='';rk();toast('已新增待辦項目');
+  DRAFT_IMGS.prep=[];syncStaticImgPrev('prep');$('kn').value='';
+  sv('chk2',CK);rk();toast('已新增待辦項目');
 };
 
 /* 票券 */
+var TG_LIST=['已訂','待訂','現場買'];
+function tgClass(g){
+  if(g==='已訂')return 'tg-ok';
+  if(g==='待訂')return 'tg-wait';
+  return 'tg-spot';
+}
 function extractCodes(text){
-  var m=text.match(/(?:USJ-[A-Z0-9]+|P_[0-9.]+)/g);
+  var m=String(text||'').match(/(?:USJ-[A-Z0-9]+|P_[0-9.]+)/g);
   if(!m)return[];
   var out=[];
   m.forEach(function(c){if(out.indexOf(c)<0)out.push(c)});
@@ -1707,28 +1831,46 @@ function extractCodes(text){
 function rt(){
   $('tl').innerHTML=TX.map(function(t,i){
     var codes=extractCodes(t.d);
-    var chips=codes.length?'<div class="code-chips">'+codes.map(function(c){return '<button class="code-chip" data-cp="'+E(c)+'" type="button">📋 '+E(c)+'</button>'}).join('')+'</div>':'';
-    return '<div class="ex"><div class="l1"><span class="nm">'+E(t.t)+' <span class="tag">'+E(t.g)+'</span></span>'
+    var chips=codes.length?'<div class="code-chips">'+codes.map(function(c){return '<button class="code-chip" data-cp="'+E(c)+'" data-cpmsg="已複製代碼" type="button">📋 '+E(c)+'</button>'}).join('')+'</div>':'';
+    var editHtml='';
+    if(EDIT_TX===i){
+      editHtml='<div class="edit-form">'
+        +'<input class="w" id="etn" value="'+E(t.t)+'" placeholder="票券名稱">'
+        +'<select class="w" id="etg">'+TG_LIST.map(function(g){return '<option'+(t.g===g?' selected':'')+'>'+g+'</option>'}).join('')+'</select>'
+        +'<textarea class="w" id="etd" style="min-height:76px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:11px;background:var(--card);color:var(--ink)" placeholder="日期、金額、訂位代號、連結…">'+E(t.d||'')+'</textarea>'
+        +imgPickerHtml('tixEdit','📷 新增／管理圖片')
+        +'<div class="edit-acts">'
+        +'<button class="btn-sm" data-tsave="'+i+'" type="button">儲存修改</button>'
+        +'<button class="btn-sm sec" data-tcancel="1" type="button">取消</button>'
+        +'</div></div>';
+    }
+    return '<div class="ex"><div class="l1"><span class="nm">'+E(t.t)+' <button class="tag tag-btn '+tgClass(t.g)+'" data-tg="'+i+'" type="button" title="點擊切換狀態">'+E(t.g)+'</button></span>'
       +'<div style="display:flex;align-items:center;gap:4px;flex:none">'
-      +'<button class="cp-btn" data-cp="'+E(t.t+'\n'+t.d)+'" type="button">複製</button>'
-      +'<button class="x" data-tx="'+i+'" type="button">×</button></div></div>'
+      +'<button class="cp-btn" data-cp="'+E(t.t+'\n'+t.d)+'" data-cpmsg="已複製票券內容" type="button">複製</button>'
+      +'<button class="ed-btn" data-ted="'+i+'" type="button" title="編輯">✎</button>'
+      +'<button class="x" data-tx="'+i+'" type="button" title="刪除">×</button></div></div>'
       +'<div class="cv" style="margin-top:4px;line-height:1.7">'+lk(t.d)+'</div>'
-      +renderItemImgs(t,t.t)+chips+'</div>';
+      +renderItemImgs(t,t.t)+chips+editHtml+'</div>';
   }).join('')||'<p class="tk">尚無項目</p>';
-  sv('tix',TX);
 }
 $('tb').onclick=function(){
   var t=$('tn').value.trim();if(!t)return;
   TX.push({t:t,g:$('tg').value,d:$('td').value.trim(),imgs:DRAFT_IMGS.tix.slice()});
-  DRAFT_IMGS.tix=[];syncStaticImgPrev('tix');$('tn').value=$('td').value='';rt();toast('已新增票券');
+  DRAFT_IMGS.tix=[];syncStaticImgPrev('tix');$('tn').value=$('td').value='';
+  sv('tix',TX);rt();toast('已新增票券');
 };
 
 /* 費用與雙向匯率換算（首頁＋費用頁連動） */
 var ST=['已付','已訂','預計'];
 var TAX_FREE=false;
 var AUTO_FX=ld('auto_fx',true);
+var FX_DATE=ld('fx_date','');
 if($('homeAutoFx'))$('homeAutoFx').checked=!!AUTO_FX;
 
+function todayStamp(){
+  var now=new Date();
+  return now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+}
 function tw(e){return e.c==='TWD'?e.a:e.a*EX.rate}
 function nt(n){return 'NT$'+Math.round(n).toLocaleString('en-US')}
 function jp(n){return '¥'+Math.round(n).toLocaleString('en-US')}
@@ -1736,6 +1878,7 @@ function jp(n){return '¥'+Math.round(n).toLocaleString('en-US')}
 function updateHomeCalc(srcField){
   var hJ=$('homeJ'),hT=$('homeT'),plusTax=$('homePlusTax')&&$('homePlusTax').checked,foot=$('homeFxFoot');
   if(!hJ||!hT)return;
+  sanitizeEx();
   var mult=plusTax?1.1:1;
   if(srcField==='J'){
     var jv=+hJ.value;
@@ -1747,13 +1890,18 @@ function updateHomeCalc(srcField){
   }else if(srcField==='T'){
     var tv=+hT.value;
     if(!hT.value||isNaN(tv)){hJ.value='';if(foot)foot.textContent='手動改匯率後會停止自動更新。';return;}
-    hJ.value=Math.round(tv/(EX.rate*mult));
+    var jOut=Math.round(tv/(EX.rate*mult));
+    hJ.value=jOut;
+    if(foot){
+      foot.textContent=plusTax?('含稅約 '+jp(jOut*1.1)+'（未稅標價約 '+jp(jOut)+'，約 '+nt(tv)+'）'):'手動改匯率後會停止自動更新。';
+    }
   }
 }
 
 function updateTaxCalc(srcField){
   var cT=$('cT'),cJ=$('cJ'),hint=$('taxFreeHint');
   if(!cT||!cJ)return;
+  sanitizeEx();
   if(srcField==='T'){
     var tv=+cT.value;
     if(!cT.value||isNaN(tv)){cJ.value='';hint.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';return;}
@@ -1782,13 +1930,14 @@ $('btnTaxFree').onclick=function(){
 };
 
 function re(){
+  sanitizeEx();
   var rVal=Number(EX.rate.toFixed(4));
   if($('rate'))$('rate').value=rVal;
   if($('homeRate'))$('homeRate').value=rVal;
   if($('ppl'))$('ppl').value=EX.people;
   $('el').innerHTML=EX.items.map(function(e,i){
     var o='≈ '+(e.c==='TWD'?jp(e.a/EX.rate):nt(e.a*EX.rate));
-    return '<div class="ex"><div class="l1"><span class="nm">'+E(e.n)+'</span><button class="x" data-ex="'+i+'" type="button">×</button></div>'
+    return '<div class="ex"><div class="l1"><span class="nm">'+E(e.n)+'</span><button class="x" data-ex="'+i+'" type="button" title="刪除">×</button></div>'
       +(e.note?'<div class="cv">'+E(e.note)+'</div>':'')
       +renderItemImgs(e,e.n)
       +'<div class="l2"><input type="number" inputmode="decimal" min="0" value="'+e.a+'" data-a="'+i+'">'
@@ -1804,19 +1953,36 @@ function re(){
   else if($('cT').value!=='')updateTaxCalc('T');
   if($('homeJ')&&$('homeJ').value!=='')updateHomeCalc('J');
   else if($('homeT')&&$('homeT').value!=='')updateHomeCalc('T');
-  sv('exp',EX);
 }
 
 function fetchFX(manual){
-  if(!manual&&!AUTO_FX)return;
+  var today=todayStamp();
+  if(!manual&&!AUTO_FX){
+    if($('homeFxDate'))$('homeFxDate').textContent='手動匯率';
+    if($('fxNote'))$('fxNote').textContent='手動匯率 ¥1 = NT$'+EX.rate;
+    return;
+  }
+  if(!manual&&FX_DATE===today){
+    var parts=today.split('-');
+    if($('homeFxDate'))$('homeFxDate').textContent='已更新 '+parts[1]+'/'+parts[2];
+    if($('fxNote'))$('fxNote').textContent='即時參考匯率（¥1 = NT$'+EX.rate+'）';
+    return;
+  }
   if($('fxNote'))$('fxNote').textContent='正在取得即時日幣匯率…';
+  if($('homeFxDate'))$('homeFxDate').textContent='更新中…';
   fetch('https://open.er-api.com/v6/latest/JPY').then(function(res){return res.json()}).then(function(data){
     var r=data&&data.rates&&data.rates.TWD;
     if(r>0){
-      EX.rate=Number(r.toFixed(4));
+      var nextRate=Number(r.toFixed(4));
+      var changed=EX.rate!==nextRate;
+      EX.rate=nextRate;
+      FX_DATE=today;
+      svLocal('fx_date',FX_DATE);
       var now=new Date(),dt=(now.getMonth()+1)+'/'+now.getDate();
       if($('fxNote'))$('fxNote').textContent='即時參考匯率已更新（¥1 = NT$'+EX.rate+'）';
       if($('homeFxDate'))$('homeFxDate').textContent='已更新 '+dt;
+      if(manual)sv('exp',EX);
+      else if(changed)svLocal('exp',EX);
       re();
       if(manual)toast('已更新即時匯率：'+EX.rate);
     }
@@ -1827,25 +1993,27 @@ function fetchFX(manual){
   });
 }
 
-$('fxBtn').onclick=function(){AUTO_FX=true;sv('auto_fx',true);if($('homeAutoFx'))$('homeAutoFx').checked=true;fetchFX(true)};
+$('fxBtn').onclick=function(){AUTO_FX=true;svLocal('auto_fx',true);if($('homeAutoFx'))$('homeAutoFx').checked=true;fetchFX(true)};
 $('cT').addEventListener('input',function(){updateTaxCalc('T')});
 $('cJ').addEventListener('input',function(){updateTaxCalc('J')});
 if($('homeJ'))$('homeJ').addEventListener('input',function(){updateHomeCalc('J')});
 if($('homeT'))$('homeT').addEventListener('input',function(){updateHomeCalc('T')});
 if($('homePlusTax'))$('homePlusTax').addEventListener('change',function(){updateHomeCalc($('homeJ').value?'J':'T')});
 if($('homeAutoFx'))$('homeAutoFx').addEventListener('change',function(e){
-  AUTO_FX=e.target.checked;sv('auto_fx',AUTO_FX);
+  AUTO_FX=e.target.checked;svLocal('auto_fx',AUTO_FX);
   if(AUTO_FX)fetchFX(true);
+  else if($('homeFxDate'))$('homeFxDate').textContent='手動匯率';
 });
 if($('homeRate'))$('homeRate').addEventListener('change',function(e){
-  if(+e.target.value>0){
+  if(+e.target.value>0&&isFinite(+e.target.value)){
     EX.rate=+e.target.value;
-    AUTO_FX=false;sv('auto_fx',false);
+    AUTO_FX=false;svLocal('auto_fx',false);
     if($('homeAutoFx'))$('homeAutoFx').checked=false;
     if($('homeFxDate'))$('homeFxDate').textContent='手動匯率';
     if($('fxNote'))$('fxNote').textContent='手動匯率 ¥1 = NT$'+EX.rate;
-    re();
+    sv('exp',EX);
   }
+  re();
 });
 
 $('ab').onclick=function(){
@@ -1855,7 +2023,8 @@ $('ab').onclick=function(){
   var amt=mode==='each'?raw*EX.people:raw;
   var note=mode==='each'?('每人 '+($('ac').value==='TWD'?'NT$':'¥')+raw.toLocaleString('en-US')):'';
   EX.items.push({n:n,a:amt,c:$('ac').value,s:+$('as').value,note:note,imgs:DRAFT_IMGS.cost.slice()});
-  DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');$('an').value=$('aa').value='';re();toast('已新增支出');
+  DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');$('an').value=$('aa').value='';
+  sv('exp',EX);re();toast('已新增支出');
 };
 
 $('seatOut').value=SEATS.out||'';
@@ -1870,9 +2039,11 @@ var GAS_URL=ld('gas_url','')||DEF_GAS_URL;
 
 function updateCloudUi(msg,isOk){
   var topBtn=$('topSyncBtn');
+  var pullBtn=$('topPullBtn');
   var st=$('cloudStatus');
   if(!GAS_URL){
     if(topBtn){topBtn.textContent='☁️ 未綁定';topBtn.classList.remove('ok','busy')}
+    if(pullBtn){pullBtn.classList.remove('busy')}
     if(st)st.textContent=msg||'尚未設定雲端網址';
     return;
   }
@@ -1880,6 +2051,9 @@ function updateCloudUi(msg,isOk){
     topBtn.textContent=CLOUD_BUSY?'⏳ 同步中…':'☁️ 同步';
     topBtn.classList.toggle('busy',CLOUD_BUSY);
     topBtn.classList.toggle('ok',!CLOUD_BUSY&&(isOk!==false));
+  }
+  if(pullBtn){
+    pullBtn.classList.toggle('busy',CLOUD_BUSY);
   }
   if(st&&msg)st.textContent=msg;
   var meta=$('topSyncMeta');
@@ -1912,20 +2086,28 @@ function collectAllImagesInState(state){
   return refs;
 }
 
+function parseGasResponse(res){
+  return res.text().then(function(text){
+    var json;
+    try{json=JSON.parse(text);}
+    catch(e){throw new Error('雲端回應格式異常（HTTP '+res.status+'），請確認 Apps Script 已部署權限');}
+    if(!res.ok||!json||json.ok===false)throw new Error((json&&json.error)||('雲端連線失敗（HTTP '+res.status+'）'));
+    return json;
+  });
+}
+
 function gasPost(bodyObj){
   return fetch(GAS_URL,{
     method:'POST',
     headers:{'Content-Type':'text/plain;charset=utf-8'},
     body:JSON.stringify(bodyObj)
-  }).then(function(res){return res.text()}).then(function(text){
-    var json=JSON.parse(text);
-    if(!json||json.ok===false)throw new Error((json&&json.error)||'雲端同步失敗');
-    return json;
-  });
+  }).then(parseGasResponse);
 }
 
 async function cloudPush(silent){
   if(!GAS_URL||CLOUD_BUSY)return false;
+  clearTimeout(AUTO_PUSH_TIMER);
+  PENDING_PUSH=false;
   CLOUD_BUSY=true;
   updateCloudUi('正在上傳最新進度到 Google 雲端…',true);
   try{
@@ -1938,13 +2120,18 @@ async function cloudPush(silent){
         var up=await gasPost({action:'uploadImage',dataUrl:ref.dataUrl,name:'osaka_'+Date.now()+'_'+i+'.jpg'});
         if(up&&up.url)ref.holder[ref.key]=up.url;
       }
-      sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);
+      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);
+      if(EDIT_K<0)renderDay();
+      rk();
+      if(EDIT_TX<0)rt();
+      re();
     }
     await gasPost({action:'save',payload:state});
     var tStr=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
     CLOUD_BUSY=false;
     updateCloudUi('已同步至 Google 雲端（'+tStr+'）',true);
     if(!silent)toast('☁️ 已上傳並同步到雲端！');
+    if(PENDING_PUSH){PENDING_PUSH=false;scheduleAutoPush();}
     return true;
   }catch(e){
     CLOUD_BUSY=false;
@@ -1956,17 +2143,16 @@ async function cloudPush(silent){
 
 async function cloudPull(silent){
   if(!GAS_URL||CLOUD_BUSY)return false;
+  clearTimeout(AUTO_PUSH_TIMER);
   CLOUD_BUSY=true;
   updateCloudUi('正在從 Google 雲端讀取最新資料…',true);
   try{
     var sep=GAS_URL.indexOf('?')>=0?'&':'?';
     var res=await fetch(GAS_URL+sep+'action=load&_t='+Date.now());
-    var text=await res.text();
-    var json=JSON.parse(text);
-    if(!json||json.ok===false)throw new Error((json&&json.error)||'讀取失敗');
-    CLOUD_BUSY=false;
+    var json=await parseGasResponse(res);
     var tStr=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
     if(json.empty||!json.payload){
+      CLOUD_BUSY=false;
       updateCloudUi('雲端尚無資料（'+tStr+'），可按「立即上傳到雲端」建立首份資料。',true);
       if(!silent)toast('雲端尚無資料');
       return true;
@@ -1976,15 +2162,19 @@ async function cloudPull(silent){
       D=p.D;
       if(Array.isArray(p.CK))CK=p.CK;
       if(Array.isArray(p.TX))TX=p.TX;
-      if(p.EX&&Array.isArray(p.EX.items))EX=p.EX;
-      if(Array.isArray(p.WISH)&&p.WISH.length)WISH=p.WISH;
+      if(p.EX&&Array.isArray(p.EX.items)){EX=p.EX;sanitizeEx();}
+      if(Array.isArray(p.WISH))WISH=p.WISH;
       if(p.SEATS)SEATS=p.SEATS;
-      sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);sv('seats',SEATS);
+      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('seats',SEATS);
       $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
-      buildDayTabs();renderDay();refreshItinMap();rw();rk();rt();re();
+      buildDayTabs();syncDayTabActive();renderDay();
+      if(CUR_VIEW==='itin')refreshItinMap();
+      rw(false);rk();rt();re();
     }
+    CLOUD_BUSY=false;
     updateCloudUi('已從 Google 雲端載入最新進度（'+tStr+'）',true);
     if(!silent)toast('☁️ 已同步雲端最新資料！');
+    if(PENDING_PUSH){PENDING_PUSH=false;scheduleAutoPush();}
     return true;
   }catch(e){
     CLOUD_BUSY=false;
@@ -2006,17 +2196,57 @@ updateCloudUi();
 $('btnSaveGas').onclick=function(){
   var u=$('gasUrl').value.trim();
   if(!u){toast('請輸入雲端網址');return}
-  GAS_URL=u;sv('gas_url',GAS_URL);toast('已儲存雲端網址');cloudPull(false);
+  if(!/^https?:\/\//i.test(u)){toast('網址格式需以 https:// 開頭');return}
+  GAS_URL=u;svLocal('gas_url',GAS_URL);toast('已儲存雲端網址');cloudPull(false);
 };
 $('btnCloudPush').onclick=function(){cloudPush(false)};
 $('btnCloudPull').onclick=function(){cloudPull(false)};
 $('topSyncBtn').onclick=function(){cloudPush(false)};
 if($('topPullBtn'))$('topPullBtn').onclick=function(){cloudPull(false)};
 
+if($('btnExportJson'))$('btnExportJson').onclick=function(){
+  try{
+    var state={v:9,exportedAt:new Date().toISOString(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,SEATS:SEATS};
+    var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    var dt=new Date(),ymd=dt.getFullYear()+String(dt.getMonth()+1).padStart(2,'0')+String(dt.getDate()).padStart(2,'0');
+    a.href=URL.createObjectURL(blob);
+    a.download='osaka-2027-backup-'+ymd+'.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+    toast('已匯出 JSON 備份檔');
+  }catch(e){toast('匯出失敗')}
+};
+if($('importJsonInput'))$('importJsonInput').addEventListener('change',function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  ev.target.value='';
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var p=JSON.parse(e.target.result);
+      if(!p||!Array.isArray(p.D)||p.D.length!==8)throw new Error('格式不符');
+      if(!confirm('確定要從備份檔還原行程、票券、費用與口袋名單嗎？目前資料將被覆蓋。'))return;
+      D=p.D;
+      if(Array.isArray(p.CK))CK=p.CK;
+      if(Array.isArray(p.TX))TX=p.TX;
+      if(p.EX&&Array.isArray(p.EX.items)){EX=p.EX;sanitizeEx();}
+      if(Array.isArray(p.WISH))WISH=p.WISH;
+      if(p.SEATS)SEATS=p.SEATS;
+      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);sv('seats',SEATS);
+      $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
+      buildDayTabs();syncDayTabActive();renderDay();rw(false);rk();rt();re();
+      toast('✅ 已成功匯入備份檔');
+    }catch(err){toast('備份檔格式錯誤，無法匯入')}
+  };
+  reader.readAsText(file);
+});
+
+var IA_BUSY=false;
 document.addEventListener('click',function(ev){
   var t=ev.target.closest('button');if(!t)return;
   var d=t.dataset;
-  if(d.cp!==undefined){copyText(d.cp,'已複製代碼')}
+  if(d.cp!==undefined){copyText(d.cp,d.cpmsg||'已複製')}
   else if(d.pin!==undefined){
     var idx=+d.pin,s=D[CUR].stops[idx],c=resolveStopCoords(s);
     if(c&&ITIN_MAP){
@@ -2024,23 +2254,22 @@ document.addEventListener('click',function(ev){
       ITIN_MAP.setView(c,16);
       if(ITIN_MARKERS[idx])ITIN_MARKERS[idx].openPopup();
     }else{
-      window.open(G(s.q||s.n),'_blank');
+      window.open(G(s.q||s.n),'_blank','noopener');
     }
   }
   else if(d.imgclr!==undefined){
     var k=d.imgclr,idx=+d.imgidx;
     if(Array.isArray(DRAFT_IMGS[k]))DRAFT_IMGS[k].splice(idx,1);
-    if(k==='itin'||k==='edit')renderDay();
-    else syncStaticImgPrev(k);
+    syncStaticImgPrev(k);
     toast('已移除圖片');
   }
   else if(d.mvup!==undefined){
     var idx=+d.mvup,st=D[CUR].stops;
-    if(idx>0){var tmp=st[idx-1];st[idx-1]=st[idx];st[idx]=tmp;sv('itin',D);renderDay();refreshItinMap()}
+    if(idx>0){var tmp=st[idx-1];st[idx-1]=st[idx];st[idx]=tmp;EDIT_K=-1;sv('itin',D);renderDay();refreshItinMap()}
   }
   else if(d.mvdn!==undefined){
     var idx=+d.mvdn,st=D[CUR].stops;
-    if(idx<st.length-1){var tmp=st[idx+1];st[idx+1]=st[idx];st[idx]=tmp;sv('itin',D);renderDay();refreshItinMap()}
+    if(idx<st.length-1){var tmp=st[idx+1];st[idx+1]=st[idx];st[idx]=tmp;EDIT_K=-1;sv('itin',D);renderDay();refreshItinMap()}
   }
   else if(d.ed!==undefined){
     EDIT_K=(EDIT_K===+d.ed)?-1:+d.ed;
@@ -2055,7 +2284,12 @@ document.addEventListener('click',function(ev){
   else if(d.save!==undefined){
     var k=+d.save,n=$('en').value.trim();if(!n)return;
     var prevStop=D[CUR].stops[k]||{};
-    D[CUR].stops[k]={n:n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:$('eq').value.trim()||n,mapUrl:prevStop.mapUrl||'',lat:prevStop.lat||null,lng:prevStop.lng||null,done:!!prevStop.done,imgs:DRAFT_IMGS.edit.slice()};
+    var newQ=$('eq').value.trim()||n;
+    var qChanged=newQ!==(prevStop.q||prevStop.n);
+    var nextLat=(!qChanged&&typeof prevStop.lat==='number')?prevStop.lat:null;
+    var nextLng=(!qChanged&&typeof prevStop.lng==='number')?prevStop.lng:null;
+    var nextMapUrl=(!qChanged&&prevStop.mapUrl)?prevStop.mapUrl:'';
+    D[CUR].stops[k]={n:n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:newQ,mapUrl:nextMapUrl,lat:nextLat,lng:nextLng,done:!!prevStop.done,imgs:DRAFT_IMGS.edit.slice()};
     DRAFT_IMGS.edit=[];sv('itin',D);EDIT_K=-1;renderDay();refreshItinMap();toast('已更新景點');
   }
   else if(d.ds!==undefined){
@@ -2063,28 +2297,52 @@ document.addEventListener('click',function(ev){
     if(confirm('確定要刪除「'+s.n+'」嗎？')){D[CUR].stops.splice(+d.ds,1);sv('itin',D);EDIT_K=-1;renderDay();refreshItinMap();toast('已刪除景點')}
   }
   else if(t.id==='ia'){
+    if(IA_BUSY)return;
     (async function(){
       var raw=$('in').value.trim();if(!raw)return;
-      var geo=DRAFT_ITIN_GEO;
-      if(/https?:\/\/[^\s]+/i.test(raw)){
-        setItinParseStatus('🔗 正在解析 Google Maps 連結…');
-        geo=await resolveMapsInput(raw);
-        if(geo&&geo.name)raw=geo.name;
-        else if(geo&&geo.lat!==null)raw='Google Maps 景點';
-        else{
-          toast('無法解析此連結，請手動輸入景點名稱');
-          return;
+      IA_BUSY=true;
+      var origTxt=t.textContent;
+      t.disabled=true;t.textContent='處理中…';
+      try{
+        var geo=DRAFT_ITIN_GEO;
+        if(/https?:\/\/[^\s]+/i.test(raw)){
+          setItinParseStatus('🔗 正在解析 Google Maps 連結…');
+          geo=await resolveMapsInput(raw);
+          if(geo&&geo.name)raw=geo.name;
+          else if(geo&&geo.lat!==null)raw='Google Maps 景點';
+          else{
+            toast('無法解析此連結，請手動輸入景點名稱');
+            return;
+          }
         }
+        var lat=(geo&&typeof geo.lat==='number')?geo.lat:null;
+        var lng=(geo&&typeof geo.lng==='number')?geo.lng:null;
+        var mapUrl=(geo&&geo.mapUrl)?safeHref(geo.mapUrl,''):'';
+        var dayIdx=CUR,st=D[dayIdx].stops,h=$('ih').value.trim();
+        if(h&&st.length)st[st.length-1].hop=h;
+        var newStop={n:raw,q:raw,mapUrl:mapUrl,lat:lat,lng:lng,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:DRAFT_IMGS.itin.slice()};
+        st.push(newStop);
+        DRAFT_ITIN_GEO=null;DRAFT_IMGS.itin=[];
+        sv('itin',D);renderDay();refreshItinMap();
+        if(lat!==null){
+          toast('✅ 已從連結新增景點並標記到路線圖！');
+        }else if(!resolveStopCoords(newStop)){
+          toast('已新增景點，正在搜尋座標…');
+          geocodeWishPlace(raw).then(function(coords){
+            if(coords&&D[dayIdx]&&D[dayIdx].stops.indexOf(newStop)>=0){
+              newStop.lat=coords.lat;newStop.lng=coords.lng;
+              sv('itin',D);
+              if(CUR===dayIdx)refreshItinMap();
+              toast('已自動標記景點到路線圖！');
+            }
+          });
+        }else{
+          toast('已新增景點');
+        }
+      }finally{
+        IA_BUSY=false;
+        if(document.body.contains(t)){t.disabled=false;t.textContent=origTxt;}
       }
-      var lat=(geo&&typeof geo.lat==='number')?geo.lat:null;
-      var lng=(geo&&typeof geo.lng==='number')?geo.lng:null;
-      var mapUrl=(geo&&geo.mapUrl)?geo.mapUrl:'';
-      var st=D[CUR].stops,h=$('ih').value.trim();
-      if(h&&st.length)st[st.length-1].hop=h;
-      st.push({n:raw,q:raw,mapUrl:mapUrl,lat:lat,lng:lng,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:DRAFT_IMGS.itin.slice()});
-      DRAFT_ITIN_GEO=null;DRAFT_IMGS.itin=[];
-      sv('itin',D);renderDay();refreshItinMap();
-      toast(lat!==null?'✅ 已從連結新增景點並標記到路線圖！':'已新增景點');
     })();
   }
   else if(d.wa!==undefined){WISH_AREA=d.wa;rw(true)}
@@ -2099,22 +2357,48 @@ document.addEventListener('click',function(ev){
   }
   else if(d.wx!==undefined){
     var w=WISH[+d.wx];
-    if(confirm('確定要刪除「'+w.n+'」嗎？')){WISH.splice(+d.wx,1);rw();toast('已刪除地點')}
+    if(confirm('確定要刪除「'+w.n+'」嗎？')){WISH.splice(+d.wx,1);sv('wish',WISH);rw();toast('已刪除地點')}
   }
   else if(d.kx!==undefined){
     var k=CK[+d.kx];
-    if(confirm('確定要刪除「'+k.t+'」嗎？')){CK.splice(+d.kx,1);rk()}
+    if(confirm('確定要刪除「'+k.t+'」嗎？')){CK.splice(+d.kx,1);sv('chk2',CK);rk()}
+  }
+  else if(d.tg!==undefined){
+    var ti=+d.tg,item=TX[ti];
+    if(item){
+      var curIdx=TG_LIST.indexOf(item.g);
+      item.g=TG_LIST[(curIdx+1)%TG_LIST.length];
+      sv('tix',TX);rt();toast('票券狀態已切換為「'+item.g+'」');
+    }
+  }
+  else if(d.ted!==undefined){
+    EDIT_TX=(EDIT_TX===+d.ted)?-1:+d.ted;
+    DRAFT_IMGS.tixEdit=(EDIT_TX>=0)?getImgs(TX[EDIT_TX]).slice():[];
+    rt();
+  }
+  else if(d.tcancel!==undefined){EDIT_TX=-1;DRAFT_IMGS.tixEdit=[];rt()}
+  else if(d.tsave!==undefined){
+    var ti=+d.tsave,tt=$('etn')?$('etn').value.trim():'';
+    if(!tt)return;
+    TX[ti]={t:tt,g:$('etg').value,d:$('etd').value.trim(),imgs:DRAFT_IMGS.tixEdit.slice()};
+    EDIT_TX=-1;DRAFT_IMGS.tixEdit=[];
+    sv('tix',TX);rt();toast('已更新票券');
   }
   else if(d.tx!==undefined){
-    var x=TX[+d.tx];
-    if(confirm('確定要刪除「'+x.t+'」嗎？')){TX.splice(+d.tx,1);rt()}
+    var ti=+d.tx,x=TX[ti];
+    if(confirm('確定要刪除「'+x.t+'」嗎？')){
+      TX.splice(ti,1);
+      if(EDIT_TX===ti){EDIT_TX=-1;DRAFT_IMGS.tixEdit=[];}
+      else if(EDIT_TX>ti)EDIT_TX--;
+      sv('tix',TX);rt();
+    }
   }
   else if(d.ex!==undefined){
     var e=EX.items[+d.ex];
-    if(confirm('確定要刪除「'+e.n+'」嗎？')){EX.items.splice(+d.ex,1);re()}
+    if(confirm('確定要刪除「'+e.n+'」嗎？')){EX.items.splice(+d.ex,1);sv('exp',EX);re()}
   }
   else if(d.s!==undefined){
-    var e=EX.items[+d.s];e.s=(e.s+1)%3;re();
+    var e=EX.items[+d.s];e.s=(e.s+1)%3;sv('exp',EX);re();
   }
   else if(d.wadd!==undefined){
     openPlanModal(+d.wadd);
@@ -2132,39 +2416,56 @@ document.addEventListener('click',function(ev){
 document.addEventListener('click',function(ev){
   var img=ev.target.closest&&ev.target.closest('.item-img');
   if(img){$('imgModalPic').src=img.src;$('imgModal').hidden=false;return}
-  if(ev.target.id==='imgModal'||ev.target.id==='imgModalPic'){$('imgModal').hidden=true}
+  if(ev.target.id==='imgModal'||ev.target.id==='imgModalPic'||ev.target.id==='imgModalClose'){$('imgModal').hidden=true}
+});
+
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Escape'){
+    if($('imgModal')&&!$('imgModal').hidden)$('imgModal').hidden=true;
+    if($('driverModal')&&!$('driverModal').hidden)closeDriverModal();
+    if($('planModal')&&!$('planModal').hidden)closePlanModal();
+    return;
+  }
+  if(ev.key==='Enter'&&ev.target&&ev.target.tagName==='INPUT'&&!ev.isComposing){
+    var id=ev.target.id;
+    if(id==='kn'){$('kb').click();}
+    else if(id==='wn'||id==='wm'){$('wb').click();}
+    else if(id==='an'||id==='aa'){$('ab').click();}
+    else if(id==='in'||id==='it'||id==='inn'||id==='ih'){if($('ia'))$('ia').click();}
+  }
 });
 
 document.addEventListener('change',async function(ev){
   var t=ev.target,d=t.dataset;
   if(d.imgkey!==undefined&&t.files&&t.files.length){
     var k=d.imgkey,files=Array.prototype.slice.call(t.files);
+    if(!Array.isArray(DRAFT_IMGS[k]))DRAFT_IMGS[k]=[];
     toast('正在處理 '+files.length+' 張圖片…');
     try{
       for(var i=0;i<files.length;i++){
         var dataUrl=await compressImageFile(files[i]);
         DRAFT_IMGS[k].push(dataUrl);
       }
-      if(k==='itin'||k==='edit')renderDay();
-      else syncStaticImgPrev(k);
+      syncStaticImgPrev(k);
       toast('已加入 '+files.length+' 張圖片');
     }catch(e){toast('圖片載入失敗')}
     t.value='';return;
   }
-  if(d.k!==undefined){CK[+d.k].d=t.checked;rk()}
-  else if(d.a!==undefined){EX.items[+d.a].a=Math.max(0,+t.value||0);re()}
-  else if(d.c!==undefined){EX.items[+d.c].c=t.value;re()}
+  if(d.k!==undefined){CK[+d.k].d=t.checked;sv('chk2',CK);rk()}
+  else if(d.a!==undefined){EX.items[+d.a].a=Math.max(0,+t.value||0);sv('exp',EX);re()}
+  else if(d.c!==undefined){EX.items[+d.c].c=t.value;sv('exp',EX);re()}
   else if(t.id==='rate'){
-    if(+t.value>0){
+    if(+t.value>0&&isFinite(+t.value)){
       EX.rate=+t.value;
-      AUTO_FX=false;sv('auto_fx',false);
+      AUTO_FX=false;svLocal('auto_fx',false);
       if($('homeAutoFx'))$('homeAutoFx').checked=false;
       if($('homeFxDate'))$('homeFxDate').textContent='手動匯率';
       $('fxNote').textContent='手動匯率 ¥1 = NT$'+EX.rate;
+      sv('exp',EX);
     }
     re();
   }
-  else if(t.id==='ppl'){EX.people=Math.max(1,Math.round(+t.value)||1);re()}
+  else if(t.id==='ppl'){EX.people=Math.max(1,Math.round(+t.value)||1);sv('exp',EX);re()}
 });
 
 /* 司機全螢幕放大卡 */
@@ -2194,7 +2495,7 @@ if($('planModal'))$('planModal').addEventListener('click',function(ev){
   if(b&&PLAN_WISH_IDX>=0){
     var dayIdx=+b.dataset.pickday,w=WISH[PLAN_WISH_IDX];
     if(D[dayIdx]&&w){
-      D[dayIdx].stops.push({n:w.n,q:w.q||w.n,tm:'',note:w.m||'',hop:'',lat:w.lat||null,lng:w.lng||null,done:false});
+      D[dayIdx].stops.push({n:w.n,q:w.q||w.n,mapUrl:w.mapUrl||'',tm:'',note:w.m||'',hop:'',lat:typeof w.lat==='number'?w.lat:null,lng:typeof w.lng==='number'?w.lng:null,done:false,imgs:[]});
       sv('itin',D);
       closePlanModal();
       toast('已排入 Day '+(dayIdx+1)+' 行程！');
@@ -2213,24 +2514,33 @@ function getTripDayToday(){
 function updateCountdown(){
   var el=$('tripCountdown');if(!el)return;
   var diff=getTripDayToday();
-  if(diff<0)el.textContent='⏳ 距離 2027/1/3 出發還有 '+(-diff)+' 天';
-  else if(diff>=0&&diff<8)el.textContent='🇯🇵 關西旅途進行中 · Day '+(diff+1);
-  else el.textContent='✨ 關西八日行回憶錄';
+  if(diff<0){
+    el.textContent='⏳ 距離 2027/1/3 出發還有 '+(-diff)+' 天';
+  }else if(diff>=0&&diff<8){
+    el.textContent='🇯🇵 關西旅途進行中 · Day '+(diff+1)+' →';
+    el.style.cursor='pointer';
+    el.onclick=function(){showDay(diff);};
+  }else{
+    el.textContent='✨ 關西八日行回憶錄';
+  }
 }
 
 /* 關西三城即時天氣卡片（大阪・京都・奈良｜Open-Meteo） */
 function wmoMeta(code){
-  if(code===0)return{ic:'☀️',tx:'晴天'};
-  if(code<=3)return{ic:'⛅',tx:'多雲'};
+  if(code===0)return{ic:'☀️',tx:'晴朗'};
+  if(code<=2)return{ic:'🌤️',tx:'晴時多雲'};
+  if(code===3)return{ic:'☁️',tx:'陰天'};
   if(code<=48)return{ic:'🌫️',tx:'起霧'};
   if(code<=57)return{ic:'🌦️',tx:'毛毛雨'};
-  if(code<=67||code>=80)return{ic:'🌧️',tx:'下雨'};
-  if(code<=77)return{ic:'❄️',tx:'降雪'};
-  return{ic:'☁️',tx:'陰天'};
+  if(code<=67||(code>=80&&code<=82))return{ic:'🌧️',tx:'下雨'};
+  if((code>=71&&code<=77)||code===85||code===86)return{ic:'❄️',tx:'降雪'};
+  if(code>=95)return{ic:'⛈️',tx:'雷雨'};
+  return{ic:'⛅',tx:'多雲'};
 }
-function fetchKansaiWeather(){
+function fetchKansaiWeather(manual){
   var wl=$('wxList');
   if(!wl)return;
+  if(manual&&$('wxRefreshBtn'))$('wxRefreshBtn').textContent='更新中…';
   var url='https://api.open-meteo.com/v1/forecast?latitude=34.6937,35.0116,34.6851&longitude=135.5023,135.7681,135.8048&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1';
   var cities=['大阪','京都','奈良'];
   fetch(url).then(function(r){return r.json()}).then(function(arr){
@@ -2243,10 +2553,15 @@ function fetchKansaiWeather(){
       var m=wmoMeta(c.current.weather_code||0);
       return '<div class="wx-row"><span class="wx-city">'+cities[idx]+'</span><span class="wx-ico">'+m.ic+'</span><span class="wx-info"><b>'+m.tx+'　現在 '+now+'°</b><small>今天 '+mn+'° / '+mx+'°</small></span></div>';
     }).join('');
+    if(manual)toast('已更新關西即時天氣');
   }).catch(function(){
     wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><span class="wx-city">'+n+'</span><span class="wx-ico">🧥</span><span class="wx-info"><b>冬季均溫 3°–10°C</b><small>離線預設參考</small></span></div>'}).join('');
+    if(manual)toast('無法連線天氣服務');
+  }).finally(function(){
+    if($('wxRefreshBtn'))$('wxRefreshBtn').textContent='↻ 更新';
   });
 }
+if($('wxRefreshBtn'))$('wxRefreshBtn').onclick=function(){fetchKansaiWeather(true);};
 
 function route(){
   var h=location.hash;
@@ -2265,7 +2580,7 @@ function route(){
 
 window.renderDay=renderDay;
 try{updateCountdown();}catch(e){}
-try{rw();}catch(e){}
+try{rw(false);}catch(e){}
 try{rk();}catch(e){}
 try{rt();}catch(e){}
 try{re();}catch(e){}
@@ -2273,7 +2588,7 @@ try{route();}catch(e){try{switchView('home',true);}catch(_){}}
 if(GAS_URL)try{cloudPull(true);}catch(e){}
 window.addEventListener('hashchange',function(){try{route();}catch(e){}});
 try{fetchFX(false);}catch(e){}
-try{fetchKansaiWeather();}catch(e){}
+try{fetchKansaiWeather(false);}catch(e){}
 </script>
 </body>
 </html>
