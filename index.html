@@ -1259,10 +1259,13 @@ function renderDay(){
       +'</div></div>';
     if(s.note)h+='<p class="stop-note">'+E(s.note)+'</p>';
     h+=renderItemImgs(s,s.n);
+    var stopHasPin=typeof s.lat==='number'&&typeof s.lng==='number';
+    var stopMapHref=s.mapUrl||G(s.q||s.n);
+    var stopNavHref=stopHasPin?N(s.lat+','+s.lng):N(s.q||s.n);
     h+='<div class="btns">'
       +'<button type="button" data-pin="'+k+'">📍 定位</button>'
-      +'<a href="'+G(s.q||s.n)+'" target="_blank" rel="noopener">Google 地圖</a>'
-      +'<a class="go" href="'+N(s.q||s.n)+'" target="_blank" rel="noopener">大眾運輸導航</a>'
+      +'<a href="'+stopMapHref+'" target="_blank" rel="noopener">Google 地圖</a>'
+      +'<a class="go" href="'+stopNavHref+'" target="_blank" rel="noopener">大眾運輸導航</a>'
       +'</div>';
     if(EDIT_K===k){
       h+='<div class="edit-form">'
@@ -1284,7 +1287,8 @@ function renderDay(){
   });
   h+='<section class="box" style="margin-top:14px;padding:13px"><div class="nm">＋ 新增景點到 Day '+(CUR+1)+'</div>'
     +'<div class="add">'
-    +'<input class="w" id="in" placeholder="景點名稱">'
+    +'<input class="w" id="in" placeholder="貼上 Google Maps 連結，或輸入景點名稱">'
+    +'<p class="tk" id="iParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>'
     +'<input id="it" placeholder="時間（選填）" style="width:7.2em">'
     +'<input id="inn" placeholder="備註（選填）" style="flex:1">'
     +'<input class="w" id="ih" placeholder="從上一站過來的交通（選填）">'
@@ -1560,6 +1564,40 @@ $('wn').addEventListener('input',function(){
       setWishParseStatus('ℹ️ 已擷取名稱「'+p.name+'」，加入時將自動搜尋座標。');
     }else{
       setWishParseStatus('⚠️ 無法從此連結擷取店名，請手動輸入店名或確認 GAS 已更新。',true);
+    }
+  },350);
+});
+
+var DRAFT_ITIN_GEO=null,ITIN_PARSE_T=null;
+function setItinParseStatus(msg,isErr){
+  var el=$('iParseStatus');if(!el)return;
+  if(!msg){el.hidden=true;el.textContent='';return;}
+  el.hidden=false;
+  el.style.color=isErr?'var(--warn)':'var(--acc)';
+  el.textContent=msg;
+}
+document.addEventListener('input',function(ev){
+  if(!ev.target||ev.target.id!=='in')return;
+  var val=ev.target.value.trim();
+  if(!/https?:\/\/[^\s]+/i.test(val)){
+    if(!val){DRAFT_ITIN_GEO=null;setItinParseStatus('');}
+    return;
+  }
+  clearTimeout(ITIN_PARSE_T);
+  setItinParseStatus('🔗 正在解析 Google Maps 連結…');
+  ITIN_PARSE_T=setTimeout(async function(){
+    var p=await resolveMapsInput(val);
+    if(!p)return;
+    DRAFT_ITIN_GEO=p;
+    if($('in')&&p.name)$('in').value=p.name;
+    if(typeof p.lat==='number'&&typeof p.lng==='number'){
+      setItinParseStatus('✅ 已擷取座標，新增後將自動標記並連上當日路線圖！');
+    }else if(p.gasErr){
+      setItinParseStatus('⚠️ 短網址解析失敗，請確認 Apps Script 已授權並更新版本。',true);
+    }else if(p.name){
+      setItinParseStatus('ℹ️ 已擷取名稱「'+p.name+'」，可直接新增。');
+    }else{
+      setItinParseStatus('⚠️ 無法從此連結擷取店名，請手動輸入景點名稱。',true);
     }
   },350);
 });
@@ -2017,7 +2055,7 @@ document.addEventListener('click',function(ev){
   else if(d.save!==undefined){
     var k=+d.save,n=$('en').value.trim();if(!n)return;
     var prevStop=D[CUR].stops[k]||{};
-    D[CUR].stops[k]={n:n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:$('eq').value.trim()||n,lat:prevStop.lat||null,lng:prevStop.lng||null,done:!!prevStop.done,imgs:DRAFT_IMGS.edit.slice()};
+    D[CUR].stops[k]={n:n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:$('eq').value.trim()||n,mapUrl:prevStop.mapUrl||'',lat:prevStop.lat||null,lng:prevStop.lng||null,done:!!prevStop.done,imgs:DRAFT_IMGS.edit.slice()};
     DRAFT_IMGS.edit=[];sv('itin',D);EDIT_K=-1;renderDay();refreshItinMap();toast('已更新景點');
   }
   else if(d.ds!==undefined){
@@ -2025,11 +2063,29 @@ document.addEventListener('click',function(ev){
     if(confirm('確定要刪除「'+s.n+'」嗎？')){D[CUR].stops.splice(+d.ds,1);sv('itin',D);EDIT_K=-1;renderDay();refreshItinMap();toast('已刪除景點')}
   }
   else if(t.id==='ia'){
-    var n=$('in').value.trim();if(!n)return;
-    var st=D[CUR].stops,h=$('ih').value.trim();
-    if(h&&st.length)st[st.length-1].hop=h;
-    st.push({n:n,q:n,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:DRAFT_IMGS.itin.slice()});
-    DRAFT_IMGS.itin=[];sv('itin',D);renderDay();refreshItinMap();toast('已新增景點');
+    (async function(){
+      var raw=$('in').value.trim();if(!raw)return;
+      var geo=DRAFT_ITIN_GEO;
+      if(/https?:\/\/[^\s]+/i.test(raw)){
+        setItinParseStatus('🔗 正在解析 Google Maps 連結…');
+        geo=await resolveMapsInput(raw);
+        if(geo&&geo.name)raw=geo.name;
+        else if(geo&&geo.lat!==null)raw='Google Maps 景點';
+        else{
+          toast('無法解析此連結，請手動輸入景點名稱');
+          return;
+        }
+      }
+      var lat=(geo&&typeof geo.lat==='number')?geo.lat:null;
+      var lng=(geo&&typeof geo.lng==='number')?geo.lng:null;
+      var mapUrl=(geo&&geo.mapUrl)?geo.mapUrl:'';
+      var st=D[CUR].stops,h=$('ih').value.trim();
+      if(h&&st.length)st[st.length-1].hop=h;
+      st.push({n:raw,q:raw,mapUrl:mapUrl,lat:lat,lng:lng,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:DRAFT_IMGS.itin.slice()});
+      DRAFT_ITIN_GEO=null;DRAFT_IMGS.itin=[];
+      sv('itin',D);renderDay();refreshItinMap();
+      toast(lat!==null?'✅ 已從連結新增景點並標記到路線圖！':'已新增景點');
+    })();
   }
   else if(d.wa!==undefined){WISH_AREA=d.wa;rw(true)}
   else if(d.wc!==undefined){WISH_CAT=d.wc;rw(true)}
