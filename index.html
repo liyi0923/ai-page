@@ -45,6 +45,14 @@ header{
 }
 h1{font-size:22px;margin:0;letter-spacing:.02em}
 .sub{color:var(--mute);font-size:13px;margin-top:2px}
+.hdr-acts{display:flex;align-items:center;gap:6px;flex:none}
+.sync-pill{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;height:36px;padding:0 11px;font:inherit;font-size:12.5px;
+  display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;
+}
+.sync-pill.ok{border-color:var(--ok);color:var(--ok)}
+.sync-pill.busy{opacity:.7;pointer-events:none}
 .icon-btn{
   border:1px solid var(--line);background:var(--card);color:var(--ink);
   border-radius:999px;width:38px;height:38px;font-size:17px;
@@ -347,7 +355,10 @@ nav.bnav{
     <h1>⛩️ 日本大阪八日遊</h1>
     <div class="sub">2027/1/3（日）– 1/10（日）｜CI176 / CI177</div>
   </div>
-  <button class="icon-btn" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題">🌗</button>
+  <div class="hdr-acts">
+    <button class="sync-pill" id="topSyncBtn" type="button" title="與 Google 雲端同步">☁️ 雲端未綁定</button>
+    <button class="icon-btn" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題">🌗</button>
+  </div>
 </header>
 
 <nav class="tabs" id="dayTabs" role="tablist" aria-label="選擇天數"></nav>
@@ -463,6 +474,21 @@ nav.bnav{
       <p class="tk">建議另記下：旅平險緊急救援專線、信用卡掛失專線。</p>
     </section>
 
+    <section class="box" id="cloudBox">
+      <h2>☁️ Google 雲端即時同步（含多張圖片）</h2>
+      <p class="tk" style="margin-top:0">貼上你的 Google Apps Script 網址並儲存後，你與旅伴打開網頁會自動載入最新進度，修改或新增圖片後點「立即上傳到雲端」即可全員同步。也可把「附帶雲端網址的連結」傳給旅伴，對方點開即自動綁定！</p>
+      <div class="add" style="margin-top:8px">
+        <input class="w" id="gasUrl" type="url" placeholder="貼上 https://script.google.com/macros/s/.../exec">
+        <button class="btn-sm" id="btnSaveGas" type="button">💾 綁定雲端網址</button>
+        <button class="btn-sm sec" id="btnCopyGasLink" type="button">🔗 複製旅伴自動綁定連結</button>
+      </div>
+      <div class="add" style="margin-top:8px">
+        <button class="btn-sm" id="btnCloudPush" type="button" style="background:var(--acc2)">⬆️ 立即上傳到雲端</button>
+        <button class="btn-sm sec" id="btnCloudPull" type="button">⬇️ 從雲端重新拉取</button>
+      </div>
+      <p class="tk" id="cloudStatus">尚未設定 Google 雲端網址（目前僅儲存於本機）。</p>
+    </section>
+
     <section class="box">
       <h2>資料備份、分享與匯出 HTML</h2>
       <p class="tk" style="margin-top:0">修改的行程、想去地點、清單與費用都存在本機。可複製帶資料的分享連結傳給朋友，或直接下載「已寫入最新資料的 index.html」拿去 Netlify 覆蓋更新。</p>
@@ -556,7 +582,8 @@ const N=q=>'https://www.google.com/maps/dir/?api=1&travelmode=transit&destinatio
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const lk=s=>E(s).replace(/https?:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>').replace(/\n/g,'<br>');
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d}catch(e){return d}};
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const SYNC_KEYS=new Set(['itin','chk2','tix','exp','wish','seats']);
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(SYNC_KEYS.has(k)&&typeof scheduleAutoPush==='function'&&!CLOUD_BUSY)scheduleAutoPush()};
 const S=(n,q,o={})=>Object.assign({n,q:q||n,tm:'',note:'',hop:''},o);
 
 let toastT=null;
@@ -1313,6 +1340,182 @@ $('cpAddr').onclick=()=>copyText($('hotelAddr').textContent.trim(),'已複製住
 
 /* ===== Backup & Shareable Data URL ===== */
 
+
+/* ===== Google Drive + Apps Script Cloud Sync ===== */
+let GAS_URL=ld('gas_url','');
+if(!GAS_URL&&BAKED&&BAKED.GAS_URL){GAS_URL=BAKED.GAS_URL;sv('gas_url',GAS_URL)}
+let CLOUD_BUSY=false,AUTO_PUSH_TIMER=null;
+
+function updateCloudUi(msg,isOk){
+  const topBtn=$('topSyncBtn');
+  const st=$('cloudStatus');
+  if(!GAS_URL){
+    topBtn.textContent='☁️ 未綁定雲端';
+    topBtn.classList.remove('ok','busy');
+    if(st)st.textContent=msg||'尚未設定 Google 雲端網址（設定後即可三人即時同步行程與圖片）。';
+    return;
+  }
+  topBtn.textContent=CLOUD_BUSY?'⏳ 同步中…':'☁️ 雲端同步';
+  topBtn.classList.toggle('busy',CLOUD_BUSY);
+  topBtn.classList.toggle('ok',!CLOUD_BUSY&&(isOk!==false));
+  if(st&&msg)st.textContent=msg;
+}
+
+function collectAllImagesInState(state){
+  // Walk D, CK, TX, EX.items, WISH and replace any base64 data:image/... with uploaded Drive URLs via GAS
+  const refs=[];
+  const scanArr=(arr)=>{
+    if(!Array.isArray(arr))return;
+    arr.forEach(item=>{
+      if(!item)return;
+      if(Array.isArray(item.imgs)){
+        item.imgs.forEach((u,idx)=>{
+          if(typeof u==='string'&&u.startsWith('data:image/'))refs.push({holder:item.imgs,key:idx,dataUrl:u});
+        });
+      }
+      if(typeof item.img==='string'&&item.img.startsWith('data:image/')){
+        refs.push({holder:item,key:'img',dataUrl:item.img});
+      }
+    });
+  };
+  (state.D||[]).forEach(day=>scanArr(day.stops));
+  scanArr(state.CK);
+  scanArr(state.TX);
+  if(state.EX)scanArr(state.EX.items);
+  scanArr(state.WISH);
+  return refs;
+}
+
+async function gasPost(bodyObj){
+  // Use text/plain to avoid CORS preflight OPTIONS on Google Apps Script Web App
+  const res=await fetch(GAS_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(bodyObj)
+  });
+  const text=await res.text();
+  let json;
+  try{json=JSON.parse(text)}catch(e){throw new Error('雲端回應格式異常，請確認部署權限為「所有人」')}
+  if(!json||json.ok===false)throw new Error((json&&json.error)||'雲端同步失敗');
+  return json;
+}
+
+async function cloudPush(silent){
+  if(!GAS_URL){
+    if(!silent){switchView('info');toast('請先在「資訊」分頁貼上 Google 雲端網址')}
+    return false;
+  }
+  if(CLOUD_BUSY)return false;
+  CLOUD_BUSY=true;
+  updateCloudUi('正在上傳最新資料與圖片到 Google 雲端…',true);
+  try{
+    const state={v:8,updatedAt:Date.now(),D,CK,TX,EX,WISH,SEATS};
+    const pendingImgs=collectAllImagesInState(state);
+    if(pendingImgs.length){
+      if(!silent)toast('正在上傳 '+pendingImgs.length+' 張圖片到 Google 雲端…');
+      for(let i=0;i<pendingImgs.length;i++){
+        const ref=pendingImgs[i];
+        const up=await gasPost({action:'uploadImage',dataUrl:ref.dataUrl,name:'osaka_'+Date.now()+'_'+i+'.jpg'});
+        if(up&&up.url){
+          ref.holder[ref.key]=up.url;
+        }
+      }
+      // Persist replaced Drive URLs back to localStorage so we don't re-upload them next time
+      sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);
+    }
+    const resp=await gasPost({action:'save',payload:state});
+    const tStr=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    CLOUD_BUSY=false;
+    updateCloudUi('已同步至 Google 雲端（'+tStr+'）',true);
+    if(!silent)toast('☁️ 已上傳並同步到 Google 雲端！');
+    return true;
+  }catch(e){
+    CLOUD_BUSY=false;
+    updateCloudUi('上傳失敗：'+e.message,false);
+    if(!silent)toast('雲端上傳失敗：'+e.message);
+    return false;
+  }
+}
+
+async function cloudPull(silent){
+  if(!GAS_URL)return false;
+  if(CLOUD_BUSY)return false;
+  CLOUD_BUSY=true;
+  updateCloudUi('正在從 Google 雲端檢查最新進度…',true);
+  try{
+    const sep=GAS_URL.includes('?')?'&':'?';
+    const res=await fetch(GAS_URL+sep+'action=load&_t='+Date.now());
+    const text=await res.text();
+    let json;
+    try{json=JSON.parse(text)}catch(e){throw new Error('讀取雲端格式異常')}
+    if(!json||json.ok===false)throw new Error((json&&json.error)||'讀取失敗');
+    CLOUD_BUSY=false;
+    const tStr=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    if(json.empty||!json.payload){
+      updateCloudUi('雲端目前尚無資料（'+tStr+'），可按「立即上傳到雲端」建立首份資料。',true);
+      if(!silent)toast('雲端尚無資料，已保留目前畫面');
+      return true;
+    }
+    const p=json.payload;
+    if(Array.isArray(p.D)&&p.D.length===8){
+      D=p.D;
+      CK=Array.isArray(p.CK)?p.CK:CK;
+      TX=Array.isArray(p.TX)?p.TX:TX;
+      EX=(p.EX&&Array.isArray(p.EX.items))?p.EX:EX;
+      WISH=Array.isArray(p.WISH)?p.WISH:WISH;
+      SEATS=p.SEATS||SEATS;
+      sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);sv('seats',SEATS);
+      $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
+      buildDayTabs();renderDay();rw(true);rk();rt();re();
+    }
+    updateCloudUi('已從 Google 雲端載入最新進度（'+tStr+'）',true);
+    if(!silent)toast('☁️ 已同步 Google 雲端最新資料！');
+    return true;
+  }catch(e){
+    CLOUD_BUSY=false;
+    updateCloudUi('雲端讀取失敗：'+e.message,false);
+    if(!silent)toast('雲端讀取失敗：'+e.message);
+    return false;
+  }
+}
+
+function scheduleAutoPush(){
+  if(!GAS_URL)return;
+  clearTimeout(AUTO_PUSH_TIMER);
+  updateCloudUi('偵測到變更，即將自動同步至雲端…',true);
+  AUTO_PUSH_TIMER=setTimeout(()=>cloudPush(true),1800);
+}
+
+$('gasUrl').value=GAS_URL;
+updateCloudUi();
+
+$('btnSaveGas').onclick=async()=>{
+  const u=$('gasUrl').value.trim();
+  if(!u){
+    GAS_URL='';sv('gas_url','');updateCloudUi('已清除 Google 雲端網址。',false);toast('已解除雲端綁定');return;
+  }
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(u)){
+    toast('網址格式不正確，應為 https://script.google.com/macros/s/.../exec');return;
+  }
+  GAS_URL=u;sv('gas_url',GAS_URL);
+  toast('已儲存雲端網址，正在連線同步…');
+  await cloudPull(false);
+};
+
+$('btnCopyGasLink').onclick=()=>{
+  if(!GAS_URL){toast('請先貼上並儲存 Google 雲端網址');return}
+  const base=location.origin+location.pathname;
+  const link=base+'#cloud='+encodeURIComponent(GAS_URL);
+  copyText(link,'已複製旅伴自動綁定連結！朋友點開即自動連上雲端');
+};
+
+$('btnCloudPush').onclick=()=>cloudPush(false);
+$('btnCloudPull').onclick=()=>cloudPull(false);
+$('topSyncBtn').onclick=()=>{
+  if(!GAS_URL){switchView('info');toast('請先在下方貼上 Google 雲端網址');return}
+  cloudPush(false);
+};
+
 /* ===== Ultra-Short Delta + Deflate/LZW URL Codec ===== */
 function bytesToB64u(bytes){
   let bin='';
@@ -1530,7 +1733,7 @@ $('btnImport').onclick=async()=>{
 
 $('btnDownloadHtml').onclick=()=>{
   try{
-    const baked=JSON.stringify({v:5,D,CK,TX,EX,WISH,SEATS}).replace(/<\//g,'<\/');
+    const baked=JSON.stringify({v:8,GAS_URL,D,CK,TX,EX,WISH,SEATS}).replace(/<\//g,'<\/');
     let html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
     // Strip runtime Leaflet injected DOM & dynamic lists so the exported HTML is clean
     const parser=new DOMParser();
@@ -1565,6 +1768,20 @@ $('btnDownloadHtml').onclick=()=>{
 };
 
 async function consumeUrlData(){
+  const mc=/[#&]cloud=([^&]+)/.exec(location.hash);
+  if(mc){
+    try{
+      const u=decodeURIComponent(mc[1]).trim();
+      if(/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(u)){
+        GAS_URL=u;sv('gas_url',GAS_URL);
+        if($('gasUrl'))$('gasUrl').value=GAS_URL;
+        history.replaceState(null,'','#day1');
+        toast('已自動綁定旅伴共用雲端！正在載入最新資料…');
+        await cloudPull(false);
+        return true;
+      }
+    }catch(e){}
+  }
   const m=/[#&]data=([^&]+)/.exec(location.hash);
   if(!m)return false;
   try{
@@ -1685,7 +1902,12 @@ function route(){
   else{showDay(m&&D[m[1]-1]?m[1]-1:0,true)}
 }
 rw(false);rk();rt();re();
-(async()=>{if(!(await consumeUrlData()))route()})();
+(async()=>{
+  if(!(await consumeUrlData())){
+    route();
+    if(GAS_URL)cloudPull(true);
+  }
+})();
 addEventListener('hashchange',async()=>{
   if(!(await consumeUrlData()))route();
 });
