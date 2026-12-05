@@ -176,6 +176,7 @@ a.tel{color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}
   color:var(--acc2);font-size:13.5px;cursor:pointer;user-select:none;
 }
 .img-pick input{display:none}
+.img-prev-list{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .img-prev{position:relative;display:inline-block}
 .img-prev img{
   width:52px;height:52px;object-fit:cover;border-radius:8px;
@@ -186,10 +187,16 @@ a.tel{color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}
   border-radius:50%;border:0;background:var(--acc);color:#fff;
   font-size:12px;line-height:1;padding:0;cursor:pointer;
 }
+.img-gal{
+  display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:2px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.img-gal::-webkit-scrollbar{display:none}
 .item-img{
-  margin-top:8px;max-width:100%;max-height:190px;border-radius:8px;
+  flex:none;max-width:100%;max-height:180px;border-radius:8px;
   border:1px solid var(--line);display:block;object-fit:cover;cursor:zoom-in;
 }
+.img-gal.multi .item-img{width:136px;height:136px}
 #imgModal{
   position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.86);
   display:flex;align-items:center;justify-content:center;padding:16px;
@@ -360,7 +367,7 @@ nav.bnav{
         <input id="kn" placeholder="新增準備項目" style="flex:1">
         <button id="kb" type="button">新增</button>
         <div class="img-row">
-          <label class="img-pick">📷 插入圖片（QR／截圖）<input type="file" accept="image/*" data-imgkey="prep"></label>
+          <label class="img-pick">📷 插入圖片（QR／截圖）<input type="file" accept="image/*" multiple data-imgkey="prep"></label>
           <span id="prev-prep"></span>
         </div>
       </div>
@@ -377,7 +384,7 @@ nav.bnav{
         <input class="w" id="tn" placeholder="新增票券／交通名稱">
         <textarea class="w" id="td" placeholder="日期、金額、訂位代號、連結…（可換行）"></textarea>
         <div class="img-row">
-          <label class="img-pick">📷 插入票券／憑證圖片<input type="file" accept="image/*" data-imgkey="tix"></label>
+          <label class="img-pick">📷 插入票券／憑證圖片<input type="file" accept="image/*" multiple data-imgkey="tix"></label>
           <span id="prev-tix"></span>
         </div>
         <select id="tg"><option>已訂</option><option>待訂</option><option>現場買</option></select>
@@ -412,7 +419,7 @@ nav.bnav{
         <select id="am"><option value="total">總額</option><option value="each">每人</option></select>
         <select id="as"><option value="2">預計</option><option value="1">已訂</option><option value="0">已付</option></select>
         <div class="img-row">
-          <label class="img-pick">📷 插入收據／明細圖片<input type="file" accept="image/*" data-imgkey="cost"></label>
+          <label class="img-pick">📷 插入收據／明細圖片<input type="file" accept="image/*" multiple data-imgkey="cost"></label>
           <span id="prev-cost"></span>
         </div>
         <button id="ab" type="button">新增支出</button>
@@ -509,7 +516,7 @@ nav.bnav{
           </select>
           <input class="w" id="wm" placeholder="備註（選填：必吃、營業時間）">
           <div class="img-row">
-            <label class="img-pick">📷 插入店家／美食圖片<input type="file" accept="image/*" data-imgkey="wish"></label>
+            <label class="img-pick">📷 插入店家／美食圖片<input type="file" accept="image/*" multiple data-imgkey="wish"></label>
             <span id="prev-wish"></span>
           </div>
           <button class="w" id="wb" type="button">加入並標記地圖</button>
@@ -558,8 +565,23 @@ function toast(msg){
   clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);
 }
 
-/* ===== Image Compression & Preview Helper ===== */
-const DRAFT_IMGS={itin:'',edit:'',prep:'',tix:'',cost:'',wish:''};
+/* ===== Multi-Image Compression & Preview Helper ===== */
+const DRAFT_IMGS={itin:[],edit:[],prep:[],tix:[],cost:[],wish:[]};
+
+function getImgs(obj){
+  if(!obj)return[];
+  if(Array.isArray(obj.imgs)&&obj.imgs.length)return obj.imgs;
+  if(obj.img)return[obj.img];
+  return[];
+}
+
+function renderItemImgs(obj,alt,maxH){
+  const list=getImgs(obj);
+  if(!list.length)return '';
+  const cls=list.length>1?'img-gal multi':'img-gal';
+  const st=maxH?(' style="max-height:'+maxH+'px'+(list.length>1?';width:'+maxH+'px;height:'+maxH+'px':'')+'"'):'';
+  return '<div class="'+cls+'">'+list.map(u=>'<img class="item-img" src="'+u+'" alt="'+E(alt)+'"'+st+'>').join('')+'</div>';
+}
 
 function compressImageFile(file){
   return new Promise((resolve,reject)=>{
@@ -567,7 +589,7 @@ function compressImageFile(file){
     reader.onload=ev=>{
       const img=new Image();
       img.onload=()=>{
-        const maxSide=960;
+        const maxSide=900;
         let w=img.width,h=img.height;
         if(w>maxSide||h>maxSide){
           if(w>h){h=Math.round(h*maxSide/w);w=maxSide}
@@ -576,7 +598,7 @@ function compressImageFile(file){
         const canvas=document.createElement('canvas');
         canvas.width=w;canvas.height=h;
         canvas.getContext('2d').drawImage(img,0,0,w,h);
-        resolve(canvas.toDataURL('image/jpeg',0.72));
+        resolve(canvas.toDataURL('image/jpeg',0.7));
       };
       img.onerror=()=>reject(new Error('圖片讀取失敗'));
       img.src=ev.target.result;
@@ -586,18 +608,22 @@ function compressImageFile(file){
   });
 }
 
-function imgPickerHtml(key,label='📷 插入圖片'){
-  const src=DRAFT_IMGS[key]||'';
+function prevListHtml(key){
+  const arr=DRAFT_IMGS[key]||[];
+  if(!arr.length)return '';
+  return '<div class="img-prev-list">'+arr.map((src,idx)=>'<div class="img-prev"><img src="'+src+'" alt="預覽 '+(idx+1)+'"><button type="button" data-imgclr="'+key+'" data-imgidx="'+idx+'" aria-label="移除圖片">×</button></div>').join('')+'</div>';
+}
+
+function imgPickerHtml(key,label='📷 插入圖片（可多張）'){
   return '<div class="img-row">'
-    +'<label class="img-pick">'+label+'<input type="file" accept="image/*" data-imgkey="'+key+'"></label>'
-    +(src?'<div class="img-prev"><img src="'+src+'" alt="預覽"><button type="button" data-imgclr="'+key+'" aria-label="移除圖片">×</button></div>':'')
+    +'<label class="img-pick">'+label+'<input type="file" accept="image/*" multiple data-imgkey="'+key+'"></label>'
+    +prevListHtml(key)
     +'</div>';
 }
 function syncStaticImgPrev(key){
   const box=$('prev-'+key);
   if(!box)return;
-  const src=DRAFT_IMGS[key]||'';
-  box.innerHTML=src?'<div class="img-prev"><img src="'+src+'" alt="預覽"><button type="button" data-imgclr="'+key+'" aria-label="移除圖片">×</button></div>':'';
+  box.innerHTML=prevListHtml(key);
 }
 async function copyText(txt,msg='已複製到剪貼簿'){
   try{
@@ -854,7 +880,7 @@ function renderDay(){
       +'<button class="x" data-ds="'+k+'" aria-label="刪除景點" title="刪除">×</button>'
       +'</div></div>';
     if(s.note)h+='<p>'+E(s.note)+'</p>';
-    if(s.img)h+='<img class="item-img" src="'+s.img+'" alt="'+E(s.n)+'">';
+    h+=renderItemImgs(s,s.n);
     h+='<div class="btns">'
       +'<a href="'+G(s.q||s.n)+'" target="_blank" rel="noopener">地圖搜尋</a>'
       +'<a class="go" href="'+N(s.q||s.n)+'" target="_blank" rel="noopener">大眾運輸導航</a>'
@@ -866,7 +892,7 @@ function renderDay(){
         +'<input class="half" id="ehop" value="'+E(s.hop||'')+'" placeholder="往下一站交通（選填）">'
         +'<input class="w" id="enote" value="'+E(s.note||'')+'" placeholder="備註（選填）">'
         +'<input class="w" id="eq" value="'+E(s.q||s.n)+'" placeholder="Google 地圖搜尋關鍵字">'
-        +imgPickerHtml('edit','📷 更換／新增景點圖片')
+        +imgPickerHtml('edit','📷 新增／管理圖片（可多張）')
         +'<div class="edit-acts">'
         +'<button class="btn-sm" data-save="'+k+'" type="button">儲存修改</button>'
         +'<button class="btn-sm sec" data-cancel="1" type="button">取消</button>'
@@ -882,7 +908,7 @@ function renderDay(){
     +'<input id="it" placeholder="時間（選填）" style="width:7.2em">'
     +'<input id="inn" placeholder="備註（選填）" style="flex:1">'
     +'<input class="w" id="ih" placeholder="從上一站過來的交通（選填，例：JR 20 分）">'
-    +imgPickerHtml('itin','📷 插入景點圖片（選填）')
+    +imgPickerHtml('itin','📷 插入景點圖片（可多張）')
     +'<button id="ia" type="button">新增景點</button></div></section>';
   box.innerHTML=h;
 }
@@ -1129,7 +1155,7 @@ function rw(refreshMap=true){
         +'</div>'
         +(w.m?'<div class="cv" style="margin:5px 0 0">'+E(w.m)+'</div>':'')
         +(dStr?'<div class="cv" style="margin:4px 0 0;color:#2563eb">'+E(dStr)+'</div>':'')
-        +(w.img?'<img class="item-img" src="'+w.img+'" alt="'+E(w.n)+'" style="max-height:130px">':'')
+        +renderItemImgs(w,w.n,120)
         +'</div><div class="btns">'
         +(hasPin?'<button data-fly="'+w.i+'" type="button">📌 定位</button>':'')
         +'<a href="'+G(q)+'" target="_blank" rel="noopener">地圖</a>'
@@ -1155,8 +1181,8 @@ $('wishSearchClr').onclick=()=>{
 $('wb').onclick=async()=>{
   const n=$('wn').value.trim();if(!n)return;
   const area=$('wa').value,cat=$('wc').value,m=$('wm').value.trim();
-  const item={n,a:area,c:cat,m,q:n+' 大阪',lat:null,lng:null,d:false,img:DRAFT_IMGS.wish||''};
-  DRAFT_IMGS.wish='';syncStaticImgPrev('wish');
+  const item={n,a:area,c:cat,m,q:n+' 大阪',lat:null,lng:null,d:false,imgs:[...DRAFT_IMGS.wish]};
+  DRAFT_IMGS.wish=[];syncStaticImgPrev('wish');
   WISH.unshift(item);
   $('wn').value=$('wm').value='';WISH_AREA='全部';WISH_CAT='全部';WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;
   rw(true);toast('已加入，正在搜尋地圖座標…');
@@ -1178,11 +1204,11 @@ function rk(){
   $('chk').innerHTML=CK.map((k,i)=>'<div class="chk">'
     +'<label style="display:flex;gap:10px;flex:1;align-items:flex-start">'
     +'<input type="checkbox" data-k="'+i+'"'+(k.d?' checked':'')+'>'
-    +'<span style="flex:1">'+E(k.t)+(k.img?'<img class="item-img" src="'+k.img+'" alt="'+E(k.t)+'">':'')+'</span></label>'
+    +'<span style="flex:1">'+E(k.t)+renderItemImgs(k,k.t)+'</span></label>'
     +'<button class="x" data-kx="'+i+'" aria-label="刪除">×</button></div>').join('');
   sv('chk2',CK);
 }
-$('kb').onclick=()=>{const t=$('kn').value.trim();if(!t)return;CK.push({t,d:false,img:DRAFT_IMGS.prep||''});DRAFT_IMGS.prep='';syncStaticImgPrev('prep');$('kn').value='';rk();toast('已新增準備項目')};
+$('kb').onclick=()=>{const t=$('kn').value.trim();if(!t)return;CK.push({t,d:false,imgs:[...DRAFT_IMGS.prep]});DRAFT_IMGS.prep=[];syncStaticImgPrev('prep');$('kn').value='';rk();toast('已新增準備項目')};
 
 /* ===== Tickets ===== */
 function extractCodes(text){
@@ -1198,15 +1224,15 @@ function rt(){
       +'<button class="cp-btn" data-cp="'+E(t.t+'\n'+t.d)+'" type="button">複製</button>'
       +'<button class="x" data-tx="'+i+'" aria-label="刪除">×</button></div></div>'
       +'<div class="cv" style="margin-top:4px;line-height:1.7">'+lk(t.d)+'</div>'
-      +(t.img?'<img class="item-img" src="'+t.img+'" alt="'+E(t.t)+'">':'')
+      +renderItemImgs(t,t.t)
       +chips+'</div>';
   }).join('')||'<p class="tk">尚無項目</p>';
   sv('tix',TX);
 }
 $('tb').onclick=()=>{
   const t=$('tn').value.trim();if(!t)return;
-  TX.push({t,g:$('tg').value,d:$('td').value.trim(),img:DRAFT_IMGS.tix||''});
-  DRAFT_IMGS.tix='';syncStaticImgPrev('tix');
+  TX.push({t,g:$('tg').value,d:$('td').value.trim(),imgs:[...DRAFT_IMGS.tix]});
+  DRAFT_IMGS.tix=[];syncStaticImgPrev('tix');
   $('tn').value=$('td').value='';rt();toast('已新增票券');
 };
 
@@ -1229,7 +1255,7 @@ function re(){
     const o='≈ '+(e.c==='TWD'?jp(e.a/EX.rate):nt(e.a*EX.rate));
     return '<div class="ex"><div class="l1"><span class="nm">'+E(e.n)+'</span><button class="x" data-ex="'+i+'" aria-label="刪除">×</button></div>'
       +(e.note?'<div class="cv">'+E(e.note)+'</div>':'')
-      +(e.img?'<img class="item-img" src="'+e.img+'" alt="'+E(e.n)+'">':'')
+      +renderItemImgs(e,e.n)
       +'<div class="l2"><input type="number" inputmode="decimal" min="0" value="'+e.a+'" data-a="'+i+'">'
       +'<select data-c="'+i+'"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select>'
       +'<span class="cv">'+o+'</span>'
@@ -1273,8 +1299,8 @@ $('ab').onclick=()=>{
   const mode=$('am').value;
   const amt=mode==='each'?raw*EX.people:raw;
   const note=mode==='each'?('每人 '+($('ac').value==='TWD'?'NT$':'¥')+raw.toLocaleString('en-US')):'';
-  EX.items.push({n,a:amt,c:$('ac').value,s:+$('as').value,note,img:DRAFT_IMGS.cost||''});
-  DRAFT_IMGS.cost='';syncStaticImgPrev('cost');
+  EX.items.push({n,a:amt,c:$('ac').value,s:+$('as').value,note,imgs:[...DRAFT_IMGS.cost]});
+  DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');
   $('an').value=$('aa').value='';re();toast('已新增支出');
 };
 
@@ -1287,15 +1313,29 @@ $('cpAddr').onclick=()=>copyText($('hotelAddr').textContent.trim(),'已複製住
 
 /* ===== Backup & Shareable Data URL ===== */
 
-/* ===== Compact URL Payload Codec (LZW + Base64URL) ===== */
-function packCompact(str){
+/* ===== Ultra-Short Delta + Deflate/LZW URL Codec ===== */
+function bytesToB64u(bytes){
+  let bin='';
+  for(let i=0;i<bytes.length;i+=0x8000){
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  }
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64uToBytes(b64u){
+  let b64=b64u.replace(/-/g,'+').replace(/_/g,'/');
+  while(b64.length%4)b64+='=';
+  const bin=atob(b64);
+  const out=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+  return out;
+}
+function packLzw(str){
   const dict=new Map();
   for(let i=0;i<256;i++)dict.set(String.fromCharCode(i),i);
   let code=256,w='',out=[];
   for(let i=0;i<str.length;i++){
-    const c=str[i];
-    const wc=w+c;
-    if(dict.has(wc)){w=wc}
+    const c=str[i],wc=w+c;
+    if(dict.has(wc))w=wc;
     else{
       out.push(dict.get(w));
       if(code<65536){dict.set(wc,code++);w=c}
@@ -1305,115 +1345,183 @@ function packCompact(str){
   if(w!=='')out.push(dict.get(w));
   const bytes=new Uint8Array(out.length*2);
   for(let i=0;i<out.length;i++){bytes[i*2]=(out[i]>>>8)&0xff;bytes[i*2+1]=out[i]&0xff}
-  let bin='';
-  for(let i=0;i<bytes.length;i+=0x8000){
-    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
-  }
-  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return bytesToB64u(bytes);
 }
-
-function unpackCompact(b64u){
-  let b64=b64u.replace(/-/g,'+').replace(/_/g,'/');
-  while(b64.length%4)b64+='=';
-  const bin=atob(b64);
-  if(bin.length%2!==0)throw new Error('Bad compact length');
+function unpackLzw(b64u){
+  const bytes=b64uToBytes(b64u);
+  if(bytes.length%2!==0)throw new Error('Bad compact length');
   const codes=[];
-  for(let i=0;i<bin.length;i+=2){codes.push((bin.charCodeAt(i)<<8)|bin.charCodeAt(i+1))}
+  for(let i=0;i<bytes.length;i+=2)codes.push((bytes[i]<<8)|bytes[i+1]);
   if(!codes.length)return '';
   const dict=new Map();
   for(let i=0;i<256;i++)dict.set(i,String.fromCharCode(i));
   let code=256,w=String.fromCharCode(codes[0]),res=w;
   for(let i=1;i<codes.length;i++){
     const k=codes[i];
-    let entry;
-    if(dict.has(k))entry=dict.get(k);
-    else if(k===code)entry=w+w[0];
-    else throw new Error('Bad LZW code');
+    let entry=dict.has(k)?dict.get(k):(k===code?w+w[0]:null);
+    if(entry===null)throw new Error('Bad LZW code');
     res+=entry;
     if(code<65536){dict.set(code++,w+entry[0]);w=entry}
     else{dict.clear();for(let j=0;j<256;j++)dict.set(j,String.fromCharCode(j));code=256;w=entry}
   }
   return res;
 }
-
-function slimForUrl(obj){
-  const slimWish=(obj.WISH||[]).map(w=>{
-    const copy={...w};
-    if(copy.img&&copy.img.startsWith('data:'))delete copy.img;
-    return copy;
-  });
-  const slimD=(obj.D||[]).map(day=>({
-    ...day,
-    stops:(day.stops||[]).map(s=>{
-      const c={...s};
-      if(c.img&&c.img.startsWith('data:'))delete c.img;
-      return c;
-    })
-  }));
-  const slimCk=(obj.CK||[]).map(k=>{
-    const c={...k};
-    if(c.img&&c.img.startsWith('data:'))delete c.img;
-    return c;
-  });
-  const slimTx=(obj.TX||[]).map(t=>{
-    const c={...t};
-    if(c.img&&c.img.startsWith('data:'))delete c.img;
-    return c;
-  });
-  const slimEx={
-    ...(obj.EX||{}),
-    items:((obj.EX&&obj.EX.items)||[]).map(e=>{
-      const c={...e};
-      if(c.img&&c.img.startsWith('data:'))delete c.img;
-      return c;
-    })
-  };
-  return {v:6,D:slimD,CK:slimCk,TX:slimTx,EX:slimEx,WISH:slimWish,SEATS:obj.SEATS};
+async function compressTextUltra(str){
+  if(typeof CompressionStream!=='undefined'){
+    try{
+      const cs=new CompressionStream('deflate-raw');
+      const writer=cs.writable.getWriter();
+      writer.write(new TextEncoder().encode(str));
+      writer.close();
+      const buf=await new Response(cs.readable).arrayBuffer();
+      return 'z2.'+bytesToB64u(new Uint8Array(buf));
+    }catch(e){}
+  }
+  return 'z1.'+packLzw(str);
+}
+async function decompressTextUltra(token){
+  if(token.startsWith('z2.')){
+    if(typeof DecompressionStream==='undefined')throw new Error('瀏覽器不支援 z2 解壓');
+    const ds=new DecompressionStream('deflate-raw');
+    const writer=ds.writable.getWriter();
+    writer.write(b64uToBytes(token.slice(3)));
+    writer.close();
+    const buf=await new Response(ds.readable).arrayBuffer();
+    return new TextDecoder().decode(buf);
+  }
+  if(token.startsWith('z1.'))return unpackLzw(token.slice(3));
+  return decodeURIComponent(escape(atob(token)));
 }
 
-function encodePayload(){
-  const payload=JSON.stringify(slimForUrl({D,CK,TX,EX,WISH,SEATS}));
-  return 'z1.'+packCompact(payload);
+function stripImgs(item){
+  const c={...item};
+  delete c.img;delete c.imgs;
+  return c;
 }
-function decodePayload(str){
+function getBaseState(){
+  return BAKED||{D:DEF_D(),CK:DEF_CK(),TX:DEF_TX(),EX:DEF_EX(),WISH:DEF_WISH(),SEATS:{out:'',back:''}};
+}
+function buildDeltaPayload(){
+  const base=getBaseState();
+  const delta={v:7};
+  // 1. Itinerary: only include days whose stops changed
+  const baseD=(base.D||DEF_D()).map(d=>({...d,stops:d.stops.map(stripImgs)}));
+  const curD=D.map(d=>({...d,stops:d.stops.map(stripImgs)}));
+  const dDiff={};
+  curD.forEach((day,i)=>{
+    if(JSON.stringify(day)!==JSON.stringify(baseD[i]))dDiff[i]=day.stops;
+  });
+  if(Object.keys(dDiff).length)delta.d=dDiff;
+
+  // 2. Checklist: only include if changed
+  const baseCk=(base.CK||DEF_CK()).map(stripImgs);
+  const curCk=CK.map(stripImgs);
+  if(JSON.stringify(curCk)!==JSON.stringify(baseCk))delta.k=curCk;
+
+  // 3. Tickets: only include if changed
+  const baseTx=(base.TX||DEF_TX()).map(stripImgs);
+  const curTx=TX.map(stripImgs);
+  if(JSON.stringify(curTx)!==JSON.stringify(baseTx))delta.t=curTx;
+
+  // 4. Expenses: only include changed fields/items
+  const baseEx=base.EX||DEF_EX();
+  const baseItems=(baseEx.items||[]).map(stripImgs);
+  const curItems=EX.items.map(stripImgs);
+  const eDiff={};
+  if(EX.rate!==baseEx.rate)eDiff.r=EX.rate;
+  if(EX.people!==baseEx.people)eDiff.p=EX.people;
+  if(JSON.stringify(curItems)!==JSON.stringify(baseItems))eDiff.i=curItems;
+  if(Object.keys(eDiff).length)delta.e=eDiff;
+
+  // 5. Wishlist: store only added items + removed names (huge savings over 29 default items!)
+  const baseWish=(base.WISH||DEF_WISH()).map(stripImgs);
+  const baseMap=new Map(baseWish.map(w=>[w.n,JSON.stringify(w)]));
+  const curWish=WISH.map(stripImgs);
+  const curNames=new Set(curWish.map(w=>w.n));
+  const addedOrMod=curWish.filter(w=>baseMap.get(w.n)!==JSON.stringify(w));
+  const removed=baseWish.filter(w=>!curNames.has(w.n)).map(w=>w.n);
+  if(addedOrMod.length||removed.length)delta.w={a:addedOrMod,r:removed};
+
+  // 6. Seats
+  const baseSeats=base.SEATS||{out:'',back:''};
+  if(SEATS.out!==baseSeats.out||SEATS.back!==baseSeats.back)delta.s=SEATS;
+
+  return delta;
+}
+
+async function encodePayload(){
+  const delta=buildDeltaPayload();
+  return await compressTextUltra(JSON.stringify(delta));
+}
+
+async function decodePayload(str){
   let clean=String(str||'').trim();
   const mData=/[#&]data=([^&]+)/.exec(clean);
   if(mData)clean=mData[1];
   try{clean=decodeURIComponent(clean)}catch(e){}
-  let jsonStr='';
-  if(clean.startsWith('z1.')){
-    jsonStr=unpackCompact(clean.slice(3));
-  }else{
-    jsonStr=decodeURIComponent(escape(atob(clean)));
-  }
+  const jsonStr=await decompressTextUltra(clean);
   const obj=JSON.parse(jsonStr);
-  if(!obj||!Array.isArray(obj.D)||obj.D.length!==8)throw new Error('格式不符');
+  if(!obj||typeof obj!=='object')throw new Error('格式不符');
   return obj;
 }
+
 function applyImportedPayload(obj,notifyMsg='已套用最新行程資料！'){
-  D=obj.D;
-  CK=Array.isArray(obj.CK)?obj.CK:DEF_CK();
-  TX=Array.isArray(obj.TX)?obj.TX:DEF_TX();
-  EX=(obj.EX&&Array.isArray(obj.EX.items))?obj.EX:DEF_EX();
-  WISH=Array.isArray(obj.WISH)?obj.WISH:DEF_WISH();
-  SEATS=obj.SEATS||{out:'',back:''};
+  if(obj.v===7){
+    const base=getBaseState();
+    const nextD=JSON.parse(JSON.stringify(base.D||DEF_D()));
+    if(obj.d){
+      Object.keys(obj.d).forEach(idx=>{
+        const i=+idx;
+        if(nextD[i])nextD[i].stops=obj.d[idx];
+      });
+    }
+    D=nextD;
+    CK=Array.isArray(obj.k)?obj.k:JSON.parse(JSON.stringify(base.CK||DEF_CK()));
+    TX=Array.isArray(obj.t)?obj.t:JSON.parse(JSON.stringify(base.TX||DEF_TX()));
+    const nextEx=JSON.parse(JSON.stringify(base.EX||DEF_EX()));
+    if(obj.e){
+      if(typeof obj.e.r==='number')nextEx.rate=obj.e.r;
+      if(typeof obj.e.p==='number')nextEx.people=obj.e.p;
+      if(Array.isArray(obj.e.i))nextEx.items=obj.e.i;
+    }
+    EX=nextEx;
+    const baseWish=JSON.parse(JSON.stringify(base.WISH||DEF_WISH()));
+    if(obj.w){
+      const rem=new Set(obj.w.r||[]);
+      const mod=obj.w.a||[];
+      const modNames=new Set(mod.map(x=>x.n));
+      WISH=[...mod,...baseWish.filter(w=>!rem.has(w.n)&&!modNames.has(w.n))];
+    }else{
+      WISH=baseWish;
+    }
+    SEATS=obj.s?{out:obj.s.out||'',back:obj.s.back||''}:JSON.parse(JSON.stringify(base.SEATS||{out:'',back:''}));
+  }else{
+    if(!Array.isArray(obj.D)||obj.D.length!==8)throw new Error('格式不符');
+    D=obj.D;
+    CK=Array.isArray(obj.CK)?obj.CK:DEF_CK();
+    TX=Array.isArray(obj.TX)?obj.TX:DEF_TX();
+    EX=(obj.EX&&Array.isArray(obj.EX.items))?obj.EX:DEF_EX();
+    WISH=Array.isArray(obj.WISH)?obj.WISH:DEF_WISH();
+    SEATS=obj.SEATS||{out:'',back:''};
+  }
   sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);sv('seats',SEATS);
   $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
   buildDayTabs();renderDay();rw(true);rk();rt();re();
   toast(notifyMsg);
 }
 
-$('btnExport').onclick=()=>{
+$('btnExport').onclick=async()=>{
   const base=location.origin+location.pathname;
-  const shareUrl=base+'#day'+(CUR+1)+'&data='+encodePayload();
+  const token=await encodePayload();
+  const shareUrl=base+'#day'+(CUR+1)+'&data='+token;
   $('syncBox').value=shareUrl;
-  copyText(shareUrl,'已複製精簡分享連結（'+shareUrl.length+' 字元）');
+  copyText(shareUrl,'已複製超短分享連結（'+shareUrl.length+' 字元）');
 };
-$('btnImport').onclick=()=>{
+$('btnImport').onclick=async()=>{
   const raw=$('syncBox').value.trim();
   if(!raw){toast('請先貼上分享連結或同步碼');return}
   try{
-    const obj=decodePayload(raw);
+    const obj=await decodePayload(raw);
     if(!confirm('確定要套用這份資料嗎？這會覆蓋你目前手機上的行程、清單與費用紀錄。'))return;
     applyImportedPayload(obj,'資料匯入並套用成功！');
     $('syncBox').value='';
@@ -1427,7 +1535,7 @@ $('btnDownloadHtml').onclick=()=>{
     // Strip runtime Leaflet injected DOM & dynamic lists so the exported HTML is clean
     const parser=new DOMParser();
     const doc=parser.parseFromString(html,'text/html');
-    const cleanIds=['dayTabs','day','wishAreaPills','wishCatPills','wishList','chk','tl','el','sum','wishMap'];
+    const cleanIds=['dayTabs','day','wishAreaPills','wishCatPills','wishList','chk','tl','el','sum','wishMap','prev-prep','prev-tix','prev-cost','prev-wish'];
     cleanIds.forEach(id=>{const el=doc.getElementById(id);if(el)el.innerHTML=''});
     const sb=doc.getElementById('syncBox');if(sb)sb.value='';
     const toastEl=doc.getElementById('toast');if(toastEl)toastEl.classList.remove('show');
@@ -1456,11 +1564,11 @@ $('btnDownloadHtml').onclick=()=>{
   }
 };
 
-function consumeUrlData(){
+async function consumeUrlData(){
   const m=/[#&]data=([^&]+)/.exec(location.hash);
   if(!m)return false;
   try{
-    const obj=decodePayload(m[1]);
+    const obj=await decodePayload(m[1]);
     applyImportedPayload(obj,'已自動套用分享連結中的資料！');
     const dayMatch=/#day(\d)/.exec(location.hash);
     const cleanHash=dayMatch?('#day'+dayMatch[1]):'#day1';
@@ -1478,22 +1586,22 @@ document.addEventListener('click',ev=>{
   const d=t.dataset;
   if(d.cp!==undefined){copyText(d.cp,'已複製：'+d.cp.slice(0,22)+(d.cp.length>22?'…':''))}
   else if(d.imgclr!==undefined){
-    const k=d.imgclr;
-    DRAFT_IMGS[k]='';
+    const k=d.imgclr,idx=+d.imgidx;
+    if(Array.isArray(DRAFT_IMGS[k]))DRAFT_IMGS[k].splice(idx,1);
     if(k==='itin'||k==='edit')renderDay();
     else syncStaticImgPrev(k);
-    toast('已移除預覽圖片');
+    toast('已移除該張圖片');
   }
   else if(d.ed!==undefined){
     EDIT_K=(EDIT_K===+d.ed)?-1:+d.ed;
-    DRAFT_IMGS.edit=(EDIT_K>=0&&D[CUR].stops[EDIT_K].img)?D[CUR].stops[EDIT_K].img:'';
+    DRAFT_IMGS.edit=(EDIT_K>=0)?[...getImgs(D[CUR].stops[EDIT_K])]:[];
     renderDay();
   }
-  else if(d.cancel!==undefined){EDIT_K=-1;DRAFT_IMGS.edit='';renderDay()}
+  else if(d.cancel!==undefined){EDIT_K=-1;DRAFT_IMGS.edit=[];renderDay()}
   else if(d.save!==undefined){
     const k=+d.save,n=$('en').value.trim();if(!n)return;
-    D[CUR].stops[k]={n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:$('eq').value.trim()||n,img:DRAFT_IMGS.edit||''};
-    DRAFT_IMGS.edit='';
+    D[CUR].stops[k]={n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:$('eq').value.trim()||n,imgs:[...DRAFT_IMGS.edit]};
+    DRAFT_IMGS.edit=[];
     sv('itin',D);EDIT_K=-1;renderDay();toast('已更新景點');
   }
   else if(d.ds!==undefined){
@@ -1504,8 +1612,8 @@ document.addEventListener('click',ev=>{
     const n=$('in').value.trim();if(!n)return;
     const st=D[CUR].stops,h=$('ih').value.trim();
     if(h&&st.length)st[st.length-1].hop=h;
-    st.push({n,q:n,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',img:DRAFT_IMGS.itin||''});
-    DRAFT_IMGS.itin='';
+    st.push({n,q:n,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:[...DRAFT_IMGS.itin]});
+    DRAFT_IMGS.itin=[];
     sv('itin',D);renderDay();toast('已新增景點');
   }
   else if(d.wa!==undefined){WISH_AREA=d.wa;rw(true)}
@@ -1547,15 +1655,19 @@ document.addEventListener('click',ev=>{
 
 document.addEventListener('change',async ev=>{
   const t=ev.target,d=t.dataset;
-  if(d.imgkey!==undefined&&t.files&&t.files[0]){
+  if(d.imgkey!==undefined&&t.files&&t.files.length){
     const k=d.imgkey;
-    toast('正在處理圖片…');
+    const files=[...t.files];
+    toast('正在處理 '+files.length+' 張圖片…');
     try{
-      DRAFT_IMGS[k]=await compressImageFile(t.files[0]);
+      for(const f of files){
+        const dataUrl=await compressImageFile(f);
+        DRAFT_IMGS[k].push(dataUrl);
+      }
       if(k==='itin'||k==='edit')renderDay();
       else syncStaticImgPrev(k);
-      toast('已載入圖片預覽');
-    }catch(e){toast('圖片載入失敗')}
+      toast('已加入 '+files.length+' 張圖片（共 '+DRAFT_IMGS[k].length+' 張）');
+    }catch(e){toast('部分圖片載入失敗')}
     t.value='';
     return;
   }
@@ -1573,9 +1685,9 @@ function route(){
   else{showDay(m&&D[m[1]-1]?m[1]-1:0,true)}
 }
 rw(false);rk();rt();re();
-if(!consumeUrlData())route();
-addEventListener('hashchange',()=>{
-  if(!consumeUrlData())route();
+(async()=>{if(!(await consumeUrlData()))route()})();
+addEventListener('hashchange',async()=>{
+  if(!(await consumeUrlData()))route();
 });
 fetchFX(false);
 </script>
