@@ -6,109 +6,221 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f5f0e6" id="themeColor">
-<title>關西大阪八日行 2027.1.3–1.10</title>
+<title>關西大阪八日行 2027.01.03–01.10</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root{
-  --bg:#f5f0e6;--card:#fffdf9;--ink:#26221e;--mute:#736c63;--line:#e3dacb;
-  --acc:#a63434;--acc-soft:rgba(166,52,52,.08);
-  --acc2:#2b4c5e;--acc2-soft:rgba(43,76,94,.08);
-  --gold:#b5894c;--chip:#ece4d5;--nav-bg:rgba(245,240,230,.94);
-  --ok:#3a6b56;--shadow:0 2px 10px rgba(58,45,30,.055);
+  --bg:#f4efe6;--bg-stripe:rgba(166,52,52,.03);
+  --card:#fffdf9;--ink:#231f1c;--mute:#726a60;--line:#ded4c3;--line-strong:#4a4238;
+  --acc:#a63434;--acc-soft:rgba(166,52,52,.09);
+  --acc2:#23465a;--acc2-soft:rgba(35,70,90,.09);
+  --gold:#b5894c;--chip:#ebe3d3;--banner:#221f1d;--banner-ink:#f6f1e7;
+  --nav-bg:rgba(244,239,230,.95);--ok:#356852;--shadow:0 2px 10px rgba(45,35,24,.06);
   --serif:"Songti TC","PMingLiU","Noto Serif TC",Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#171513;--card:#211e1b;--ink:#ede7dd;--mute:#9e9589;--line:#332e29;
-    --acc:#df6d66;--acc-soft:rgba(223,109,102,.13);
-    --acc2:#7eb4cc;--acc2-soft:rgba(126,180,204,.13);
-    --gold:#cfa568;--chip:#2a2622;--nav-bg:rgba(23,21,19,.94);
-    --ok:#63a888;--shadow:0 4px 14px rgba(0,0,0,.35);
+    --bg:#161412;--bg-stripe:rgba(255,255,255,.02);
+    --card:#201d1a;--ink:#ede7dd;--mute:#9e9589;--line:#38322c;--line-strong:#63584d;
+    --acc:#df6d66;--acc-soft:rgba(223,109,102,.15);
+    --acc2:#7eb4cc;--acc2-soft:rgba(126,180,204,.15);
+    --gold:#cfa568;--chip:#2b2723;--banner:#2a2521;--banner-ink:#ede7dd;
+    --nav-bg:rgba(22,20,18,.95);--ok:#63a888;--shadow:0 4px 16px rgba(0,0,0,.38);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#171513;--card:#211e1b;--ink:#ede7dd;--mute:#9e9589;--line:#332e29;
-  --acc:#df6d66;--acc-soft:rgba(223,109,102,.13);
-  --acc2:#7eb4cc;--acc2-soft:rgba(126,180,204,.13);
-  --gold:#cfa568;--chip:#2a2622;--nav-bg:rgba(23,21,19,.94);
-  --ok:#63a888;--shadow:0 4px 14px rgba(0,0,0,.35);
+  --bg:#161412;--bg-stripe:rgba(255,255,255,.02);
+  --card:#201d1a;--ink:#ede7dd;--mute:#9e9589;--line:#38322c;--line-strong:#63584d;
+  --acc:#df6d66;--acc-soft:rgba(223,109,102,.15);
+  --acc2:#7eb4cc;--acc2-soft:rgba(126,180,204,.15);
+  --gold:#cfa568;--chip:#2b2723;--banner:#2a2521;--banner-ink:#ede7dd;
+  --nav-bg:rgba(22,20,18,.95);--ok:#63a888;--shadow:0 4px 16px rgba(0,0,0,.38);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font:15.5px/1.6 var(--sans);
+  background-image:repeating-linear-gradient(-45deg,transparent,transparent 14px,var(--bg-stripe) 14px,var(--bg-stripe) 15px);
+  font:15px/1.6 var(--sans);
   max-width:640px;margin-inline:auto;
   padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));
+  padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));
 }
-header{
-  padding:16px 16px 12px;
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  border-bottom:1px solid var(--line);
+/* 雜誌風頂部標題區 */
+.hero{padding:16px 16px 12px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--mute);
 }
-h1{font-family:var(--serif);font-size:21px;font-weight:700;margin:0;letter-spacing:.05em}
-.sub{color:var(--mute);font-size:12.5px;margin-top:2px}
+.stamp{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--acc);color:#fffdf9;font-family:var(--serif);
+  font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;letter-spacing:0;
+}
 .hdr-acts{display:flex;align-items:center;gap:6px;flex:none}
 .sync-pill{
   border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;height:34px;padding:0 11px;font:inherit;font-size:12.5px;
+  border-radius:999px;height:30px;padding:0 10px;font:inherit;font-size:12px;
   display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;
 }
-.sync-pill.ok{border-color:var(--ok);color:var(--ok);background:rgba(58,107,86,.08)}
+.sync-pill.ok{border-color:var(--ok);color:var(--ok);background:rgba(53,104,82,.08)}
 .sync-pill.busy{opacity:.65;pointer-events:none}
 .icon-btn{
   border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;width:34px;height:34px;font-size:15px;
+  border-radius:999px;width:30px;height:30px;font-size:14px;
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;
 }
+h1.hero-title{
+  font-family:var(--serif);font-size:27px;font-weight:700;margin:0;
+  line-height:1.22;letter-spacing:.03em;color:var(--ink);
+}
+.hero-sub{color:var(--mute);font-size:12.5px;margin:4px 0 11px;letter-spacing:.02em}
+.base-banner{
+  background:var(--banner);color:var(--banner-ink);
+  border-radius:12px;padding:9px 13px;font-size:12.5px;line-height:1.45;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  box-shadow:var(--shadow);
+}
+.base-banner b{color:#f3c882;font-weight:600}
+.base-banner a{
+  color:#fffdf9;background:rgba(255,255,255,.14);text-decoration:none;
+  padding:3px 9px;border-radius:7px;font-size:11.5px;white-space:nowrap;flex:none;
+}
+/* 漢字方塊天數選擇列 */
 nav.tabs{
-  position:sticky;top:env(safe-area-inset-top,0px);z-index:10;
-  background:var(--nav-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:var(--nav-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   display:flex;gap:8px;overflow-x:auto;padding:10px 16px;
-  border-bottom:1px solid var(--line);scrollbar-width:none;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);scrollbar-width:none;
 }
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs[hidden]{display:none}
 .tab{
-  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:11px;padding:6px 12px;font:inherit;font-size:13px;font-weight:500;
-  cursor:pointer;text-align:center;line-height:1.3;
+  flex:none;min-width:62px;border:1.5px solid var(--line-strong);
+  background:var(--card);color:var(--ink);
+  border-radius:13px;padding:7px 9px 6px;font:inherit;
+  cursor:pointer;text-align:center;line-height:1.15;
+  transition:transform .12s,background .15s;
 }
-.tab small{display:block;font-size:11px;color:var(--mute);font-weight:400;margin-top:1px}
-.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fffdf9}
-.tab[aria-selected="true"] small{color:#fffdf9;opacity:.9}
+.tab .kanji{
+  display:block;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.02em;
+}
+.tab .dcode{
+  display:block;font-size:10px;font-weight:600;color:var(--mute);margin-top:3px;letter-spacing:.04em;
+}
+.tab .ddate{
+  display:block;font-size:10px;color:var(--mute);margin-top:1px;
+}
+.tab[aria-selected="true"]{
+  background:var(--acc);border-color:var(--acc);color:#fffdf9;
+  box-shadow:0 3px 10px rgba(166,52,52,.28);
+}
+.tab[aria-selected="true"] .dcode,
+.tab[aria-selected="true"] .ddate{color:#fffdf9;opacity:.92}
+
 main{padding:14px 15px 24px}
-.day-h{font-family:var(--serif);font-size:19.5px;font-weight:700;margin:2px 0 3px;letter-spacing:.03em}
-.day-s{color:var(--mute);font-size:12.5px;margin-bottom:13px}
-.stop{
-  background:var(--card);border:1px solid var(--line);border-radius:13px;
-  padding:12px 14px;box-shadow:var(--shadow);border-left:3.5px solid var(--acc2);
+.sec-head{margin:2px 0 11px}
+.sec-head h2{
+  font-family:var(--serif);font-size:21px;font-weight:700;margin:0;letter-spacing:.03em;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.stop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
-.stop h3{margin:0;font-size:16px;font-weight:600;display:flex;align-items:center;flex:1;min-width:0}
-.stop .tm{
-  display:inline-block;color:var(--acc);background:var(--acc-soft);
-  font-size:12px;font-weight:600;padding:1px 8px;border-radius:6px;margin-bottom:5px;
+.sec-head p{margin:2px 0 0;color:var(--mute);font-size:12.5px}
+
+/* 地圖卡片 */
+.map-card{
+  background:var(--card);border:1.5px solid var(--line-strong);border-radius:16px;
+  padding:8px;margin-bottom:14px;box-shadow:var(--shadow);
 }
-.stop p{margin:5px 0 0;color:var(--mute);font-size:14px}
+#itinMap{
+  width:100%;height:230px;border-radius:11px;background:var(--chip);z-index:1;
+}
+.map-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  padding:7px 4px 2px;font-size:12px;color:var(--mute);flex-wrap:wrap;
+}
+.map-bar button{
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:999px;padding:3px 10px;font:inherit;font-size:11.5px;cursor:pointer;
+}
+.pin-num{
+  display:flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fffdf9;
+  font:700 12px/1 var(--sans);border:2px solid #fffdf9;box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+.pin-hotel{
+  display:flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;background:var(--banner);color:#fffdf9;
+  font-size:13px;border:2px solid #fffdf9;box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+
+/* 行程時間軸卡片 */
+.stop-card{
+  background:var(--card);border:1.5px solid var(--line-strong);border-radius:16px;
+  padding:13px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.stop-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ok);
+}
+.stop-card.main-spot::before{background:var(--acc)}
+.stop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.stop-title{
+  font-family:var(--serif);font-size:17px;font-weight:700;margin:0;
+  display:flex;align-items:center;gap:6px;flex:1;min-width:0;
+}
+.stop-idx{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;padding:0 5px;border-radius:6px;
+  background:var(--acc);color:#fffdf9;font:700 11.5px/1 var(--sans);flex:none;
+}
+.pill-badge{
+  display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;
+  border-radius:999px;background:rgba(53,104,82,.12);color:var(--ok);white-space:nowrap;
+}
+.inner-dashed{
+  margin-top:10px;padding:10px 11px;
+  border:1.5px dashed var(--line);border-radius:12px;background:var(--bg);
+}
+.field-lbl{font-size:11.5px;color:var(--mute);margin-bottom:4px;font-weight:500}
+.field-box{
+  background:var(--card);border:1px solid var(--line);border-radius:9px;
+  padding:7px 11px;font-size:14px;font-weight:600;color:var(--ink);
+}
+.route-pair{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin-top:6px;
+}
+.route-node{
+  background:var(--card);border:1px solid var(--line);border-radius:9px;
+  padding:7px 8px;text-align:center;font-size:13.5px;font-weight:600;
+}
+.route-node.dest{background:var(--acc2);border-color:var(--acc2);color:#fffdf9}
+.time-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.time-box{
+  background:var(--acc);color:#fffdf9;border-radius:9px;padding:7px 10px;
+  text-align:center;font-size:15px;font-weight:700;letter-spacing:.03em;
+}
+.stop-note{margin:7px 0 0;color:var(--mute);font-size:13.5px}
 .stop-acts{display:flex;align-items:center;gap:2px;flex:none}
 .btns{display:flex;gap:8px;margin-top:10px}
 .btns a,.btns button{
-  flex:1;text-align:center;text-decoration:none;font:inherit;font-size:13px;font-weight:500;
+  flex:1;text-align:center;text-decoration:none;font:inherit;font-size:12.5px;font-weight:600;
   padding:7px 8px;border-radius:9px;border:1px solid var(--line);
-  color:var(--acc2);background:var(--bg);cursor:pointer;
+  color:var(--acc2);background:var(--card);cursor:pointer;
 }
 .btns a.go,.btns button.go{background:var(--acc2);border-color:var(--acc2);color:#fffdf9}
-.hop{
-  margin:0 0 0 18px;padding:6px 0 6px 13px;
-  border-left:1.5px dashed var(--gold);color:var(--mute);font-size:12.5px;
+.hop-pill{
+  margin:7px 0;padding:6px 12px;border-radius:10px;
+  border:1px dashed var(--gold);background:var(--chip);
+  color:var(--ink);font-size:12.5px;display:flex;align-items:center;gap:6px;
 }
+
+/* 通用區塊卡片 */
 section.box{
-  background:var(--card);border:1px solid var(--line);border-radius:15px;
+  background:var(--card);border:1.5px solid var(--line-strong);border-radius:16px;
   padding:15px;margin-bottom:14px;box-shadow:var(--shadow);
 }
 section.box h2{
-  font-family:var(--serif);margin:0 0 10px;font-size:17px;font-weight:700;
+  font-family:var(--serif);margin:0 0 10px;font-size:17.5px;font-weight:700;
   display:flex;justify-content:space-between;align-items:center;gap:8px;
   padding-bottom:8px;border-bottom:1px solid var(--line);
 }
@@ -116,7 +228,7 @@ section.box h2{
 .chk:last-child{border:0}
 .chk input{width:19px;height:19px;margin-top:3px;accent-color:var(--acc);flex:none}
 .chk input:checked+span{text-decoration:line-through;color:var(--mute)}
-.prog{font-size:12.5px;font-weight:600;color:var(--acc2);background:var(--acc2-soft);padding:2px 9px;border-radius:999px}
+.prog{font-size:12px;font-weight:600;color:var(--acc2);background:var(--acc2-soft);padding:2px 9px;border-radius:999px}
 .kv{display:grid;grid-template-columns:5.2em 1fr;gap:8px 10px;font-size:14px;margin:0}
 .kv dt{color:var(--mute);font-weight:500}.kv dd{margin:0;word-break:break-word}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
@@ -149,7 +261,7 @@ a.tel{
 .st.s0{background:var(--ok);border-color:var(--ok);color:#fffdf9}
 .st.s1{border-color:var(--acc2);color:var(--acc2);background:var(--acc2-soft)}
 .x,.ed-btn,.cp-btn{border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;padding:4px 6px}
-.ed-btn{font-size:14.5px}
+.ed-btn{font-size:14px}
 .cp-btn{
   font-size:12px;border:1px solid var(--line);background:var(--bg);
   color:var(--ink);padding:4px 10px;border-radius:999px;white-space:nowrap;
@@ -169,7 +281,7 @@ a.tel{
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add .w{flex:1 1 100%}
 .add button,.btn-sm{
-  font:inherit;font-size:13.5px;font-weight:500;padding:8px 14px;border:0;border-radius:10px;
+  font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;
   background:var(--acc);color:#fffdf9;cursor:pointer;
 }
 .btn-sm.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
@@ -214,8 +326,16 @@ a.tel{
   background:var(--bg);border:1px solid var(--line);border-radius:12px;
   padding:11px 12px;margin-bottom:9px;
 }
+/* 懸浮編輯快捷鈕 */
+.fab-edit{
+  position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:18;
+  width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--banner);color:#fffdf9;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;
+}
 nav.bnav{
-  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
   background:var(--nav-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border-top:1px solid var(--line);
   padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
@@ -228,9 +348,9 @@ nav.bnav{
 }
 .bnav button .ic{font-size:18px;line-height:1.15}
 .bnav button .lb{font-size:11px;line-height:1.15}
-.bnav button[aria-selected="true"]{color:var(--acc);font-weight:600;background:var(--acc-soft)}
+.bnav button[aria-selected="true"]{color:var(--acc);font-weight:700;background:var(--acc-soft)}
 #toast{
-  position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px));
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%) translateY(16px);
   background:var(--ink);color:var(--card);
   padding:8px 16px;border-radius:999px;font-size:13px;
@@ -240,25 +360,53 @@ nav.bnav{
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>⛩️ 關西大阪八日行</h1>
-    <div class="sub">2027/1/3（日）– 1/10（日）｜CI176 / CI177</div>
+
+<header class="hero">
+  <div class="hero-top">
+    <div class="kicker"><span class="stamp">關西</span> 8 DAYS · 大阪 · 京都 · 奈良</div>
+    <div class="hdr-acts">
+      <button class="sync-pill ok" id="topSyncBtn" type="button">☁️ 雲端同步</button>
+      <button class="icon-btn" id="themeBtn" aria-label="切換深淺色">🌗</button>
+    </div>
   </div>
-  <div class="hdr-acts">
-    <button class="sync-pill ok" id="topSyncBtn" type="button">☁️ 雲端同步</button>
-    <button class="icon-btn" id="themeBtn" aria-label="切換深淺色">🌗</button>
+  <h1 class="hero-title">關西大阪八日之旅</h1>
+  <div class="hero-sub">2027.01.03 – 01.10　古都寺社 × 環球影城 × 梅田心齋橋美食購物</div>
+  <div class="base-banner">
+    <span>🏨 <b>住宿基地：</b>榮-和inn401（日本橋東 3-15-3）</span>
+    <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">開啟地圖</a>
   </div>
 </header>
 
 <nav class="tabs" id="dayTabs" role="tablist"></nav>
 
 <main>
-  <div id="view-itin"><div id="day"></div></div>
+  <div id="view-itin">
+    <div class="sec-head">
+      <h2 id="itinTitle">Day 1｜出發 · 抵達大阪</h2>
+      <p id="itinSub">2027/01/03（日）　點地圖標記看路線，點 ✎ 可修改內容</p>
+    </div>
+
+    <div class="map-card">
+      <div id="itinMap"></div>
+      <div class="map-bar">
+        <span id="mapHint">📍 顯示當日路線與住宿基地</span>
+        <div style="display:flex;gap:5px">
+          <button id="btnMapFit" type="button">縮放全覽</button>
+          <button id="btnMapHotel" type="button">聚焦住宿</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="day"></div>
+  </div>
 
   <div id="view-prep" hidden>
+    <div class="sec-head">
+      <h2>行前準備清單</h2>
+      <p>勾選完成項目並可附加 QR Code 或確認單截圖</p>
+    </div>
     <section class="box">
-      <h2>行前準備清單 <span class="prog" id="chkProg"></span></h2>
+      <h2>檢查項目 <span class="prog" id="chkProg"></span></h2>
       <div id="chk"></div>
       <div class="add">
         <input id="kn" placeholder="新增準備項目" style="flex:1">
@@ -272,9 +420,12 @@ nav.bnav{
   </div>
 
   <div id="view-tix" hidden>
+    <div class="sec-head">
+      <h2>票券與交通憑證</h2>
+      <p>點擊下方編號膠囊可一鍵複製查詢代碼</p>
+    </div>
     <section class="box tcard">
-      <h2>票券與交通</h2>
-      <p class="tk" style="margin:0 0 8px">點擊下方編號膠囊可一鍵複製憑證代碼。</p>
+      <h2>已彙整憑證</h2>
       <div id="tl"></div>
       <div class="add">
         <input class="w" id="tn" placeholder="新增票券／交通名稱">
@@ -290,8 +441,12 @@ nav.bnav{
   </div>
 
   <div id="view-cost" hidden>
+    <div class="sec-head">
+      <h2>費用紀錄與分攤</h2>
+      <p>支援即時日幣匯率與三人平均分攤計算</p>
+    </div>
     <section class="box">
-      <h2>費用紀錄 <button class="cp-btn" id="fxBtn" type="button">↻ 更新匯率</button></h2>
+      <h2>旅費明細 <button class="cp-btn" id="fxBtn" type="button">↻ 更新匯率</button></h2>
       <div class="rate">
         <label>匯率 ¥1 = NT$ <input id="rate" type="number" step="0.0001" min="0" inputmode="decimal"></label>
         <label>人數 <input id="ppl" type="number" min="1" inputmode="numeric" style="width:4.2em"></label>
@@ -320,8 +475,19 @@ nav.bnav{
   </div>
 
   <div id="view-wish" hidden>
+    <div class="sec-head">
+      <h2>想去地點與地圖</h2>
+      <p>依地區篩選美食、購物與景點並查看位置</p>
+    </div>
+    <div class="map-card">
+      <div id="wishMap" style="width:100%;height:230px;border-radius:11px;background:var(--chip);z-index:1"></div>
+      <div class="map-bar">
+        <span>🔴 住宿　🟠 美食　🔵 購物／景點</span>
+        <button id="btnWishFit" type="button">顯示全部地點</button>
+      </div>
+    </div>
     <section class="box">
-      <h2>想去地點清單 <span class="prog" id="wishCount"></span></h2>
+      <h2>口袋名單 <span class="prog" id="wishCount"></span></h2>
       <div class="pills" id="wishAreaPills"></div>
       <div class="add" style="margin:8px 0 12px">
         <input class="w" id="wn" placeholder="新增想去地點（例：一蘭拉麵 道頓堀店）">
@@ -347,29 +513,54 @@ nav.bnav{
   </div>
 
   <div id="view-info" hidden>
-    <section class="box">
-      <h2>☁️ Google 雲端即時同步</h2>
-      <p class="tk" style="margin-top:0">已內建三人共用 Google 雲端位置。開啟網頁時會自動讀取最新進度；修改行程、記帳或上傳圖片後會自動同步，也可手動點擊下方按鈕。</p>
-      <div class="add" style="margin-top:8px">
-        <input class="w" id="gasUrl" type="url" placeholder="Google Apps Script /exec 網址">
-        <button class="btn-sm" id="btnCloudPush" type="button" style="background:var(--acc2)">⬆️ 立即上傳到雲端</button>
-        <button class="btn-sm sec" id="btnCloudPull" type="button">⬇️ 從雲端重新拉取</button>
-        <button class="btn-sm sec" id="btnSaveGas" type="button">💾 儲存網址</button>
+    <div class="sec-head">
+      <h2>航班資訊與同步</h2>
+      <p>去程／回程航班時刻、住宿基地與三人雲端同步</p>
+    </div>
+
+    <section class="box" style="padding:14px">
+      <div class="stop-top" style="margin-bottom:4px">
+        <h3 class="stop-title">✈️ 去程｜中華航空 CI176</h3>
+        <span class="pill-badge">出發</span>
       </div>
-      <p class="tk" id="cloudStatus">已內建雲端同步網址，準備連線中…</p>
+      <div class="inner-dashed">
+        <div class="field-lbl">日期</div>
+        <div class="field-box">2027年1月3日（週日）</div>
+        <div class="route-pair">
+          <div class="route-node">高雄機場 KHH</div>
+          <span style="color:var(--mute);font-weight:700">→</span>
+          <div class="route-node dest">關西機場 KIX T1</div>
+        </div>
+        <div class="time-pair">
+          <div><div class="field-lbl">出發時間</div><div class="time-box">15:25</div></div>
+          <div><div class="field-lbl">抵達時間</div><div class="time-box">19:10</div></div>
+        </div>
+        <input class="seat-in" id="seatOut" style="margin-top:9px" placeholder="去程座位備忘（例：24A / 24B / 24C）">
+      </div>
+
+      <div class="stop-top" style="margin-top:14px;margin-bottom:4px">
+        <h3 class="stop-title">✈️ 回程｜中華航空 CI177</h3>
+        <span class="pill-badge" style="background:var(--acc-soft);color:var(--acc)">返程</span>
+      </div>
+      <div class="inner-dashed">
+        <div class="field-lbl">日期</div>
+        <div class="field-box">2027年1月10日（週日）</div>
+        <div class="route-pair">
+          <div class="route-node">關西機場 KIX T1</div>
+          <span style="color:var(--mute);font-weight:700">→</span>
+          <div class="route-node dest">高雄機場 KHH</div>
+        </div>
+        <div class="time-pair">
+          <div><div class="field-lbl">出發時間</div><div class="time-box">20:10</div></div>
+          <div><div class="field-lbl">抵達時間</div><div class="time-box">22:45</div></div>
+        </div>
+        <input class="seat-in" id="seatBack" style="margin-top:9px" placeholder="回程座位備忘">
+      </div>
+      <div class="hop-pill" style="margin-top:10px;margin-bottom:0">⚠️ 最晚 16:00 抵達關西機場第一航廈，預留退稅與免稅店時間</div>
     </section>
 
     <section class="box">
-      <h2>航班資訊</h2>
-      <dl class="kv">
-        <dt>去程</dt><dd>華航 CI176｜1/3 15:25 高雄 KHH → 19:10 大阪 KIX（第一航廈）<input class="seat-in" id="seatOut" placeholder="去程座位備忘（例：24A / 24B / 24C）"></dd>
-        <dt>回程</dt><dd>華航 CI177｜1/10 20:10 大阪 KIX（第一航廈）→ 22:45 高雄 KHH<input class="seat-in" id="seatBack" placeholder="回程座位備忘"></dd>
-        <dt>提醒</dt><dd>最晚 16:00 抵達關西機場，提早辦退稅</dd>
-      </dl>
-    </section>
-
-    <section class="box">
-      <h2>住宿資訊 <button class="cp-btn" id="cpAddr" type="button">複製地址</button></h2>
+      <h2>🏨 住宿資訊 <button class="cp-btn" id="cpAddr" type="button">複製地址</button></h2>
       <dl class="kv">
         <dt>名稱</dt><dd>榮-和inn401</dd>
         <dt>地址</dt><dd id="hotelAddr">3-chōme-15-3 Nipponbashihigashi, Naniwa Ward, Osaka, 556-0006日本</dd>
@@ -382,7 +573,19 @@ nav.bnav{
     </section>
 
     <section class="box">
-      <h2>緊急聯絡</h2>
+      <h2>☁️ Google 雲端即時同步</h2>
+      <p class="tk" style="margin-top:0">已內建三人共用 Google 雲端位置。開啟網頁時會自動讀取最新進度；修改行程、記帳或上傳圖片後會自動同步。</p>
+      <div class="add" style="margin-top:8px">
+        <input class="w" id="gasUrl" type="url" placeholder="Google Apps Script /exec 網址">
+        <button class="btn-sm" id="btnCloudPush" type="button" style="background:var(--acc2)">⬆️ 立即上傳到雲端</button>
+        <button class="btn-sm sec" id="btnCloudPull" type="button">⬇️ 從雲端重新拉取</button>
+        <button class="btn-sm sec" id="btnSaveGas" type="button">💾 儲存網址</button>
+      </div>
+      <p class="tk" id="cloudStatus">已內建雲端同步網址，準備連線中…</p>
+    </section>
+
+    <section class="box">
+      <h2>🆘 緊急聯絡</h2>
       <div class="row"><span>日本 警察</span><a class="tel" href="tel:110">110</a></div>
       <div class="row"><span>日本 消防／救護車</span><a class="tel" href="tel:119">119</a></div>
       <div class="row"><span>駐大阪辦事處（上班時間）</span><a class="tel" href="tel:+81662278623">+81-6-6227-8623</a></div>
@@ -393,6 +596,8 @@ nav.bnav{
   </div>
 </main>
 
+<button class="fab-edit" id="fabQuickAdd" type="button" title="快速新增景點" aria-label="快速新增景點">✎</button>
+
 <nav class="bnav" aria-label="主導覽">
   <div class="bnav-in" id="bnav">
     <button id="nav-itin" type="button" data-v="itin" aria-selected="true" onclick="window.__goTab&&window.__goTab('itin')"><span class="ic">🗓️</span><span class="lb">行程</span></button>
@@ -400,7 +605,7 @@ nav.bnav{
     <button id="nav-tix" type="button" data-v="tix" aria-selected="false" onclick="window.__goTab&&window.__goTab('tix')"><span class="ic">🎫</span><span class="lb">票券</span></button>
     <button id="nav-cost" type="button" data-v="cost" aria-selected="false" onclick="window.__goTab&&window.__goTab('cost')"><span class="ic">💰</span><span class="lb">費用</span></button>
     <button id="nav-wish" type="button" data-v="wish" aria-selected="false" onclick="window.__goTab&&window.__goTab('wish')"><span class="ic">📍</span><span class="lb">想去</span></button>
-    <button id="nav-info" type="button" data-v="info" aria-selected="false" onclick="window.__goTab&&window.__goTab('info')"><span class="ic">🏨</span><span class="lb">資訊</span></button>
+    <button id="nav-info" type="button" data-v="info" aria-selected="false" onclick="window.__goTab&&window.__goTab('info')"><span class="ic">✈️</span><span class="lb">航班資訊</span></button>
   </div>
 </nav>
 <script>
@@ -425,8 +630,14 @@ nav.bnav{
       dt.hidden=(v!=='itin');
       dt.style.display=(v==='itin')?'flex':'none';
     }
-    if(v==='itin'&&typeof window.renderDay==='function'){
-      try{window.renderDay();}catch(e){}
+    var fab=document.getElementById('fabQuickAdd');
+    if(fab)fab.style.display=(v==='itin')?'flex':'none';
+    if(v==='itin'){
+      if(typeof window.renderDay==='function'){try{window.renderDay();}catch(e){}}
+      setTimeout(function(){if(typeof window.refreshItinMap==='function')try{window.refreshItinMap();}catch(e){}},60);
+    }
+    if(v==='wish'){
+      setTimeout(function(){if(typeof window.refreshWishMap==='function')try{window.refreshWishMap();}catch(e){}},60);
     }
     if(!keepHash){
       var h=(v==='itin')?('#day'+((typeof window.CUR==='number'?window.CUR:0)+1)):('#tab-'+v);
@@ -449,6 +660,7 @@ nav.bnav{
 <div id="imgModal" hidden><img id="imgModalPic" alt="放大圖片"></div>
 <div id="toast" role="status"></div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 var G=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
@@ -472,7 +684,7 @@ function sv(k,v){
 }
 function S(n,q,o){
   o=o||{};
-  return{n:n,q:q||n,tm:o.tm||'',note:o.note||'',hop:o.hop||''};
+  return{n:n,q:q||n,tm:o.tm||'',note:o.note||'',hop:o.hop||'',lat:o.lat||null,lng:o.lng||null};
 }
 var toastT=null;
 function toast(msg){
@@ -551,7 +763,7 @@ function applyTheme(t){
   else root.removeAttribute('data-theme');
   var isDark=t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches);
   if($('themeBtn'))$('themeBtn').textContent=isDark?'☀️':'🌙';
-  if($('themeColor'))$('themeColor').content=isDark?'#171513':'#f5f0e6';
+  if($('themeColor'))$('themeColor').content=isDark?'#161412':'#f4efe6';
 }
 var THEME=ld('theme','');
 applyTheme(THEME);
@@ -561,10 +773,46 @@ $('themeBtn').onclick=function(){
   toast(THEME==='dark'?'已切換為深色模式':'已切換為淺色模式');
 };
 
+var KANJI_NUM=['壹','貳','參','肆','伍','陸','柒','捌'];
+var HOTEL_POS=[34.6562,135.5082];
+var COORD_DB={
+  '高雄國際機場':[22.5771,120.3500],
+  '關西國際機場 第一航廈':[34.4320,135.2304],
+  '関西国際空港 第一ターミナル':[34.4320,135.2304],
+  '通天閣 大阪':[34.6525,135.5063],
+  '3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka':[34.6562,135.5082],
+  '清水寺 京都':[34.9949,135.7850],
+  '八坂の塔 京都':[34.9986,135.7793],
+  '八坂神社 京都':[35.0037,135.7785],
+  '四条大橋 京都':[35.0038,135.7712],
+  '平等寺 京都':[35.0003,135.7618],
+  '伏見稲荷大社':[34.9671,135.7727],
+  '奈良公園':[34.6851,135.8430],
+  '東大寺':[34.6890,135.8398],
+  '中谷堂 奈良':[34.6820,135.8294],
+  '阿倍野 天王寺':[34.6458,135.5137],
+  'ユニバーサル・スタジオ・ジャパン':[34.6654,135.4323],
+  '大鳥大社':[34.5364,135.4608],
+  '大阪城天守閣':[34.6873,135.5262],
+  '心斎橋':[34.6751,135.5005],
+  '道頓堀リバークルーズ':[34.6690,135.5015],
+  '勝尾寺':[34.8658,135.4912],
+  '綱敷天神社 御旅所':[34.7037,135.5008],
+  'HEP FIVE 大阪':[34.7040,135.5004],
+  '梅田スカイビル':[34.7059,135.4904],
+  '日本橋 大阪':[34.6667,135.5065],
+  '木津市場 大阪':[34.6582,135.4981],
+  '難波八阪神社':[34.6612,135.4966],
+  'LUCUA 大阪':[34.7032,135.4958],
+  'なんばパークス':[34.6617,135.5019],
+  'りんくうタウン':[34.4106,135.2974],
+  '高雄国際空港':[22.5771,120.3500]
+};
+
 function DEF_D(){return[
 {d:'1/3 日',t:'出發 · 抵達大阪',stops:[
   S('包車前往高雄機場','高雄國際機場',{tm:'12:00',note:'車程約 1 小時；確認帶齊物品（★護照）'}),
-  S('高雄國際機場','高雄國際機場',{tm:'約 13:00',note:'CI176｜15:25 登機',hop:'飛行'}),
+  S('高雄國際機場','高雄國際機場',{tm:'約 13:00',note:'CI176｜15:25 登機',hop:'飛行 2 小時 45 分'}),
   S('關西國際機場','關西國際機場 第一航廈',{tm:'19:10 抵達',note:'搭南海特急前往通天閣',hop:'南海特急約 1 小時'}),
   S('通天閣（住宿）','通天閣 大阪',{note:'辦理入住，周邊晃晃吃晚餐'})]},
 {d:'1/4 一',t:'京都 🍵',stops:[
@@ -640,32 +888,32 @@ function DEF_EX(){return{rate:0.205,people:3,items:[
 
 var WAREAS=['全部','心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','奈良・其他地區'];
 function DEF_WISH(){return[
-{n:'大丸百貨心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'百貨、寶可夢中心 DX',q:'大丸心斎橋店'},
-{n:'心齋橋 PARCO',a:'心齋橋・美國村・堀江',c:'購物',m:'潮流品牌、動漫周邊',q:'心斎橋PARCO'},
-{n:'Orange Street（橘子街）',a:'心齋橋・美國村・堀江',c:'購物',m:'堀江潮流選物、古著與咖啡店',q:'Orange Street Osaka'},
-{n:'ABC-MART GRAND STAGE 大阪店',a:'心齋橋・美國村・堀江',c:'購物',m:'心齋橋筋大型鞋款旗艦店',q:'ABC-MART GRAND STAGE 大阪'},
-{n:'Sports Lab by Atmos 心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'限量球鞋與運動潮流',q:'atmos 心斎橋'},
-{n:'薩洛蒙大阪心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'Salomon 機能鞋款專賣店',q:'Salomon Store Osaka Shinsaibashi'},
-{n:'Pet Paradise 心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'寵物服飾與用品',q:'Pet Paradise 心斎橋'},
-{n:'BATTEN YOKATO AMERIKAMURA',a:'心齋橋・美國村・堀江',c:'美食',m:'美國村人氣串燒／居酒屋',q:'BATTEN YOKATO AMERIKAMURA 大阪'},
-{n:'燒肉 Dotombori-Mitsuru 心齋橋店',a:'心齋橋・美國村・堀江',c:'美食',m:'道頓堀みつる黑毛和牛燒肉',q:'道頓堀みつる 心斎橋店'},
-{n:'Yakiniku Gorichan 心齋橋店',a:'心齋橋・美國村・堀江',c:'美食',m:'人氣和牛燒肉',q:'焼肉ごりちゃん 心斎橋店'},
-{n:'和牛燒肉 MowMow 南堀江店',a:'心齋橋・美國村・堀江',c:'美食',m:'南堀江和牛燒肉',q:'和牛焼肉 MowMow 南堀江店'},
-{n:'道頓堀',a:'難波・道頓堀・千日前',c:'景點',m:'固力果跑跑人看板、商圈逛街',q:'道頓堀 大阪'},
-{n:"FREAK'S STORE 南海難波店",a:'難波・道頓堀・千日前',c:'購物',m:'Namba Parks 內日系選物店',q:"FREAK'S STORE なんばパークス"},
-{n:'唐吉訶德 道頓堀店',a:'難波・道頓堀・千日前',c:'購物',m:'24 小時營業、可退稅',q:'ドン・キホーテ 道頓堀店'},
-{n:'福太郎大阪燒',a:'難波・道頓堀・千日前',c:'美食',m:'千日前排隊大阪燒、蔥燒名店',q:'福太郎 本店 大阪'},
-{n:'蟹道樂 道頓堀總店',a:'難波・道頓堀・千日前',c:'美食',m:'招牌大螃蟹料理',q:'かに道楽 道頓堀本店'},
-{n:'板前燒肉一牛 道頓堀難波店',a:'難波・道頓堀・千日前',c:'美食',m:'板前手切和牛燒肉',q:'板前焼肉一牛 道頓堀難波店'},
-{n:'燒肉力丸 千日前店',a:'難波・道頓堀・千日前',c:'美食',m:'千日前人氣燒肉吃到飽',q:'焼肉力丸 千日前店'},
-{n:'黑門市場',a:'日本橋・黑門市場',c:'美食',m:'海鮮、水果、和牛串（離住宿近）',q:'黒門市場 大阪'},
-{n:'燒肉園忍鬨 日本橋店',a:'日本橋・黑門市場',c:'美食',m:'厚切蔥鹽牛舌名店',q:'YAKINIKUEN 忍鬨 日本橋店'},
-{n:'Nonkiya（のんきや）',a:'通天閣・新世界・天王寺',c:'美食',m:'新世界老字號關東煮、土手燒',q:'のんきや 大阪 恵美須東'},
-{n:"FREAK'S STORE 天王寺MIO店",a:'通天閣・新世界・天王寺',c:'購物',m:'天王寺 MIO 內日系服飾選物',q:"FREAK'S STORE 天王寺MIO"},
-{n:'香川烏龍麵 北新地店',a:'梅田・北新地・本町',c:'美食',m:'北新地人氣讚岐烏龍麵',q:'香川 北新地 うどん'},
-{n:'New Babe 豐崎店',a:'梅田・北新地・本町',c:'美食',m:'人氣炸豬排名店',q:'ニューベイブ 豊崎店'},
-{n:'肉屋金星 本町店',a:'梅田・北新地・本町',c:'美食',m:'本町人氣燒肉',q:'肉屋金星 本町店'},
-{n:'永旺夢樂城大和郡山',a:'奈良・其他地區',c:'購物',m:'奈良大型購物中心',q:'イオンモール大和郡山'}
+{n:'大丸百貨心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'百貨、寶可夢中心 DX',q:'大丸心斎橋店',lat:34.6733,lng:135.5012},
+{n:'心齋橋 PARCO',a:'心齋橋・美國村・堀江',c:'購物',m:'潮流品牌、動漫周邊',q:'心斎橋PARCO',lat:34.6743,lng:135.5011},
+{n:'Orange Street（橘子街）',a:'心齋橋・美國村・堀江',c:'購物',m:'堀江潮流選物、古著與咖啡店',q:'Orange Street Osaka',lat:34.6716,lng:135.4955},
+{n:'ABC-MART GRAND STAGE 大阪店',a:'心齋橋・美國村・堀江',c:'購物',m:'心齋橋筋大型鞋款旗艦店',q:'ABC-MART GRAND STAGE 大阪',lat:34.6725,lng:135.5014},
+{n:'Sports Lab by Atmos 心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'限量球鞋與運動潮流',q:'atmos 心斎橋',lat:34.6728,lng:135.5013},
+{n:'薩洛蒙大阪心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'Salomon 機能鞋款專賣店',q:'Salomon Store Osaka Shinsaibashi',lat:34.6748,lng:135.5005},
+{n:'Pet Paradise 心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'寵物服飾與用品',q:'Pet Paradise 心斎橋',lat:34.6738,lng:135.5013},
+{n:'BATTEN YOKATO AMERIKAMURA',a:'心齋橋・美國村・堀江',c:'美食',m:'美國村人氣串燒／居酒屋',q:'BATTEN YOKATO AMERIKAMURA 大阪',lat:34.6721,lng:135.4986},
+{n:'燒肉 Dotombori-Mitsuru 心齋橋店',a:'心齋橋・美國村・堀江',c:'美食',m:'道頓堀みつる黑毛和牛燒肉',q:'道頓堀みつる 心斎橋店',lat:34.6713,lng:135.5016},
+{n:'Yakiniku Gorichan 心齋橋店',a:'心齋橋・美國村・堀江',c:'美食',m:'人氣和牛燒肉',q:'焼肉ごりちゃん 心斎橋店',lat:34.6731,lng:135.5025},
+{n:'和牛燒肉 MowMow 南堀江店',a:'心齋橋・美國村・堀江',c:'美食',m:'南堀江和牛燒肉',q:'和牛焼肉 MowMow 南堀江店',lat:34.6708,lng:135.4938},
+{n:'道頓堀',a:'難波・道頓堀・千日前',c:'景點',m:'固力果跑跑人看板、商圈逛街',q:'道頓堀 大阪',lat:34.6687,lng:135.5013},
+{n:"FREAK'S STORE 南海難波店",a:'難波・道頓堀・千日前',c:'購物',m:'Namba Parks 內日系選物店',q:"FREAK'S STORE なんばパークス",lat:34.6616,lng:135.5018},
+{n:'唐吉訶德 道頓堀店',a:'難波・道頓堀・千日前',c:'購物',m:'24 小時營業、可退稅',q:'ドン・キホーテ 道頓堀店',lat:34.6693,lng:135.5029},
+{n:'福太郎大阪燒',a:'難波・道頓堀・千日前',c:'美食',m:'千日前排隊大阪燒、蔥燒名店',q:'福太郎 本店 大阪',lat:34.6661,lng:135.5038},
+{n:'蟹道樂 道頓堀總店',a:'難波・道頓堀・千日前',c:'美食',m:'招牌大螃蟹料理',q:'かに道楽 道頓堀本店',lat:34.6686,lng:135.5016},
+{n:'板前燒肉一牛 道頓堀難波店',a:'難波・道頓堀・千日前',c:'美食',m:'板前手切和牛燒肉',q:'板前焼肉一牛 道頓堀難波店',lat:34.6689,lng:135.5035},
+{n:'燒肉力丸 千日前店',a:'難波・道頓堀・千日前',c:'美食',m:'千日前人氣燒肉吃到飽',q:'焼肉力丸 千日前店',lat:34.6668,lng:135.5032},
+{n:'黑門市場',a:'日本橋・黑門市場',c:'美食',m:'海鮮、水果、和牛串（離住宿近）',q:'黒門市場 大阪',lat:34.6654,lng:135.5063},
+{n:'燒肉園忍鬨 日本橋店',a:'日本橋・黑門市場',c:'美食',m:'厚切蔥鹽牛舌名店',q:'YAKINIKUEN 忍鬨 日本橋店',lat:34.6666,lng:135.5069},
+{n:'Nonkiya（のんきや）',a:'通天閣・新世界・天王寺',c:'美食',m:'新世界老字號關東煮、土手燒',q:'のんきや 大阪 恵美須東',lat:34.6503,lng:135.5059},
+{n:"FREAK'S STORE 天王寺MIO店",a:'通天閣・新世界・天王寺',c:'購物',m:'天王寺 MIO 內日系服飾選物',q:"FREAK'S STORE 天王寺MIO",lat:34.6468,lng:135.5144},
+{n:'香川烏龍麵 北新地店',a:'梅田・北新地・本町',c:'美食',m:'北新地人氣讚岐烏龍麵',q:'香川 北新地 うどん',lat:34.6975,lng:135.4981},
+{n:'New Babe 豐崎店',a:'梅田・北新地・本町',c:'美食',m:'人氣炸豬排名店',q:'ニューベイブ 豊崎店',lat:34.7091,lng:135.5015},
+{n:'肉屋金星 本町店',a:'梅田・北新地・本町',c:'美食',m:'本町人氣燒肉',q:'肉屋金星 本町店',lat:34.6836,lng:135.5032},
+{n:'永旺夢樂城大和郡山',a:'奈良・其他地區',c:'購物',m:'奈良大型購物中心',q:'イオンモール大和郡山',lat:34.6422,lng:135.7989}
 ]}
 
 var D=ld('itin',null);if(!Array.isArray(D)||D.length!==8)D=DEF_D();
@@ -683,7 +931,9 @@ function buildDayTabs(){
   dayTabs.innerHTML='';
   D.forEach(function(x,i){
     var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');
-    b.innerHTML='Day '+(i+1)+'<small>'+E(x.d)+'</small>';
+    b.innerHTML='<span class="kanji">'+(KANJI_NUM[i]||(i+1))+'</span>'
+      +'<span class="dcode">DAY '+(i+1)+'</span>'
+      +'<span class="ddate">'+E(x.d)+'</span>';
     b.onclick=function(){showDay(i)};
     dayTabs.appendChild(b);
   });
@@ -707,36 +957,46 @@ VIEWS.forEach(function(k){
   }
 });
 
+$('fabQuickAdd').onclick=function(){
+  var inp=$('in');
+  if(inp){inp.scrollIntoView({behavior:'smooth',block:'center'});inp.focus();}
+};
+
 function showDay(i,keepScroll){
-  CUR=i;EDIT_K=-1;
+  CUR=i;window.CUR=i;EDIT_K=-1;
   if(CUR_VIEW!=='itin')switchView('itin',true);
   var tabs=dayTabs.children;
   for(var j=0;j<tabs.length;j++)tabs[j].setAttribute('aria-selected',j===i);
   if(tabs[i])dayTabs.scrollLeft=Math.max(0,tabs[i].offsetLeft-(dayTabs.clientWidth-tabs[i].offsetWidth)/2);
   renderDay();
+  refreshItinMap();
   try{if(location.hash!=='#day'+(i+1))history.replaceState(null,'','#day'+(i+1))}catch(e){}
   if(!keepScroll)try{window.scrollTo(0,0)}catch(e){}
 }
 
 function renderDay(){
   var x=D[CUR];
-  var h='<h2 class="day-h">Day '+(CUR+1)+'｜'+E(x.t)+'</h2>'
-    +'<div class="day-s">'+E(x.d)+'　點 ↑↓ 調整順序，點 ✎ 編輯景點</div>';
+  if($('itinTitle'))$('itinTitle').textContent='Day '+(CUR+1)+'｜'+x.t;
+  if($('itinSub'))$('itinSub').textContent='2027/'+x.d+'　點地圖標記看路線，點 ✎ 可編輯景點';
+  var h='';
   x.stops.forEach(function(s,k){
-    h+='<div><article class="stop">';
-    if(s.tm)h+='<div class="tm">'+E(s.tm)+'</div>';
-    h+='<div class="stop-top"><h3>'
+    var isMain=k===0||(s.tm&&s.tm.length>0);
+    h+='<div><article class="stop-card'+(isMain?' main-spot':'')+'">';
+    h+='<div class="stop-top">'
+      +'<h3 class="stop-title"><span class="stop-idx">'+(k+1)+'</span><span>'+E(s.n)+'</span></h3>'
+      +'<div class="stop-acts">'
+      +(s.tm?'<span class="pill-badge">'+E(s.tm)+'</span>':'')
       +'<span class="mv-btns">'
       +(k>0?'<button class="mv-btn" data-mvup="'+k+'" type="button" title="上移">↑</button>':'')
       +(k<x.stops.length-1?'<button class="mv-btn" data-mvdn="'+k+'" type="button" title="下移">↓</button>':'')
-      +'</span><span>'+E(s.n)+'</span></h3>'
-      +'<div class="stop-acts">'
+      +'</span>'
       +'<button class="ed-btn" data-ed="'+k+'" type="button" title="編輯">✎</button>'
       +'<button class="x" data-ds="'+k+'" type="button" title="刪除">×</button>'
       +'</div></div>';
-    if(s.note)h+='<p>'+E(s.note)+'</p>';
+    if(s.note)h+='<p class="stop-note">'+E(s.note)+'</p>';
     h+=renderItemImgs(s,s.n);
     h+='<div class="btns">'
+      +'<button type="button" data-pin="'+k+'">📍 地圖定位</button>'
       +'<a href="'+G(s.q||s.n)+'" target="_blank" rel="noopener">Google 地圖</a>'
       +'<a class="go" href="'+N(s.q||s.n)+'" target="_blank" rel="noopener">大眾運輸導航</a>'
       +'</div>';
@@ -754,10 +1014,11 @@ function renderDay(){
         +'</div></div>';
     }
     h+='</article>';
-    if(s.hop&&k<x.stops.length-1)h+='<div class="hop">↓ '+E(s.hop)+'</div>';
+    if(s.hop&&k<x.stops.length-1)h+='<div class="hop-pill">🚃 <b>前往下一站：</b>'+E(s.hop)+'</div>';
+    else if(k<x.stops.length-1)h+='<div style="height:9px"></div>';
     h+='</div>';
   });
-  h+='<section class="box" style="margin-top:14px;padding:12px"><div class="nm">新增景點到 Day '+(CUR+1)+'</div>'
+  h+='<section class="box" style="margin-top:14px;padding:13px"><div class="nm">＋ 新增景點到 Day '+(CUR+1)+'</div>'
     +'<div class="add">'
     +'<input class="w" id="in" placeholder="景點名稱">'
     +'<input id="it" placeholder="時間（選填）" style="width:7.2em">'
@@ -768,6 +1029,82 @@ function renderDay(){
   box.innerHTML=h;
 }
 
+/* 互動地圖（不阻擋主流程，失敗時安全降級） */
+var ITIN_MAP=null,ITIN_LAYER=null,ITIN_MARKERS={},WISH_MAP=null,WISH_LAYER=null;
+function resolveStopCoords(s){
+  if(typeof s.lat==='number'&&typeof s.lng==='number')return[s.lat,s.lng];
+  if(s.q&&COORD_DB[s.q])return COORD_DB[s.q];
+  if(s.n&&COORD_DB[s.n])return COORD_DB[s.n];
+  return null;
+}
+function makeTileLayer(map){
+  var gRoad=L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}',{subdomains:['0','1','2','3'],maxZoom:20,attribution:'Google Maps'});
+  var osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'OpenStreetMap'});
+  gRoad.on('tileerror',function(){if(!map.hasLayer(osm)){map.removeLayer(gRoad);osm.addTo(map)}});
+  gRoad.addTo(map);
+}
+function refreshItinMap(){
+  if(typeof L==='undefined'||!$('itinMap'))return;
+  if(!ITIN_MAP){
+    ITIN_MAP=L.map('itinMap',{zoomControl:true}).setView(HOTEL_POS,13);
+    makeTileLayer(ITIN_MAP);
+    ITIN_LAYER=L.layerGroup().addTo(ITIN_MAP);
+  }
+  ITIN_MAP.invalidateSize();
+  ITIN_LAYER.clearLayers();
+  ITIN_MARKERS={};
+  var pts=[],bounds=[];
+  L.marker(HOTEL_POS,{icon:L.divIcon({className:'',html:'<div class="pin-hotel">🏨</div>',iconSize:[26,26],iconAnchor:[13,13]})})
+    .bindPopup('<b>🏨 住宿：榮-和inn401</b><br>日本橋東 3-15-3').addTo(ITIN_LAYER);
+  var stops=(D[CUR]&&D[CUR].stops)||[];
+  stops.forEach(function(s,idx){
+    var c=resolveStopCoords(s);
+    if(!c)return;
+    var mk=L.marker(c,{icon:L.divIcon({className:'',html:'<div class="pin-num">'+(idx+1)+'</div>',iconSize:[24,24],iconAnchor:[12,12]})})
+      .bindPopup('<b>'+(idx+1)+'. '+E(s.n)+'</b>'+(s.tm?'<br>'+E(s.tm):'')+'<br><a href="'+N(s.q||s.n)+'" target="_blank" rel="noopener">開啟導航</a>')
+      .addTo(ITIN_LAYER);
+    ITIN_MARKERS[idx]=mk;
+    if(c[0]>30){pts.push(c);bounds.push(c)}
+  });
+  if(pts.length>1){
+    L.polyline(pts,{color:'#a63434',weight:3.5,opacity:0.82,dashArray:'6,6'}).addTo(ITIN_LAYER);
+  }
+  if(!bounds.length)bounds.push(HOTEL_POS);
+  if(bounds.length===1)ITIN_MAP.setView(bounds[0],14);
+  else ITIN_MAP.fitBounds(bounds,{padding:[28,28],maxZoom:15});
+}
+window.refreshItinMap=refreshItinMap;
+
+$('btnMapFit').onclick=function(){refreshItinMap();toast('已縮放至當日路線')};
+$('btnMapHotel').onclick=function(){if(ITIN_MAP){ITIN_MAP.setView(HOTEL_POS,16);toast('已聚焦住宿：榮-和inn401')}};
+
+function refreshWishMap(){
+  if(typeof L==='undefined'||!$('wishMap'))return;
+  if(!WISH_MAP){
+    WISH_MAP=L.map('wishMap',{zoomControl:true}).setView([34.6687,135.5025],14);
+    makeTileLayer(WISH_MAP);
+    WISH_LAYER=L.layerGroup().addTo(WISH_MAP);
+  }
+  WISH_MAP.invalidateSize();
+  WISH_LAYER.clearLayers();
+  var bounds=[HOTEL_POS];
+  L.marker(HOTEL_POS,{icon:L.divIcon({className:'',html:'<div class="pin-hotel">🏨</div>',iconSize:[26,26],iconAnchor:[13,13]})})
+    .bindPopup('<b>🏨 住宿：榮-和inn401</b>').addTo(WISH_LAYER);
+  WISH.forEach(function(w){
+    if(WISH_AREA!=='全部'&&(w.a||'奈良・其他地區')!==WISH_AREA)return;
+    if(typeof w.lat==='number'&&typeof w.lng==='number'){
+      var bg=w.c==='美食'?'#d97706':'#23465a';
+      L.marker([w.lat,w.lng],{icon:L.divIcon({className:'',html:'<div class="pin-num" style="background:'+bg+'">•</div>',iconSize:[20,20],iconAnchor:[10,10]})})
+        .bindPopup('<b>'+E(w.n)+'</b><br>'+E(w.m||'')+'<br><a href="'+N(w.q||w.n)+'" target="_blank" rel="noopener">導航前往</a>')
+        .addTo(WISH_LAYER);
+      bounds.push([w.lat,w.lng]);
+    }
+  });
+  if(bounds.length>1)WISH_MAP.fitBounds(bounds,{padding:[28,28],maxZoom:16});
+}
+window.refreshWishMap=refreshWishMap;
+$('btnWishFit').onclick=function(){refreshWishMap();toast('已顯示篩選地點')};
+
 function rw(){
   $('wishAreaPills').innerHTML=WAREAS.map(function(a){
     return '<button class="pill'+(WISH_AREA===a?' on':'')+'" data-wa="'+E(a)+'" type="button">'+(a==='全部'?'全部地區':E(a))+'</button>';
@@ -777,7 +1114,7 @@ function rw(){
   $('wishCount').textContent='共 '+filtered.length+' 處';
   if(!filtered.length){
     $('wishList').innerHTML='<p class="tk">這個地區還沒有想去地點。</p>';
-    sv('wish',WISH);return;
+    sv('wish',WISH);refreshWishMap();return;
   }
   $('wishList').innerHTML=filtered.map(function(w){
     var q=w.q||(w.n+' 大阪');
@@ -790,6 +1127,7 @@ function rw(){
       +'<a class="go" href="'+N(q)+'" target="_blank" rel="noopener">大眾運輸導航</a></div></div>';
   }).join('');
   sv('wish',WISH);
+  refreshWishMap();
 }
 $('wb').onclick=function(){
   var n=$('wn').value.trim();if(!n)return;
@@ -1010,7 +1348,7 @@ async function cloudPull(silent){
       if(p.SEATS)SEATS=p.SEATS;
       sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);sv('seats',SEATS);
       $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
-      buildDayTabs();renderDay();rw();rk();rt();re();
+      buildDayTabs();renderDay();refreshItinMap();rw();rk();rt();re();
     }
     updateCloudUi('已從 Google 雲端載入最新進度（'+tStr+'）',true);
     if(!silent)toast('☁️ 已同步雲端最新資料！');
@@ -1045,6 +1383,16 @@ document.addEventListener('click',function(ev){
   var t=ev.target.closest('button');if(!t)return;
   var d=t.dataset;
   if(d.cp!==undefined){copyText(d.cp,'已複製代碼')}
+  else if(d.pin!==undefined){
+    var idx=+d.pin,s=D[CUR].stops[idx],c=resolveStopCoords(s);
+    if(c&&ITIN_MAP){
+      $('itinMap').scrollIntoView({behavior:'smooth',block:'center'});
+      ITIN_MAP.setView(c,16);
+      if(ITIN_MARKERS[idx])ITIN_MARKERS[idx].openPopup();
+    }else{
+      window.open(G(s.q||s.n),'_blank');
+    }
+  }
   else if(d.imgclr!==undefined){
     var k=d.imgclr,idx=+d.imgidx;
     if(Array.isArray(DRAFT_IMGS[k]))DRAFT_IMGS[k].splice(idx,1);
@@ -1054,11 +1402,11 @@ document.addEventListener('click',function(ev){
   }
   else if(d.mvup!==undefined){
     var idx=+d.mvup,st=D[CUR].stops;
-    if(idx>0){var tmp=st[idx-1];st[idx-1]=st[idx];st[idx]=tmp;sv('itin',D);renderDay()}
+    if(idx>0){var tmp=st[idx-1];st[idx-1]=st[idx];st[idx]=tmp;sv('itin',D);renderDay();refreshItinMap()}
   }
   else if(d.mvdn!==undefined){
     var idx=+d.mvdn,st=D[CUR].stops;
-    if(idx<st.length-1){var tmp=st[idx+1];st[idx+1]=st[idx];st[idx]=tmp;sv('itin',D);renderDay()}
+    if(idx<st.length-1){var tmp=st[idx+1];st[idx+1]=st[idx];st[idx]=tmp;sv('itin',D);renderDay();refreshItinMap()}
   }
   else if(d.ed!==undefined){
     EDIT_K=(EDIT_K===+d.ed)?-1:+d.ed;
@@ -1069,18 +1417,18 @@ document.addEventListener('click',function(ev){
   else if(d.save!==undefined){
     var k=+d.save,n=$('en').value.trim();if(!n)return;
     D[CUR].stops[k]={n:n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:$('eq').value.trim()||n,imgs:DRAFT_IMGS.edit.slice()};
-    DRAFT_IMGS.edit=[];sv('itin',D);EDIT_K=-1;renderDay();toast('已更新景點');
+    DRAFT_IMGS.edit=[];sv('itin',D);EDIT_K=-1;renderDay();refreshItinMap();toast('已更新景點');
   }
   else if(d.ds!==undefined){
     var s=D[CUR].stops[+d.ds];
-    if(confirm('確定要刪除「'+s.n+'」嗎？')){D[CUR].stops.splice(+d.ds,1);sv('itin',D);EDIT_K=-1;renderDay();toast('已刪除景點')}
+    if(confirm('確定要刪除「'+s.n+'」嗎？')){D[CUR].stops.splice(+d.ds,1);sv('itin',D);EDIT_K=-1;renderDay();refreshItinMap();toast('已刪除景點')}
   }
   else if(t.id==='ia'){
     var n=$('in').value.trim();if(!n)return;
     var st=D[CUR].stops,h=$('ih').value.trim();
     if(h&&st.length)st[st.length-1].hop=h;
     st.push({n:n,q:n,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:DRAFT_IMGS.itin.slice()});
-    DRAFT_IMGS.itin=[];sv('itin',D);renderDay();toast('已新增景點');
+    DRAFT_IMGS.itin=[];sv('itin',D);renderDay();refreshItinMap();toast('已新增景點');
   }
   else if(d.wa!==undefined){WISH_AREA=d.wa;rw()}
   else if(d.wx!==undefined){
