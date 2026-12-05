@@ -357,6 +357,13 @@ nav.bnav{
   opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;white-space:nowrap;
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.search-bar{display:flex;gap:6px;align-items:center;margin-bottom:9px}
+.search-bar input{flex:1;font:inherit;font-size:14px;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);min-width:0}
+.search-bar input:focus{outline:none;border-color:var(--acc2)}
+.search-bar button{border:1px solid var(--line);background:var(--chip);color:var(--mute);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;flex:none}
+.map-bar button.on{background:var(--acc2);border-color:var(--acc2);color:#fffdf9;font-weight:600}
+.me-pulse{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fffdf9;box-shadow:0 0 0 6px rgba(37,99,235,.26)}
 </style>
 </head>
 <body>
@@ -477,18 +484,28 @@ nav.bnav{
   <div id="view-wish" hidden>
     <div class="sec-head">
       <h2>想去地點與地圖</h2>
-      <p>依地區篩選美食、購物與景點並查看位置</p>
+      <p>即時定位追蹤距離、關鍵字搜尋與地區篩選</p>
     </div>
     <div class="map-card">
-      <div id="wishMap" style="width:100%;height:230px;border-radius:11px;background:var(--chip);z-index:1"></div>
+      <div id="wishMap" style="width:100%;height:250px;border-radius:11px;background:var(--chip);z-index:1"></div>
       <div class="map-bar">
-        <span>🔴 住宿　🟠 美食　🔵 購物／景點</span>
-        <button id="btnWishFit" type="button">顯示全部地點</button>
+        <span>🔴 住宿　🟠 美食　🔵 購物／景點　💠 我的位置</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button id="btnWishLoc" type="button">📡 開啟即時定位</button>
+          <button id="btnWishFit" type="button">顯示全部</button>
+          <button id="btnWishHotel" type="button">聚焦住宿</button>
+        </div>
       </div>
+      <p class="tk" id="wishLocStatus" style="margin:4px 4px 2px">點「開啟即時定位」可在地圖追蹤目前位置與計算各店距離。</p>
     </div>
     <section class="box">
       <h2>口袋名單 <span class="prog" id="wishCount"></span></h2>
+      <div class="search-bar">
+        <input id="wishSearch" type="search" placeholder="🔍 搜尋店名、地區、備註（例：燒肉、牛舌、心齋橋）">
+        <button id="wishSearchClr" type="button" hidden>清除</button>
+      </div>
       <div class="pills" id="wishAreaPills"></div>
+      <div class="pills" id="wishCatPills"></div>
       <div class="add" style="margin:8px 0 12px">
         <input class="w" id="wn" placeholder="新增想去地點（例：一蘭拉麵 道頓堀店）">
         <select id="wa" style="flex:1 1 55%">
@@ -505,8 +522,8 @@ nav.bnav{
           <option value="景點">景點</option>
           <option value="伴手禮">伴手禮</option>
         </select>
-        <input class="w" id="wm" placeholder="備註（選填）">
-        <button class="w" id="wb" type="button">加入清單</button>
+        <input class="w" id="wm" placeholder="備註（選填：必吃、營業時間）">
+        <button class="w" id="wb" type="button">加入並標記地圖</button>
       </div>
       <div id="wishList"></div>
     </section>
@@ -923,7 +940,7 @@ var EX=ld('exp',null);if(!EX||!Array.isArray(EX.items))EX=DEF_EX();
 var SEATS=ld('seats',null)||{out:'',back:''};
 var WISH=ld('wish',null);if(!Array.isArray(WISH)||!WISH.length)WISH=DEF_WISH();
 
-var CUR=0,EDIT_K=-1,WISH_AREA='全部',CUR_VIEW='itin';
+var CUR=0,EDIT_K=-1,WISH_AREA='全部',WISH_CAT='全部',WISH_Q='',CUR_VIEW='itin';
 var dayTabs=$('dayTabs'),box=$('day');
 var VIEWS=['itin','prep','tix','cost','wish','info'];
 
@@ -1078,7 +1095,30 @@ window.refreshItinMap=refreshItinMap;
 $('btnMapFit').onclick=function(){refreshItinMap();toast('已縮放至當日路線')};
 $('btnMapHotel').onclick=function(){if(ITIN_MAP){ITIN_MAP.setView(HOTEL_POS,16);toast('已聚焦住宿：榮-和inn401')}};
 
-function refreshWishMap(){
+var WISH_MARKERS={},USER_POS=null,USER_MARKER=null,USER_CIRCLE=null,WISH_WATCH_ID=null;
+var WCATS=['全部','美食','購物','景點','伴手禮'];
+
+function wishDistText(lat,lng){
+  if(!USER_POS||typeof lat!=='number'||typeof lng!=='number')return '';
+  var R=6371000,toRad=function(x){return x*Math.PI/180};
+  var dLat=toRad(lat-USER_POS[0]),dLng=toRad(lng-USER_POS[1]);
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(toRad(USER_POS[0]))*Math.cos(toRad(lat))*Math.sin(dLng/2)*Math.sin(dLng/2);
+  var d=2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  return d<1000?('距離目前位置約 '+Math.round(d)+' 公尺'):('距離目前位置約 '+(d/1000).toFixed(1)+' 公里');
+}
+
+function matchWish(w){
+  var area=w.a||'奈良・其他地區';
+  if(WISH_AREA!=='全部'&&area!==WISH_AREA)return false;
+  if(WISH_CAT!=='全部'&&(w.c||'景點')!==WISH_CAT)return false;
+  if(WISH_Q){
+    var hay=(w.n+' '+area+' '+(w.c||'')+' '+(w.m||'')+' '+(w.q||'')).toLowerCase();
+    if(hay.indexOf(WISH_Q)<0)return false;
+  }
+  return true;
+}
+
+function refreshWishMap(autoFit){
   if(typeof L==='undefined'||!$('wishMap'))return;
   if(!WISH_MAP){
     WISH_MAP=L.map('wishMap',{zoomControl:true}).setView([34.6687,135.5025],14);
@@ -1087,52 +1127,140 @@ function refreshWishMap(){
   }
   WISH_MAP.invalidateSize();
   WISH_LAYER.clearLayers();
+  WISH_MARKERS={};
   var bounds=[HOTEL_POS];
+  var hDist=wishDistText(HOTEL_POS[0],HOTEL_POS[1]);
   L.marker(HOTEL_POS,{icon:L.divIcon({className:'',html:'<div class="pin-hotel">🏨</div>',iconSize:[26,26],iconAnchor:[13,13]})})
-    .bindPopup('<b>🏨 住宿：榮-和inn401</b>').addTo(WISH_LAYER);
-  WISH.forEach(function(w){
-    if(WISH_AREA!=='全部'&&(w.a||'奈良・其他地區')!==WISH_AREA)return;
+    .bindPopup('<b>🏨 住宿：榮-和inn401</b><br>日本橋東 3-15-3'+(hDist?'<br><span style="color:#2563eb">'+hDist+'</span>':'')).addTo(WISH_LAYER);
+  WISH.forEach(function(w,idx){
+    if(!matchWish(w))return;
     if(typeof w.lat==='number'&&typeof w.lng==='number'){
       var bg=w.c==='美食'?'#d97706':'#23465a';
-      L.marker([w.lat,w.lng],{icon:L.divIcon({className:'',html:'<div class="pin-num" style="background:'+bg+'">•</div>',iconSize:[20,20],iconAnchor:[10,10]})})
-        .bindPopup('<b>'+E(w.n)+'</b><br>'+E(w.m||'')+'<br><a href="'+N(w.q||w.n)+'" target="_blank" rel="noopener">導航前往</a>')
+      var dStr=wishDistText(w.lat,w.lng);
+      var mk=L.marker([w.lat,w.lng],{icon:L.divIcon({className:'',html:'<div class="pin-num" style="background:'+bg+'">•</div>',iconSize:[20,20],iconAnchor:[10,10]})})
+        .bindPopup('<b>'+E(w.n)+'</b><br>'+E(w.m||'')+(dStr?'<br><span style="color:#2563eb">'+dStr+'</span>':'')+'<br><a href="'+N(w.q||w.n)+'" target="_blank" rel="noopener">導航前往</a>')
         .addTo(WISH_LAYER);
+      WISH_MARKERS[idx]=mk;
       bounds.push([w.lat,w.lng]);
     }
   });
-  if(bounds.length>1)WISH_MAP.fitBounds(bounds,{padding:[28,28],maxZoom:16});
+  if(USER_POS)bounds.push(USER_POS);
+  if(autoFit!==false&&bounds.length>1)WISH_MAP.fitBounds(bounds,{padding:[28,28],maxZoom:16});
 }
 window.refreshWishMap=refreshWishMap;
-$('btnWishFit').onclick=function(){refreshWishMap();toast('已顯示篩選地點')};
 
-function rw(){
+function toggleWishLiveLocation(){
+  if(!navigator.geolocation){
+    toast('此瀏覽器不支援 GPS 定位');return;
+  }
+  if(WISH_WATCH_ID!==null){
+    navigator.geolocation.clearWatch(WISH_WATCH_ID);
+    WISH_WATCH_ID=null;
+    $('btnWishLoc').classList.remove('on');
+    $('btnWishLoc').textContent='📡 開啟即時定位';
+    $('wishLocStatus').textContent='已關閉即時定位。';
+    toast('已關閉即時定位');
+    return;
+  }
+  $('btnWishLoc').classList.add('on');
+  $('btnWishLoc').textContent='📡 定位追蹤中…';
+  $('wishLocStatus').textContent='正在取得你的 GPS 位置（請允許瀏覽器存取位置權限）…';
+  var firstFix=true;
+  WISH_WATCH_ID=navigator.geolocation.watchPosition(function(pos){
+    var lat=pos.coords.latitude,lng=pos.coords.longitude,acc=Math.round(pos.coords.accuracy);
+    USER_POS=[lat,lng];
+    if(WISH_MAP){
+      if(!USER_MARKER){
+        USER_MARKER=L.marker(USER_POS,{icon:L.divIcon({className:'',html:'<div class="me-pulse"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000})
+          .bindPopup('<b>📍 你目前的位置</b><br>精確度約 ±'+acc+' 公尺').addTo(WISH_MAP);
+        USER_CIRCLE=L.circle(USER_POS,{radius:acc,color:'#2563eb',fillColor:'#2563eb',fillOpacity:0.1,weight:1}).addTo(WISH_MAP);
+      }else{
+        USER_MARKER.setLatLng(USER_POS);
+        USER_CIRCLE.setLatLng(USER_POS).setRadius(acc);
+      }
+      if(firstFix){WISH_MAP.setView(USER_POS,15);firstFix=false;}
+      refreshWishMap(false);
+    }
+    $('btnWishLoc').textContent='🟢 定位中（點此關閉）';
+    $('wishLocStatus').textContent='已開啟即時定位（精確度 ±'+acc+' 公尺），下方卡片已顯示與你的距離。';
+    rw(false);
+  },function(err){
+    WISH_WATCH_ID=null;
+    $('btnWishLoc').classList.remove('on');
+    $('btnWishLoc').textContent='📡 開啟即時定位';
+    $('wishLocStatus').textContent=(err&&err.code===1)?'未取得位置權限，請到手機設定開啟瀏覽器定位權限。':'目前無法取得 GPS 訊號，請稍後再試。';
+    toast('無法取得定位');
+  },{enableHighAccuracy:true,maximumAge:5000,timeout:15000});
+}
+
+$('btnWishLoc').onclick=toggleWishLiveLocation;
+$('btnWishFit').onclick=function(){refreshWishMap(true);toast('已顯示篩選地點')};
+$('btnWishHotel').onclick=function(){if(WISH_MAP){WISH_MAP.setView(HOTEL_POS,16);toast('已聚焦住宿：榮-和inn401')}};
+
+$('wishSearch').addEventListener('input',function(e){
+  WISH_Q=e.target.value.trim().toLowerCase();
+  $('wishSearchClr').hidden=!WISH_Q;
+  rw(true);
+});
+$('wishSearchClr').onclick=function(){
+  WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;rw(true);
+};
+
+function geocodeWishPlace(query){
+  var url='https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(query+' Osaka Japan');
+  return fetch(url,{headers:{'Accept-Language':'ja,zh-TW'}}).then(function(r){return r.json()}).then(function(arr){
+    if(Array.isArray(arr)&&arr[0])return{lat:parseFloat(arr[0].lat),lng:parseFloat(arr[0].lon)};
+    return null;
+  }).catch(function(){return null});
+}
+
+function rw(autoFit){
   $('wishAreaPills').innerHTML=WAREAS.map(function(a){
     return '<button class="pill'+(WISH_AREA===a?' on':'')+'" data-wa="'+E(a)+'" type="button">'+(a==='全部'?'全部地區':E(a))+'</button>';
   }).join('');
-  var filtered=WISH.map(function(w,i){return{n:w.n,a:w.a||'奈良・其他地區',c:w.c||'景點',m:w.m||'',q:w.q||w.n,i:i}})
-    .filter(function(w){return WISH_AREA==='全部'||w.a===WISH_AREA});
-  $('wishCount').textContent='共 '+filtered.length+' 處';
+  $('wishCatPills').innerHTML=WCATS.map(function(c){
+    return '<button class="pill'+(WISH_CAT===c?' on':'')+'" data-wc="'+E(c)+'" type="button">'+(c==='全部'?'全部分類':E(c))+'</button>';
+  }).join('');
+  var filtered=WISH.map(function(w,i){return{n:w.n,a:w.a||'奈良・其他地區',c:w.c||'景點',m:w.m||'',q:w.q||w.n,lat:w.lat,lng:w.lng,i:i}})
+    .filter(matchWish);
+  var isFiltering=WISH_AREA!=='全部'||WISH_CAT!=='全部'||!!WISH_Q;
+  $('wishCount').textContent=isFiltering?('符合 '+filtered.length+' / 共 '+WISH.length+' 處'):('共 '+filtered.length+' 處');
   if(!filtered.length){
-    $('wishList').innerHTML='<p class="tk">這個地區還沒有想去地點。</p>';
-    sv('wish',WISH);refreshWishMap();return;
+    $('wishList').innerHTML='<p class="tk">找不到符合條件的想去地點。</p>';
+    sv('wish',WISH);refreshWishMap(autoFit);return;
   }
   $('wishList').innerHTML=filtered.map(function(w){
     var q=w.q||(w.n+' 大阪');
+    var hasPin=typeof w.lat==='number'&&typeof w.lng==='number';
+    var dStr=hasPin?wishDistText(w.lat,w.lng):'';
     return '<div class="wcard">'
       +'<div style="display:flex;align-items:flex-start;gap:6px">'
       +'<span class="nm" style="flex:1">'+E(w.n)+' <span class="tag">'+E(w.c)+'</span> <span class="tag">'+E(w.a)+'</span></span>'
       +'<button class="x" data-wx="'+w.i+'" type="button">×</button></div>'
       +(w.m?'<div class="cv" style="margin-top:4px">'+E(w.m)+'</div>':'')
-      +'<div class="btns"><a href="'+G(q)+'" target="_blank" rel="noopener">Google 地圖</a>'
+      +(dStr?'<div class="cv" style="margin-top:4px;color:#2563eb;font-weight:500">📍 '+E(dStr)+'</div>':'')
+      +'<div class="btns">'
+      +(hasPin?'<button type="button" data-wpin="'+w.i+'">📌 地圖定位</button>':'')
+      +'<a href="'+G(q)+'" target="_blank" rel="noopener">Google 地圖</a>'
       +'<a class="go" href="'+N(q)+'" target="_blank" rel="noopener">大眾運輸導航</a></div></div>';
   }).join('');
   sv('wish',WISH);
-  refreshWishMap();
+  refreshWishMap(autoFit);
 }
 $('wb').onclick=function(){
   var n=$('wn').value.trim();if(!n)return;
-  WISH.unshift({n:n,a:$('wa').value,c:$('wc').value,m:$('wm').value.trim(),q:n+' 大阪'});
-  $('wn').value=$('wm').value='';WISH_AREA='全部';rw();toast('已加入想去清單');
+  var item={n:n,a:$('wa').value,c:$('wc').value,m:$('wm').value.trim(),q:n+' 大阪',lat:null,lng:null};
+  WISH.unshift(item);
+  $('wn').value=$('wm').value='';WISH_AREA='全部';WISH_CAT='全部';WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;
+  rw(true);toast('已加入清單，正在搜尋座標…');
+  geocodeWishPlace(n).then(function(coords){
+    if(coords){
+      item.lat=coords.lat;item.lng=coords.lng;
+      sv('wish',WISH);rw(false);
+      if(WISH_MAP&&WISH_MARKERS[0]){WISH_MAP.setView([coords.lat,coords.lng],16);WISH_MARKERS[0].openPopup();}
+      toast('已自動標記到地圖上！');
+    }
+  });
 };
 
 function rk(){
@@ -1430,7 +1558,16 @@ document.addEventListener('click',function(ev){
     st.push({n:n,q:n,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:DRAFT_IMGS.itin.slice()});
     DRAFT_IMGS.itin=[];sv('itin',D);renderDay();refreshItinMap();toast('已新增景點');
   }
-  else if(d.wa!==undefined){WISH_AREA=d.wa;rw()}
+  else if(d.wa!==undefined){WISH_AREA=d.wa;rw(true)}
+  else if(d.wc!==undefined){WISH_CAT=d.wc;rw(true)}
+  else if(d.wpin!==undefined){
+    var widx=+d.wpin,wobj=WISH[widx];
+    if(wobj&&WISH_MAP&&typeof wobj.lat==='number'){
+      $('wishMap').scrollIntoView({behavior:'smooth',block:'center'});
+      WISH_MAP.setView([wobj.lat,wobj.lng],17);
+      if(WISH_MARKERS[widx])WISH_MARKERS[widx].openPopup();
+    }
+  }
   else if(d.wx!==undefined){
     var w=WISH[+d.wx];
     if(confirm('確定要刪除「'+w.n+'」嗎？')){WISH.splice(+d.wx,1);rw();toast('已刪除地點')}
