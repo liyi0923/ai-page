@@ -364,6 +364,104 @@ nav.bnav{
 .search-bar button{border:1px solid var(--line);background:var(--chip);color:var(--mute);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;flex:none}
 .map-bar button.on{background:var(--acc2);border-color:var(--acc2);color:#fffdf9;font-weight:600}
 .me-pulse{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fffdf9;box-shadow:0 0 0 6px rgba(37,99,235,.26)}
+
+/* 倒數、天氣與同步提示列 */
+.trip-meta{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.meta-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink);
+  box-shadow:0 1px 4px rgba(45,35,24,.04);
+}
+.meta-pill.acc{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);font-weight:600}
+.base-acts{display:flex;gap:5px;flex:none}
+.base-banner button{
+  border:0;color:#fffdf9;background:rgba(243,200,130,.24);
+  padding:4px 9px;border-radius:7px;font:inherit;font-size:11.5px;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+}
+/* 景點已造訪狀態 */
+.stop-card.visited{opacity:.66}
+.stop-card.visited::before{background:var(--ok)}
+.stop-card.visited .stop-idx{background:var(--ok)}
+.stop-card.visited .stop-name-txt{text-decoration:line-through;color:var(--mute)}
+.done-btn{
+  border:1px solid var(--line);background:var(--bg);color:var(--mute);
+  border-radius:999px;padding:2px 9px;font:inherit;font-size:11.5px;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+}
+.done-btn.on{background:var(--ok);border-color:var(--ok);color:#fffdf9}
+/* 費用分攤與自動結算 */
+.ex-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px;font-size:12px}
+.ex-meta select{
+  font:inherit;font-size:12.5px;padding:3px 7px;border:1px solid var(--line);
+  border-radius:8px;background:var(--bg);color:var(--ink);
+}
+.split-chips{display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center}
+.sp-chip{
+  border:1px solid var(--line);background:var(--bg);color:var(--mute);
+  border-radius:999px;padding:2px 8px;font:inherit;font-size:11.5px;cursor:pointer;
+}
+.sp-chip.on{background:var(--acc2);border-color:var(--acc2);color:#fffdf9;font-weight:600}
+.settle-box{
+  margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--line);
+}
+.settle-title{
+  font-family:var(--serif);font-size:14.5px;font-weight:700;margin:0 0 6px;color:var(--acc);
+}
+.settle-row{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:6px 10px;margin-top:5px;border-radius:9px;
+  background:var(--card);border:1px solid var(--line);font-size:13.5px;
+}
+.settle-row b{color:var(--acc)}
+/* 退稅計算機 */
+.tax-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.tax-btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.tax-btn.on{background:var(--acc);border-color:var(--acc);color:#fffdf9}
+/* 司機放大卡 & 排入行程彈窗 */
+.modal-bg{
+  position:fixed;inset:0;z-index:95;background:rgba(18,16,14,.86);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.modal-bg[hidden]{display:none}
+.driver-card{
+  background:#fffdf9;color:#1a1715;width:100%;max-width:520px;
+  border-radius:20px;padding:24px 20px;text-align:center;
+  border:3px solid #a63434;box-shadow:0 12px 36px rgba(0,0,0,.45);
+}
+.driver-jp-lead{font-size:17px;font-weight:700;color:#a63434;margin:0 0 12px}
+.driver-zip{font-size:20px;font-weight:700;letter-spacing:.08em;color:#4a4238;margin:0 0 6px}
+.driver-addr{
+  font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.38;
+  margin:0 0 12px;word-break:break-word;
+}
+.driver-name{
+  display:inline-block;background:#221f1d;color:#f6f1e7;
+  font-size:22px;font-weight:700;padding:6px 16px;border-radius:10px;margin-bottom:10px;
+}
+.driver-sub{font-size:14px;color:#5c544b;margin:0 0 18px}
+.driver-close{
+  width:100%;padding:12px;border:0;border-radius:12px;
+  background:#a63434;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;
+}
+.plan-card{
+  background:var(--card);color:var(--ink);width:100%;max-width:420px;
+  border-radius:18px;padding:18px;border:1.5px solid var(--line-strong);
+  box-shadow:0 12px 32px rgba(0,0,0,.38);
+}
+.plan-card h3{font-family:var(--serif);margin:0 0 4px;font-size:18px}
+.plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.plan-grid button{
+  border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink);
+  border-radius:11px;padding:9px 8px;font:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;text-align:left;
+}
+.plan-grid button small{display:block;font-size:11px;font-weight:400;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -372,15 +470,24 @@ nav.bnav{
   <div class="hero-top">
     <div class="kicker"><span class="stamp">關西</span> 8 DAYS · 大阪 · 京都 · 奈良</div>
     <div class="hdr-acts">
-      <button class="sync-pill ok" id="topSyncBtn" type="button">☁️ 雲端同步</button>
+      <button class="sync-pill" id="topPullBtn" type="button" title="先拉取雲端最新進度，避免覆蓋">⬇️ 拉取</button>
+      <button class="sync-pill ok" id="topSyncBtn" type="button" title="上傳並同步至 Google 雲端">☁️ 同步</button>
       <button class="icon-btn" id="themeBtn" aria-label="切換深淺色">🌗</button>
     </div>
   </div>
   <h1 class="hero-title">關西大阪八日之旅</h1>
   <div class="hero-sub">2027.01.03 – 01.10　古都寺社 × 環球影城 × 梅田心齋橋美食購物</div>
+  <div class="trip-meta">
+    <span class="meta-pill acc" id="tripCountdown">⏳ 計算倒數中…</span>
+    <span class="meta-pill" id="weatherBar">🌤️ 讀取關西即時氣溫…</span>
+    <span class="meta-pill" id="topSyncMeta" style="display:none">☁️ 尚無同步紀錄</span>
+  </div>
   <div class="base-banner">
     <span>🏨 <b>住宿基地：</b>榮-和inn401（日本橋東 3-15-3）</span>
-    <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">開啟地圖</a>
+    <div class="base-acts">
+      <button id="btnDriverTop" type="button">🚕 給司機看</button>
+      <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">地圖</a>
+    </div>
   </div>
 </header>
 
@@ -449,8 +556,8 @@ nav.bnav{
 
   <div id="view-cost" hidden>
     <div class="sec-head">
-      <h2>費用紀錄與分攤</h2>
-      <p>支援即時日幣匯率與三人平均分攤計算</p>
+      <h2>費用紀錄與三人結算</h2>
+      <p>即時匯率、退稅 10% 試算、誰先代墊與自動結算轉帳</p>
     </div>
     <section class="box">
       <h2>旅費明細 <button class="cp-btn" id="fxBtn" type="button">↻ 更新匯率</button></h2>
@@ -459,19 +566,35 @@ nav.bnav{
         <label>人數 <input id="ppl" type="number" min="1" inputmode="numeric" style="width:4.2em"></label>
       </div>
       <p class="tk" id="fxNote">預設參考匯率 ¥1 = NT$0.205</p>
-      <div class="rate" style="background:var(--chip);padding:8px 10px;border-radius:10px">
+      <div class="rate" style="background:var(--chip);padding:9px 11px;border-radius:12px">
         <label>NT$ <input id="cT" type="number" inputmode="decimal" placeholder="台幣"></label>
         <span>⇄</span>
-        <label>¥ <input id="cJ" type="number" inputmode="decimal" placeholder="日幣"></label>
+        <label>¥ <input id="cJ" type="number" inputmode="decimal" placeholder="日幣含稅價"></label>
+        <div class="tax-bar">
+          <button class="tax-btn" id="btnTaxFree" type="button">🧾 退稅 10% 試算：關</button>
+          <span class="tk" id="taxFreeHint" style="margin:0">日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）</span>
+        </div>
       </div>
       <div id="el"></div>
       <div class="sum" id="sum"></div>
       <div class="add">
-        <input class="w" id="an" placeholder="新增支出項目（例：午餐、藥妝）">
+        <input class="w" id="an" placeholder="新增支出項目（例：燒肉、藥妝、車票）">
         <input id="aa" type="number" inputmode="decimal" placeholder="金額" style="width:6.5em">
         <select id="ac"><option value="TWD">NT$</option><option value="JPY">¥</option></select>
         <select id="am"><option value="total">總額</option><option value="each">每人</option></select>
         <select id="as"><option value="2">預計</option><option value="1">已訂</option><option value="0">已付</option></select>
+        <select id="ap" style="flex:1 1 42%">
+          <option value="均攤">付款人：均攤／公費</option>
+          <option value="奕霆">付款人：奕霆先付</option>
+          <option value="莞云">付款人：莞云先付</option>
+          <option value="永謙">付款人：永謙先付</option>
+        </select>
+        <div class="split-chips" id="addSplitChips" style="flex:1 1 100%">
+          <span class="cv">分攤對象：</span>
+          <button type="button" class="sp-chip on" data-addsp="奕霆">奕霆</button>
+          <button type="button" class="sp-chip on" data-addsp="莞云">莞云</button>
+          <button type="button" class="sp-chip on" data-addsp="永謙">永謙</button>
+        </div>
         <div class="img-row">
           <label class="img-pick">📷 插入收據圖片<input type="file" accept="image/*" multiple data-imgkey="cost"></label>
           <span id="prev-cost"></span>
@@ -584,6 +707,7 @@ nav.bnav{
         <dt>退房</dt><dd>1/10 最晚 11:00</dd>
       </dl>
       <div class="btns">
+        <button id="btnDriverInfo" type="button">🚕 放大給司機看</button>
         <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">Google 地圖</a>
         <a class="go" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">大眾運輸導航</a>
       </div>
@@ -675,6 +799,26 @@ nav.bnav{
 </script>
 
 <div id="imgModal" hidden><img id="imgModalPic" alt="放大圖片"></div>
+
+<div id="driverModal" class="modal-bg" hidden aria-label="給司機看地址">
+  <div class="driver-card">
+    <p class="driver-jp-lead">🚕 運転手さん、こちらまでお願いします</p>
+    <p class="driver-zip">〒556-0006</p>
+    <p class="driver-addr">大阪府大阪市浪速区<br>日本橋東 3-15-3</p>
+    <div class="driver-name">榮-和inn 401</div>
+    <p class="driver-sub">（日本橋・恵美須町・通天閣エリア）</p>
+    <button class="driver-close" id="driverClose" type="button">✕ 關閉全螢幕</button>
+  </div>
+</div>
+
+<div id="planModal" class="modal-bg" hidden aria-label="排入行程">
+  <div class="plan-card">
+    <h3>＋ 排入哪一天行程？</h3>
+    <p class="tk" id="planTargetName" style="margin-top:2px"></p>
+    <div class="plan-grid" id="planDayGrid"></div>
+    <button class="btn-sm sec" id="planClose" type="button" style="width:100%">取消</button>
+  </div>
+</div>
 <div id="toast" role="status"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -996,12 +1140,16 @@ function renderDay(){
   if($('itinTitle'))$('itinTitle').textContent='Day '+(CUR+1)+'｜'+x.t;
   if($('itinSub'))$('itinSub').textContent='2027/'+x.d+'　點地圖標記看路線，點 ✎ 可編輯景點';
   var h='';
+  var doneCnt=x.stops.filter(function(s){return!!s.done}).length;
+  if($('itinSub'))$('itinSub').textContent='2027/'+x.d+'｜已完成 '+doneCnt+'/'+x.stops.length+' 站　點「已訪」可打勾記錄';
   x.stops.forEach(function(s,k){
     var isMain=k===0||(s.tm&&s.tm.length>0);
-    h+='<div><article class="stop-card'+(isMain?' main-spot':'')+'">';
+    var isDone=!!s.done;
+    h+='<div><article class="stop-card'+(isMain?' main-spot':'')+(isDone?' visited':'')+'">';
     h+='<div class="stop-top">'
-      +'<h3 class="stop-title"><span class="stop-idx">'+(k+1)+'</span><span>'+E(s.n)+'</span></h3>'
+      +'<h3 class="stop-title"><span class="stop-idx">'+(isDone?'✓':(k+1))+'</span><span class="stop-name-txt">'+E(s.n)+'</span></h3>'
       +'<div class="stop-acts">'
+      +'<button class="done-btn'+(isDone?' on':'')+'" data-done="'+k+'" type="button" title="標記已造訪">'+(isDone?'✓ 已訪':'○ 未去')+'</button>'
       +(s.tm?'<span class="pill-badge">'+E(s.tm)+'</span>':'')
       +'<span class="mv-btns">'
       +(k>0?'<button class="mv-btn" data-mvup="'+k+'" type="button" title="上移">↑</button>':'')
@@ -1240,9 +1388,10 @@ function rw(autoFit){
       +(w.m?'<div class="cv" style="margin-top:4px">'+E(w.m)+'</div>':'')
       +(dStr?'<div class="cv" style="margin-top:4px;color:#2563eb;font-weight:500">📍 '+E(dStr)+'</div>':'')
       +'<div class="btns">'
-      +(hasPin?'<button type="button" data-wpin="'+w.i+'">📌 地圖定位</button>':'')
-      +'<a href="'+G(q)+'" target="_blank" rel="noopener">Google 地圖</a>'
-      +'<a class="go" href="'+N(q)+'" target="_blank" rel="noopener">大眾運輸導航</a></div></div>';
+      +'<button type="button" data-wadd="'+w.i+'" style="color:var(--acc);border-color:var(--acc)">＋ 排入行程</button>'
+      +(hasPin?'<button type="button" data-wpin="'+w.i+'">📌 定位</button>':'')
+      +'<a href="'+G(q)+'" target="_blank" rel="noopener">地圖</a>'
+      +'<a class="go" href="'+N(q)+'" target="_blank" rel="noopener">導航</a></div></div>';
   }).join('');
   sv('wish',WISH);
   refreshWishMap(autoFit);
@@ -1307,28 +1456,114 @@ $('tb').onclick=function(){
 };
 
 var ST=['已付','已訂','預計'];
+var MEMBERS=['奕霆','莞云','永謙'];
+var ADD_SPLIT=['奕霆','莞云','永謙'];
+var TAX_FREE=false;
 function tw(e){return e.c==='TWD'?e.a:e.a*EX.rate}
 function nt(n){return 'NT$'+Math.round(n).toLocaleString('en-US')}
 function jp(n){return '¥'+Math.round(n).toLocaleString('en-US')}
+function updateTaxCalc(srcField){
+  var cT=$('cT'),cJ=$('cJ'),hint=$('taxFreeHint');
+  if(!cT||!cJ)return;
+  if(srcField==='T'){
+    var tv=+cT.value;
+    if(!cT.value||isNaN(tv)){cJ.value='';hint.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';return;}
+    var jv=TAX_FREE?Math.round((tv/EX.rate)*1.1):Math.round(tv/EX.rate);
+    cJ.value=jv;
+  }else if(srcField==='J'){
+    var jv=+cJ.value;
+    if(!cJ.value||isNaN(jv)){cT.value='';hint.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';return;}
+    var effJ=TAX_FREE?(jv/1.1):jv;
+    cT.value=Math.round(effJ*EX.rate);
+  }
+  var curJ=+cJ.value||0;
+  if(TAX_FREE&&curJ>0){
+    var netJ=Math.round(curJ/1.1),savedJ=curJ-netJ;
+    var okTax=curJ>=5500;
+    hint.innerHTML='含稅 '+jp(curJ)+' → 退稅後 <b>'+jp(netJ)+'</b>（省 '+jp(savedJ)+'）｜'+(okTax?'<span style="color:var(--ok);font-weight:600">✅ 已達免稅門檻</span>':'<span style="color:var(--acc)">⚠️ 還差 '+jp(5500-curJ)+' 達門檻</span>');
+  }else{
+    hint.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';
+  }
+}
+$('btnTaxFree').onclick=function(){
+  TAX_FREE=!TAX_FREE;
+  $('btnTaxFree').classList.toggle('on',TAX_FREE);
+  $('btnTaxFree').textContent=TAX_FREE?'🧾 退稅 10% 試算：開 (÷1.1)':'🧾 退稅 10% 試算：關';
+  updateTaxCalc($('cJ').value?'J':($('cT').value?'T':''));
+};
+function calcSettlementHtml(){
+  var paid={},owed={},hasPayer=false;
+  MEMBERS.forEach(function(m){paid[m]=0;owed[m]=0});
+  EX.items.forEach(function(e){
+    var p=e.p||'均攤';
+    if(MEMBERS.indexOf(p)<0||!(e.a>0))return;
+    hasPayer=true;
+    var amt=tw(e);
+    paid[p]+=amt;
+    var sp=(Array.isArray(e.sp)&&e.sp.length)?e.sp.filter(function(m){return MEMBERS.indexOf(m)>=0}):MEMBERS.slice();
+    if(!sp.length)sp=MEMBERS.slice();
+    var share=amt/sp.length;
+    sp.forEach(function(m){owed[m]+=share});
+  });
+  if(!hasPayer){
+    return '<div class="settle-box"><div class="settle-title">💸 三人代墊自動結算</div><p class="tk" style="margin:0">在上方任一支出選擇「誰先付」（奕霆／莞云／永謙），就會自動計算誰該轉帳給誰。</p></div>';
+  }
+  var debtors=[],creditors=[];
+  MEMBERS.forEach(function(m){
+    var net=Math.round(paid[m]-owed[m]);
+    if(net<-1)debtors.push({m:m,v:-net});
+    else if(net>1)creditors.push({m:m,v:net});
+  });
+  debtors.sort(function(a,b){return b.v-a.v});
+  creditors.sort(function(a,b){return b.v-a.v});
+  var transfers=[],di=0,ci=0;
+  while(di<debtors.length&&ci<creditors.length){
+    var d=debtors[di],c=creditors[ci];
+    var amt=Math.min(d.v,c.v);
+    if(amt>0)transfers.push({from:d.m,to:c.m,amt:amt});
+    d.v-=amt;c.v-=amt;
+    if(d.v<=0)di++;
+    if(c.v<=0)ci++;
+  }
+  var html='<div class="settle-box"><div class="settle-title">💸 三人代墊自動結算</div>';
+  html+='<div class="tk" style="margin:0 0 6px">'+MEMBERS.map(function(m){return m+' 代墊 '+nt(paid[m])+'／應付 '+nt(owed[m])}).join('　｜　')+'</div>';
+  if(!transfers.length){
+    html+='<div class="settle-row"><span>🎉 目前收支已完全平衡，無需轉帳！</span></div>';
+  }else{
+    transfers.forEach(function(t){
+      html+='<div class="settle-row"><span><b>'+E(t.from)+'</b> → 轉給 <b>'+E(t.to)+'</b></span><span><b>'+nt(t.amt)+'</b> <small class="cv">(≈ '+jp(t.amt/EX.rate)+')</small></span></div>';
+    });
+  }
+  return html+'</div>';
+}
 function re(){
   $('rate').value=Number(EX.rate.toFixed(4));
   $('ppl').value=EX.people;
   $('el').innerHTML=EX.items.map(function(e,i){
     var o='≈ '+(e.c==='TWD'?jp(e.a/EX.rate):nt(e.a*EX.rate));
+    var p=e.p||'均攤';
+    var sp=(Array.isArray(e.sp)&&e.sp.length)?e.sp:MEMBERS.slice();
     return '<div class="ex"><div class="l1"><span class="nm">'+E(e.n)+'</span><button class="x" data-ex="'+i+'" type="button">×</button></div>'
       +(e.note?'<div class="cv">'+E(e.note)+'</div>':'')
       +renderItemImgs(e,e.n)
       +'<div class="l2"><input type="number" inputmode="decimal" min="0" value="'+e.a+'" data-a="'+i+'">'
       +'<select data-c="'+i+'"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select>'
       +'<span class="cv">'+o+'</span>'
-      +'<button class="st s'+e.s+'" data-s="'+i+'" type="button">'+ST[e.s]+'</button></div></div>';
+      +'<button class="st s'+e.s+'" data-s="'+i+'" type="button">'+ST[e.s]+'</button></div>'
+      +'<div class="ex-meta">'
+      +'<select data-p="'+i+'"><option value="均攤"'+(p==='均攤'?' selected':'')+'>均攤／公費</option>'
+      +MEMBERS.map(function(m){return '<option value="'+m+'"'+(p===m?' selected':'')+'>'+m+'先付</option>'}).join('')
+      +'</select>'
+      +'<span class="split-chips">'
+      +MEMBERS.map(function(m){return '<button type="button" class="sp-chip'+(sp.indexOf(m)>=0?' on':'')+'" data-esp="'+i+'" data-em="'+m+'">'+m+'</button>'}).join('')
+      +'</span></div></div>';
   }).join('');
   var sm=[0,1,2].map(function(k){return EX.items.filter(function(e){return e.s===k}).reduce(function(a,e){return a+tw(e)},0)});
   var all=sm[0]+sm[1]+sm[2];
   var L=function(n,v,b){return '<div class="row"><span>'+n+'</span><span>'+(b?'<b>':'')+nt(v)+' ≈ '+jp(v/EX.rate)+(b?'</b>':'')+'</span></div>'};
-  $('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('合計',all,1)+L('每人（'+EX.people+' 人）',all/EX.people,1);
-  if($('cJ').value!=='')$('cT').value=Math.round(+$('cJ').value*EX.rate);
-  else if($('cT').value!=='')$('cJ').value=Math.round(+$('cT').value/EX.rate);
+  $('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('合計',all,1)+L('每人（'+EX.people+' 人）',all/EX.people,1)+calcSettlementHtml();
+  if($('cJ').value!=='')updateTaxCalc('J');
+  else if($('cT').value!=='')updateTaxCalc('T');
   sv('exp',EX);
 }
 function fetchFX(manual){
@@ -1347,15 +1582,17 @@ function fetchFX(manual){
   });
 }
 $('fxBtn').onclick=function(){fetchFX(true)};
-$('cT').addEventListener('input',function(){$('cJ').value=$('cT').value?Math.round(+$('cT').value/EX.rate):''});
-$('cJ').addEventListener('input',function(){$('cT').value=$('cJ').value?Math.round(+$('cJ').value*EX.rate):''});
+$('cT').addEventListener('input',function(){updateTaxCalc('T')});
+$('cJ').addEventListener('input',function(){updateTaxCalc('J')});
 $('ab').onclick=function(){
   var n=$('an').value.trim();if(!n)return;
   var raw=Math.max(0,+$('aa').value||0);
   var mode=$('am').value;
   var amt=mode==='each'?raw*EX.people:raw;
   var note=mode==='each'?('每人 '+($('ac').value==='TWD'?'NT$':'¥')+raw.toLocaleString('en-US')):'';
-  EX.items.push({n:n,a:amt,c:$('ac').value,s:+$('as').value,note:note,imgs:DRAFT_IMGS.cost.slice()});
+  var payer=$('ap')?$('ap').value:'均攤';
+  var sp=ADD_SPLIT.length?ADD_SPLIT.slice():MEMBERS.slice();
+  EX.items.push({n:n,a:amt,c:$('ac').value,s:+$('as').value,p:payer,sp:sp,note:note,imgs:DRAFT_IMGS.cost.slice()});
   DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');$('an').value=$('aa').value='';re();toast('已新增支出');
 };
 
@@ -1377,11 +1614,16 @@ function updateCloudUi(msg,isOk){
     return;
   }
   if(topBtn){
-    topBtn.textContent=CLOUD_BUSY?'⏳ 同步中…':'☁️ 雲端同步';
+    topBtn.textContent=CLOUD_BUSY?'⏳ 同步中…':'☁️ 同步';
     topBtn.classList.toggle('busy',CLOUD_BUSY);
     topBtn.classList.toggle('ok',!CLOUD_BUSY&&(isOk!==false));
   }
   if(st&&msg)st.textContent=msg;
+  var meta=$('topSyncMeta');
+  if(meta&&msg&&msg.indexOf('（')>=0){
+    var mTime=/（([0-9:]+)）/.exec(msg);
+    if(mTime){meta.style.display='inline-flex';meta.textContent='🕒 最後同步 '+mTime[1];}
+  }
 }
 
 function collectAllImagesInState(state){
@@ -1506,6 +1748,7 @@ $('btnSaveGas').onclick=function(){
 $('btnCloudPush').onclick=function(){cloudPush(false)};
 $('btnCloudPull').onclick=function(){cloudPull(false)};
 $('topSyncBtn').onclick=function(){cloudPush(false)};
+if($('topPullBtn'))$('topPullBtn').onclick=function(){cloudPull(false)};
 
 document.addEventListener('click',function(ev){
   var t=ev.target.closest('button');if(!t)return;
@@ -1542,9 +1785,14 @@ document.addEventListener('click',function(ev){
     renderDay();
   }
   else if(d.cancel!==undefined){EDIT_K=-1;DRAFT_IMGS.edit=[];renderDay()}
+  else if(d.done!==undefined){
+    var dk=+d.done,stObj=D[CUR].stops[dk];
+    if(stObj){stObj.done=!stObj.done;sv('itin',D);renderDay();toast(stObj.done?'✓ 已標記造訪：'+stObj.n:'已取消造訪標記');}
+  }
   else if(d.save!==undefined){
     var k=+d.save,n=$('en').value.trim();if(!n)return;
-    D[CUR].stops[k]={n:n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:$('eq').value.trim()||n,imgs:DRAFT_IMGS.edit.slice()};
+    var prevStop=D[CUR].stops[k]||{};
+    D[CUR].stops[k]={n:n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:$('eq').value.trim()||n,lat:prevStop.lat||null,lng:prevStop.lng||null,done:!!prevStop.done,imgs:DRAFT_IMGS.edit.slice()};
     DRAFT_IMGS.edit=[];sv('itin',D);EDIT_K=-1;renderDay();refreshItinMap();toast('已更新景點');
   }
   else if(d.ds!==undefined){
@@ -1587,6 +1835,24 @@ document.addEventListener('click',function(ev){
   else if(d.s!==undefined){
     var e=EX.items[+d.s];e.s=(e.s+1)%3;re();
   }
+  else if(d.addsp!==undefined){
+    var m=d.addsp,idx=ADD_SPLIT.indexOf(m);
+    if(idx>=0){if(ADD_SPLIT.length>1){ADD_SPLIT.splice(idx,1);t.classList.remove('on');}else toast('至少需保留 1 位分攤人');}
+    else{ADD_SPLIT.push(m);t.classList.add('on');}
+  }
+  else if(d.esp!==undefined){
+    var ei=+d.esp,em=d.em,item=EX.items[ei];
+    if(item){
+      var sp=(Array.isArray(item.sp)&&item.sp.length)?item.sp.slice():MEMBERS.slice();
+      var idx=sp.indexOf(em);
+      if(idx>=0){if(sp.length>1)sp.splice(idx,1);else{toast('至少需保留 1 位分攤人');return;}}
+      else sp.push(em);
+      item.sp=sp;re();
+    }
+  }
+  else if(d.wadd!==undefined){
+    openPlanModal(+d.wadd);
+  }
 });
 
 document.addEventListener('click',function(ev){
@@ -1614,17 +1880,94 @@ document.addEventListener('change',async function(ev){
   if(d.k!==undefined){CK[+d.k].d=t.checked;rk()}
   else if(d.a!==undefined){EX.items[+d.a].a=Math.max(0,+t.value||0);re()}
   else if(d.c!==undefined){EX.items[+d.c].c=t.value;re()}
+  else if(d.p!==undefined){EX.items[+d.p].p=t.value;re()}
   else if(t.id==='rate'){if(+t.value>0){EX.rate=+t.value;$('fxNote').textContent='手動匯率 ¥1 = NT$'+EX.rate}re()}
   else if(t.id==='ppl'){EX.people=Math.max(1,Math.round(+t.value)||1);re()}
 });
 
+/* 司機全螢幕放大卡 */
+function openDriverModal(){if($('driverModal'))$('driverModal').hidden=false}
+function closeDriverModal(){if($('driverModal'))$('driverModal').hidden=true}
+if($('btnDriverTop'))$('btnDriverTop').onclick=openDriverModal;
+if($('btnDriverInfo'))$('btnDriverInfo').onclick=openDriverModal;
+if($('driverClose'))$('driverClose').onclick=closeDriverModal;
+if($('driverModal'))$('driverModal').addEventListener('click',function(ev){if(ev.target.id==='driverModal')closeDriverModal()});
+
+/* 想去清單一鍵排入行程彈窗 */
+var PLAN_WISH_IDX=-1;
+function openPlanModal(wIdx){
+  var w=WISH[wIdx];if(!w)return;
+  PLAN_WISH_IDX=wIdx;
+  $('planTargetName').textContent='將「'+w.n+'」加入行程並標記到當日地圖：';
+  $('planDayGrid').innerHTML=D.map(function(day,i){
+    return '<button type="button" data-pickday="'+i+'">Day '+(i+1)+'｜'+E(day.t)+'<small>'+E(day.d)+'（目前 '+day.stops.length+' 站）</small></button>';
+  }).join('');
+  $('planModal').hidden=false;
+}
+function closePlanModal(){$('planModal').hidden=true;PLAN_WISH_IDX=-1}
+if($('planClose'))$('planClose').onclick=closePlanModal;
+if($('planModal'))$('planModal').addEventListener('click',function(ev){
+  if(ev.target.id==='planModal'){closePlanModal();return;}
+  var b=ev.target.closest&&ev.target.closest('button[data-pickday]');
+  if(b&&PLAN_WISH_IDX>=0){
+    var dayIdx=+b.dataset.pickday,w=WISH[PLAN_WISH_IDX];
+    if(D[dayIdx]&&w){
+      D[dayIdx].stops.push({n:w.n,q:w.q||w.n,tm:'',note:w.m||'',hop:'',lat:w.lat||null,lng:w.lng||null,done:false});
+      sv('itin',D);
+      closePlanModal();
+      toast('已排入 Day '+(dayIdx+1)+' 行程！');
+      if(CUR===dayIdx){renderDay();refreshItinMap();}
+    }
+  }
+});
+
+/* 出發倒數 ＋ 旅遊期間自動定位「今天」 */
+function getTripDayToday(){
+  var now=new Date();
+  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var start=new Date(2027,0,3); // 2027-01-03
+  var diffDays=Math.round((today-start)/86400000);
+  return diffDays; // <0: before trip, 0..7: Day 1..8, >7: after trip
+}
+function updateCountdown(){
+  var el=$('tripCountdown');if(!el)return;
+  var diff=getTripDayToday();
+  if(diff<0)el.textContent='⏳ 距離出發還有 '+(-diff)+' 天';
+  else if(diff>=0&&diff<8)el.textContent='🇯🇵 關西旅途進行中 · Day '+(diff+1);
+  else el.textContent='✨ 關西八日行回憶錄';
+}
+
+/* 關西即時氣溫與穿搭小卡（Open-Meteo 免費免金鑰） */
+function fetchKansaiWeather(){
+  var el=$('weatherBar');if(!el)return;
+  var url='https://api.open-meteo.com/v1/forecast?latitude=34.6937,35.0116&longitude=135.5023,135.7681&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1';
+  fetch(url).then(function(r){return r.json()}).then(function(arr){
+    var list=Array.isArray(arr)?arr:[arr];
+    if(!list[0]||!list[0].current)throw new Error('no weather');
+    var osaka=list[0],kyoto=list[1];
+    var oNow=Math.round(osaka.current.temperature_2m);
+    var oMin=Math.round(osaka.daily.temperature_2m_min[0]);
+    var oMax=Math.round(osaka.daily.temperature_2m_max[0]);
+    var rain=Math.round(osaka.daily.precipitation_probability_max[0]||0);
+    var kStr=kyoto&&kyoto.current?('｜京都 '+Math.round(kyoto.current.temperature_2m)+'°C'):'';
+    var tip=rain>=40?'記得帶傘':(oNow<=10?'發熱衣＋厚外套':(oNow<=17?'洋蔥式薄外套':'舒適好天氣'));
+    el.textContent='🌡️ 大阪 '+oNow+'°C ('+oMin+'°–'+oMax+'°)'+kStr+' · 降雨 '+rain+'% · '+tip;
+  }).catch(function(){
+    el.textContent='🧥 1 月關西均溫 3°–10°C · 建議發熱衣＋防風外套';
+  });
+}
+
 function route(){
   var m=/^#day(\d)$/.exec(location.hash),s=/^#tab-(\w+)$/.exec(location.hash);
-  if(s&&VIEWS.indexOf(s[1])>=0)switchView(s[1],true);
-  else showDay(m&&D[m[1]-1]?m[1]-1:0,true);
+  if(s&&VIEWS.indexOf(s[1])>=0){switchView(s[1],true);return;}
+  if(m&&D[m[1]-1]){showDay(m[1]-1,true);return;}
+  var todayIdx=getTripDayToday();
+  var defDay=(todayIdx>=0&&todayIdx<8)?todayIdx:0;
+  showDay(defDay,true);
 }
 
 window.renderDay=renderDay;
+try{updateCountdown();}catch(e){}
 try{rw();}catch(e){}
 try{rk();}catch(e){}
 try{rt();}catch(e){}
@@ -1633,6 +1976,7 @@ try{route();}catch(e){try{showDay(0,true);}catch(_){}}
 if(GAS_URL)try{cloudPull(true);}catch(e){}
 window.addEventListener('hashchange',function(){try{route();}catch(e){}});
 try{fetchFX(false);}catch(e){}
+try{fetchKansaiWeather();}catch(e){}
 </script>
 </body>
 </html>
