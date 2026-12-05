@@ -412,8 +412,7 @@ var $=function(id){return document.getElementById(id)};
 var G=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
 var N=function(q){return 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q)};
 var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])})};
-var lk=function(s){return E(s).replace(/https?:\/\/[^\s<]+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'}).replace(/
-/g,'<br>')};
+var lk=function(s){return E(s).replace(/https?:\/\/[^\s<]+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'}).replace(/\n/g,'<br>')};
 var MEM_STORE={};
 function ld(k,d){
   try{
@@ -576,26 +575,14 @@ function DEF_CK(){return[
 ].map(function(t){return{t:t,d:false}})}
 
 function DEF_TX(){return[
-{t:'環球影城 1 Day Studio Pass 成人 ×3',g:'已訂',d:'1/6｜$6,600／人（含快通）
-查詢編號 USJ-P1X000000K9FLJ
-莞云 P_1302.0.261204.2269
-奕霆 P_1302.0.261204.2268
-永謙 P_1302.0.261204.2267'},
-{t:'Universal Express Pass 4 ×3',g:'已訂',d:'Flying Dinosaur & Mine Cart，全年齡
-查詢編號 USJ-P1X000000K9GWH
-莞云 P_1302.0.261204.2272
-奕霆 P_1302.0.261204.2271
-永謙 P_1302.0.261204.2270'},
-{t:'機票 華航 CI176／CI177',g:'已訂',d:'$50,082（每人 $16,694）
-去程 1/3 15:25 KHH → 19:10 KIX
-回程 1/10 20:10 KIX → 22:45 KHH'},
-{t:'接送機包車',g:'已訂',d:'$2,900，現場付
-1/3 12:00 出發往高雄機場；1/10 抵達後回台南'},
+{t:'環球影城 1 Day Studio Pass 成人 ×3',g:'已訂',d:'1/6｜$6,600／人（含快通）\n查詢編號 USJ-P1X000000K9FLJ\n莞云 P_1302.0.261204.2269\n奕霆 P_1302.0.261204.2268\n永謙 P_1302.0.261204.2267'},
+{t:'Universal Express Pass 4 ×3',g:'已訂',d:'Flying Dinosaur & Mine Cart，全年齡\n查詢編號 USJ-P1X000000K9GWH\n莞云 P_1302.0.261204.2272\n奕霆 P_1302.0.261204.2271\n永謙 P_1302.0.261204.2270'},
+{t:'機票 華航 CI176／CI177',g:'已訂',d:'$50,082（每人 $16,694）\n去程 1/3 15:25 KHH → 19:10 KIX\n回程 1/10 20:10 KIX → 22:45 KHH'},
+{t:'接送機包車',g:'已訂',d:'$2,900，現場付\n1/3 12:00 出發往高雄機場；1/10 抵達後回台南'},
 {t:'南海特急 關西機場 ⇄ 通天閣方向',g:'待訂',d:'來回 $616／人'},
 {t:'勝尾寺',g:'待訂',d:'1/8｜需先訂票'},
 {t:'清水寺、東大寺、大阪城天守閣',g:'現場買',d:'清水寺 1/4、東大寺 1/5、大阪城 1/7 現場買票'},
-{t:'入境與網路',g:'待訂',d:'Visit Japan Web：https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/
-eSIM 待購買'}
+{t:'入境與網路',g:'待訂',d:'Visit Japan Web：https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/\neSIM 待購買'}
 ]}
 
 function DEF_EX(){return{rate:0.205,people:3,items:[
@@ -623,7 +610,7 @@ function DEF_WISH(){return[
 {n:'Yakiniku Gorichan 心齋橋店',a:'心齋橋・美國村・堀江',c:'美食',m:'人氣和牛燒肉',q:'焼肉ごりちゃん 心斎橋店'},
 {n:'和牛燒肉 MowMow 南堀江店',a:'心齋橋・美國村・堀江',c:'美食',m:'南堀江和牛燒肉',q:'和牛焼肉 MowMow 南堀江店'},
 {n:'道頓堀',a:'難波・道頓堀・千日前',c:'景點',m:'固力果跑跑人看板、商圈逛街',q:'道頓堀 大阪'},
-{n:'FREAK'S STORE 南海難波店',a:'難波・道頓堀・千日前',c:'購物',m:'Namba Parks 內日系選物店',q:'FREAK'S STORE なんばパークス'},
+{n:"FREAK'S STORE 南海難波店",a:'難波・道頓堀・千日前',c:'購物',m:'Namba Parks 內日系選物店',q:"FREAK'S STORE なんばパークス"},
 {n:'唐吉訶德 道頓堀店',a:'難波・道頓堀・千日前',c:'購物',m:'24 小時營業、可退稅',q:'ドン・キホーテ 道頓堀店'},
 {n:'福太郎大阪燒',a:'難波・道頓堀・千日前',c:'美食',m:'千日前排隊大阪燒、蔥燒名店',q:'福太郎 本店 大阪'},
 {n:'蟹道樂 道頓堀總店',a:'難波・道頓堀・千日前',c:'美食',m:'招牌大螃蟹料理',q:'かに道楽 道頓堀本店'},
@@ -632,7 +619,7 @@ function DEF_WISH(){return[
 {n:'黑門市場',a:'日本橋・黑門市場',c:'美食',m:'海鮮、水果、和牛串（離住宿近）',q:'黒門市場 大阪'},
 {n:'燒肉園忍鬨 日本橋店',a:'日本橋・黑門市場',c:'美食',m:'厚切蔥鹽牛舌名店',q:'YAKINIKUEN 忍鬨 日本橋店'},
 {n:'Nonkiya（のんきや）',a:'通天閣・新世界・天王寺',c:'美食',m:'新世界老字號關東煮、土手燒',q:'のんきや 大阪 恵美須東'},
-{n:'FREAK'S STORE 天王寺MIO店',a:'通天閣・新世界・天王寺',c:'購物',m:'天王寺 MIO 內日系服飾選物',q:'FREAK'S STORE 天王寺MIO'},
+{n:"FREAK'S STORE 天王寺MIO店",a:'通天閣・新世界・天王寺',c:'購物',m:'天王寺 MIO 內日系服飾選物',q:"FREAK'S STORE 天王寺MIO"},
 {n:'香川烏龍麵 北新地店',a:'梅田・北新地・本町',c:'美食',m:'北新地人氣讚岐烏龍麵',q:'香川 北新地 うどん'},
 {n:'New Babe 豐崎店',a:'梅田・北新地・本町',c:'美食',m:'人氣炸豬排名店',q:'ニューベイブ 豊崎店'},
 {n:'肉屋金星 本町店',a:'梅田・北新地・本町',c:'美食',m:'本町人氣燒肉',q:'肉屋金星 本町店'},
@@ -801,8 +788,7 @@ function rt(){
     var chips=codes.length?'<div class="code-chips">'+codes.map(function(c){return '<button class="code-chip" data-cp="'+E(c)+'" type="button">📋 '+E(c)+'</button>'}).join('')+'</div>':'';
     return '<div class="ex"><div class="l1"><span class="nm">'+E(t.t)+' <span class="tag">'+E(t.g)+'</span></span>'
       +'<div style="display:flex;align-items:center;gap:4px;flex:none">'
-      +'<button class="cp-btn" data-cp="'+E(t.t+'
-'+t.d)+'" type="button">複製</button>'
+      +'<button class="cp-btn" data-cp="'+E(t.t+'\n'+t.d)+'" type="button">複製</button>'
       +'<button class="x" data-tx="'+i+'" type="button">×</button></div></div>'
       +'<div class="cv" style="margin-top:4px;line-height:1.7">'+lk(t.d)+'</div>'
       +renderItemImgs(t,t.t)+chips+'</div>';
