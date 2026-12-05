@@ -846,15 +846,15 @@ const ctr=b=>b&&dayTabs.scrollTo({left:b.offsetLeft-(dayTabs.clientWidth-b.offse
 function switchView(v,keepHash){
 if(!VIEWS.includes(v))v='itin';
 CUR_VIEW=v;
-VIEWS.forEach(k=>$('view-'+k).hidden=(k!==v));
-dayTabs.hidden=(v!=='itin');
-[...$('bnav').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
-if(v==='itin')showDay(CUR,true);
-if(v==='wish')setTimeout(initOrRefreshMap,60);
+VIEWS.forEach(k=>{const el=$('view-'+k);if(el)el.hidden=(k!==v)});
+if(dayTabs)dayTabs.hidden=(v!=='itin');
+if($('bnav'))[...$('bnav').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+if(v==='itin')renderDay();
+if(v==='wish')setTimeout(()=>{try{initOrRefreshMap()}catch(e){}},60);
 if(!keepHash){
 const h=v==='itin'?'#day'+(CUR+1):'#tab-'+v;
-if(location.hash!==h)history.replaceState(null,'',h);
-window.scrollTo({top:0});
+try{if(location.hash!==h)history.replaceState(null,'',h)}catch(e){}
+try{window.scrollTo({top:0})}catch(e){}
 }
 }
 $('bnav').addEventListener('click',ev=>{
@@ -1278,7 +1278,8 @@ $('seatBack').value=SEATS.back||'';
 $('seatOut').addEventListener('input',()=>{SEATS.out=$('seatOut').value;sv('seats',SEATS)});
 $('seatBack').addEventListener('input',()=>{SEATS.back=$('seatBack').value;sv('seats',SEATS)});
 $('cpAddr').onclick=()=>copyText($('hotelAddr').textContent.trim(),'已複製住宿地址');
-let GAS_URL=ld('gas_url','');
+const DEF_GAS_URL='https://script.google.com/macros/s/AKfycbx73dgWZC7fCk-xbWT4X60pBNhOqqtiq6xXSwI1Y18mMw2nYoiBjiYh-h1yPRH9KjIO/exec';
+let GAS_URL=ld('gas_url','')||DEF_GAS_URL;
 if(!GAS_URL&&BAKED&&BAKED.GAS_URL){GAS_URL=BAKED.GAS_URL;sv('gas_url',GAS_URL)}
 let CLOUD_BUSY=false,AUTO_PUSH_TIMER=null;
 function updateCloudUi(msg,isOk){
@@ -1795,16 +1796,24 @@ const m=/^#day(\d)$/.exec(location.hash),s=/^#tab-(\w+)$/.exec(location.hash);
 if(s&&VIEWS.includes(s[1])){switchView(s[1],true)}
 else{showDay(m&&D[m[1]-1]?m[1]-1:0,true)}
 }
+try{
 rw(false);rk();rt();re();
+}catch(e){
+try{buildDayTabs();renderDay()}catch(_){}
+}
 (async()=>{
+try{
 if(!(await consumeUrlData())){
 route();
-if(GAS_URL)cloudPull(true);
+if(GAS_URL)await cloudPull(true);
+}
+}catch(e){
+try{route()}catch(_){}
 }
 })();
 addEventListener('hashchange',async()=>{
-if(!(await consumeUrlData()))route();
+try{if(!(await consumeUrlData()))route()}catch(e){try{route()}catch(_){}}
 });
-fetchFX(false);</script>
+try{fetchFX(false)}catch(e){}</script>
 </body>
 </html>
