@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="light">
-<head>
-<meta charset="utf-8">
+<!-- saved from url=(0111)file:///private/var/folders/py/sb_ryknd0nx8_xrb55plkrhc0000gn/T/7FED3C43-DCD2-4508-85E0-876817225982/index.html -->
+<html lang="zh-Hant" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#fbfbfa" id="themeColor">
 <title>2027 Osaka · Kyoto · Nara｜關西大阪八日行</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="./index_files/leaflet.css" crossorigin="">
 <style>
 :root{
   --bg:#fbfbfa;
@@ -516,13 +516,13 @@ nav.bnav{
   </div>
 </header>
 
-<nav class="tabs" id="dayTabs" role="tablist" hidden></nav>
+<nav class="tabs" id="dayTabs" role="tablist" hidden="" style="display: none;"><button class="tab" role="tab"><span class="kanji">壹</span><span class="dcode">DAY 1</span><span class="ddate">1/3 日</span></button><button class="tab" role="tab"><span class="kanji">貳</span><span class="dcode">DAY 2</span><span class="ddate">1/4 一</span></button><button class="tab" role="tab"><span class="kanji">參</span><span class="dcode">DAY 3</span><span class="ddate">1/5 二</span></button><button class="tab" role="tab"><span class="kanji">肆</span><span class="dcode">DAY 4</span><span class="ddate">1/6 三</span></button><button class="tab" role="tab"><span class="kanji">伍</span><span class="dcode">DAY 5</span><span class="ddate">1/7 四</span></button><button class="tab" role="tab"><span class="kanji">陸</span><span class="dcode">DAY 6</span><span class="ddate">1/8 五</span></button><button class="tab" role="tab"><span class="kanji">柒</span><span class="dcode">DAY 7</span><span class="ddate">1/9 六</span></button><button class="tab" role="tab"><span class="kanji">捌</span><span class="dcode">DAY 8</span><span class="ddate">1/10 日</span></button></nav>
 
 <main>
   <!-- 首頁總覽分頁（完全仿參考圖排版） -->
-  <div id="view-home">
+  <div id="view-home" style="display: block;">
     <div class="meta-row">
-      <span class="meta-pill acc" id="tripCountdown">⏳ 計算倒數中…</span>
+      <span class="meta-pill acc" id="tripCountdown">⏳ 距離 2027/1/3 出發還有 29 天</span>
       <span class="meta-pill" id="topSyncMeta" style="display:none">🕒 尚無同步紀錄</span>
     </div>
 
@@ -530,11 +530,7 @@ nav.bnav{
       <div class="panel-head">
         <h2 class="panel-title"><span class="ic-badge">⛅</span>現在的天氣</h2>
       </div>
-      <div class="wx-list" id="wxList">
-        <div class="wx-row"><span class="wx-city">大阪</span><span class="wx-ico">🌤️</span><span class="wx-info"><b>讀取中…</b><small>Open-Meteo</small></span></div>
-        <div class="wx-row"><span class="wx-city">京都</span><span class="wx-ico">🌤️</span><span class="wx-info"><b>讀取中…</b><small>Open-Meteo</small></span></div>
-        <div class="wx-row"><span class="wx-city">奈良</span><span class="wx-ico">🌤️</span><span class="wx-info"><b>讀取中…</b><small>Open-Meteo</small></span></div>
-      </div>
+      <div class="wx-list" id="wxList"><div class="wx-row"><span class="wx-city">大阪</span><span class="wx-ico">⛅</span><span class="wx-info"><b>多雲　現在 13°</b><small>今天 6° / 16°</small></span></div><div class="wx-row"><span class="wx-city">京都</span><span class="wx-ico">🌦️</span><span class="wx-info"><b>毛毛雨　現在 13°</b><small>今天 6° / 16°</small></span></div><div class="wx-row"><span class="wx-city">奈良</span><span class="wx-ico">⛅</span><span class="wx-info"><b>多雲　現在 13°</b><small>今天 7° / 17°</small></span></div></div>
       <div class="panel-foot">
         <div>1/3 起可對照當日行程穿搭。</div>
         <div>天氣資料：Open-Meteo</div>
@@ -547,9 +543,9 @@ nav.bnav{
         <label class="rate-inline">¥1 = NT$ <input id="homeRate" type="number" step="0.0001" min="0" inputmode="decimal"></label>
       </div>
       <label class="check-line">
-        <input id="homeAutoFx" type="checkbox" checked>
+        <input id="homeAutoFx" type="checkbox" checked="">
         <span>每天自動更新匯率</span>
-        <small id="homeFxDate">即時更新中…</small>
+        <small id="homeFxDate">已更新 12/5</small>
       </label>
       <div class="fx-grid">
         <div class="fx-field">
@@ -580,18 +576,18 @@ nav.bnav{
       <div class="panel-head" style="margin-bottom:0">
         <h2 class="panel-title"><span class="ic-badge">📋</span>出發前待辦</h2>
         <div style="display:flex;align-items:center;gap:8px">
-          <span class="cv" id="chkProg" style="font-weight:600">已完成 0 / 0</span>
+          <span class="cv" id="chkProg" style="font-weight:600">已完成 0 / 11</span>
           <button class="cp-btn" id="btnTodoToggle" type="button">收合</button>
         </div>
       </div>
       <div class="prog-track"><div class="prog-fill" id="chkBar" style="width:0%"></div></div>
       <div id="todoBody">
-        <div id="chk"></div>
+        <div id="chk"><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="0"><span style="flex:1">護照（效期 6 個月以上）</span></label><button class="x" data-kx="0" type="button">×</button></div><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="1"><span style="flex:1">Visit Japan Web 入境申辦並存 QR</span></label><button class="x" data-kx="1" type="button">×</button></div><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="2"><span style="flex:1">eSIM 購買並設定</span></label><button class="x" data-kx="2" type="button">×</button></div><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="3"><span style="flex:1">機票／環球影城票券截圖</span></label><button class="x" data-kx="3" type="button">×</button></div><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="4"><span style="flex:1">住宿訂房確認</span></label><button class="x" data-kx="4" type="button">×</button></div><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="5"><span style="flex:1">日幣現金</span></label><button class="x" data-kx="5" type="button">×</button></div><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="6"><span style="flex:1">信用卡、海外保險</span></label><button class="x" data-kx="6" type="button">×</button></div><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="7"><span style="flex:1">行動電源、轉接頭</span></label><button class="x" data-kx="7" type="button">×</button></div><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="8"><span style="flex:1">南海特急／ICOCA 交通票卡</span></label><button class="x" data-kx="8" type="button">×</button></div><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="9"><span style="flex:1">勝尾寺、大阪城預約確認</span></label><button class="x" data-kx="9" type="button">×</button></div><div class="chk"><label style="display:flex;gap:10px;flex:1;align-items:flex-start"><input type="checkbox" data-k="10"><span style="flex:1">退稅用護照與收據</span></label><button class="x" data-kx="10" type="button">×</button></div></div>
         <div class="add">
           <input id="kn" placeholder="新增出發前待辦項目" style="flex:1">
           <button id="kb" type="button">新增</button>
           <div class="img-row">
-            <label class="img-pick">📷 插入圖片<input type="file" accept="image/*" multiple data-imgkey="prep"></label>
+            <label class="img-pick">📷 插入圖片<input type="file" accept="image/*" multiple="" data-imgkey="prep"></label>
             <span id="prev-prep"></span>
           </div>
         </div>
@@ -602,19 +598,19 @@ nav.bnav{
       <div class="base-info">🏨 <b>住宿基地：</b>榮-和inn401<br><span class="cv">日本橋東 3-15-3（1/3 – 1/10）</span></div>
       <div class="base-acts">
         <button id="btnDriverTop" type="button">🚕 給司機看</button>
-        <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">地圖</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">地圖</a>
       </div>
     </div>
   </div>
 
   <!-- 行程分頁 -->
-  <div id="view-itin" hidden>
+  <div id="view-itin" hidden="" style="display: none;">
     <div class="sec-head">
       <h2 id="itinTitle">Day 1｜出發 · 抵達大阪</h2>
-      <p id="itinSub">2027/01/03（日）　點地圖標記看路線，點 ✎ 可修改內容</p>
+      <p id="itinSub">2027/1/3 日｜已完成 0/4 站　點「已訪」可打勾記錄</p>
     </div>
     <div class="map-card">
-      <div id="itinMap"></div>
+      <div id="itinMap" class="leaflet-container leaflet-touch leaflet-retina leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./index_files/lyrs=m&amp;hl=zh-TW&amp;x=28705&amp;y=13030&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-135px, -12px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="0" height="0" viewBox="0 0 0 0" style="transform: translate3d(0.177102px, 0.429276px, 0px) scale(1);"><g><path class="leaflet-interactive" stroke="#5b7c9c" stroke-opacity="0.85" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,6" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"></div><div class="leaflet-pane leaflet-marker-pane"><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -13px; margin-top: -13px; width: 26px; height: 26px; transform: translate3d(3259px, -3223px, 0px); z-index: -3223;"><div class="pin-hotel">🏨</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(-349953px, 318360px, 0px); z-index: 318360;"><div class="pin-num">1</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(-349953px, 318360px, 0px); z-index: 318360;"><div class="pin-num">2</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(-3214px, 3119px, 0px); z-index: 3119;"><div class="pin-num">3</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -12px; margin-top: -12px; width: 24px; height: 24px; transform: translate3d(3215px, -3118px, 0px); z-index: -3118;"><div class="pin-num">4</div></div></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(7.34862e+06px, 3.33569e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"><div class="leaflet-control-zoom leaflet-bar leaflet-control"><a class="leaflet-control-zoom-in" href="file:///private/var/folders/py/sb_ryknd0nx8_xrb55plkrhc0000gn/T/7FED3C43-DCD2-4508-85E0-876817225982/index.html#" title="Zoom in" role="button" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></a><a class="leaflet-control-zoom-out" href="file:///private/var/folders/py/sb_ryknd0nx8_xrb55plkrhc0000gn/T/7FED3C43-DCD2-4508-85E0-876817225982/index.html#" title="Zoom out" role="button" aria-label="Zoom out" aria-disabled="false"><span aria-hidden="true">−</span></a></div></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a> <span aria-hidden="true">|</span> Google Maps</div></div></div></div>
       <div class="map-bar">
         <span id="mapHint">📍 顯示當日路線與住宿基地</span>
         <div style="display:flex;gap:5px">
@@ -623,23 +619,43 @@ nav.bnav{
         </div>
       </div>
     </div>
-    <div id="day"></div>
+    <div id="day"><div><article class="stop-card main-spot"><div class="stop-top"><h3 class="stop-title"><span class="stop-idx">1</span><span class="stop-name-txt">包車前往高雄機場</span></h3><div class="stop-acts"><button class="done-btn" data-done="0" type="button" title="標記已造訪">○ 未去</button><span class="pill-badge">12:00</span><span class="mv-btns"><button class="mv-btn" data-mvdn="0" type="button" title="下移">↓</button></span><button class="ed-btn" data-ed="0" type="button" title="編輯">✎</button><button class="x" data-ds="0" type="button" title="刪除">×</button></div></div><p class="stop-note">車程約 1 小時；確認帶齊物品（★護照）</p><div class="btns"><button type="button" data-pin="0">📍 定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E9%9B%84%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4" target="_blank" rel="noopener">Google 地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=%E9%AB%98%E9%9B%84%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4" target="_blank" rel="noopener">大眾運輸導航</a></div></article><div class="hop-pill">🚃 <b>前往下一站：</b>1小時</div></div><div><article class="stop-card main-spot"><div class="stop-top"><h3 class="stop-title"><span class="stop-idx">2</span><span class="stop-name-txt">高雄國際機場</span></h3><div class="stop-acts"><button class="done-btn" data-done="1" type="button" title="標記已造訪">○ 未去</button><span class="pill-badge">約 13:00</span><span class="mv-btns"><button class="mv-btn" data-mvup="1" type="button" title="上移">↑</button><button class="mv-btn" data-mvdn="1" type="button" title="下移">↓</button></span><button class="ed-btn" data-ed="1" type="button" title="編輯">✎</button><button class="x" data-ds="1" type="button" title="刪除">×</button></div></div><p class="stop-note">CI176｜15:25 登機</p><div class="btns"><button type="button" data-pin="1">📍 定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E9%9B%84%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4" target="_blank" rel="noopener">Google 地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=%E9%AB%98%E9%9B%84%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4" target="_blank" rel="noopener">大眾運輸導航</a></div></article><div class="hop-pill">🚃 <b>前往下一站：</b>飛行 2 小時 45 分</div></div><div><article class="stop-card main-spot"><div class="stop-top"><h3 class="stop-title"><span class="stop-idx">3</span><span class="stop-name-txt">關西國際機場</span></h3><div class="stop-acts"><button class="done-btn" data-done="2" type="button" title="標記已造訪">○ 未去</button><span class="pill-badge">19:10 抵達</span><span class="mv-btns"><button class="mv-btn" data-mvup="2" type="button" title="上移">↑</button><button class="mv-btn" data-mvdn="2" type="button" title="下移">↓</button></span><button class="ed-btn" data-ed="2" type="button" title="編輯">✎</button><button class="x" data-ds="2" type="button" title="刪除">×</button></div></div><p class="stop-note">搭南海特急前往通天閣</p><div class="img-gal"><img class="item-img" src="./index_files/osaka_1796463019028_0.jpg" alt="關西國際機場"></div><div class="btns"><button type="button" data-pin="2">📍 定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%20%E7%AC%AC%E4%B8%80%E8%88%AA%E5%BB%88" target="_blank" rel="noopener">Google 地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%20%E7%AC%AC%E4%B8%80%E8%88%AA%E5%BB%88" target="_blank" rel="noopener">大眾運輸導航</a></div></article><div class="hop-pill">🚃 <b>前往下一站：</b>南海特急約 1 小時</div></div><div><article class="stop-card"><div class="stop-top"><h3 class="stop-title"><span class="stop-idx">4</span><span class="stop-name-txt">通天閣（住宿）</span></h3><div class="stop-acts"><button class="done-btn" data-done="3" type="button" title="標記已造訪">○ 未去</button><span class="mv-btns"><button class="mv-btn" data-mvup="3" type="button" title="上移">↑</button></span><button class="ed-btn" data-ed="3" type="button" title="編輯">✎</button><button class="x" data-ds="3" type="button" title="刪除">×</button></div></div><p class="stop-note">辦理入住，周邊晃晃吃晚餐</p><div class="btns"><button type="button" data-pin="3">📍 定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%80%9A%E5%A4%A9%E9%96%A3%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">Google 地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=%E9%80%9A%E5%A4%A9%E9%96%A3%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">大眾運輸導航</a></div></article></div><section class="box" style="margin-top:14px;padding:13px"><div class="nm">＋ 新增景點到 Day 1</div><div class="add"><input class="w" id="in" placeholder="景點名稱"><input id="it" placeholder="時間（選填）" style="width:7.2em"><input id="inn" placeholder="備註（選填）" style="flex:1"><input class="w" id="ih" placeholder="從上一站過來的交通（選填）"><div class="img-row"><label class="img-pick">📷 插入景點圖片<input type="file" accept="image/*" multiple="" data-imgkey="itin"></label></div><button id="ia" type="button">新增景點</button></div></section></div>
   </div>
 
   <!-- 票券分頁 -->
-  <div id="view-tix" hidden>
+  <div id="view-tix" hidden="" style="display: none;">
     <div class="sec-head">
       <h2>票券與交通憑證</h2>
       <p>點擊下方編號膠囊可一鍵複製查詢代碼</p>
     </div>
     <section class="box tcard">
       <h2>已彙整憑證</h2>
-      <div id="tl"></div>
+      <div id="tl"><div class="ex"><div class="l1"><span class="nm">環球影城 1 Day Studio Pass 成人 ×3 <span class="tag">已訂</span></span><div style="display:flex;align-items:center;gap:4px;flex:none"><button class="cp-btn" data-cp="環球影城 1 Day Studio Pass 成人 ×3
+1/6｜$6,600／人（含快通）
+查詢編號 USJ-P1X000000K9FLJ
+莞云 P_1302.0.261204.2269
+奕霆 P_1302.0.261204.2268
+永謙 P_1302.0.261204.2267" type="button">複製</button><button class="x" data-tx="0" type="button">×</button></div></div><div class="cv" style="margin-top:4px;line-height:1.7">1/6｜$6,600／人（含快通）<br>查詢編號 USJ-P1X000000K9FLJ<br>莞云 P_1302.0.261204.2269<br>奕霆 P_1302.0.261204.2268<br>永謙 P_1302.0.261204.2267</div><div class="code-chips"><button class="code-chip" data-cp="USJ-P1X000000K9FLJ" type="button">📋 USJ-P1X000000K9FLJ</button><button class="code-chip" data-cp="P_1302.0.261204.2269" type="button">📋 P_1302.0.261204.2269</button><button class="code-chip" data-cp="P_1302.0.261204.2268" type="button">📋 P_1302.0.261204.2268</button><button class="code-chip" data-cp="P_1302.0.261204.2267" type="button">📋 P_1302.0.261204.2267</button></div></div><div class="ex"><div class="l1"><span class="nm">Universal Express Pass 4 ×3 <span class="tag">已訂</span></span><div style="display:flex;align-items:center;gap:4px;flex:none"><button class="cp-btn" data-cp="Universal Express Pass 4 ×3
+Flying Dinosaur &amp; Mine Cart，全年齡
+查詢編號 USJ-P1X000000K9GWH
+莞云 P_1302.0.261204.2272
+奕霆 P_1302.0.261204.2271
+永謙 P_1302.0.261204.2270" type="button">複製</button><button class="x" data-tx="1" type="button">×</button></div></div><div class="cv" style="margin-top:4px;line-height:1.7">Flying Dinosaur &amp; Mine Cart，全年齡<br>查詢編號 USJ-P1X000000K9GWH<br>莞云 P_1302.0.261204.2272<br>奕霆 P_1302.0.261204.2271<br>永謙 P_1302.0.261204.2270</div><div class="code-chips"><button class="code-chip" data-cp="USJ-P1X000000K9GWH" type="button">📋 USJ-P1X000000K9GWH</button><button class="code-chip" data-cp="P_1302.0.261204.2272" type="button">📋 P_1302.0.261204.2272</button><button class="code-chip" data-cp="P_1302.0.261204.2271" type="button">📋 P_1302.0.261204.2271</button><button class="code-chip" data-cp="P_1302.0.261204.2270" type="button">📋 P_1302.0.261204.2270</button></div></div><div class="ex"><div class="l1"><span class="nm">機票 華航 CI176／CI177 <span class="tag">已訂</span></span><div style="display:flex;align-items:center;gap:4px;flex:none"><button class="cp-btn" data-cp="機票 華航 CI176／CI177
+$50,082（每人 $16,694）
+去程 1/3 15:25 KHH → 19:10 KIX
+回程 1/10 20:10 KIX → 22:45 KHH" type="button">複製</button><button class="x" data-tx="2" type="button">×</button></div></div><div class="cv" style="margin-top:4px;line-height:1.7">$50,082（每人 $16,694）<br>去程 1/3 15:25 KHH → 19:10 KIX<br>回程 1/10 20:10 KIX → 22:45 KHH</div></div><div class="ex"><div class="l1"><span class="nm">接送機包車 <span class="tag">已訂</span></span><div style="display:flex;align-items:center;gap:4px;flex:none"><button class="cp-btn" data-cp="接送機包車
+$2,900，現場付
+1/3 12:00 出發往高雄機場；1/10 抵達後回台南" type="button">複製</button><button class="x" data-tx="3" type="button">×</button></div></div><div class="cv" style="margin-top:4px;line-height:1.7">$2,900，現場付<br>1/3 12:00 出發往高雄機場；1/10 抵達後回台南</div></div><div class="ex"><div class="l1"><span class="nm">南海特急 關西機場 ⇄ 通天閣方向 <span class="tag">待訂</span></span><div style="display:flex;align-items:center;gap:4px;flex:none"><button class="cp-btn" data-cp="南海特急 關西機場 ⇄ 通天閣方向
+來回 $616／人" type="button">複製</button><button class="x" data-tx="4" type="button">×</button></div></div><div class="cv" style="margin-top:4px;line-height:1.7">來回 $616／人</div></div><div class="ex"><div class="l1"><span class="nm">勝尾寺 <span class="tag">待訂</span></span><div style="display:flex;align-items:center;gap:4px;flex:none"><button class="cp-btn" data-cp="勝尾寺
+1/8｜需先訂票" type="button">複製</button><button class="x" data-tx="5" type="button">×</button></div></div><div class="cv" style="margin-top:4px;line-height:1.7">1/8｜需先訂票</div></div><div class="ex"><div class="l1"><span class="nm">清水寺、東大寺、大阪城天守閣 <span class="tag">現場買</span></span><div style="display:flex;align-items:center;gap:4px;flex:none"><button class="cp-btn" data-cp="清水寺、東大寺、大阪城天守閣
+清水寺 1/4、東大寺 1/5、大阪城 1/7 現場買票" type="button">複製</button><button class="x" data-tx="6" type="button">×</button></div></div><div class="cv" style="margin-top:4px;line-height:1.7">清水寺 1/4、東大寺 1/5、大阪城 1/7 現場買票</div></div><div class="ex"><div class="l1"><span class="nm">入境與網路 <span class="tag">待訂</span></span><div style="display:flex;align-items:center;gap:4px;flex:none"><button class="cp-btn" data-cp="入境與網路
+Visit Japan Web：https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/
+eSIM 待購買" type="button">複製</button><button class="x" data-tx="7" type="button">×</button></div></div><div class="cv" style="margin-top:4px;line-height:1.7">Visit Japan Web：<a href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener">https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/</a><br>eSIM 待購買</div></div></div>
       <div class="add">
         <input class="w" id="tn" placeholder="新增票券／交通名稱">
         <textarea class="w" id="td" placeholder="日期、金額、訂位代號、連結…"></textarea>
         <div class="img-row">
-          <label class="img-pick">📷 插入憑證圖片<input type="file" accept="image/*" multiple data-imgkey="tix"></label>
+          <label class="img-pick">📷 插入憑證圖片<input type="file" accept="image/*" multiple="" data-imgkey="tix"></label>
           <span id="prev-tix"></span>
         </div>
         <select id="tg"><option>已訂</option><option>待訂</option><option>現場買</option></select>
@@ -649,7 +665,7 @@ nav.bnav{
   </div>
 
   <!-- 費用分頁 -->
-  <div id="view-cost" hidden>
+  <div id="view-cost" hidden="" style="display: none;">
     <div class="sec-head">
       <h2>費用紀錄與分攤</h2>
       <p>即時日幣匯率、退稅 10% 試算與平均分攤計算</p>
@@ -660,7 +676,7 @@ nav.bnav{
         <label>匯率 ¥1 = NT$ <input id="rate" type="number" step="0.0001" min="0" inputmode="decimal"></label>
         <label>人數 <input id="ppl" type="number" min="1" inputmode="numeric" style="width:4.2em"></label>
       </div>
-      <p class="tk" id="fxNote">預設參考匯率 ¥1 = NT$0.205</p>
+      <p class="tk" id="fxNote">即時參考匯率已更新（¥1 = NT$0.2055）</p>
       <div class="rate" style="background:var(--panel);padding:10px 12px;border-radius:14px">
         <label>NT$ <input id="cT" type="number" inputmode="decimal" placeholder="台幣"></label>
         <span>⇄</span>
@@ -677,8 +693,8 @@ nav.bnav{
           <span class="tk" id="taxFreeHint" style="margin:0">日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）</span>
         </div>
       </div>
-      <div id="el"></div>
-      <div class="sum" id="sum"></div>
+      <div id="el"><div class="ex"><div class="l1"><span class="nm">來回機票（3 人）</span><button class="x" data-ex="0" type="button">×</button></div><div class="cv">每人 16,694</div><div class="l2"><input type="number" inputmode="decimal" min="0" value="50082" data-a="0"><select data-c="0"><option value="TWD" selected="">NT$</option><option value="JPY">¥</option></select><span class="cv">≈ ¥243,708</span><button class="st s0" data-s="0" type="button">已付</button></div></div><div class="ex"><div class="l1"><span class="nm">環球門票＋快通 4（3 人）</span><button class="x" data-ex="1" type="button">×</button></div><div class="cv">每人 6,600</div><div class="l2"><input type="number" inputmode="decimal" min="0" value="19800" data-a="1"><select data-c="1"><option value="TWD" selected="">NT$</option><option value="JPY">¥</option></select><span class="cv">≈ ¥96,350</span><button class="st s0" data-s="1" type="button">已付</button></div></div><div class="ex"><div class="l1"><span class="nm">住宿 榮-和inn401</span><button class="x" data-ex="2" type="button">×</button></div><div class="cv">每人 6,405</div><div class="l2"><input type="number" inputmode="decimal" min="0" value="19216" data-a="2"><select data-c="2"><option value="TWD" selected="">NT$</option><option value="JPY">¥</option></select><span class="cv">≈ ¥93,509</span><button class="st s1" data-s="2" type="button">已訂</button></div></div><div class="ex"><div class="l1"><span class="nm">接送機包車</span><button class="x" data-ex="3" type="button">×</button></div><div class="cv">現場付</div><div class="l2"><input type="number" inputmode="decimal" min="0" value="2900" data-a="3"><select data-c="3"><option value="TWD" selected="">NT$</option><option value="JPY">¥</option></select><span class="cv">≈ ¥14,112</span><button class="st s1" data-s="3" type="button">已訂</button></div></div><div class="ex"><div class="l1"><span class="nm">南海特急來回（3 人）</span><button class="x" data-ex="4" type="button">×</button></div><div class="cv">每人 616</div><div class="l2"><input type="number" inputmode="decimal" min="0" value="1848" data-a="4"><select data-c="4"><option value="TWD" selected="">NT$</option><option value="JPY">¥</option></select><span class="cv">≈ ¥8,993</span><button class="st s2" data-s="4" type="button">預計</button></div></div><div class="ex"><div class="l1"><span class="nm">勝尾寺</span><button class="x" data-ex="5" type="button">×</button></div><div class="cv">金額待填</div><div class="l2"><input type="number" inputmode="decimal" min="0" value="0" data-a="5"><select data-c="5"><option value="TWD" selected="">NT$</option><option value="JPY">¥</option></select><span class="cv">≈ ¥0</span><button class="st s2" data-s="5" type="button">預計</button></div></div><div class="ex"><div class="l1"><span class="nm">梅田藍天大廈</span><button class="x" data-ex="6" type="button">×</button></div><div class="cv">金額待填</div><div class="l2"><input type="number" inputmode="decimal" min="0" value="0" data-a="6"><select data-c="6"><option value="TWD" selected="">NT$</option><option value="JPY">¥</option></select><span class="cv">≈ ¥0</span><button class="st s2" data-s="6" type="button">預計</button></div></div><div class="ex"><div class="l1"><span class="nm">餐飲・購物預算</span><button class="x" data-ex="7" type="button">×</button></div><div class="cv">金額待填</div><div class="l2"><input type="number" inputmode="decimal" min="0" value="0" data-a="7"><select data-c="7"><option value="TWD">NT$</option><option value="JPY" selected="">¥</option></select><span class="cv">≈ NT$0</span><button class="st s2" data-s="7" type="button">預計</button></div></div></div>
+      <div class="sum" id="sum"><div class="row"><span>已付</span><span>NT$69,882 ≈ ¥340,058</span></div><div class="row"><span>已訂（待付）</span><span>NT$22,116 ≈ ¥107,620</span></div><div class="row"><span>預計</span><span>NT$1,848 ≈ ¥8,993</span></div><div class="row"><span>合計</span><span><b>NT$93,846 ≈ ¥456,672</b></span></div><div class="row"><span>每人（3 人）</span><span><b>NT$31,282 ≈ ¥152,224</b></span></div></div>
       <div class="add">
         <input class="w" id="an" placeholder="新增支出項目（例：燒肉、藥妝、車票）">
         <input id="aa" type="number" inputmode="decimal" placeholder="金額" style="width:6.5em">
@@ -686,7 +702,7 @@ nav.bnav{
         <select id="am"><option value="total">總額</option><option value="each">每人</option></select>
         <select id="as"><option value="2">預計</option><option value="1">已訂</option><option value="0">已付</option></select>
         <div class="img-row">
-          <label class="img-pick">📷 插入收據圖片<input type="file" accept="image/*" multiple data-imgkey="cost"></label>
+          <label class="img-pick">📷 插入收據圖片<input type="file" accept="image/*" multiple="" data-imgkey="cost"></label>
           <span id="prev-cost"></span>
         </div>
         <button id="ab" type="button">新增支出</button>
@@ -695,13 +711,13 @@ nav.bnav{
   </div>
 
   <!-- 想去分頁 -->
-  <div id="view-wish" hidden>
+  <div id="view-wish" hidden="" style="display: none;">
     <div class="sec-head">
       <h2>想去地點與地圖</h2>
       <p>即時定位追蹤距離、關鍵字搜尋與地區篩選</p>
     </div>
     <div class="map-card">
-      <div id="wishMap" style="width:100%;height:250px;border-radius:12px;background:var(--chip);z-index:1"></div>
+      <div id="wishMap" style="width: 100%; height: 250px; border-radius: 12px; background: var(--chip); z-index: 1; position: relative;" class="leaflet-container leaflet-touch leaflet-retina leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./index_files/lyrs=m&amp;hl=zh-TW&amp;x=57461&amp;y=26030&amp;z=16" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-170px, -155px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"></div><div class="leaflet-pane leaflet-shadow-pane"></div><div class="leaflet-pane leaflet-marker-pane"><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -13px; margin-top: -13px; width: 26px; height: 26px; transform: translate3d(-6438px, 1103px, 0px); z-index: 1103;"><div class="pin-hotel">🏨</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6764px, 134px, 0px); z-index: 134;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6769px, 77px, 0px); z-index: 77;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-7030px, 230px, 0px); z-index: 230;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6755px, 179px, 0px); z-index: 179;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6760px, 162px, 0px); z-index: 162;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6797px, 49px, 0px); z-index: 49;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6760px, 105px, 0px); z-index: 105;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6886px, 202px, 0px); z-index: 202;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6746px, 247px, 0px); z-index: 247;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6704px, 145px, 0px); z-index: 145;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-7109px, 275px, 0px); z-index: 275;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6760px, 394px, 0px); z-index: 394;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6736px, 797px, 0px); z-index: 797;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6685px, 360px, 0px); z-index: 360;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6643px, 542px, 0px); z-index: 542;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6746px, 400px, 0px); z-index: 400;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6625px, 343px, 0px); z-index: 343;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6657px, 383px, 0px); z-index: 383;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6671px, 502px, 0px); z-index: 502;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6830px, 740px, 0px); z-index: 740;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6722px, 474px, 0px); z-index: 474;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6527px, 581px, 0px); z-index: 581;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6499px, 513px, 0px); z-index: 513;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6545px, 1437px, 0px); z-index: 1437;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6149px, 1635px, 0px); z-index: 1635;"><div class="pin-num" style="background:#5b7c9c">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6909px, -1238px, 0px); z-index: -1238;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6750px, -1895px, 0px); z-index: -1895;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(-6671px, -450px, 0px); z-index: -450;"><div class="pin-num" style="background:#d97706">•</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -10px; margin-top: -10px; width: 20px; height: 20px; transform: translate3d(7109px, 1896px, 0px); z-index: 1896;"><div class="pin-num" style="background:#5b7c9c">•</div></div></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.47102e+07px, 6.66384e+06px, 0px) scale(32768);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"><div class="leaflet-control-zoom leaflet-bar leaflet-control"><a class="leaflet-control-zoom-in" href="file:///private/var/folders/py/sb_ryknd0nx8_xrb55plkrhc0000gn/T/7FED3C43-DCD2-4508-85E0-876817225982/index.html#" title="Zoom in" role="button" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></a><a class="leaflet-control-zoom-out" href="file:///private/var/folders/py/sb_ryknd0nx8_xrb55plkrhc0000gn/T/7FED3C43-DCD2-4508-85E0-876817225982/index.html#" title="Zoom out" role="button" aria-label="Zoom out" aria-disabled="false"><span aria-hidden="true">−</span></a></div></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a> <span aria-hidden="true">|</span> Google Maps</div></div></div></div>
       <div class="map-bar">
         <span>🔴 住宿　🟠 美食　🔵 購物／景點　💠 我的位置</span>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
@@ -713,15 +729,16 @@ nav.bnav{
       <p class="tk" id="wishLocStatus" style="margin:4px 4px 2px">點「開啟即時定位」可在地圖追蹤目前位置與計算各店距離。</p>
     </div>
     <section class="box">
-      <h2>口袋名單 <span class="prog" id="wishCount"></span></h2>
+      <h2>口袋名單 <span class="prog" id="wishCount">共 29 處</span></h2>
       <div class="search-bar">
         <input id="wishSearch" type="search" placeholder="🔍 搜尋店名、地區、備註（例：燒肉、牛舌、心齋橋）">
-        <button id="wishSearchClr" type="button" hidden>清除</button>
+        <button id="wishSearchClr" type="button" hidden="">清除</button>
       </div>
-      <div class="pills" id="wishAreaPills"></div>
-      <div class="pills" id="wishCatPills"></div>
+      <div class="pills" id="wishAreaPills"><button class="pill on" data-wa="全部" type="button">全部地區</button><button class="pill" data-wa="心齋橋・美國村・堀江" type="button">心齋橋・美國村・堀江</button><button class="pill" data-wa="難波・道頓堀・千日前" type="button">難波・道頓堀・千日前</button><button class="pill" data-wa="日本橋・黑門市場" type="button">日本橋・黑門市場</button><button class="pill" data-wa="通天閣・新世界・天王寺" type="button">通天閣・新世界・天王寺</button><button class="pill" data-wa="梅田・北新地・本町" type="button">梅田・北新地・本町</button><button class="pill" data-wa="奈良・其他地區" type="button">奈良・其他地區</button></div>
+      <div class="pills" id="wishCatPills"><button class="pill on" data-wc="全部" type="button">全部分類</button><button class="pill" data-wc="美食" type="button">美食</button><button class="pill" data-wc="購物" type="button">購物</button><button class="pill" data-wc="景點" type="button">景點</button><button class="pill" data-wc="伴手禮" type="button">伴手禮</button></div>
       <div class="add" style="margin:8px 0 12px">
-        <input class="w" id="wn" placeholder="新增想去地點（例：一蘭拉麵 道頓堀店）">
+        <input class="w" id="wn" placeholder="貼上 Google Maps 連結，或輸入地點名稱">
+        <p class="tk" id="wParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden=""></p>
         <select id="wa" style="flex:1 1 55%">
           <option value="心齋橋・美國村・堀江">心齋橋・美國村・堀江</option>
           <option value="難波・道頓堀・千日前">難波・道頓堀・千日前</option>
@@ -739,12 +756,12 @@ nav.bnav{
         <input class="w" id="wm" placeholder="備註（選填：必吃、營業時間）">
         <button class="w" id="wb" type="button">加入並標記地圖</button>
       </div>
-      <div id="wishList"></div>
+      <div id="wishList"><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">大丸百貨心齋橋店 <span class="tag">購物</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="0" type="button">×</button></div><div class="cv" style="margin-top:4px">百貨、寶可夢中心 DX</div><div class="btns"><button type="button" data-wadd="0" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="0">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E4%B8%B8%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6733%2C135.5012" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">心齋橋 PARCO <span class="tag">購物</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="1" type="button">×</button></div><div class="cv" style="margin-top:4px">潮流品牌、動漫周邊</div><div class="btns"><button type="button" data-wadd="1" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="1">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%83%E6%96%8E%E6%A9%8BPARCO" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6743%2C135.5011" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">Orange Street（橘子街） <span class="tag">購物</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="2" type="button">×</button></div><div class="cv" style="margin-top:4px">堀江潮流選物、古著與咖啡店</div><div class="btns"><button type="button" data-wadd="2" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="2">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=Orange%20Street%20Osaka" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6716%2C135.4955" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">ABC-MART GRAND STAGE 大阪店 <span class="tag">購物</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="3" type="button">×</button></div><div class="cv" style="margin-top:4px">心齋橋筋大型鞋款旗艦店</div><div class="btns"><button type="button" data-wadd="3" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="3">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=ABC-MART%20GRAND%20STAGE%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6725%2C135.5014" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">Sports Lab by Atmos 心齋橋店 <span class="tag">購物</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="4" type="button">×</button></div><div class="cv" style="margin-top:4px">限量球鞋與運動潮流</div><div class="btns"><button type="button" data-wadd="4" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="4">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=atmos%20%E5%BF%83%E6%96%8E%E6%A9%8B" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6728%2C135.5013" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">薩洛蒙大阪心齋橋店 <span class="tag">購物</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="5" type="button">×</button></div><div class="cv" style="margin-top:4px">Salomon 機能鞋款專賣店</div><div class="btns"><button type="button" data-wadd="5" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="5">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=Salomon%20Store%20Osaka%20Shinsaibashi" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6748%2C135.5005" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">Pet Paradise 心齋橋店 <span class="tag">購物</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="6" type="button">×</button></div><div class="cv" style="margin-top:4px">寵物服飾與用品</div><div class="btns"><button type="button" data-wadd="6" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="6">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=Pet%20Paradise%20%E5%BF%83%E6%96%8E%E6%A9%8B" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6738%2C135.5013" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">BATTEN YOKATO AMERIKAMURA <span class="tag">美食</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="7" type="button">×</button></div><div class="cv" style="margin-top:4px">美國村人氣串燒／居酒屋</div><div class="btns"><button type="button" data-wadd="7" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="7">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=BATTEN%20YOKATO%20AMERIKAMURA%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6721%2C135.4986" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">燒肉 Dotombori-Mitsuru 心齋橋店 <span class="tag">美食</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="8" type="button">×</button></div><div class="cv" style="margin-top:4px">道頓堀みつる黑毛和牛燒肉</div><div class="btns"><button type="button" data-wadd="8" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="8">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E9%A0%93%E5%A0%80%E3%81%BF%E3%81%A4%E3%82%8B%20%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6713%2C135.5016" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">Yakiniku Gorichan 心齋橋店 <span class="tag">美食</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="9" type="button">×</button></div><div class="cv" style="margin-top:4px">人氣和牛燒肉（另設有梅田本店）</div><div class="btns"><button type="button" data-wadd="9" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="9">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%84%BC%E8%82%89%E3%81%94%E3%82%8A%E3%81%A1%E3%82%83%E3%82%93%20%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6731%2C135.5025" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">和牛燒肉 MowMow 南堀江店 <span class="tag">美食</span> <span class="tag">心齋橋・美國村・堀江</span></span><button class="x" data-wx="10" type="button">×</button></div><div class="cv" style="margin-top:4px">南堀江和牛燒肉</div><div class="btns"><button type="button" data-wadd="10" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="10">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%92%8C%E7%89%9B%E7%84%BC%E8%82%89%20MowMow%20%E5%8D%97%E5%A0%80%E6%B1%9F%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6708%2C135.4938" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">道頓堀 <span class="tag">景點</span> <span class="tag">難波・道頓堀・千日前</span></span><button class="x" data-wx="11" type="button">×</button></div><div class="cv" style="margin-top:4px">固力果跑跑人看板、商圈逛街</div><div class="btns"><button type="button" data-wadd="11" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="11">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E9%A0%93%E5%A0%80%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6687%2C135.5013" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">FREAK'S STORE 南海難波店 <span class="tag">購物</span> <span class="tag">難波・道頓堀・千日前</span></span><button class="x" data-wx="12" type="button">×</button></div><div class="cv" style="margin-top:4px">Namba Parks 內日系選物店</div><div class="btns"><button type="button" data-wadd="12" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="12">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=FREAK%27S%20STORE%20%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6616%2C135.5018" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">唐吉訶德 道頓堀店 <span class="tag">購物</span> <span class="tag">難波・道頓堀・千日前</span></span><button class="x" data-wx="13" type="button">×</button></div><div class="cv" style="margin-top:4px">24 小時營業、可退稅、摩天輪</div><div class="btns"><button type="button" data-wadd="13" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="13">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6693%2C135.5029" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">福太郎大阪燒 <span class="tag">美食</span> <span class="tag">難波・道頓堀・千日前</span></span><button class="x" data-wx="14" type="button">×</button></div><div class="cv" style="margin-top:4px">千日前排隊大阪燒、蔥燒名店</div><div class="btns"><button type="button" data-wadd="14" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="14">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%A4%AA%E9%83%8E%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6661%2C135.5038" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">蟹道樂 道頓堀總店 <span class="tag">美食</span> <span class="tag">難波・道頓堀・千日前</span></span><button class="x" data-wx="15" type="button">×</button></div><div class="cv" style="margin-top:4px">招牌大螃蟹、螃蟹料理（建議預約）</div><div class="btns"><button type="button" data-wadd="15" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="15">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%AB%E9%81%93%E6%A5%BD%20%E9%81%93%E9%A0%93%E5%A0%80%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6686%2C135.5016" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">Yakiniku Gyogyu 宗右衛門町本店 <span class="tag">美食</span> <span class="tag">難波・道頓堀・千日前</span></span><button class="x" data-wx="16" type="button">×</button></div><div class="cv" style="margin-top:4px">宗右衛門町燒肉</div><div class="btns"><button type="button" data-wadd="16" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="16">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=Yakiniku%20Gyogyu%20%E5%AE%97%E5%8F%B3%E8%A1%9B%E9%96%80%E7%94%BA" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6696%2C135.5042" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">板前燒肉一牛 道頓堀難波店 <span class="tag">美食</span> <span class="tag">難波・道頓堀・千日前</span></span><button class="x" data-wx="17" type="button">×</button></div><div class="cv" style="margin-top:4px">板前手切和牛燒肉</div><div class="btns"><button type="button" data-wadd="17" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="17">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BF%E5%89%8D%E7%84%BC%E8%82%89%E4%B8%80%E7%89%9B%20%E9%81%93%E9%A0%93%E5%A0%80%E9%9B%A3%E6%B3%A2%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6689%2C135.5035" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">燒肉力丸 千日前店 <span class="tag">美食</span> <span class="tag">難波・道頓堀・千日前</span></span><button class="x" data-wx="18" type="button">×</button></div><div class="cv" style="margin-top:4px">千日前人氣燒肉吃到飽</div><div class="btns"><button type="button" data-wadd="18" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="18">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%84%BC%E8%82%89%E5%8A%9B%E4%B8%B8%20%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6668%2C135.5032" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">Stamina Yakiniku Harada <span class="tag">美食</span> <span class="tag">難波・道頓堀・千日前</span></span><button class="x" data-wx="19" type="button">×</button></div><div class="cv" style="margin-top:4px">難波中人氣秘傳醬汁燒肉（營業至凌晨）</div><div class="btns"><button type="button" data-wadd="19" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="19">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%83%9F%E3%83%8A%E7%84%BC%E8%82%89%20%E3%81%AF%E3%82%89%E3%81%A0%20%E9%9B%A3%E6%B3%A2" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6626%2C135.4998" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">Premium 298 燒肉難波店 <span class="tag">美食</span> <span class="tag">難波・道頓堀・千日前</span></span><button class="x" data-wx="20" type="button">×</button></div><div class="cv" style="margin-top:4px">平價高 CP 值燒肉吃到飽</div><div class="btns"><button type="button" data-wadd="20" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="20">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%20298%20%E9%9B%A3%E6%B3%A2%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6673%2C135.5021" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">黑門市場 <span class="tag">美食</span> <span class="tag">日本橋・黑門市場</span></span><button class="x" data-wx="21" type="button">×</button></div><div class="cv" style="margin-top:4px">海鮮、水果、和牛串（離住宿近）</div><div class="btns"><button type="button" data-wadd="21" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="21">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%BB%92%E9%96%80%E5%B8%82%E5%A0%B4%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6654%2C135.5063" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">燒肉園忍鬨 日本橋店 <span class="tag">美食</span> <span class="tag">日本橋・黑門市場</span></span><button class="x" data-wx="22" type="button">×</button></div><div class="cv" style="margin-top:4px">近鐵日本橋站步行 1 分、厚切蔥鹽牛舌名店</div><div class="btns"><button type="button" data-wadd="22" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="22">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=YAKINIKUEN%20%E5%BF%8D%E9%AC%A8%20%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6666%2C135.5069" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">Nonkiya（のんきや） <span class="tag">美食</span> <span class="tag">通天閣・新世界・天王寺</span></span><button class="x" data-wx="23" type="button">×</button></div><div class="cv" style="margin-top:4px">新世界ジャンジャン横丁老字號關東煮、土手燒</div><div class="btns"><button type="button" data-wadd="23" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="23">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AE%E3%82%93%E3%81%8D%E3%82%84%20%E5%A4%A7%E9%98%AA%20%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B1" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6503%2C135.5059" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">FREAK'S STORE 天王寺MIO店 <span class="tag">購物</span> <span class="tag">通天閣・新世界・天王寺</span></span><button class="x" data-wx="24" type="button">×</button></div><div class="cv" style="margin-top:4px">天王寺 MIO 內日系服飾選物</div><div class="btns"><button type="button" data-wadd="24" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="24">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=FREAK%27S%20STORE%20%E5%A4%A9%E7%8E%8B%E5%AF%BAMIO" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6468%2C135.5144" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">香川烏龍麵 北新地店 <span class="tag">美食</span> <span class="tag">梅田・北新地・本町</span></span><button class="x" data-wx="25" type="button">×</button></div><div class="cv" style="margin-top:4px">北新地人氣讚岐烏龍麵</div><div class="btns"><button type="button" data-wadd="25" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="25">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A6%99%E5%B7%9D%20%E5%8C%97%E6%96%B0%E5%9C%B0%20%E3%81%86%E3%81%A9%E3%82%93" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6975%2C135.4981" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">New Babe 豐崎店 <span class="tag">美食</span> <span class="tag">梅田・北新地・本町</span></span><button class="x" data-wx="26" type="button">×</button></div><div class="cv" style="margin-top:4px">中津・豐崎人氣炸豬排名店</div><div class="btns"><button type="button" data-wadd="26" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="26">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%99%E3%82%A4%E3%83%96%20%E8%B1%8A%E5%B4%8E%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.7091%2C135.5015" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">肉屋金星 本町店 <span class="tag">美食</span> <span class="tag">梅田・北新地・本町</span></span><button class="x" data-wx="27" type="button">×</button></div><div class="cv" style="margin-top:4px">本町人氣燒肉</div><div class="btns"><button type="button" data-wadd="27" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="27">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%82%89%E5%B1%8B%E9%87%91%E6%98%9F%20%E6%9C%AC%E7%94%BA%E5%BA%97" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6836%2C135.5032" target="_blank" rel="noopener">導航</a></div></div><div class="wcard"><div style="display:flex;align-items:flex-start;gap:6px"><span class="nm" style="flex:1">永旺夢樂城大和郡山 <span class="tag">購物</span> <span class="tag">奈良・其他地區</span></span><button class="x" data-wx="28" type="button">×</button></div><div class="cv" style="margin-top:4px">奈良大型購物中心（AEON MALL）</div><div class="btns"><button type="button" data-wadd="28" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button><button type="button" data-wpin="28">定位</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%A4%A7%E5%92%8C%E9%83%A1%E5%B1%B1" target="_blank" rel="noopener">地圖</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=34.6422%2C135.7989" target="_blank" rel="noopener">導航</a></div></div></div>
     </section>
   </div>
 
   <!-- 航班資訊與同步分頁 -->
-  <div id="view-info" hidden>
+  <div id="view-info" hidden="" style="display: none;">
     <div class="sec-head">
       <h2>航班資訊與同步</h2>
       <p>去程／回程航班時刻、住宿基地與三人雲端同步</p>
@@ -800,8 +817,8 @@ nav.bnav{
       </dl>
       <div class="btns">
         <button id="btnDriverInfo" type="button">🚕 放大給司機看</button>
-        <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">Google 地圖</a>
-        <a class="go" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">大眾運輸導航</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">Google 地圖</a>
+        <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">大眾運輸導航</a>
       </div>
     </section>
 
@@ -814,7 +831,7 @@ nav.bnav{
         <button class="btn-sm sec" id="btnCloudPull" type="button">⬇️ 從雲端重新拉取</button>
         <button class="btn-sm sec" id="btnSaveGas" type="button">💾 儲存網址</button>
       </div>
-      <p class="tk" id="cloudStatus">已內建雲端同步網址，準備連線中…</p>
+      <p class="tk" id="cloudStatus">已同步至 Google 雲端（下午07:03:38）</p>
     </section>
 
     <section class="box">
@@ -829,16 +846,16 @@ nav.bnav{
   </div>
 </main>
 
-<button class="fab-edit" id="fabQuickAdd" type="button" title="快速新增景點" aria-label="快速新增景點">✎</button>
+<button class="fab-edit" id="fabQuickAdd" type="button" title="快速新增景點" aria-label="快速新增景點" style="display: none;">✎</button>
 
 <nav class="bnav" aria-label="主導覽">
   <div class="bnav-in" id="bnav">
-    <button id="nav-home" type="button" data-v="home" aria-selected="true" onclick="window.__goTab&&window.__goTab('home')"><span class="ic">🏠</span><span class="lb">首頁</span></button>
-    <button id="nav-itin" type="button" data-v="itin" aria-selected="false" onclick="window.__goTab&&window.__goTab('itin')"><span class="ic">🗓️</span><span class="lb">行程</span></button>
-    <button id="nav-tix" type="button" data-v="tix" aria-selected="false" onclick="window.__goTab&&window.__goTab('tix')"><span class="ic">🎫</span><span class="lb">票券</span></button>
-    <button id="nav-cost" type="button" data-v="cost" aria-selected="false" onclick="window.__goTab&&window.__goTab('cost')"><span class="ic">💰</span><span class="lb">費用</span></button>
-    <button id="nav-wish" type="button" data-v="wish" aria-selected="false" onclick="window.__goTab&&window.__goTab('wish')"><span class="ic">📍</span><span class="lb">想去</span></button>
-    <button id="nav-info" type="button" data-v="info" aria-selected="false" onclick="window.__goTab&&window.__goTab('info')"><span class="ic">✈️</span><span class="lb">資訊</span></button>
+    <button id="nav-home" type="button" data-v="home" aria-selected="true" onclick="window.__goTab&amp;&amp;window.__goTab('home')"><span class="ic">🏠</span><span class="lb">首頁</span></button>
+    <button id="nav-itin" type="button" data-v="itin" aria-selected="false" onclick="window.__goTab&amp;&amp;window.__goTab('itin')"><span class="ic">🗓️</span><span class="lb">行程</span></button>
+    <button id="nav-tix" type="button" data-v="tix" aria-selected="false" onclick="window.__goTab&amp;&amp;window.__goTab('tix')"><span class="ic">🎫</span><span class="lb">票券</span></button>
+    <button id="nav-cost" type="button" data-v="cost" aria-selected="false" onclick="window.__goTab&amp;&amp;window.__goTab('cost')"><span class="ic">💰</span><span class="lb">費用</span></button>
+    <button id="nav-wish" type="button" data-v="wish" aria-selected="false" onclick="window.__goTab&amp;&amp;window.__goTab('wish')"><span class="ic">📍</span><span class="lb">想去</span></button>
+    <button id="nav-info" type="button" data-v="info" aria-selected="false" onclick="window.__goTab&amp;&amp;window.__goTab('info')"><span class="ic">✈️</span><span class="lb">資訊</span></button>
   </div>
 </nav>
 <script>
@@ -890,9 +907,9 @@ nav.bnav{
 })();
 </script>
 
-<div id="imgModal" hidden><img id="imgModalPic" alt="放大圖片"></div>
+<div id="imgModal" hidden=""><img id="imgModalPic" alt="放大圖片"></div>
 
-<div id="driverModal" class="modal-bg" hidden aria-label="給司機看地址">
+<div id="driverModal" class="modal-bg" hidden="" aria-label="給司機看地址">
   <div class="driver-card">
     <p class="driver-jp-lead">🚕 運転手さん、こちらまでお願いします</p>
     <p class="driver-zip">〒556-0006</p>
@@ -903,7 +920,7 @@ nav.bnav{
   </div>
 </div>
 
-<div id="planModal" class="modal-bg" hidden aria-label="排入行程">
+<div id="planModal" class="modal-bg" hidden="" aria-label="排入行程">
   <div class="plan-card">
     <h3>＋ 排入哪一天行程？</h3>
     <p class="tk" id="planTargetName" style="margin-top:2px"></p>
@@ -913,7 +930,7 @@ nav.bnav{
 </div>
 <div id="toast" role="status"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="./index_files/leaflet.js" crossorigin=""></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 var G=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
@@ -1449,6 +1466,85 @@ $('wishSearchClr').onclick=function(){
   WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;rw(true);
 };
 
+var DRAFT_WISH_GEO=null;
+var AREA_ANCHORS=[
+  {a:'心齋橋・美國村・堀江',lat:34.6730,lng:135.4995},
+  {a:'難波・道頓堀・千日前',lat:34.6665,lng:135.5020},
+  {a:'日本橋・黑門市場',lat:34.6645,lng:135.5068},
+  {a:'通天閣・新世界・天王寺',lat:34.6490,lng:135.5100},
+  {a:'梅田・北新地・本町',lat:34.7000,lng:135.4980}
+];
+
+function guessOsakaArea(lat,lng,text){
+  var t=String(text||'');
+  if(/奈良|京都|宇治|臨空|りんくう|勝尾寺|ユニバーサル|環球/.test(t))return '奈良・其他地區';
+  if(typeof lat!=='number'||typeof lng!=='number')return $('wa')?$('wa').value:'心齋橋・美國村・堀江';
+  if(lng>135.62||lat>34.78||lat<34.58)return '奈良・其他地區';
+  var best=AREA_ANCHORS[0].a,minD=1e9;
+  AREA_ANCHORS.forEach(function(p){
+    var d=Math.hypot(lat-p.lat,lng-p.lng);
+    if(d<minD){minD=d;best=p.a;}
+  });
+  return minD>0.045?'奈良・其他地區':best;
+}
+
+function parseFullMapsUrl(url){
+  var res={name:'',lat:null,lng:null,mapUrl:url};
+  if(!url)return res;
+  var m34=/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(url);
+  var mat=/@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(url);
+  var mqll=/[?&](?:q|query|ll)=(-?\d+\.\d+),(-?\d+\.\d+)/.exec(url);
+  if(m34){res.lat=parseFloat(m34[1]);res.lng=parseFloat(m34[2]);}
+  else if(mqll){res.lat=parseFloat(mqll[1]);res.lng=parseFloat(mqll[2]);}
+  else if(mat){res.lat=parseFloat(mat[1]);res.lng=parseFloat(mat[2]);}
+  var mp=/\/maps\/place\/([^/?#]+)/.exec(url);
+  if(mp&&mp[1]){
+    try{res.name=decodeURIComponent(mp[1].replace(/\+/g,' ')).trim();}catch(e){res.name=mp[1];}
+  }else{
+    var mq=/[?&](?:q|query)=([^&#]+)/.exec(url);
+    if(mq&&mq[1]){
+      try{
+        var qDec=decodeURIComponent(mq[1].replace(/\+/g,' ')).trim();
+        if(!/^-?\d+\.\d+,-?\d+\.\d+$/.test(qDec))res.name=qDec;
+      }catch(e){}
+    }
+  }
+  return res;
+}
+
+function setWishParseStatus(msg,isErr){
+  var el=$('wParseStatus');if(!el)return;
+  if(!msg){el.hidden=true;el.textContent='';return;}
+  el.hidden=false;
+  el.style.color=isErr?'var(--warn)':'var(--acc)';
+  el.textContent=msg;
+}
+
+async function resolveMapsInput(raw){
+  var urlMatch=/https?:\/\/[^\s]+/i.exec(raw);
+  if(!urlMatch)return null;
+  var url=urlMatch[0].replace(/[),.;]+$/,'');
+  var hintName=raw.replace(urlMatch[0],'').replace(/^[「『"']+|[」』"']+$/g,'').trim();
+  var parsed=parseFullMapsUrl(url);
+  var isShort=/maps\.app\.goo\.gl|goo\.gl\/maps|g\.page/i.test(url);
+  if((isShort||(parsed.lat===null&&!parsed.name))&&GAS_URL){
+    try{
+      var r=await gasPost({action:'resolveMap',url:url});
+      if(r&&r.ok!==false){
+        if(typeof r.lat==='number'&&typeof r.lng==='number'){parsed.lat=r.lat;parsed.lng=r.lng;}
+        if(r.name)parsed.name=r.name;
+        if(r.finalUrl)parsed.mapUrl=r.finalUrl;
+      }
+    }catch(e){
+      parsed.gasErr=e.message||'後端未啟用連結解析';
+    }
+  }
+  if(!parsed.name&&hintName)parsed.name=hintName;
+  if(parsed.name)parsed.name=parsed.name.replace(/\s*-\s*Google\s*(?:地圖|Maps)\s*$/i,'').trim();
+  parsed.area=guessOsakaArea(parsed.lat,parsed.lng,parsed.name);
+  return parsed;
+}
+
 function geocodeWishPlace(query){
   var url='https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(query+' Osaka Japan');
   return fetch(url,{headers:{'Accept-Language':'ja,zh-TW'}}).then(function(r){return r.json()}).then(function(arr){
@@ -1457,6 +1553,33 @@ function geocodeWishPlace(query){
   }).catch(function(){return null});
 }
 
+var WISH_PARSE_T=null;
+$('wn').addEventListener('input',function(){
+  var val=$('wn').value.trim();
+  if(!/https?:\/\/[^\s]+/i.test(val)){
+    if(!val){DRAFT_WISH_GEO=null;setWishParseStatus('');}
+    return;
+  }
+  clearTimeout(WISH_PARSE_T);
+  setWishParseStatus('🔗 正在解析 Google Maps 連結…');
+  WISH_PARSE_T=setTimeout(async function(){
+    var p=await resolveMapsInput(val);
+    if(!p)return;
+    DRAFT_WISH_GEO=p;
+    if(p.name)$('wn').value=p.name;
+    if(p.area&&$('wa'))$('wa').value=p.area;
+    if(typeof p.lat==='number'&&typeof p.lng==='number'){
+      setWishParseStatus('✅ 已擷取座標並自動歸類為「'+p.area+'」，點下方按鈕即可加入！');
+    }else if(p.gasErr){
+      setWishParseStatus('⚠️ 短網址需先更新 Google Apps Script（詳見說明），或直接貼上展開後的完整網址。',true);
+    }else if(p.name){
+      setWishParseStatus('ℹ️ 已擷取名稱「'+p.name+'」，加入時將自動搜尋座標。');
+    }else{
+      setWishParseStatus('⚠️ 無法從此連結擷取店名，請手動輸入店名或確認 GAS 已更新。',true);
+    }
+  },350);
+});
+
 function rw(autoFit){
   $('wishAreaPills').innerHTML=WAREAS.map(function(a){
     return '<button class="pill'+(WISH_AREA===a?' on':'')+'" data-wa="'+E(a)+'" type="button">'+(a==='全部'?'全部地區':E(a))+'</button>';
@@ -1464,7 +1587,7 @@ function rw(autoFit){
   $('wishCatPills').innerHTML=WCATS.map(function(c){
     return '<button class="pill'+(WISH_CAT===c?' on':'')+'" data-wc="'+E(c)+'" type="button">'+(c==='全部'?'全部分類':E(c))+'</button>';
   }).join('');
-  var filtered=WISH.map(function(w,i){return{n:w.n,a:w.a||'奈良・其他地區',c:w.c||'景點',m:w.m||'',q:w.q||w.n,lat:w.lat,lng:w.lng,i:i}})
+  var filtered=WISH.map(function(w,i){return{n:w.n,a:w.a||'奈良・其他地區',c:w.c||'景點',m:w.m||'',q:w.q||w.n,mapUrl:w.mapUrl||'',lat:w.lat,lng:w.lng,i:i}})
     .filter(matchWish);
   var isFiltering=WISH_AREA!=='全部'||WISH_CAT!=='全部'||!!WISH_Q;
   $('wishCount').textContent=isFiltering?('符合 '+filtered.length+' / 共 '+WISH.length+' 處'):('共 '+filtered.length+' 處');
@@ -1476,6 +1599,8 @@ function rw(autoFit){
     var q=w.q||(w.n+' 大阪');
     var hasPin=typeof w.lat==='number'&&typeof w.lng==='number';
     var dStr=hasPin?wishDistText(w.lat,w.lng):'';
+    var mapHref=w.mapUrl||G(q);
+    var navHref=hasPin?N(w.lat+','+w.lng):N(q);
     return '<div class="wcard">'
       +'<div style="display:flex;align-items:flex-start;gap:6px">'
       +'<span class="nm" style="flex:1">'+E(w.n)+' <span class="tag">'+E(w.c)+'</span> <span class="tag">'+E(w.a)+'</span></span>'
@@ -1485,26 +1610,49 @@ function rw(autoFit){
       +'<div class="btns">'
       +'<button type="button" data-wadd="'+w.i+'" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button>'
       +(hasPin?'<button type="button" data-wpin="'+w.i+'">定位</button>':'')
-      +'<a href="'+G(q)+'" target="_blank" rel="noopener">地圖</a>'
-      +'<a class="go" href="'+N(q)+'" target="_blank" rel="noopener">導航</a></div></div>';
+      +'<a href="'+mapHref+'" target="_blank" rel="noopener">地圖</a>'
+      +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">導航</a></div></div>';
   }).join('');
   sv('wish',WISH);
   refreshWishMap(autoFit);
 }
-$('wb').onclick=function(){
-  var n=$('wn').value.trim();if(!n)return;
-  var item={n:n,a:$('wa').value,c:$('wc').value,m:$('wm').value.trim(),q:n+' 大阪',lat:null,lng:null};
-  WISH.unshift(item);
-  $('wn').value=$('wm').value='';WISH_AREA='全部';WISH_CAT='全部';WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;
-  rw(true);toast('已加入清單，正在搜尋座標…');
-  geocodeWishPlace(n).then(function(coords){
-    if(coords){
-      item.lat=coords.lat;item.lng=coords.lng;
-      sv('wish',WISH);rw(false);
-      if(WISH_MAP&&WISH_MARKERS[0]){WISH_MAP.setView([coords.lat,coords.lng],16);WISH_MARKERS[0].openPopup();}
-      toast('已自動標記到地圖上！');
+
+$('wb').onclick=async function(){
+  var raw=$('wn').value.trim();if(!raw)return;
+  var geo=DRAFT_WISH_GEO;
+  if(/https?:\/\/[^\s]+/i.test(raw)){
+    setWishParseStatus('🔗 正在解析 Google Maps 連結…');
+    geo=await resolveMapsInput(raw);
+    if(geo&&geo.name)raw=geo.name;
+    else if(geo&&geo.lat!==null)raw='Google Maps 地點';
+    else{
+      toast('無法解析此連結，請確認已更新 Apps Script 或手動輸入店名');
+      return;
     }
-  });
+    if(geo&&geo.area&&$('wa'))$('wa').value=geo.area;
+  }
+  var lat=(geo&&typeof geo.lat==='number')?geo.lat:null;
+  var lng=(geo&&typeof geo.lng==='number')?geo.lng:null;
+  var mapUrl=(geo&&geo.mapUrl)?geo.mapUrl:'';
+  var item={n:raw,a:$('wa').value,c:$('wc').value,m:$('wm').value.trim(),q:raw+' 大阪',mapUrl:mapUrl,lat:lat,lng:lng};
+  WISH.unshift(item);
+  DRAFT_WISH_GEO=null;setWishParseStatus('');
+  $('wn').value=$('wm').value='';WISH_AREA='全部';WISH_CAT='全部';WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;
+  if(lat!==null&&lng!==null){
+    rw(false);
+    if(WISH_MAP&&WISH_MARKERS[0]){WISH_MAP.setView([lat,lng],16);WISH_MARKERS[0].openPopup();}
+    toast('✅ 已從連結匯入並標記到地圖！');
+  }else{
+    rw(true);toast('已加入清單，正在搜尋座標…');
+    geocodeWishPlace(raw).then(function(coords){
+      if(coords){
+        item.lat=coords.lat;item.lng=coords.lng;
+        sv('wish',WISH);rw(false);
+        if(WISH_MAP&&WISH_MARKERS[0]){WISH_MAP.setView([coords.lat,coords.lng],16);WISH_MARKERS[0].openPopup();}
+        toast('已自動標記到地圖上！');
+      }
+    });
+  }
 };
 
 /* 出發前待辦 */
@@ -2087,5 +2235,6 @@ window.addEventListener('hashchange',function(){try{route();}catch(e){}});
 try{fetchFX(false);}catch(e){}
 try{fetchKansaiWeather();}catch(e){}
 </script>
-</body>
-</html>
+
+
+</body></html>
