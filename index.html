@@ -5,516 +5,593 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#fbfbfa" id="themeColor">
+<meta name="theme-color" content="#f5f4f0" id="themeColor">
 <title>2027 Osaka · Kyoto · Nara｜關西大阪八日行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root{
-  --bg:#fbfbfa;
-  --panel:#f3f4f1;
+  --bg:#f5f4f0;
+  --surface:#faf9f5;
+  --panel:#efeeea;
+  --panel-hi:#e9e8e4;
   --card:#ffffff;
-  --card-sub:#f6f7f5;
-  --ink:#2c333a;
-  --mute:#78828c;
-  --line:#e2e6ea;
-  --line-strong:#a6b7c8;
-  --acc:#5b7c9c;
-  --acc-soft:#eaf0f6;
-  --acc2:#6f8fa8;
-  --acc2-soft:rgba(111,143,168,.13);
-  --chip:#ebeeea;
-  --nav-bg:rgba(255,255,255,.95);
-  --ok:#4d8b6f;
-  --warn:#c47a5a;
-  --info:#2563eb;
-  --shadow:0 2px 12px rgba(28,38,48,.04);
-  --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
+  --card-sub:#f5f4f0;
+  --ink:#1b1c1a;
+  --mute:#414843;
+  --mute-soft:#717973;
+  --line:rgba(193,200,194,.55);
+  --line-strong:#c1c8c2;
+  --acc:#274e3b;
+  --acc-mid:#3f6652;
+  --btn-bg:#274e3b;
+  --btn-ink:#ffffff;
+  --acc-soft:#c6e8d3;
+  --acc-tint:rgba(198,232,211,.68);
+  --acc2:#476554;
+  --chip:#efeeea;
+  --nav-bg:rgba(250,249,245,.90);
+  --ok:#274e3b;
+  --warn:#904b2e;
+  --warn-soft:rgba(144,75,46,.12);
+  --info:#34658e;
+  --shadow:0 2px 12px rgba(27,28,26,.045),0 1px 2px rgba(27,28,26,.03);
+  --shadow-lg:0 10px 28px rgba(27,28,26,.14);
+  --serif:"Noto Serif TC","Noto Serif","Songti TC",Georgia,serif;
+  --sans:"Plus Jakarta Sans","Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 :root[data-theme="dark"]{
-  --bg:#151719;
-  --panel:#1e2124;
-  --card:#25292e;
-  --card-sub:#1d2024;
-  --ink:#e9edf1;
-  --mute:#98a1aa;
-  --line:#343a40;
-  --line-strong:#526375;
-  --acc:#7ea2c4;
-  --acc-soft:rgba(126,162,196,.18);
-  --acc2:#8bb0cc;
-  --acc2-soft:rgba(139,176,204,.16);
-  --chip:#2c3137;
-  --nav-bg:rgba(24,27,30,.95);
-  --ok:#6cb393;
-  --warn:#d99476;
-  --info:#60a5fa;
-  --shadow:0 4px 16px rgba(0,0,0,.35);
+  --bg:#171a18;
+  --surface:#1e221f;
+  --panel:#232825;
+  --panel-hi:#2b312d;
+  --card:#252b27;
+  --card-sub:#1d221f;
+  --ink:#f2f1ed;
+  --mute:#b2bbb4;
+  --mute-soft:#859088;
+  --line:rgba(113,121,115,.30);
+  --line-strong:rgba(166,208,184,.32);
+  --acc:#a6d0b8;
+  --acc-mid:#3f6652;
+  --btn-bg:#3f6652;
+  --btn-ink:#f2f1ed;
+  --acc-soft:rgba(63,102,82,.55);
+  --acc-tint:rgba(63,102,82,.42);
+  --acc2:#adceba;
+  --chip:#2c332e;
+  --nav-bg:rgba(23,26,24,.92);
+  --ok:#a6d0b8;
+  --warn:#ffb598;
+  --warn-soft:rgba(255,181,152,.15);
+  --info:#89bde6;
+  --shadow:0 4px 18px rgba(0,0,0,.32);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.48);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.6 var(--sans);
+  font:14.5px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
   max-width:640px;margin-inline:auto;
   padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));
+  transition:background-color .22s ease,color .22s ease;
 }
-/* 頂部簡約導覽列（仿參考圖） */
+button,a{transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .18s ease,border-color .18s ease,color .18s ease,opacity .18s ease}
+button:active{transform:scale(.965)}
+.tnum{font-variant-numeric:tabular-nums}
+@keyframes viewFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+main>div:not([hidden]){animation:viewFade .22s cubic-bezier(.22,1,.36,1)}
+
+/* 頂部京都靜謐玻璃導覽列 */
 .topbar{
   position:sticky;top:env(safe-area-inset-top,0px);z-index:22;
-  background:rgba(251,251,250,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:var(--nav-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   padding:11px 16px;border-bottom:1px solid var(--line);
   display:flex;justify-content:space-between;align-items:center;gap:8px;
 }
-:root[data-theme="dark"] .topbar{background:rgba(21,23,25,.94)}
 .brand{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:15px;font-weight:600;color:var(--ink);letter-spacing:.01em;min-width:0;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em;min-width:0;
 }
+.brand svg{width:19px;height:19px;color:var(--acc);flex:none}
 .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdr-acts{display:flex;align-items:center;gap:6px;flex:none}
 .sync-pill{
-  border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;height:29px;padding:0 10px;font:inherit;font-size:11.5px;font-weight:500;
+  border:1px solid var(--line);background:var(--panel);color:var(--mute);
+  border-radius:999px;height:30px;padding:0 11px;font:inherit;font-size:11.5px;font-weight:600;
   display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;
 }
-.sync-pill.ok{border-color:var(--ok);color:var(--ok);background:rgba(77,139,111,.08)}
-.sync-pill.busy{opacity:.65;pointer-events:none}
+.sync-pill.ok{border-color:transparent;color:var(--acc);background:var(--acc-tint)}
+.sync-pill.busy{opacity:.6;pointer-events:none}
 .icon-btn{
-  border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;width:29px;height:29px;font-size:13.5px;
+  border:1px solid var(--line);background:var(--card);color:var(--mute);
+  border-radius:999px;width:30px;height:30px;font-size:14px;
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;
 }
 
-/* 天數選擇列（僅行程頁顯示） */
+/* 天數選擇列（Stitch 漢字日曆卡片條） */
 nav.tabs{
-  position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:20;
-  background:var(--nav-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  display:flex;gap:7px;overflow-x:auto;padding:9px 16px;
+  position:sticky;top:calc(53px + env(safe-area-inset-top,0px));z-index:20;
+  background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  display:flex;gap:8px;overflow-x:auto;padding:10px 16px;
   border-bottom:1px solid var(--line);scrollbar-width:none;
 }
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs[hidden]{display:none}
 .tab{
-  flex:none;min-width:58px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);
-  border-radius:14px;padding:6px 10px;font:inherit;
-  cursor:pointer;text-align:center;line-height:1.2;
+  flex:none;min-width:64px;border:1px solid var(--line);
+  background:var(--card);color:var(--mute);
+  border-radius:16px;padding:8px 10px;font:inherit;
+  cursor:pointer;text-align:center;line-height:1.25;
+  box-shadow:0 1px 2px rgba(27,28,26,.03);
 }
-.tab .kanji{display:block;font-size:15px;font-weight:700}
-.tab .dcode{display:block;font-size:10px;font-weight:600;color:var(--mute);margin-top:2px}
-.tab .ddate{display:block;font-size:10px;color:var(--mute);margin-top:1px}
+.tab .kanji{display:block;font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--ink)}
+.tab .dcode{display:block;font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.05em;color:var(--mute-soft);margin-top:2px}
+.tab .ddate{display:block;font-size:10.5px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--mute);margin-top:1px}
 .tab[aria-selected="true"]{
-  background:var(--acc);border-color:var(--acc);color:#ffffff;
-  box-shadow:0 3px 10px rgba(91,124,156,.25);
+  background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink);
+  box-shadow:0 4px 12px rgba(39,78,59,.24);
 }
+.tab[aria-selected="true"] .kanji{color:var(--btn-ink)}
 .tab[aria-selected="true"] .dcode,
-.tab[aria-selected="true"] .ddate{color:#ffffff;opacity:.92}
+.tab[aria-selected="true"] .ddate{color:var(--btn-ink);opacity:.86}
 
-main{padding:14px 15px 24px}
-.sec-head{margin:2px 0 12px}
+main{padding:16px 16px 26px}
+.sec-head{margin:2px 0 14px}
 .sec-head h2{
-  font-size:19px;font-weight:700;margin:0;
+  font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.01em;margin:0;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.sec-head p{margin:2px 0 0;color:var(--mute);font-size:12.5px}
+.sec-head p{margin:4px 0 0;color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
 
-/* 首頁柔和灰底大卡片（完全仿參考圖層次） */
+/* 首頁卡片（Stitch 溫潤白紙圓角卡片 on 暖灰石底） */
 .soft-panel{
-  background:var(--panel);border-radius:22px;padding:16px;margin-bottom:15px;
-  box-shadow:var(--shadow);
+  background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:18px;margin-bottom:16px;box-shadow:var(--shadow);
 }
 .panel-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap;
 }
 .panel-title{
   display:inline-flex;align-items:center;gap:9px;
-  font-size:16px;font-weight:700;color:var(--ink);margin:0;
+  font-family:var(--serif);font-size:16.5px;font-weight:700;color:var(--ink);margin:0;
 }
 .ic-badge{
-  width:30px;height:30px;border-radius:10px;background:var(--card);
+  width:32px;height:32px;border-radius:11px;background:var(--card-sub);
   border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;
-  font-size:15px;flex:none;
+  font-size:15px;color:var(--acc);flex:none;
 }
-.wx-list{display:flex;flex-direction:column;gap:9px}
+.wx-list{display:flex;flex-direction:column}
 .wx-row{
-  display:grid;grid-template-columns:4.2em 2.2em 1fr;align-items:center;gap:8px;
-  background:var(--card);border-radius:14px;padding:11px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 2px;border-bottom:1px solid var(--line);
 }
-.wx-city{font-size:15px;font-weight:600;color:var(--ink)}
-.wx-ico{font-size:21px;text-align:center}
-.wx-info{font-size:14px;line-height:1.38}
-.wx-info b{font-weight:600;color:var(--ink)}
+.wx-row:first-child{padding-top:4px}
+.wx-row:last-child{border-bottom:0;padding-bottom:4px}
+.wx-left{display:flex;align-items:center;gap:11px;min-width:0}
+.wx-ico{
+  width:38px;height:38px;border-radius:13px;background:var(--card-sub);
+  display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex:none;
+}
+.wx-city{display:block;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.3}
+.wx-cond{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.wx-info{text-align:right;font-variant-numeric:tabular-nums;line-height:1.35}
+.wx-info b{display:block;font-size:14.5px;font-weight:700;color:var(--ink)}
 .wx-info small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
-.panel-foot{margin:10px 2px 0;font-size:12px;color:var(--mute);line-height:1.6}
+.panel-foot{
+  margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--mute-soft);line-height:1.55;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;
+}
 
-/* 首頁匯率換算卡 */
-.rate-inline{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);font-weight:500}
+/* 首頁匯率換算卡（Stitch 雙槽等寬數字輸入） */
+.rate-inline{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:11px;background:var(--card-sub);border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--mute);font-weight:500;
+}
 .rate-inline input{
-  width:5.4em;font:inherit;font-size:14px;font-weight:600;text-align:center;
-  padding:4px 8px;border:1.5px solid var(--line-strong);border-radius:9px;
-  background:var(--card);color:var(--ink);
+  width:4.8em;font:inherit;font-size:13px;font-weight:600;text-align:right;
+  padding:1px 2px;border:0;background:transparent;color:var(--acc);font-variant-numeric:tabular-nums;
 }
+.rate-inline input:focus{outline:none}
 .check-line{
-  display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);
-  margin:4px 0 12px;cursor:pointer;
+  display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);
+  margin:2px 0 13px;cursor:pointer;
 }
-.check-line input{width:17px;height:17px;accent-color:#2b7de9;margin:0;flex:none}
-.check-line small{color:var(--mute);font-size:12px}
+.check-line input{width:16px;height:16px;accent-color:var(--acc);margin:0;flex:none}
+.check-line small{color:var(--mute-soft);font-size:11.5px}
 .fx-grid{
-  display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-bottom:11px;
+  display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:center;margin-bottom:12px;
 }
-.fx-field{min-width:0}
-.fx-field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:5px}
+.fx-field{
+  min-width:0;background:var(--card-sub);border:1px solid var(--line);
+  border-radius:16px;padding:9px 13px;transition:border-color .18s ease;
+}
+.fx-field:focus-within{border-color:var(--acc)}
+.fx-field label{display:block;font-size:11px;font-weight:600;color:var(--mute);margin-bottom:2px}
 .fx-field input{
-  width:100%;font:inherit;font-size:15px;padding:10px 12px;
-  border:1.5px solid var(--line-strong);border-radius:13px;
-  background:var(--card);color:var(--ink);min-width:0;
+  width:100%;font-family:var(--mono);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;
+  padding:2px 0;border:0;background:transparent;color:var(--ink);min-width:0;
 }
-.fx-field input:focus{outline:none;border-color:var(--acc)}
-.fx-swap{padding-bottom:10px;color:var(--mute);font-size:16px;font-weight:600;text-align:center}
-.fx-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.fx-field.twd input{color:var(--acc)}
+.fx-field input:focus{outline:none}
+.fx-swap{
+  width:32px;height:32px;border-radius:50%;background:var(--panel);
+  color:var(--mute);font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.fx-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .fx-presets button{
-  border:1.5px solid var(--line-strong);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;
+  border:1px solid transparent;background:var(--panel);color:var(--mute);
+  border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:12px;font-weight:500;
+  font-variant-numeric:tabular-nums;cursor:pointer;
 }
-.fx-presets button:active{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fx-presets button:hover,.fx-presets button.on{background:var(--acc-tint);color:var(--acc);font-weight:600}
+.fx-presets button:active{background:var(--btn-bg);color:var(--btn-ink)}
 
-/* 出發前待辦卡（白底＋柔和藍灰外框，完全仿參考圖） */
+/* 出發前待辦卡 */
 .todo-panel{
-  background:var(--card);border:1.5px solid var(--line-strong);border-radius:20px;
-  padding:15px 16px;margin-bottom:15px;box-shadow:var(--shadow);
+  background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:18px;margin-bottom:16px;box-shadow:var(--shadow);
 }
 .prog-track{
-  width:100%;height:9px;border-radius:999px;background:#e7ebef;
-  border:1px solid var(--line-strong);overflow:hidden;margin:10px 0 12px;
+  width:100%;height:6px;border-radius:999px;background:var(--panel);
+  overflow:hidden;margin:12px 0 10px;
 }
-:root[data-theme="dark"] .prog-track{background:#2d333a}
-.prog-fill{height:100%;border-radius:999px;background:#9db4c8;transition:width .25s ease}
+.prog-fill{height:100%;border-radius:999px;background:var(--acc);transition:width .3s cubic-bezier(.22,1,.36,1)}
 
-/* 住宿基地快捷條 */
+/* 住宿基地快捷條（Stitch 暖石質感卡） */
 .base-card{
-  background:var(--panel);border-radius:18px;padding:12px 14px;margin-bottom:15px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
-.base-info{font-size:13px;line-height:1.45;flex:1;min-width:180px}
-.base-info b{color:var(--acc);font-weight:700}
-.base-acts{display:flex;gap:6px;flex:none}
+.base-info{font-size:13px;line-height:1.48;flex:1;min-width:190px;display:flex;align-items:flex-start;gap:10px}
+.base-info .ic-badge{background:var(--card);border-color:var(--line);width:36px;height:36px;border-radius:13px;font-size:17px}
+.base-info b{color:var(--ink);font-weight:700}
+.base-acts{display:flex;gap:7px;flex:none;margin-left:auto}
 .base-acts button,.base-acts a{
   border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
-  text-decoration:none;padding:5px 11px;border-radius:999px;font:inherit;
+  text-decoration:none;padding:7px 13px;border-radius:12px;font:inherit;
   font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;
 }
-.meta-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.base-acts a{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .meta-pill{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:12px;font-weight:500;padding:4px 11px;border-radius:999px;
-  background:var(--panel);color:var(--mute);
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:500;padding:6px 13px;border-radius:999px;
+  background:var(--panel);color:var(--mute);font-variant-numeric:tabular-nums;
 }
-.meta-pill.acc{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.meta-pill.acc{background:var(--acc-tint);color:var(--acc);font-weight:600;box-shadow:0 1px 2px rgba(27,28,26,.04)}
 
 /* 地圖卡片 */
 .map-card{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:10px;margin-bottom:14px;box-shadow:var(--shadow);
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);
 }
-#itinMap{width:100%;height:230px;border-radius:12px;background:var(--chip);z-index:1}
+#itinMap{width:100%;height:230px;background:var(--chip);z-index:1}
 .map-bar{
-  display:flex;justify-content:space-between;align-items:center;gap:6px;
-  padding:8px 2px 2px;font-size:12px;color:var(--mute);flex-wrap:wrap;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:10px 14px;background:var(--card-sub);border-top:1px solid var(--line);
+  font-size:12px;color:var(--mute);flex-wrap:wrap;
 }
 .map-bar button{
-  border:1px solid var(--line);background:var(--card-sub);color:var(--ink);
-  border-radius:999px;padding:4px 11px;font:inherit;font-size:11.5px;font-weight:500;cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:5px 12px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;
 }
-.map-bar button.on{background:var(--acc);border-color:var(--acc);color:#ffffff;font-weight:600}
+.map-bar button.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
 .pin-num{
   display:flex;align-items:center;justify-content:center;
-  width:24px;height:24px;border-radius:50%;background:var(--acc);color:#ffffff;
-  font:700 12px/1 var(--sans);border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,.28);
+  width:25px;height:25px;border-radius:50%;background:#274e3b;color:#ffffff;
+  font:700 11.5px/1 var(--mono);border:2px solid #ffffff;box-shadow:0 2px 6px rgba(27,28,26,.28);
 }
 .pin-hotel{
   display:flex;align-items:center;justify-content:center;
-  width:26px;height:26px;border-radius:50%;background:#2c333a;color:#ffffff;
-  font-size:13px;border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,.28);
+  width:27px;height:27px;border-radius:50%;background:#904b2e;color:#ffffff;
+  font-size:13px;border:2px solid #ffffff;box-shadow:0 2px 6px rgba(27,28,26,.3);
 }
 
-/* 行程時間軸卡片 */
+/* 行程時間軸軌道與卡片（Stitch 京都時間軸風格） */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{
+  content:"";position:absolute;left:11px;top:22px;bottom:22px;width:2px;
+  border-radius:999px;background:var(--line-strong);opacity:.65;
+}
+.tl-item{position:relative}
+.tl-node{
+  position:absolute;left:-28px;top:17px;width:24px;height:24px;border-radius:50%;
+  background:var(--btn-bg);color:var(--btn-ink);
+  font-family:var(--mono);font-size:11.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 4px var(--bg);z-index:2;
+}
+.tl-item.visited .tl-node{background:var(--ok);color:var(--btn-ink)}
 .stop-card{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:13px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:15px 16px;box-shadow:var(--shadow);position:relative;
 }
-.stop-card::before{
-  content:"";position:absolute;left:0;top:12px;bottom:12px;width:3.5px;border-radius:4px;background:var(--acc2);
-}
-.stop-card.main-spot::before{background:var(--acc)}
-.stop-card.visited{opacity:.64}
-.stop-card.visited::before{background:var(--ok)}
-.stop-card.visited .stop-idx{background:var(--ok)}
+.stop-card.main-spot{border-color:rgba(63,102,82,.38)}
+.stop-card.visited{opacity:.72}
 .stop-card.visited .stop-name-txt{text-decoration:line-through;color:var(--mute)}
 .stop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .stop-title{
-  font-size:15.5px;font-weight:700;margin:0;
-  display:flex;align-items:center;gap:7px;flex:1 1 170px;min-width:0;
-}
-.stop-idx{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:21px;height:21px;padding:0 5px;border-radius:7px;
-  background:var(--acc);color:#ffffff;font:700 11.5px/1 var(--sans);flex:none;
+  font-family:var(--serif);font-size:16.5px;font-weight:700;margin:0;
+  display:flex;align-items:center;gap:7px;flex:1 1 165px;min-width:0;line-height:1.35;
 }
 .pill-badge{
-  display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;
-  border-radius:999px;background:var(--acc-soft);color:var(--acc);white-space:nowrap;
+  display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;padding:3px 9px;
+  border-radius:999px;background:var(--acc-tint);color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 .done-btn{
-  border:1px solid var(--line);background:var(--card-sub);color:var(--mute);
-  border-radius:999px;padding:2px 9px;font:inherit;font-size:11.5px;font-weight:600;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--mute);
+  border-radius:999px;padding:3px 10px;font:inherit;font-size:11.5px;font-weight:600;
   cursor:pointer;white-space:nowrap;
 }
-.done-btn.on{background:var(--ok);border-color:var(--ok);color:#ffffff}
+.done-btn.on{background:var(--acc-soft);border-color:transparent;color:var(--acc)}
 .inner-dashed{
-  margin-top:10px;padding:11px 12px;
-  border:1px solid var(--line);border-radius:13px;background:var(--panel);
+  margin-top:11px;padding:12px 13px;
+  border:1px solid var(--line);border-radius:16px;background:var(--card-sub);
 }
-.field-lbl{font-size:11.5px;color:var(--mute);margin-bottom:4px;font-weight:500}
+.field-lbl{font-size:11px;color:var(--mute-soft);margin-bottom:4px;font-weight:600;letter-spacing:.02em}
 .field-box{
-  background:var(--card);border:1px solid var(--line);border-radius:10px;
-  padding:7px 11px;font-size:14px;font-weight:600;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:8px 12px;font-size:14px;font-weight:600;color:var(--ink);
 }
-.route-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin-top:7px}
+.route-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center;margin-top:8px}
 .route-node{
-  background:var(--card);border:1px solid var(--line);border-radius:10px;
-  padding:7px 8px;text-align:center;font-size:13px;font-weight:600;
+  background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:8px;text-align:center;font-size:13px;font-weight:600;
 }
-.route-node.dest{background:var(--acc);border-color:var(--acc);color:#ffffff}
+.route-node.dest{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
 .time-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .time-box{
   background:var(--card);border:1px solid var(--line-strong);color:var(--acc);
-  border-radius:10px;padding:7px 10px;text-align:center;font-size:15px;font-weight:700;
+  border-radius:11px;padding:8px 10px;text-align:center;
+  font-family:var(--mono);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;
 }
-.stop-note{margin:7px 0 0;color:var(--mute);font-size:13.5px}
-.stop-acts{display:flex;align-items:center;gap:3px;flex:none;flex-wrap:wrap;margin-left:auto}
-.btns{display:flex;gap:7px;margin-top:10px}
+.stop-note{margin:7px 0 0;color:var(--mute);font-size:13px;line-height:1.5}
+.stop-acts{display:flex;align-items:center;gap:4px;flex:none;flex-wrap:wrap;margin-left:auto}
+.btns{
+  display:flex;gap:7px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);
+}
 .btns a,.btns button{
-  flex:1;text-align:center;text-decoration:none;font:inherit;font-size:12.5px;font-weight:600;
-  padding:7px 8px;border-radius:10px;border:1px solid var(--line);
-  color:var(--ink);background:var(--card-sub);cursor:pointer;
+  flex:1;text-align:center;text-decoration:none;font:inherit;font-size:12px;font-weight:600;
+  padding:8px 8px;border-radius:12px;border:1px solid var(--line);
+  color:var(--mute);background:var(--card-sub);cursor:pointer;
 }
-.btns a.go,.btns button.go{background:var(--acc);border-color:var(--acc);color:#ffffff}
+.btns a.go,.btns button.go{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.hop-wrap{display:flex;justify-content:center;padding:8px 0}
 .hop-pill{
-  margin:7px 0;padding:6px 12px;border-radius:10px;
+  margin:0;padding:5px 13px;border-radius:999px;
   border:1px dashed var(--line-strong);background:var(--panel);
-  color:var(--mute);font-size:12.5px;display:flex;align-items:center;gap:6px;
+  color:var(--mute);font-size:11.5px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;
 }
 
 /* 通用區塊卡片 */
 section.box{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:15px;margin-bottom:14px;box-shadow:var(--shadow);
+  background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:18px;margin-bottom:16px;box-shadow:var(--shadow);
 }
 section.box h2{
-  margin:0 0 11px;font-size:16.5px;font-weight:700;
+  margin:0 0 12px;font-family:var(--serif);font-size:16.5px;font-weight:700;
   display:flex;justify-content:space-between;align-items:center;gap:8px;
-  padding-bottom:9px;border-bottom:1px solid var(--line);
+  padding-bottom:10px;border-bottom:1px solid var(--line);
 }
-.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 .chk:last-child{border:0}
-.chk input{width:19px;height:19px;margin-top:3px;accent-color:var(--acc);flex:none}
-.chk input:checked+span{text-decoration:line-through;color:var(--mute)}
-.prog{font-size:12px;font-weight:600;color:var(--acc);background:var(--acc-soft);padding:2px 10px;border-radius:999px}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--acc);flex:none}
+.chk input:checked+span{text-decoration:line-through;color:var(--mute-soft)}
+.prog{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--acc);background:var(--acc-tint);padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
 .kv{display:grid;grid-template-columns:5.2em 1fr;gap:8px 10px;font-size:14px;margin:0}
-.kv dt{color:var(--mute);font-weight:500}.kv dd{margin:0;word-break:break-word}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.row:last-child{border:0}.row b{font-weight:600}
-.tk{font-size:12.5px;color:var(--mute);word-break:break-word;margin:6px 0 0;line-height:1.55}
+.kv dt{color:var(--mute-soft);font-weight:500}.kv dd{margin:0;word-break:break-word}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.row:last-child{border:0}.row b{font-weight:700}
+.tk{font-size:12px;color:var(--mute-soft);word-break:break-word;margin:6px 0 0;line-height:1.55}
 a.tel{
-  color:var(--acc);background:var(--acc-soft);padding:4px 11px;border-radius:999px;
-  font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap;
+  color:var(--acc);background:var(--acc-tint);padding:5px 12px;border-radius:999px;
+  font-family:var(--mono);font-weight:600;font-size:12.5px;text-decoration:none;white-space:nowrap;
 }
-.rate{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:14px}
-.rate input,.add input,.add select,.add textarea,.edit-form input,.seat-in{
-  font:inherit;font-size:14.5px;padding:8px 11px;border:1px solid var(--line-strong);
-  border-radius:11px;background:var(--card);color:var(--ink);min-width:0;
+.rate{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:13.5px}
+.rate input,.add input,.add select,.add textarea,.edit-form input,.edit-form select,.seat-in{
+  font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line-strong);
+  border-radius:12px;background:var(--card-sub);color:var(--ink);min-width:0;
 }
-.rate input{width:6.4em}
-.seat-in{width:100%;margin-top:5px;font-size:13.5px;padding:7px 10px}
-.tax-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+.rate input:focus,.add input:focus,.add select:focus,.add textarea:focus,.edit-form input:focus,.seat-in:focus{
+  outline:none;border-color:var(--acc);background:var(--card);
+}
+.rate input{width:6.4em;font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
+.seat-in{width:100%;margin-top:6px;font-size:13.5px;padding:8px 11px;background:var(--card)}
+.tax-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;margin-top:6px;padding-top:9px;border-top:1px solid var(--line)}
 .tax-btn{
   border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+  border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
 }
-.tax-btn.on{background:var(--acc);border-color:var(--acc);color:#ffffff}
+.tax-btn.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
 
-.ex{padding:10px 0;border-bottom:1px solid var(--line)}
+.ex{padding:12px 0;border-bottom:1px solid var(--line)}
 .ex:last-child{border:0}
 .ex .l1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.nm{font-weight:600;font-size:15px}
-.cv{color:var(--mute);font-size:13px}
-.ex .l2{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
-.ex .l2 input{width:6.8em;font:inherit;font-size:14.5px;padding:5px 8px;border:1px solid var(--line-strong);border-radius:9px;background:var(--card);color:var(--ink)}
-.ex .l2 select{font:inherit;font-size:14.5px;padding:5px;border:1px solid var(--line-strong);border-radius:9px;background:var(--card);color:var(--ink)}
+.nm{font-weight:700;font-size:15px}
+.cv{color:var(--mute);font-size:12.5px}
+.ex .l2{display:flex;gap:6px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.ex .l2 input{width:6.8em;font-family:var(--mono);font-size:14px;font-weight:600;padding:6px 9px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card-sub);color:var(--ink);font-variant-numeric:tabular-nums}
+.ex .l2 select{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card-sub);color:var(--ink)}
 .st{
-  border:1px solid var(--line);background:var(--card-sub);color:var(--ink);
-  border-radius:999px;padding:3px 12px;font:inherit;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--panel);color:var(--mute);
+  border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;font-weight:600;
   cursor:pointer;margin-left:auto;
 }
-.st.s0{background:var(--ok);border-color:var(--ok);color:#ffffff}
-.st.s1{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
-.x,.ed-btn,.cp-btn{border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;padding:4px 6px}
+.st.s0{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.st.s1{border-color:transparent;color:var(--acc);background:var(--acc-tint)}
+.x,.ed-btn,.cp-btn{border:0;background:none;color:var(--mute-soft);font-size:18px;line-height:1;cursor:pointer;padding:4px 6px}
 .ed-btn{font-size:14px}
 .cp-btn{
-  font-size:12px;border:1px solid var(--line);background:var(--card-sub);
-  color:var(--ink);padding:4px 11px;border-radius:999px;white-space:nowrap;font-weight:500;
+  font-size:11.5px;border:1px solid var(--line);background:var(--panel);
+  color:var(--mute);padding:5px 11px;border-radius:999px;white-space:nowrap;font-weight:600;
 }
-.code-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.code-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .code-chip{
   border:1px solid var(--line);background:var(--card-sub);color:var(--acc);
-  font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;
-  padding:4px 9px;border-radius:8px;cursor:pointer;
+  font:500 11.5px/1.3 var(--mono);
+  padding:5px 10px;border-radius:9px;cursor:pointer;
 }
 .tag{
-  display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;
-  border-radius:999px;background:var(--chip);color:var(--mute);vertical-align:middle;margin-left:5px;
+  display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;
+  border-radius:999px;background:var(--panel);color:var(--mute);vertical-align:middle;margin-left:5px;
 }
-.tag-btn{
-  border:1px solid var(--line);cursor:pointer;font-family:inherit;
-}
-.tag-btn.tg-ok{background:var(--ok);border-color:var(--ok);color:#ffffff}
-.tag-btn.tg-wait{background:rgba(196,122,90,.15);border-color:var(--warn);color:var(--warn)}
-.tag-btn.tg-spot{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
-.sum{background:var(--panel);border-radius:14px;padding:11px 13px;margin-top:12px;font-size:14px}
-.sum .row{border:0;padding:3px 0}
+.tag-btn{border:1px solid var(--line);cursor:pointer;font-family:inherit}
+.tag-btn.tg-ok{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.tag-btn.tg-wait{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.tag-btn.tg-spot{background:var(--acc-tint);border-color:transparent;color:var(--acc)}
+.sum{background:var(--card-sub);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14px}
+.sum .row{border:0;padding:4px 0}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add .w{flex:1 1 100%}
 .add button,.btn-sm{
-  font:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;border:0;border-radius:11px;
-  background:var(--acc);color:#ffffff;cursor:pointer;
+  font:inherit;font-size:13px;font-weight:600;padding:9px 15px;border:0;border-radius:12px;
+  background:var(--btn-bg);color:var(--btn-ink);cursor:pointer;
 }
-.btn-sm.sec{background:var(--card-sub);color:var(--ink);border:1px solid var(--line)}
-.add textarea{min-height:66px;resize:vertical;width:100%}
+.btn-sm.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.add textarea{min-height:68px;resize:vertical;width:100%}
 .img-row{display:flex;align-items:center;gap:8px;flex:1 1 100%;flex-wrap:wrap}
 .img-pick{
-  display:inline-flex;align-items:center;gap:5px;padding:6px 12px;
-  border:1px dashed var(--line-strong);border-radius:10px;background:var(--card-sub);
-  color:var(--acc);font-size:13px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;padding:7px 12px;
+  border:1px dashed var(--line-strong);border-radius:11px;background:var(--card-sub);
+  color:var(--acc);font-size:12.5px;font-weight:600;cursor:pointer;
 }
 .img-pick input{display:none}
 .img-prev-list{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .img-prev{position:relative;display:inline-block}
-.img-prev img{width:50px;height:50px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.img-prev img{width:50px;height:50px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
 .img-prev button{
   position:absolute;top:-6px;right:-6px;width:20px;height:20px;
-  border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:12px;padding:0;cursor:pointer;
+  border-radius:50%;border:0;background:var(--btn-bg);color:var(--btn-ink);font-size:12px;padding:0;cursor:pointer;
 }
-.img-gal{display:flex;gap:8px;overflow-x:auto;margin-top:9px;padding-bottom:2px}
-.item-img{flex:none;max-width:100%;max-height:170px;border-radius:10px;border:1px solid var(--line);object-fit:cover;cursor:zoom-in}
+.img-gal{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+.item-img{flex:none;max-width:100%;max-height:170px;border-radius:12px;border:1px solid var(--line);object-fit:cover;cursor:zoom-in}
 .img-gal.multi .item-img{width:130px;height:130px}
 #imgModal{
-  position:fixed;inset:0;z-index:90;background:rgba(16,18,20,.88);
+  position:fixed;inset:0;z-index:90;background:rgba(20,24,22,.9);
   display:flex;align-items:center;justify-content:center;padding:16px;
 }
 #imgModal[hidden]{display:none}
-#imgModal img{max-width:100%;max-height:88vh;border-radius:12px}
+#imgModal img{max-width:100%;max-height:88vh;border-radius:14px}
 .img-modal-close{
   position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:91;
   width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
-  background:rgba(20,24,28,.75);color:#ffffff;font-size:18px;font-weight:700;
+  background:rgba(23,26,24,.78);color:#ffffff;font-size:18px;font-weight:700;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
 }
 .tcard a{color:var(--acc)}
-.mv-btns{display:inline-flex;gap:2px;margin-right:4px}
-.mv-btn{border:1px solid var(--line);background:var(--card-sub);color:var(--mute);border-radius:6px;font-size:11px;padding:2px 6px;cursor:pointer}
-.edit-form{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:7px}
+.mv-btns{display:inline-flex;gap:3px;margin-right:3px}
+.mv-btn{border:1px solid var(--line);background:var(--card-sub);color:var(--mute);border-radius:7px;font-size:11px;padding:3px 7px;cursor:pointer}
+.edit-form{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
 .edit-form .w{flex:1 1 100%}.edit-form .half{flex:1 1 45%}
 .edit-acts{display:flex;gap:8px;width:100%;margin-top:2px}.edit-acts button{flex:1}
 .pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
 .pill{
-  flex:none;border:1px solid var(--line);background:var(--card-sub);color:var(--ink);
-  border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer;
+  flex:none;border:1px solid var(--line);background:var(--card-sub);color:var(--mute);
+  border-radius:999px;padding:5px 13px;font:inherit;font-size:12px;font-weight:500;cursor:pointer;
 }
-.pill.on{background:var(--acc);border-color:var(--acc);color:#ffffff;font-weight:600}
+.pill.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink);font-weight:600}
 .wcard{
-  background:var(--panel);border-radius:14px;
-  padding:12px;margin-bottom:10px;
+  background:var(--card-sub);border:1px solid var(--line);border-radius:18px;
+  padding:13px 14px;margin-bottom:10px;
 }
-.wcard .btns{gap:6px;margin-top:9px}
+.wcard .btns{gap:6px;margin-top:10px;padding-top:9px}
 .wcard .btns a,.wcard .btns button{
-  font-size:12px;padding:6px 4px;border-radius:9px;white-space:nowrap;
+  font-size:12px;padding:7px 4px;border-radius:10px;white-space:nowrap;
   display:inline-flex;align-items:center;justify-content:center;
   background:var(--card);
 }
-.wcard .btns a.go{background:var(--acc);color:#fff}
-.search-bar{display:flex;gap:6px;align-items:center;margin-bottom:9px}
-.search-bar input{flex:1;font:inherit;font-size:14px;padding:8px 14px;border:1.5px solid var(--line-strong);border-radius:999px;background:var(--card);color:var(--ink);min-width:0}
-.search-bar input:focus{outline:none;border-color:var(--acc)}
-.search-bar button{border:1px solid var(--line);background:var(--chip);color:var(--mute);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;flex:none}
-.me-pulse{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #ffffff;box-shadow:0 0 0 6px rgba(37,99,235,.26)}
-/* 懸浮快捷鈕 */
+.wcard .btns a.go{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.search-bar{display:flex;gap:7px;align-items:center;margin-bottom:10px}
+.search-bar input{flex:1;font:inherit;font-size:13.5px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--card-sub);color:var(--ink);min-width:0}
+.search-bar input:focus{outline:none;border-color:var(--acc);background:var(--card)}
+.search-bar button{border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;flex:none}
+.me-pulse{width:18px;height:18px;border-radius:50%;background:#34658e;border:3px solid #ffffff;box-shadow:0 0 0 6px rgba(52,101,142,.26)}
+
+/* 懸浮快捷鈕（Stitch 深松綠 FAB） */
 .fab-edit{
-  position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:18;
-  width:46px;height:46px;border-radius:50%;border:0;
-  background:var(--acc);color:#ffffff;font-size:18px;
+  position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:18;
+  width:52px;height:52px;border-radius:50%;border:0;
+  background:var(--btn-bg);color:var(--btn-ink);font-size:24px;font-weight:600;
   display:none;align-items:center;justify-content:center;
-  box-shadow:0 4px 14px rgba(91,124,156,.35);cursor:pointer;
+  box-shadow:var(--shadow-lg);cursor:pointer;
 }
+
 /* 司機放大卡 & 排入行程彈窗 */
 .modal-bg{
-  position:fixed;inset:0;z-index:95;background:rgba(18,22,26,.84);
+  position:fixed;inset:0;z-index:95;background:rgba(20,24,22,.82);
   display:flex;align-items:center;justify-content:center;padding:18px;
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
 }
 .modal-bg[hidden]{display:none}
 .driver-card{
-  background:#ffffff;color:#1e2226;width:100%;max-width:520px;
-  border-radius:22px;padding:24px 20px;text-align:center;
-  border:2px solid #5b7c9c;box-shadow:0 12px 36px rgba(0,0,0,.42);
+  background:#faf9f5;color:#1b1c1a;width:100%;max-width:500px;
+  border-radius:26px;padding:26px 22px;text-align:center;
+  border:1.5px solid #c1c8c2;box-shadow:0 16px 40px rgba(0,0,0,.38);
 }
-.driver-jp-lead{font-size:17px;font-weight:700;color:#5b7c9c;margin:0 0 12px}
-.driver-zip{font-size:20px;font-weight:700;letter-spacing:.08em;color:#5b636b;margin:0 0 6px}
-.driver-addr{font-size:27px;font-weight:700;line-height:1.38;margin:0 0 12px;word-break:break-word}
+.driver-jp-lead{font-size:16px;font-weight:700;color:#274e3b;margin:0 0 12px}
+.driver-zip{font-family:var(--mono);font-size:19px;font-weight:600;letter-spacing:.08em;color:#414843;margin:0 0 6px}
+.driver-addr{font-family:var(--serif);font-size:27px;font-weight:700;line-height:1.4;margin:0 0 14px;word-break:break-word;color:#1b1c1a}
 .driver-name{
-  display:inline-block;background:#2c333a;color:#ffffff;
-  font-size:21px;font-weight:700;padding:6px 16px;border-radius:10px;margin-bottom:10px;
+  display:inline-block;background:#274e3b;color:#ffffff;
+  font-family:var(--serif);font-size:20px;font-weight:700;padding:7px 18px;border-radius:12px;margin-bottom:10px;
 }
-.driver-sub{font-size:14px;color:#6c757d;margin:0 0 18px}
+.driver-sub{font-size:13.5px;color:#616b64;margin:0 0 18px}
 .driver-close{
-  width:100%;padding:12px;border:0;border-radius:12px;
-  background:#5b7c9c;color:#ffffff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;
+  width:100%;padding:13px;border:0;border-radius:14px;
+  background:#274e3b;color:#ffffff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;
 }
 .plan-card{
   background:var(--card);color:var(--ink);width:100%;max-width:420px;
-  border-radius:18px;padding:18px;border:1px solid var(--line);
-  box-shadow:0 12px 32px rgba(0,0,0,.3);
+  border-radius:22px;padding:20px;border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);
 }
-.plan-card h3{margin:0 0 4px;font-size:17.5px}
-.plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.plan-card h3{font-family:var(--serif);margin:0 0 4px;font-size:18px}
+.plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:13px 0}
 .plan-grid button{
-  border:1px solid var(--line-strong);background:var(--card-sub);color:var(--ink);
-  border-radius:11px;padding:9px 8px;font:inherit;font-size:13px;font-weight:600;
+  border:1px solid var(--line);background:var(--card-sub);color:var(--ink);
+  border-radius:14px;padding:10px;font:inherit;font-size:13px;font-weight:600;
   cursor:pointer;text-align:left;
 }
-.plan-grid button small{display:block;font-size:11px;font-weight:400;color:var(--mute)}
-/* 底部純白柔邊導覽列 */
+.plan-grid button:hover{border-color:var(--acc);background:var(--acc-tint)}
+.plan-grid button small{display:block;font-size:11px;font-weight:400;color:var(--mute);margin-top:2px}
+
+/* 底部京都和紙毛玻璃導覽列（Stitch 圓膠囊激活態） */
 nav.bnav{
   position:fixed;left:0;right:0;bottom:0;z-index:25;
-  background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  background:var(--nav-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   border-top:1px solid var(--line);
-  padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));
 }
-.bnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.bnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 .bnav button{
   border:0;background:none;color:var(--mute);font:inherit;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:2px;padding:5px 0;cursor:pointer;border-radius:13px;
+  gap:2px;padding:6px 2px;cursor:pointer;border-radius:999px;
 }
-.bnav button .ic{font-size:18px;line-height:1.15}
-.bnav button .lb{font-size:11px;line-height:1.15}
-.bnav button[aria-selected="true"]{color:var(--acc);font-weight:700;background:var(--acc-soft)}
+.bnav button .ic{display:inline-flex;align-items:center;justify-content:center;height:22px}
+.bnav button .ic svg{width:20px;height:20px;stroke-width:1.85}
+.bnav button .lb{font-size:11px;font-weight:500;line-height:1.15}
+.bnav button[aria-selected="true"]{color:var(--acc);background:var(--acc-soft)}
+.bnav button[aria-selected="true"] .lb{font-weight:700}
+.bnav button[aria-selected="true"] .ic svg{stroke-width:2.2}
 #toast{
-  position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));
+  position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%) translateY(16px);
   background:var(--ink);color:var(--card);
-  padding:8px 16px;border-radius:999px;font-size:13px;
+  padding:9px 18px;border-radius:999px;font-size:13px;font-weight:500;
+  box-shadow:var(--shadow-lg);
   opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;white-space:nowrap;
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -523,7 +600,10 @@ nav.bnav{
 <body>
 
 <header class="topbar">
-  <div class="brand">⛩️ <span>2027 Osaka · Kyoto · Nara</span></div>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M5 10h14M7 6v14M17 6v14M12 6v4"/></svg>
+    <span>2027 Osaka · Kyoto · Nara</span>
+  </div>
   <div class="hdr-acts">
     <button class="sync-pill" id="topPullBtn" type="button" title="拉取雲端最新進度">⬇️ 拉取</button>
     <button class="sync-pill ok" id="topSyncBtn" type="button" title="上傳並同步至 Google 雲端">☁️ 同步</button>
@@ -534,7 +614,7 @@ nav.bnav{
 <nav class="tabs" id="dayTabs" role="tablist" hidden></nav>
 
 <main>
-  <!-- 首頁總覽分頁（完全仿參考圖排版） -->
+  <!-- 首頁總覽分頁（Stitch 京都靜謐苔綠風） -->
   <div id="view-home">
     <div class="meta-row">
       <span class="meta-pill acc" id="tripCountdown">⏳ 計算倒數中…</span>
@@ -547,20 +627,20 @@ nav.bnav{
         <button class="cp-btn" id="wxRefreshBtn" type="button" title="重新整理即時天氣">↻ 更新</button>
       </div>
       <div class="wx-list" id="wxList">
-        <div class="wx-row"><span class="wx-city">大阪</span><span class="wx-ico">🌤️</span><span class="wx-info"><b>讀取中…</b><small>Open-Meteo</small></span></div>
-        <div class="wx-row"><span class="wx-city">京都</span><span class="wx-ico">🌤️</span><span class="wx-info"><b>讀取中…</b><small>Open-Meteo</small></span></div>
-        <div class="wx-row"><span class="wx-city">奈良</span><span class="wx-ico">🌤️</span><span class="wx-info"><b>讀取中…</b><small>Open-Meteo</small></span></div>
+        <div class="wx-row"><div class="wx-left"><span class="wx-ico">🌤️</span><div><span class="wx-city">大阪</span><span class="wx-cond">讀取中…</span></div></div><div class="wx-info"><b>—</b><small>Open-Meteo</small></div></div>
+        <div class="wx-row"><div class="wx-left"><span class="wx-ico">🌤️</span><div><span class="wx-city">京都</span><span class="wx-cond">讀取中…</span></div></div><div class="wx-info"><b>—</b><small>Open-Meteo</small></div></div>
+        <div class="wx-row"><div class="wx-left"><span class="wx-ico">🌤️</span><div><span class="wx-city">奈良</span><span class="wx-cond">讀取中…</span></div></div><div class="wx-info"><b>—</b><small>Open-Meteo</small></div></div>
       </div>
       <div class="panel-foot">
-        <div>1/3 起可對照當日行程穿搭。</div>
-        <div>天氣資料：Open-Meteo</div>
+        <span>1/3 起可對照當日行程穿搭</span>
+        <span>Open-Meteo</span>
       </div>
     </section>
 
     <section class="soft-panel">
       <div class="panel-head">
         <h2 class="panel-title"><span class="ic-badge">🪙</span>匯率換算</h2>
-        <label class="rate-inline">¥1 = NT$ <input id="homeRate" type="number" step="0.0001" min="0" inputmode="decimal"></label>
+        <label class="rate-inline">¥1 = NT$<input id="homeRate" type="number" step="0.0001" min="0" inputmode="decimal"></label>
       </div>
       <label class="check-line">
         <input id="homeAutoFx" type="checkbox" checked>
@@ -572,8 +652,8 @@ nav.bnav{
           <label for="homeJ">日幣 ¥</label>
           <input id="homeJ" type="number" inputmode="decimal" placeholder="輸入日幣">
         </div>
-        <div class="fx-swap">⇄</div>
-        <div class="fx-field">
+        <div class="fx-swap" aria-hidden="true">⇄</div>
+        <div class="fx-field twd">
           <label for="homeT">台幣 NT$</label>
           <input id="homeT" type="number" inputmode="decimal" placeholder="輸入台幣">
         </div>
@@ -589,14 +669,14 @@ nav.bnav{
         <input id="homePlusTax" type="checkbox">
         <span>標價是「税抜（未稅）」，幫我加 10% 消費稅</span>
       </label>
-      <div class="panel-foot" id="homeFxFoot" style="margin-top:4px">手動改匯率後會停止自動更新。</div>
+      <div class="panel-foot" id="homeFxFoot" style="margin-top:8px">手動改匯率後會停止自動更新。</div>
     </section>
 
     <section class="todo-panel">
       <div class="panel-head" style="margin-bottom:0">
         <h2 class="panel-title"><span class="ic-badge">📋</span>出發前待辦</h2>
         <div style="display:flex;align-items:center;gap:8px">
-          <span class="cv" id="chkProg" style="font-weight:600">已完成 0 / 0</span>
+          <span class="prog" id="chkProg">已完成 0 / 0</span>
           <button class="cp-btn" id="btnTodoToggle" type="button">收合</button>
         </div>
       </div>
@@ -615,10 +695,13 @@ nav.bnav{
     </section>
 
     <div class="base-card">
-      <div class="base-info">🏨 <b>住宿基地：</b>榮-和inn401<br><span class="cv">日本橋東 3-15-3（1/3 – 1/10）</span></div>
+      <div class="base-info">
+        <span class="ic-badge">🏨</span>
+        <div><span class="cv" style="display:block;font-size:11.5px">住宿基地</span><b>榮-和inn401</b><br><span class="cv">日本橋東 3-15-3（1/3 – 1/10）</span></div>
+      </div>
       <div class="base-acts">
         <button id="btnDriverTop" type="button">🚕 給司機看</button>
-        <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">地圖</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">🗺️ 地圖</a>
       </div>
     </div>
   </div>
@@ -717,16 +800,16 @@ nav.bnav{
       <p>即時定位追蹤距離、關鍵字搜尋與地區篩選</p>
     </div>
     <div class="map-card">
-      <div id="wishMap" style="width:100%;height:250px;border-radius:12px;background:var(--chip);z-index:1"></div>
+      <div id="wishMap" style="width:100%;height:250px;background:var(--chip);z-index:1"></div>
       <div class="map-bar">
-        <span>🔴 住宿　🟠 美食　🔵 購物／景點　💠 我的位置</span>
+        <span>🟤 住宿　🟠 美食　🟢 購物／景點　💠 我的位置</span>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
           <button id="btnWishLoc" type="button">📡 開啟即時定位</button>
           <button id="btnWishFit" type="button">顯示全部</button>
           <button id="btnWishHotel" type="button">聚焦住宿</button>
         </div>
       </div>
-      <p class="tk" id="wishLocStatus" style="margin:4px 4px 2px">點「開啟即時定位」可在地圖追蹤目前位置與計算各店距離。</p>
+      <p class="tk" id="wishLocStatus" style="margin:0;padding:0 14px 10px;background:var(--card-sub)">點「開啟即時定位」可在地圖追蹤目前位置與計算各店距離。</p>
     </div>
     <section class="box">
       <h2>口袋名單 <span class="prog" id="wishCount"></span></h2>
@@ -789,7 +872,7 @@ nav.bnav{
 
       <div class="stop-top" style="margin-top:14px;margin-bottom:4px">
         <h3 class="stop-title">✈️ 回程｜中華航空 CI177</h3>
-        <span class="pill-badge" style="background:rgba(196,122,90,.14);color:var(--warn)">返程</span>
+        <span class="pill-badge" style="background:var(--warn-soft);color:var(--warn)">返程</span>
       </div>
       <div class="inner-dashed">
         <div class="field-lbl">日期</div>
@@ -805,7 +888,7 @@ nav.bnav{
         </div>
         <input class="seat-in" id="seatBack" style="margin-top:9px" placeholder="回程座位備忘">
       </div>
-      <div class="hop-pill" style="margin-top:10px;margin-bottom:0">⚠️ 最晚 16:00 抵達關西機場第一航廈，預留退稅與免稅店時間</div>
+      <div class="hop-pill" style="margin-top:12px;display:flex;border-radius:14px;padding:9px 13px;background:var(--warn-soft);border-color:var(--warn);color:var(--warn)">⚠️ 最晚 16:00 抵達關西機場第一航廈，預留退稅與免稅店時間</div>
     </section>
 
     <section class="box">
@@ -848,16 +931,16 @@ nav.bnav{
   </div>
 </main>
 
-<button class="fab-edit" id="fabQuickAdd" type="button" title="快速新增景點" aria-label="快速新增景點" style="font-size:22px;font-weight:700">＋</button>
+<button class="fab-edit" id="fabQuickAdd" type="button" title="快速新增景點" aria-label="快速新增景點">＋</button>
 
 <nav class="bnav" aria-label="主導覽">
   <div class="bnav-in" id="bnav" role="tablist">
-    <button id="nav-home" type="button" role="tab" data-v="home" aria-selected="true"><span class="ic">🏠</span><span class="lb">首頁</span></button>
-    <button id="nav-itin" type="button" role="tab" data-v="itin" aria-selected="false"><span class="ic">🗓️</span><span class="lb">行程</span></button>
-    <button id="nav-tix" type="button" role="tab" data-v="tix" aria-selected="false"><span class="ic">🎫</span><span class="lb">票券</span></button>
-    <button id="nav-cost" type="button" role="tab" data-v="cost" aria-selected="false"><span class="ic">💰</span><span class="lb">費用</span></button>
-    <button id="nav-wish" type="button" role="tab" data-v="wish" aria-selected="false"><span class="ic">📍</span><span class="lb">想去</span></button>
-    <button id="nav-info" type="button" role="tab" data-v="info" aria-selected="false"><span class="ic">✈️</span><span class="lb">資訊</span></button>
+    <button id="nav-home" type="button" role="tab" data-v="home" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg></span><span class="lb">首頁</span></button>
+    <button id="nav-itin" type="button" role="tab" data-v="itin" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span class="lb">行程</span></button>
+    <button id="nav-tix" type="button" role="tab" data-v="tix" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg></span><span class="lb">票券</span></button>
+    <button id="nav-cost" type="button" role="tab" data-v="cost" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M16 12.5h.01M2.5 10h19"/></svg></span><span class="lb">費用</span></button>
+    <button id="nav-wish" type="button" role="tab" data-v="wish" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 12 3.5 6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="lb">想去</span></button>
+    <button id="nav-info" type="button" role="tab" data-v="info" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><span class="lb">資訊</span></button>
   </div>
 </nav>
 
@@ -1020,20 +1103,20 @@ function fallbackCopy(txt,msg){
   }catch(e){toast('請長按文字手動複製')}
 }
 
-/* 預設鎖定淺灰白風格（不隨手機系統深色自動變黑，手動點按鈕才切換） */
+/* 預設鎖定京都靜謐苔綠淺色風格（手動點按鈕切換深色） */
 function applyTheme(t){
   var mode=(t==='dark')?'dark':'light';
   document.documentElement.setAttribute('data-theme',mode);
   if($('themeBtn'))$('themeBtn').textContent=(mode==='dark')?'☀️':'🌙';
-  if($('themeColor'))$('themeColor').content=(mode==='dark')?'#151719':'#fbfbfa';
+  if($('themeColor'))$('themeColor').content=(mode==='dark')?'#171a18':'#f5f4f0';
 }
 var THEME=ld('theme_v2','light');
 applyTheme(THEME);
 $('themeBtn').onclick=function(){
   THEME=(THEME==='dark')?'light':'dark';
-  sv('theme_v2',THEME);
+  svLocal('theme_v2',THEME);
   applyTheme(THEME);
-  toast(THEME==='dark'?'已切換為深色模式':'已切換為淺灰白風格');
+  toast(THEME==='dark'?'已切換為深松夜色模式':'已切換為京都靜謐苔綠風格');
 };
 
 var KANJI_NUM=['壹','貳','參','肆','伍','陸','柒','捌'];
@@ -1295,13 +1378,13 @@ function renderDay(){
   if($('itinTitle'))$('itinTitle').textContent='Day '+(CUR+1)+'｜'+x.t;
   var doneCnt=x.stops.filter(function(s){return!!s.done}).length;
   if($('itinSub'))$('itinSub').textContent='2027/'+x.d+'｜已完成 '+doneCnt+'/'+x.stops.length+' 站　點「已訪」可打勾記錄';
-  var h='';
+  var h='<div class="timeline">';
   x.stops.forEach(function(s,k){
     var isMain=k===0||(s.tm&&s.tm.length>0);
     var isDone=!!s.done;
-    h+='<div><article class="stop-card'+(isMain?' main-spot':'')+(isDone?' visited':'')+'">';
+    h+='<div class="tl-item'+(isDone?' visited':'')+'"><span class="tl-node">'+(isDone?'✓':(k+1))+'</span><article class="stop-card'+(isMain?' main-spot':'')+(isDone?' visited':'')+'">';
     h+='<div class="stop-top">'
-      +'<h3 class="stop-title"><span class="stop-idx">'+(isDone?'✓':(k+1))+'</span><span class="stop-name-txt">'+E(s.n)+'</span></h3>'
+      +'<h3 class="stop-title"><span class="stop-name-txt">'+E(s.n)+'</span></h3>'
       +'<div class="stop-acts">'
       +'<button class="done-btn'+(isDone?' on':'')+'" data-done="'+k+'" type="button" title="標記已造訪">'+(isDone?'✓ 已訪':'○ 未去')+'</button>'
       +(s.tm?'<span class="pill-badge">'+E(s.tm)+'</span>':'')
@@ -1336,10 +1419,11 @@ function renderDay(){
         +'</div></div>';
     }
     h+='</article>';
-    if(s.hop&&k<x.stops.length-1)h+='<div class="hop-pill">🚃 <b>前往下一站：</b>'+E(s.hop)+'</div>';
-    else if(k<x.stops.length-1)h+='<div style="height:9px"></div>';
+    if(s.hop&&k<x.stops.length-1)h+='<div class="hop-wrap"><div class="hop-pill">🚃 <b>前往下一站：</b>'+E(s.hop)+'</div></div>';
+    else if(k<x.stops.length-1)h+='<div style="height:12px"></div>';
     h+='</div>';
   });
+  h+='</div>';
   h+='<section class="box" style="margin-top:14px;padding:13px"><div class="nm">＋ 新增景點到 Day '+(CUR+1)+'</div>'
     +'<div class="add">'
     +'<input class="w" id="in" placeholder="貼上 Google Maps 連結，或輸入景點名稱">'
@@ -1397,7 +1481,7 @@ function refreshItinMap(){
     if(c[0]>30){pts.push(c);bounds.push(c)}
   });
   if(pts.length>1){
-    L.polyline(pts,{color:'#5b7c9c',weight:3.5,opacity:0.85,dashArray:'6,6'}).addTo(ITIN_LAYER);
+    L.polyline(pts,{color:'#274e3b',weight:3.5,opacity:0.85,dashArray:'6,6'}).addTo(ITIN_LAYER);
   }
   if(!bounds.length)bounds.push(HOTEL_POS);
   if(bounds.length===1)ITIN_MAP.setView(bounds[0],14);
@@ -1460,7 +1544,7 @@ function refreshWishMap(autoFit){
   WISH.forEach(function(w,idx){
     if(!matchWish(w))return;
     if(typeof w.lat==='number'&&typeof w.lng==='number'){
-      var bg=w.c==='美食'?'#d97706':'#5b7c9c';
+      var bg=w.c==='美食'?'#b86b4b':'#3f6652';
       var dStr=wishDistText(w.lat,w.lng);
       var navU=N(w.lat+','+w.lng);
       var mk=L.marker([w.lat,w.lng],{icon:L.divIcon({className:'',html:'<div class="pin-num" style="background:'+bg+'">•</div>',iconSize:[20,20],iconAnchor:[10,10]})})
@@ -1996,8 +2080,15 @@ function fetchFX(manual){
 $('fxBtn').onclick=function(){AUTO_FX=true;svLocal('auto_fx',true);if($('homeAutoFx'))$('homeAutoFx').checked=true;fetchFX(true)};
 $('cT').addEventListener('input',function(){updateTaxCalc('T')});
 $('cJ').addEventListener('input',function(){updateTaxCalc('J')});
-if($('homeJ'))$('homeJ').addEventListener('input',function(){updateHomeCalc('J')});
-if($('homeT'))$('homeT').addEventListener('input',function(){updateHomeCalc('T')});
+if($('homeJ'))$('homeJ').addEventListener('input',function(){
+  var v=$('homeJ').value;
+  document.querySelectorAll('[data-hjpy]').forEach(function(b){b.classList.toggle('on',b.dataset.hjpy===v);});
+  updateHomeCalc('J');
+});
+if($('homeT'))$('homeT').addEventListener('input',function(){
+  document.querySelectorAll('[data-hjpy]').forEach(function(b){b.classList.remove('on');});
+  updateHomeCalc('T');
+});
 if($('homePlusTax'))$('homePlusTax').addEventListener('change',function(){updateHomeCalc($('homeJ').value?'J':'T')});
 if($('homeAutoFx'))$('homeAutoFx').addEventListener('change',function(e){
   AUTO_FX=e.target.checked;svLocal('auto_fx',AUTO_FX);
@@ -2409,6 +2500,7 @@ document.addEventListener('click',function(ev){
   }
   else if(d.hjpy!==undefined){
     $('homeJ').value=d.hjpy;
+    document.querySelectorAll('[data-hjpy]').forEach(function(b){b.classList.toggle('on',b===t);});
     updateHomeCalc('J');
   }
 });
@@ -2551,11 +2643,11 @@ function fetchKansaiWeather(manual){
       var mn=Math.round(c.daily.temperature_2m_min[0]);
       var mx=Math.round(c.daily.temperature_2m_max[0]);
       var m=wmoMeta(c.current.weather_code||0);
-      return '<div class="wx-row"><span class="wx-city">'+cities[idx]+'</span><span class="wx-ico">'+m.ic+'</span><span class="wx-info"><b>'+m.tx+'　現在 '+now+'°</b><small>今天 '+mn+'° / '+mx+'°</small></span></div>';
+      return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+m.ic+'</span><div><span class="wx-city">'+cities[idx]+'</span><span class="wx-cond">'+m.tx+'</span></div></div><div class="wx-info"><b>現在 '+now+'°</b><small>今天 '+mn+'° – '+mx+'°</small></div></div>';
     }).join('');
     if(manual)toast('已更新關西即時天氣');
   }).catch(function(){
-    wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><span class="wx-city">'+n+'</span><span class="wx-ico">🧥</span><span class="wx-info"><b>冬季均溫 3°–10°C</b><small>離線預設參考</small></span></div>'}).join('');
+    wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">🧥</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
     if(manual)toast('無法連線天氣服務');
   }).finally(function(){
     if($('wxRefreshBtn'))$('wxRefreshBtn').textContent='↻ 更新';
