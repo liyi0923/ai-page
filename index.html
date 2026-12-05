@@ -15,151 +15,146 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <title>大阪八日遊 2027.1.3–1.10</title>
-<style>
-:root{
-  --bg:#f5f0e6;--card:#fffdf9;--ink:#26221e;--mute:#736c63;--line:#e3dacb;
-  --acc:#a63434;--acc-soft:rgba(166,52,52,.08);
-  --acc2:#2b4c5e;--acc2-soft:rgba(43,76,94,.08);
-  --gold:#b5894c;--chip:#ece4d5;--nav-bg:rgba(245,240,230,.92);
-  --ok:#3a6b56;--shadow:0 3px 12px rgba(58,45,30,.055);
-  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
-  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+<style>:root{
+--bg:#f5f0e6;--card:#fffdf9;--ink:#26221e;--mute:#736c63;--line:#e3dacb;
+--acc:#a63434;--acc-soft:rgba(166,52,52,.08);
+--acc2:#2b4c5e;--acc2-soft:rgba(43,76,94,.08);
+--gold:#b5894c;--chip:#ece4d5;--nav-bg:rgba(245,240,230,.92);
+--ok:#3a6b56;--shadow:0 3px 12px rgba(58,45,30,.055);
+--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
 }
 @media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#171513;--card:#211e1b;--ink:#ede7dd;--mute:#9e9589;--line:#332e29;
-    --acc:#df6d66;--acc-soft:rgba(223,109,102,.13);
-    --acc2:#7eb4cc;--acc2-soft:rgba(126,180,204,.13);
-    --gold:#cfa568;--chip:#2a2622;--nav-bg:rgba(23,21,19,.92);
-    --ok:#63a888;--shadow:0 4px 16px rgba(0,0,0,.35);
-  }
+:root:not([data-theme="light"]){
+--bg:#171513;--card:#211e1b;--ink:#ede7dd;--mute:#9e9589;--line:#332e29;
+--acc:#df6d66;--acc-soft:rgba(223,109,102,.13);
+--acc2:#7eb4cc;--acc2-soft:rgba(126,180,204,.13);
+--gold:#cfa568;--chip:#2a2622;--nav-bg:rgba(23,21,19,.92);
+--ok:#63a888;--shadow:0 4px 16px rgba(0,0,0,.35);
+}
 }
 :root[data-theme="dark"]{
-  --bg:#171513;--card:#211e1b;--ink:#ede7dd;--mute:#9e9589;--line:#332e29;
-  --acc:#df6d66;--acc-soft:rgba(223,109,102,.13);
-  --acc2:#7eb4cc;--acc2-soft:rgba(126,180,204,.13);
-  --gold:#cfa568;--chip:#2a2622;--nav-bg:rgba(23,21,19,.92);
-  --ok:#63a888;--shadow:0 4px 16px rgba(0,0,0,.35);
+--bg:#171513;--card:#211e1b;--ink:#ede7dd;--mute:#9e9589;--line:#332e29;
+--acc:#df6d66;--acc-soft:rgba(223,109,102,.13);
+--acc2:#7eb4cc;--acc2-soft:rgba(126,180,204,.13);
+--gold:#cfa568;--chip:#2a2622;--nav-bg:rgba(23,21,19,.92);
+--ok:#63a888;--shadow:0 4px 16px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:124px}
 body{
-  margin:0;background:var(--bg);color:var(--ink);
-  background-image:
-    radial-gradient(circle at 15% 10%, rgba(181,137,76,.06) 0%, transparent 42%),
-    radial-gradient(circle at 85% 30%, rgba(166,52,52,.045) 0%, transparent 45%),
-    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(115,108,99,.035) 28px);
-  font:15.5px/1.65 var(--sans);
-  max-width:640px;margin-inline:auto;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
+margin:0;background:var(--bg);color:var(--ink);
+background-image:
+radial-gradient(circle at 15% 10%, rgba(181,137,76,.06) 0%, transparent 42%),
+radial-gradient(circle at 85% 30%, rgba(166,52,52,.045) 0%, transparent 45%),
+repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(115,108,99,.035) 28px);
+font:15.5px/1.65 var(--sans);
+max-width:640px;margin-inline:auto;
+padding-top:env(safe-area-inset-top,0px);
+padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
 }
 header{
-  padding:18px 18px 12px;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  position:relative;
+padding:18px 18px 12px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;
+position:relative;
 }
 header::after{
-  content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;
-  background:linear-gradient(90deg,transparent,var(--gold),var(--line),transparent);
-  opacity:.65;
+content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;
+background:linear-gradient(90deg,transparent,var(--gold),var(--line),transparent);
+opacity:.65;
 }
 h1{
-  font-family:var(--serif);font-size:22px;font-weight:700;margin:0;
-  letter-spacing:.06em;display:flex;align-items:center;gap:6px;
+font-family:var(--serif);font-size:22px;font-weight:700;margin:0;
+letter-spacing:.06em;display:flex;align-items:center;gap:6px;
 }
 .sub{color:var(--mute);font-size:12.5px;margin-top:3px;letter-spacing:.04em}
 .hdr-acts{display:flex;align-items:center;gap:6px;flex:none}
 .sync-pill{
-  border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;height:36px;padding:0 12px;font:inherit;font-size:12.5px;
-  display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;
-  box-shadow:0 1px 4px rgba(58,45,30,.04);
+border:1px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:999px;height:36px;padding:0 12px;font:inherit;font-size:12.5px;
+display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;
+box-shadow:0 1px 4px rgba(58,45,30,.04);
 }
 .sync-pill.ok{border-color:var(--ok);color:var(--ok);background:rgba(58,107,86,.06)}
 .sync-pill.busy{opacity:.7;pointer-events:none}
 .icon-btn{
-  border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;width:36px;height:36px;font-size:16px;
-  display:inline-flex;align-items:center;justify-content:center;
-  cursor:pointer;flex:none;box-shadow:0 1px 4px rgba(58,45,30,.04);
+border:1px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:999px;width:36px;height:36px;font-size:16px;
+display:inline-flex;align-items:center;justify-content:center;
+cursor:pointer;flex:none;box-shadow:0 1px 4px rgba(58,45,30,.04);
 }
 nav.tabs{
-  position:sticky;top:env(safe-area-inset-top,0px);z-index:10;
-  background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  display:flex;gap:8px;overflow-x:auto;padding:10px 18px 11px;
-  border-bottom:1px solid var(--line);scrollbar-width:none;
+position:sticky;top:env(safe-area-inset-top,0px);z-index:10;
+background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+display:flex;gap:8px;overflow-x:auto;padding:10px 18px 11px;
+border-bottom:1px solid var(--line);scrollbar-width:none;
 }
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs[hidden]{display:none}
 .tab{
-  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:12px;padding:6px 13px;font:inherit;font-size:13px;font-weight:500;
-  cursor:pointer;text-align:center;line-height:1.3;
-  transition:all .18s ease;box-shadow:0 1px 3px rgba(58,45,30,.04);
+flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:12px;padding:6px 13px;font:inherit;font-size:13px;font-weight:500;
+cursor:pointer;text-align:center;line-height:1.3;
+transition:all .18s ease;box-shadow:0 1px 3px rgba(58,45,30,.04);
 }
 .tab small{display:block;font-size:11px;color:var(--mute);font-weight:400;margin-top:1px}
 .tab[aria-selected="true"]{
-  background:var(--acc);border-color:var(--acc);color:#fffdf9;
-  box-shadow:0 3px 10px rgba(166,52,52,.25);
+background:var(--acc);border-color:var(--acc);color:#fffdf9;
+box-shadow:0 3px 10px rgba(166,52,52,.25);
 }
 .tab[aria-selected="true"] small{color:#fffdf9;opacity:.9}
-
 main{padding:16px 16px 26px}
 .day-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .day-h{
-  font-family:var(--serif);font-size:20px;font-weight:700;margin:2px 0 3px;
-  letter-spacing:.04em;color:var(--ink);
+font-family:var(--serif);font-size:20px;font-weight:700;margin:2px 0 3px;
+letter-spacing:.04em;color:var(--ink);
 }
 .day-s{color:var(--mute);font-size:12.5px;margin-bottom:14px;letter-spacing:.02em}
-
 .stop{
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:13px 15px;margin:0;box-shadow:var(--shadow);
-  position:relative;border-left:3.5px solid var(--acc2);
+background:var(--card);border:1px solid var(--line);border-radius:14px;
+padding:13px 15px;margin:0;box-shadow:var(--shadow);
+position:relative;border-left:3.5px solid var(--acc2);
 }
 .stop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
 .stop h3{margin:0;font-size:16px;font-weight:600;display:flex;align-items:center;flex:1;min-width:0;letter-spacing:.02em}
 .stop .tm{
-  display:inline-block;color:var(--acc);background:var(--acc-soft);
-  font-size:12px;font-weight:600;padding:1px 8px;border-radius:6px;margin-bottom:5px;
-  letter-spacing:.03em;
+display:inline-block;color:var(--acc);background:var(--acc-soft);
+font-size:12px;font-weight:600;padding:1px 8px;border-radius:6px;margin-bottom:5px;
+letter-spacing:.03em;
 }
 .stop p{margin:5px 0 0;color:var(--mute);font-size:14px;line-height:1.55}
 .stop-acts{display:flex;align-items:center;gap:2px;flex:none}
 .btns{display:flex;gap:8px;margin-top:11px}
 .btns a,.btns button{
-  flex:1;text-align:center;text-decoration:none;font:inherit;font-size:13px;font-weight:500;
-  padding:7px 8px;border-radius:9px;border:1px solid var(--line);
-  color:var(--acc2);background:var(--bg);cursor:pointer;transition:opacity .15s;
+flex:1;text-align:center;text-decoration:none;font:inherit;font-size:13px;font-weight:500;
+padding:7px 8px;border-radius:9px;border:1px solid var(--line);
+color:var(--acc2);background:var(--bg);cursor:pointer;transition:opacity .15s;
 }
 .btns a.go,.btns button.go{
-  background:var(--acc2);border-color:var(--acc2);color:#fffdf9;
+background:var(--acc2);border-color:var(--acc2);color:#fffdf9;
 }
 .hop{
-  margin:0 0 0 20px;padding:7px 0 7px 14px;
-  border-left:1.5px dashed var(--gold);color:var(--mute);font-size:12.5px;
-  letter-spacing:.02em;
+margin:0 0 0 20px;padding:7px 0 7px 14px;
+border-left:1.5px dashed var(--gold);color:var(--mute);font-size:12.5px;
+letter-spacing:.02em;
 }
-
 section.box{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:16px;margin-bottom:15px;box-shadow:var(--shadow);
+background:var(--card);border:1px solid var(--line);border-radius:16px;
+padding:16px;margin-bottom:15px;box-shadow:var(--shadow);
 }
 section.box h2{
-  font-family:var(--serif);margin:0 0 11px;font-size:17.5px;font-weight:700;
-  letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;gap:8px;
-  padding-bottom:8px;border-bottom:1px solid var(--line);
+font-family:var(--serif);margin:0 0 11px;font-size:17.5px;font-weight:700;
+letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;gap:8px;
+padding-bottom:8px;border-bottom:1px solid var(--line);
 }
 .chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
 .chk:last-child{border:0}
 .chk input{width:19px;height:19px;margin-top:3px;accent-color:var(--acc);flex:none}
 .chk input:checked+span{text-decoration:line-through;color:var(--mute)}
 .prog{
-  font-family:var(--sans);font-size:12.5px;font-weight:600;
-  color:var(--acc2);background:var(--acc2-soft);padding:2px 9px;border-radius:999px;
+font-family:var(--sans);font-size:12.5px;font-weight:600;
+color:var(--acc2);background:var(--acc2-soft);padding:2px 9px;border-radius:999px;
 }
-
 .kv{display:grid;grid-template-columns:5.2em 1fr;gap:8px 10px;font-size:14px;margin:0}
 .kv dt{color:var(--mute);font-weight:500}.kv dd{margin:0;word-break:break-word}
 .kv a{color:var(--acc2)}
@@ -167,21 +162,19 @@ section.box h2{
 .row:last-child{border:0}.row b{font-weight:600}
 .tk{font-size:12.5px;color:var(--mute);word-break:break-word;margin:6px 0 0;line-height:1.55}
 a.tel{
-  color:var(--acc);background:var(--acc-soft);padding:3px 10px;border-radius:999px;
-  font-weight:600;font-size:13.5px;text-decoration:none;white-space:nowrap;
+color:var(--acc);background:var(--acc-soft);padding:3px 10px;border-radius:999px;
+font-weight:600;font-size:13.5px;text-decoration:none;white-space:nowrap;
 }
-
 .rate{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:14px}
 .rate input,.add input,.add select,.add textarea,.edit-form input,.edit-form textarea,.seat-in{
-  font:inherit;font-size:14.5px;padding:8px 10px;border:1px solid var(--line);
-  border-radius:10px;background:var(--bg);color:var(--ink);min-width:0;
+font:inherit;font-size:14.5px;padding:8px 10px;border:1px solid var(--line);
+border-radius:10px;background:var(--bg);color:var(--ink);min-width:0;
 }
 .rate input:focus,.add input:focus,.add select:focus,.add textarea:focus,.edit-form input:focus,.seat-in:focus{
-  outline:none;border-color:var(--acc2);
+outline:none;border-color:var(--acc2);
 }
 .rate input{width:6.2em}
 .seat-in{width:100%;margin-top:5px;font-size:13.5px;padding:6px 9px}
-
 .ex{padding:11px 0;border-bottom:1px dashed var(--line)}
 .ex:last-child{border:0}
 .ex .l1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -190,127 +183,122 @@ a.tel{
 .ex .l2{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .ex .l2 input{width:6.8em;font:inherit;font-size:14.5px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
 .ex .l2 select{font:inherit;font-size:14.5px;padding:5px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
-
 .st{
-  border:1px solid var(--line);background:var(--chip);color:var(--ink);
-  border-radius:999px;padding:3px 12px;font:inherit;font-size:12px;font-weight:500;
-  cursor:pointer;margin-left:auto;
+border:1px solid var(--line);background:var(--chip);color:var(--ink);
+border-radius:999px;padding:3px 12px;font:inherit;font-size:12px;font-weight:500;
+cursor:pointer;margin-left:auto;
 }
 .st.s0{background:var(--ok);border-color:var(--ok);color:#fffdf9}
 .st.s1{border-color:var(--acc2);color:var(--acc2);background:var(--acc2-soft)}
 .x,.ed-btn,.cp-btn{
-  border:0;background:none;color:var(--mute);font-size:18px;line-height:1;
-  cursor:pointer;padding:4px 6px;border-radius:7px;
+border:0;background:none;color:var(--mute);font-size:18px;line-height:1;
+cursor:pointer;padding:4px 6px;border-radius:7px;
 }
 .ed-btn{font-size:14.5px}
 .cp-btn{
-  font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--bg);
-  color:var(--ink);padding:4px 10px;border-radius:999px;white-space:nowrap;
+font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--bg);
+color:var(--ink);padding:4px 10px;border-radius:999px;white-space:nowrap;
 }
 .cp-btn:active{opacity:.7}
 .code-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .code-chip{
-  border:1px solid var(--line);background:var(--bg);color:var(--acc2);
-  font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;
-  padding:4px 9px;border-radius:7px;cursor:pointer;
+border:1px solid var(--line);background:var(--bg);color:var(--acc2);
+font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;
+padding:4px 9px;border-radius:7px;cursor:pointer;
 }
-
 .tag{
-  display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;
-  border-radius:6px;background:var(--chip);color:var(--acc2);vertical-align:middle;margin-left:5px;
-  border:1px solid rgba(115,108,99,.15);
+display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;
+border-radius:6px;background:var(--chip);color:var(--acc2);vertical-align:middle;margin-left:5px;
+border:1px solid rgba(115,108,99,.15);
 }
 .sum{
-  background:var(--bg);border:1px solid var(--line);border-radius:12px;
-  padding:10px 13px;margin-top:12px;font-size:14px;
+background:var(--bg);border:1px solid var(--line);border-radius:12px;
+padding:10px 13px;margin-top:12px;font-size:14px;
 }
 .sum .row{border:0;padding:3px 0}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add .w{flex:1 1 100%}
 .add button,.btn-sm{
-  font:inherit;font-size:13.5px;font-weight:500;padding:8px 15px;border:0;border-radius:10px;
-  background:var(--acc);color:#fffdf9;cursor:pointer;letter-spacing:.02em;
-  box-shadow:0 2px 6px rgba(166,52,52,.2);
+font:inherit;font-size:13.5px;font-weight:500;padding:8px 15px;border:0;border-radius:10px;
+background:var(--acc);color:#fffdf9;cursor:pointer;letter-spacing:.02em;
+box-shadow:0 2px 6px rgba(166,52,52,.2);
 }
 .btn-sm.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .btn-sm.danger{background:transparent;color:var(--acc);border:1px solid var(--acc);box-shadow:none}
 .add textarea,.sync-ta{min-height:68px;resize:vertical;width:100%}
 .img-row{display:flex;align-items:center;gap:8px;flex:1 1 100%;flex-wrap:wrap}
 .img-pick{
-  display:inline-flex;align-items:center;gap:5px;padding:6px 12px;
-  border:1px dashed var(--gold);border-radius:10px;background:var(--bg);
-  color:var(--acc2);font-size:13px;cursor:pointer;user-select:none;
+display:inline-flex;align-items:center;gap:5px;padding:6px 12px;
+border:1px dashed var(--gold);border-radius:10px;background:var(--bg);
+color:var(--acc2);font-size:13px;cursor:pointer;user-select:none;
 }
 .img-pick input{display:none}
 .img-prev-list{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .img-prev{position:relative;display:inline-block}
 .img-prev img{
-  width:52px;height:52px;object-fit:cover;border-radius:9px;
-  border:1px solid var(--line);display:block;
+width:52px;height:52px;object-fit:cover;border-radius:9px;
+border:1px solid var(--line);display:block;
 }
 .img-prev button{
-  position:absolute;top:-6px;right:-6px;width:20px;height:20px;
-  border-radius:50%;border:0;background:var(--acc);color:#fff;
-  font-size:12px;line-height:1;padding:0;cursor:pointer;
+position:absolute;top:-6px;right:-6px;width:20px;height:20px;
+border-radius:50%;border:0;background:var(--acc);color:#fff;
+font-size:12px;line-height:1;padding:0;cursor:pointer;
 }
 .img-gal{
-  display:flex;gap:8px;overflow-x:auto;margin-top:9px;padding-bottom:2px;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+display:flex;gap:8px;overflow-x:auto;margin-top:9px;padding-bottom:2px;
+scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
 .img-gal::-webkit-scrollbar{display:none}
 .item-img{
-  flex:none;max-width:100%;max-height:180px;border-radius:10px;
-  border:1px solid var(--line);display:block;object-fit:cover;cursor:zoom-in;
+flex:none;max-width:100%;max-height:180px;border-radius:10px;
+border:1px solid var(--line);display:block;object-fit:cover;cursor:zoom-in;
 }
 .img-gal.multi .item-img{width:136px;height:136px}
 #imgModal{
-  position:fixed;inset:0;z-index:90;background:rgba(20,18,16,.88);
-  display:flex;align-items:center;justify-content:center;padding:16px;
+position:fixed;inset:0;z-index:90;background:rgba(20,18,16,.88);
+display:flex;align-items:center;justify-content:center;padding:16px;
 }
 #imgModal[hidden]{display:none}
 #imgModal img{max-width:100%;max-height:90vh;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .sync-ta{
-  font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
-  padding:9px;border:1px solid var(--line);border-radius:10px;
-  background:var(--bg);color:var(--ink);margin-top:8px;
+font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+padding:9px;border:1px solid var(--line);border-radius:10px;
+background:var(--bg);color:var(--ink);margin-top:8px;
 }
 .tcard a{color:var(--acc2)}
-
 .hd{
-  display:inline-block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
-  padding:2px 10px 2px 0;margin-left:-2px;color:var(--gold);font-size:20px;line-height:1;
+display:inline-block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+padding:2px 10px 2px 0;margin-left:-2px;color:var(--gold);font-size:20px;line-height:1;
 }
 .it{position:relative}
 .it.drag{z-index:5;filter:drop-shadow(0 8px 18px rgba(38,34,30,.22))}
 .it.drag .stop{border-color:var(--acc)}
-
 .edit-form{
-  margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);
-  display:flex;flex-wrap:wrap;gap:7px;
+margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);
+display:flex;flex-wrap:wrap;gap:7px;
 }
 .edit-form .w{flex:1 1 100%}
 .edit-form .half{flex:1 1 45%}
 .edit-acts{display:flex;gap:8px;width:100%;margin-top:2px}
 .edit-acts button{flex:1}
-
 .search-bar{display:flex;gap:6px;align-items:center;margin-bottom:9px}
 .search-bar input{flex:1;font:inherit;font-size:14.5px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);min-width:0}
 .search-bar button{border:1px solid var(--line);background:var(--chip);color:var(--mute);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;flex:none}
 .pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
 .pill{
-  flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);
-  border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;cursor:pointer;
-  transition:all .15s;
+flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;cursor:pointer;
+transition:all .15s;
 }
 .pill.on{background:var(--acc2);border-color:var(--acc2);color:#fffdf9}
 .pill.area.on{background:var(--acc);border-color:var(--acc);color:#fffdf9}
 .add-panel{
-  background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:12px;
+background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:12px;
 }
 .add-panel summary{
-  font-weight:600;font-size:14px;color:var(--acc);cursor:pointer;list-style:none;
-  display:flex;align-items:center;justify-content:space-between;letter-spacing:.02em;
+font-weight:600;font-size:14px;color:var(--acc);cursor:pointer;list-style:none;
+display:flex;align-items:center;justify-content:space-between;letter-spacing:.02em;
 }
 .add-panel summary::-webkit-details-marker{display:none}
 .add-panel summary::after{content:'＋';font-size:16px}
@@ -318,326 +306,296 @@ a.tel{
 .area-grp{margin-top:14px}
 .area-grp:first-child{margin-top:6px}
 .area-hd{
-  font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--acc);
-  background:var(--acc-soft);border-left:3px solid var(--acc);
-  padding:6px 11px;border-radius:8px;
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:9px;letter-spacing:.03em;
+font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--acc);
+background:var(--acc-soft);border-left:3px solid var(--acc);
+padding:6px 11px;border-radius:8px;
+display:flex;justify-content:space-between;align-items:center;
+margin-bottom:9px;letter-spacing:.03em;
 }
 .area-hd span.cnt{font-family:var(--sans);font-size:11.5px;font-weight:500;color:var(--mute)}
 .wstrip{
-  display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;
-  scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;
+scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
 .wstrip::-webkit-scrollbar{display:none}
 .wcard{
-  flex:0 0 82%;max-width:300px;scroll-snap-align:start;
-  background:var(--bg);border:1px solid var(--line);border-radius:13px;
-  padding:12px 13px;display:flex;flex-direction:column;justify-content:space-between;
+flex:0 0 82%;max-width:300px;scroll-snap-align:start;
+background:var(--bg);border:1px solid var(--line);border-radius:13px;
+padding:12px 13px;display:flex;flex-direction:column;justify-content:space-between;
 }
 .wcard .btns{margin-top:10px;gap:6px}
 .wcard .btns a,.wcard .btns button{font-size:12.5px;padding:7px 4px;background:var(--card)}
 .wcard .btns a.go{background:var(--acc2);color:#fffdf9}
-
-/* Interactive Map */
 .map-wrap{position:relative;margin-bottom:10px}
 #wishMap{
-  width:100%;height:300px;border-radius:14px;border:1px solid var(--line);
-  background:var(--chip);z-index:1;
+width:100%;height:300px;border-radius:14px;border:1px solid var(--line);
+background:var(--chip);z-index:1;
 }
 .map-ctrls{
-  display:flex;gap:6px;flex-wrap:wrap;align-items:center;
-  margin-top:9px;margin-bottom:8px;
+display:flex;gap:6px;flex-wrap:wrap;align-items:center;
+margin-top:9px;margin-bottom:8px;
 }
 .map-ctrls button{
-  border:1px solid var(--line);background:var(--bg);color:var(--ink);
-  border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;
-  cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+border:1px solid var(--line);background:var(--bg);color:var(--ink);
+border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;
+cursor:pointer;display:inline-flex;align-items:center;gap:4px;
 }
 .map-ctrls button.on{background:var(--acc2);border-color:var(--acc2);color:#fffdf9;font-weight:500}
 .map-legend{
-  display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);
-  margin-bottom:8px;align-items:center;
+display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);
+margin-bottom:8px;align-items:center;
 }
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
 .custom-pin{
-  display:flex;align-items:center;justify-content:center;
-  width:26px;height:26px;border-radius:50%;color:#fff;font-size:13px;
-  border:2.5px solid #fffdf9;box-shadow:0 2px 6px rgba(38,34,30,.35);
+display:flex;align-items:center;justify-content:center;
+width:26px;height:26px;border-radius:50%;color:#fff;font-size:13px;
+border:2.5px solid #fffdf9;box-shadow:0 2px 6px rgba(38,34,30,.35);
 }
 .me-pulse{
-  width:18px;height:18px;border-radius:50%;background:#2b6cb0;
-  border:3px solid #fffdf9;box-shadow:0 0 0 6px rgba(43,108,176,.26);
+width:18px;height:18px;border-radius:50%;background:#2b6cb0;
+border:3px solid #fffdf9;box-shadow:0 0 0 6px rgba(43,108,176,.26);
 }
 .leaflet-popup-content{font:13.5px/1.45 var(--sans);margin:10px 12px;color:#26221e}
 .leaflet-popup-content b{font-family:var(--serif);font-size:14.5px;display:block;margin-bottom:2px}
 .pop-links{display:flex;gap:6px;margin-top:7px}
 .pop-links a{
-  flex:1;text-align:center;text-decoration:none;font-size:12px;padding:4px 8px;
-  border-radius:7px;border:1px solid #2b4c5e;color:#2b4c5e;
+flex:1;text-align:center;text-decoration:none;font-size:12px;padding:4px 8px;
+border-radius:7px;border:1px solid #2b4c5e;color:#2b4c5e;
 }
 .pop-links a.go{background:#2b4c5e;color:#fffdf9}
-
-/* Bottom Navigation */
 nav.bnav{
-  position:fixed;left:0;right:0;bottom:0;z-index:20;
-  background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-top:1px solid var(--line);
-  padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
+position:fixed;left:0;right:0;bottom:0;z-index:20;
+background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+border-top:1px solid var(--line);
+padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
 }
 .bnav-in{
-  max-width:640px;margin:0 auto;
-  display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
+max-width:640px;margin:0 auto;
+display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
 }
 .bnav button{
-  border:0;background:none;color:var(--mute);font:inherit;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:2px;padding:4px 0;cursor:pointer;border-radius:10px;position:relative;
+border:0;background:none;color:var(--mute);font:inherit;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:2px;padding:4px 0;cursor:pointer;border-radius:10px;position:relative;
 }
 .bnav button .ic{font-size:18px;line-height:1.15}
 .bnav button .lb{font-size:11px;line-height:1.15;letter-spacing:.03em}
 .bnav button[aria-selected="true"]{color:var(--acc);font-weight:600;background:var(--acc-soft)}
-
-/* Toast */
 #toast{
-  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));
-  transform:translateX(-50%) translateY(16px);
-  background:var(--ink);color:var(--card);
-  padding:8px 18px;border-radius:999px;font-size:13px;letter-spacing:.02em;
-  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;
-  white-space:nowrap;box-shadow:0 6px 20px rgba(38,34,30,.25);
+position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));
+transform:translateX(-50%) translateY(16px);
+background:var(--ink);color:var(--card);
+padding:8px 18px;border-radius:999px;font-size:13px;letter-spacing:.02em;
+opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;
+white-space:nowrap;box-shadow:0 6px 20px rgba(38,34,30,.25);
 }
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-</style>
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>⛩️ 關西大阪八日行</h1>
-    <div class="sub">2027/1/3（日）– 1/10（日）｜CI176 / CI177</div>
-  </div>
-  <div class="hdr-acts">
-    <button class="sync-pill" id="topSyncBtn" type="button" title="與 Google 雲端同步">☁️ 雲端未綁定</button>
-    <button class="icon-btn" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題">🌗</button>
-  </div>
+<div>
+<h1>⛩️ 關西大阪八日行</h1>
+<div class="sub">2027/1/3（日）– 1/10（日）｜CI176 / CI177</div>
+</div>
+<div class="hdr-acts">
+<button class="sync-pill" id="topSyncBtn" type="button" title="與 Google 雲端同步">☁️ 雲端未綁定</button>
+<button class="icon-btn" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題">🌗</button>
+</div>
 </header>
-
 <nav class="tabs" id="dayTabs" role="tablist" aria-label="選擇天數"></nav>
-
 <main>
-  <!-- Tab 0: 每日行程 -->
-  <div id="view-itin">
-    <div id="day"></div>
-  </div>
-
-  <!-- Tab 1: 行前準備 -->
-  <div id="view-prep" hidden>
-    <section class="box" id="prep">
-      <h2>行前準備清單 <span class="prog" id="chkProg"></span></h2>
-      <div id="chk"></div>
-      <div class="add">
-        <input id="kn" placeholder="新增準備項目" style="flex:1">
-        <button id="kb" type="button">新增</button>
-        <div class="img-row">
-          <label class="img-pick">📷 插入圖片（QR／截圖）<input type="file" accept="image/*" multiple data-imgkey="prep"></label>
-          <span id="prev-prep"></span>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- Tab 2: 票券與交通 -->
-  <div id="view-tix" hidden>
-    <section class="box tcard" id="tix">
-      <h2>票券與交通</h2>
-      <p class="tk" style="margin:0 0 8px">點擊下方編號膠囊即可一鍵複製憑證代碼。</p>
-      <div id="tl"></div>
-      <div class="add">
-        <input class="w" id="tn" placeholder="新增票券／交通名稱">
-        <textarea class="w" id="td" placeholder="日期、金額、訂位代號、連結…（可換行）"></textarea>
-        <div class="img-row">
-          <label class="img-pick">📷 插入票券／憑證圖片<input type="file" accept="image/*" multiple data-imgkey="tix"></label>
-          <span id="prev-tix"></span>
-        </div>
-        <select id="tg"><option>已訂</option><option>待訂</option><option>現場買</option></select>
-        <button id="tb" type="button">新增票券</button>
-      </div>
-    </section>
-  </div>
-
-  <!-- Tab 3: 費用與匯率 -->
-  <div id="view-cost" hidden>
-    <section class="box" id="exp">
-      <h2>
-        費用紀錄
-        <button class="cp-btn" id="fxBtn" type="button">↻ 更新即時匯率</button>
-      </h2>
-      <div class="rate">
-        <label>匯率 ¥1 = NT$ <input id="rate" type="number" step="0.0001" min="0" inputmode="decimal"></label>
-        <label>人數 <input id="ppl" type="number" min="1" inputmode="numeric" style="width:4.2em"></label>
-      </div>
-      <p class="tk" id="fxNote">正在檢查最新匯率…</p>
-      <div class="rate" style="background:var(--chip);padding:8px 10px;border-radius:10px">
-        <label>NT$ <input id="cT" type="number" inputmode="decimal" placeholder="台幣"></label>
-        <span>⇄</span>
-        <label>¥ <input id="cJ" type="number" inputmode="decimal" placeholder="日幣"></label>
-      </div>
-      <div id="el"></div>
-      <div class="sum" id="sum"></div>
-      <div class="add">
-        <input class="w" id="an" placeholder="新增支出項目（例：午餐、藥妝）">
-        <input id="aa" type="number" inputmode="decimal" placeholder="金額" style="width:6.5em">
-        <select id="ac"><option value="TWD">NT$</option><option value="JPY">¥</option></select>
-        <select id="am"><option value="total">總額</option><option value="each">每人</option></select>
-        <select id="as"><option value="2">預計</option><option value="1">已訂</option><option value="0">已付</option></select>
-        <div class="img-row">
-          <label class="img-pick">📷 插入收據／明細圖片<input type="file" accept="image/*" multiple data-imgkey="cost"></label>
-          <span id="prev-cost"></span>
-        </div>
-        <button id="ab" type="button">新增支出</button>
-      </div>
-      <p class="tk">點狀態標籤可在「已付／已訂／預計」間切換；選擇「每人」會自動乘以人數計入總額。</p>
-    </section>
-  </div>
-
-  <!-- Tab 4: 航班、住宿、緊急與同步 -->
-  <div id="view-info" hidden>
-    <section class="box">
-      <h2>航班資訊</h2>
-      <dl class="kv">
-        <dt>去程</dt><dd>華航 CI176｜1/3 15:25 高雄 KHH → 19:10 大阪 KIX（第一航廈）<input class="seat-in" id="seatOut" placeholder="去程座位備忘（例：24A / 24B / 24C）"></dd>
-        <dt>回程</dt><dd>華航 CI177｜1/10 20:10 大阪 KIX（第一航廈）→ 22:45 高雄 KHH<input class="seat-in" id="seatBack" placeholder="回程座位備忘"></dd>
-        <dt>提醒</dt><dd>最晚 16:00 抵達關西機場，提早辦退稅</dd>
-      </dl>
-    </section>
-
-    <section class="box">
-      <h2>住宿資訊 <button class="cp-btn" id="cpAddr" type="button">複製地址</button></h2>
-      <dl class="kv">
-        <dt>名稱</dt><dd>榮-和inn401</dd>
-        <dt>地址</dt><dd id="hotelAddr">3-chōme-15-3 Nipponbashihigashi, Naniwa Ward, Osaka, 556-0006日本</dd>
-        <dt>退房</dt><dd>1/10 最晚 11:00</dd>
-      </dl>
-      <div class="btns">
-        <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">地圖搜尋</a>
-        <a class="go" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">大眾運輸導航</a>
-      </div>
-    </section>
-
-    <section class="box">
-      <h2>緊急聯絡</h2>
-      <div class="row"><span>日本 警察</span><a class="tel" href="tel:110">110</a></div>
-      <div class="row"><span>日本 消防／救護車</span><a class="tel" href="tel:119">119</a></div>
-      <div class="row"><span>駐大阪辦事處（上班時間）</span><a class="tel" href="tel:+81662278623">+81-6-6227-8623</a></div>
-      <div class="row"><span>駐大阪辦事處 急難救助（24H）</span><a class="tel" href="tel:+819087944568">+81-90-8794-4568</a></div>
-      <div class="row"><span>外交部旅外國人緊急服務</span><a class="tel" href="tel:+886800085095">+886-800-085-095</a></div>
-      <div class="row"><span>日本旅遊局 24H 中文熱線</span><a class="tel" href="tel:+815038162787">+81-50-3816-2787</a></div>
-      <p class="tk">建議另記下：旅平險緊急救援專線、信用卡掛失專線。</p>
-    </section>
-
-    <section class="box" id="cloudBox">
-      <h2>☁️ Google 雲端即時同步（含多張圖片）</h2>
-      <p class="tk" style="margin-top:0">貼上你的 Google Apps Script 網址並儲存後，你與旅伴打開網頁會自動載入最新進度，修改或新增圖片後點「立即上傳到雲端」即可全員同步。也可把「附帶雲端網址的連結」傳給旅伴，對方點開即自動綁定！</p>
-      <div class="add" style="margin-top:8px">
-        <input class="w" id="gasUrl" type="url" placeholder="貼上 https://script.google.com/macros/s/.../exec">
-        <button class="btn-sm" id="btnSaveGas" type="button">💾 綁定雲端網址</button>
-        <button class="btn-sm sec" id="btnCopyGasLink" type="button">🔗 複製旅伴自動綁定連結</button>
-      </div>
-      <div class="add" style="margin-top:8px">
-        <button class="btn-sm" id="btnCloudPush" type="button" style="background:var(--acc2)">⬆️ 立即上傳到雲端</button>
-        <button class="btn-sm sec" id="btnCloudPull" type="button">⬇️ 從雲端重新拉取</button>
-      </div>
-      <p class="tk" id="cloudStatus">尚未設定 Google 雲端網址（目前僅儲存於本機）。</p>
-    </section>
-
-    <section class="box">
-      <h2>資料備份、分享與匯出 HTML</h2>
-      <p class="tk" style="margin-top:0">修改的行程、想去地點、清單與費用都存在本機。可複製帶資料的分享連結傳給朋友，或直接下載「已寫入最新資料的 index.html」拿去 Netlify 覆蓋更新。</p>
-      <div class="add" style="margin-top:10px">
-        <button class="btn-sm" id="btnExport" type="button">🔗 複製帶資料的分享連結</button>
-        <button class="btn-sm sec" id="btnImport" type="button">📥 匯入下方同步碼或連結</button>
-        <button class="btn-sm sec" id="btnDownloadHtml" type="button" style="flex:1 1 100%">⬇️ 下載最新 index.html（含目前所有資料）</button>
-      </div>
-      <textarea class="sync-ta" id="syncBox" placeholder="在此貼上朋友傳來的帶資料網址或同步碼後，點「匯入下方同步碼或連結」…"></textarea>
-    </section>
-  </div>
-
-  <!-- Tab 5 (Last): 想去地點與即時地圖 -->
-  <div id="view-wish" hidden>
-    <section class="box">
-      <h2>想去地點與地圖 <span class="prog" id="wishCount"></span></h2>
-      <div class="map-wrap">
-        <div id="wishMap" aria-label="大阪想去地點互動地圖"></div>
-        <div class="map-ctrls">
-          <button id="locBtn" type="button">📡 開啟即時定位</button>
-          <button id="fitBtn" type="button">🗺️ 顯示全部標記</button>
-          <button id="hotelPinBtn" type="button">🏨 聚焦住宿</button>
-        </div>
-        <div class="map-legend">
-          <span><i class="dot" style="background:#b3282d"></i>住宿</span>
-          <span><i class="dot" style="background:#d97706"></i>美食</span>
-          <span><i class="dot" style="background:#1f4e5f"></i>購物</span>
-          <span><i class="dot" style="background:#2e7d5b"></i>景點／其他</span>
-          <span><i class="dot" style="background:#2563eb"></i>我的位置</span>
-        </div>
-        <p class="tk" id="locStatus" style="margin:0">點擊地圖圖釘可查看詳情與開啟 Google 導航；點「開啟即時定位」可在地圖上即時追蹤你的位置與距離。</p>
-      </div>
-
-      <details class="add-panel">
-        <summary>新增想去地點</summary>
-        <div class="add" style="margin-top:10px">
-          <input class="w" id="wn" placeholder="新增想去地點（例：一蘭拉麵 道頓堀店）">
-          <select id="wa" style="flex:1 1 60%">
-            <option value="心齋橋・美國村・堀江">心齋橋・美國村・堀江</option>
-            <option value="難波・道頓堀・千日前">難波・道頓堀・千日前</option>
-            <option value="日本橋・黑門市場">日本橋・黑門市場</option>
-            <option value="通天閣・新世界・天王寺">通天閣・新世界・天王寺</option>
-            <option value="梅田・北新地・本町">梅田・北新地・本町</option>
-            <option value="奈良・其他地區">奈良・其他地區</option>
-          </select>
-          <select id="wc" style="flex:1 1 32%">
-            <option value="美食">美食</option>
-            <option value="購物">購物</option>
-            <option value="景點">景點</option>
-            <option value="伴手禮">伴手禮</option>
-          </select>
-          <input class="w" id="wm" placeholder="備註（選填：必吃、營業時間）">
-          <div class="img-row">
-            <label class="img-pick">📷 插入店家／美食圖片<input type="file" accept="image/*" multiple data-imgkey="wish"></label>
-            <span id="prev-wish"></span>
-          </div>
-          <button class="w" id="wb" type="button">加入並標記地圖</button>
-        </div>
-      </details>
-
-      <div class="search-bar">
-        <input id="wishSearch" type="search" placeholder="🔍 搜尋店名、地區、備註（例：燒肉、牛舌、心齋橋）">
-        <button id="wishSearchClr" type="button" hidden>清除</button>
-      </div>
-      <div class="pills" id="wishAreaPills"></div>
-      <div class="pills" id="wishCatPills"></div>
-      <div id="wishList"></div>
-    </section>
-  </div>
+<div id="view-itin">
+<div id="day"></div>
+</div>
+<div id="view-prep" hidden>
+<section class="box" id="prep">
+<h2>行前準備清單 <span class="prog" id="chkProg"></span></h2>
+<div id="chk"></div>
+<div class="add">
+<input id="kn" placeholder="新增準備項目" style="flex:1">
+<button id="kb" type="button">新增</button>
+<div class="img-row">
+<label class="img-pick">📷 插入圖片（QR／截圖）<input type="file" accept="image/*" multiple data-imgkey="prep"></label>
+<span id="prev-prep"></span>
+</div>
+</div>
+</section>
+</div>
+<div id="view-tix" hidden>
+<section class="box tcard" id="tix">
+<h2>票券與交通</h2>
+<p class="tk" style="margin:0 0 8px">點擊下方編號膠囊即可一鍵複製憑證代碼。</p>
+<div id="tl"></div>
+<div class="add">
+<input class="w" id="tn" placeholder="新增票券／交通名稱">
+<textarea class="w" id="td" placeholder="日期、金額、訂位代號、連結…（可換行）"></textarea>
+<div class="img-row">
+<label class="img-pick">📷 插入票券／憑證圖片<input type="file" accept="image/*" multiple data-imgkey="tix"></label>
+<span id="prev-tix"></span>
+</div>
+<select id="tg"><option>已訂</option><option>待訂</option><option>現場買</option></select>
+<button id="tb" type="button">新增票券</button>
+</div>
+</section>
+</div>
+<div id="view-cost" hidden>
+<section class="box" id="exp">
+<h2>
+費用紀錄
+<button class="cp-btn" id="fxBtn" type="button">↻ 更新即時匯率</button>
+</h2>
+<div class="rate">
+<label>匯率 ¥1 = NT$ <input id="rate" type="number" step="0.0001" min="0" inputmode="decimal"></label>
+<label>人數 <input id="ppl" type="number" min="1" inputmode="numeric" style="width:4.2em"></label>
+</div>
+<p class="tk" id="fxNote">正在檢查最新匯率…</p>
+<div class="rate" style="background:var(--chip);padding:8px 10px;border-radius:10px">
+<label>NT$ <input id="cT" type="number" inputmode="decimal" placeholder="台幣"></label>
+<span>⇄</span>
+<label>¥ <input id="cJ" type="number" inputmode="decimal" placeholder="日幣"></label>
+</div>
+<div id="el"></div>
+<div class="sum" id="sum"></div>
+<div class="add">
+<input class="w" id="an" placeholder="新增支出項目（例：午餐、藥妝）">
+<input id="aa" type="number" inputmode="decimal" placeholder="金額" style="width:6.5em">
+<select id="ac"><option value="TWD">NT$</option><option value="JPY">¥</option></select>
+<select id="am"><option value="total">總額</option><option value="each">每人</option></select>
+<select id="as"><option value="2">預計</option><option value="1">已訂</option><option value="0">已付</option></select>
+<div class="img-row">
+<label class="img-pick">📷 插入收據／明細圖片<input type="file" accept="image/*" multiple data-imgkey="cost"></label>
+<span id="prev-cost"></span>
+</div>
+<button id="ab" type="button">新增支出</button>
+</div>
+<p class="tk">點狀態標籤可在「已付／已訂／預計」間切換；選擇「每人」會自動乘以人數計入總額。</p>
+</section>
+</div>
+<div id="view-info" hidden>
+<section class="box">
+<h2>航班資訊</h2>
+<dl class="kv">
+<dt>去程</dt><dd>華航 CI176｜1/3 15:25 高雄 KHH → 19:10 大阪 KIX（第一航廈）<input class="seat-in" id="seatOut" placeholder="去程座位備忘（例：24A / 24B / 24C）"></dd>
+<dt>回程</dt><dd>華航 CI177｜1/10 20:10 大阪 KIX（第一航廈）→ 22:45 高雄 KHH<input class="seat-in" id="seatBack" placeholder="回程座位備忘"></dd>
+<dt>提醒</dt><dd>最晚 16:00 抵達關西機場，提早辦退稅</dd>
+</dl>
+</section>
+<section class="box">
+<h2>住宿資訊 <button class="cp-btn" id="cpAddr" type="button">複製地址</button></h2>
+<dl class="kv">
+<dt>名稱</dt><dd>榮-和inn401</dd>
+<dt>地址</dt><dd id="hotelAddr">3-chōme-15-3 Nipponbashihigashi, Naniwa Ward, Osaka, 556-0006日本</dd>
+<dt>退房</dt><dd>1/10 最晚 11:00</dd>
+</dl>
+<div class="btns">
+<a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">地圖搜尋</a>
+<a class="go" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">大眾運輸導航</a>
+</div>
+</section>
+<section class="box">
+<h2>緊急聯絡</h2>
+<div class="row"><span>日本 警察</span><a class="tel" href="tel:110">110</a></div>
+<div class="row"><span>日本 消防／救護車</span><a class="tel" href="tel:119">119</a></div>
+<div class="row"><span>駐大阪辦事處（上班時間）</span><a class="tel" href="tel:+81662278623">+81-6-6227-8623</a></div>
+<div class="row"><span>駐大阪辦事處 急難救助（24H）</span><a class="tel" href="tel:+819087944568">+81-90-8794-4568</a></div>
+<div class="row"><span>外交部旅外國人緊急服務</span><a class="tel" href="tel:+886800085095">+886-800-085-095</a></div>
+<div class="row"><span>日本旅遊局 24H 中文熱線</span><a class="tel" href="tel:+815038162787">+81-50-3816-2787</a></div>
+<p class="tk">建議另記下：旅平險緊急救援專線、信用卡掛失專線。</p>
+</section>
+<section class="box" id="cloudBox">
+<h2>☁️ Google 雲端即時同步（含多張圖片）</h2>
+<p class="tk" style="margin-top:0">貼上你的 Google Apps Script 網址並儲存後，你與旅伴打開網頁會自動載入最新進度，修改或新增圖片後點「立即上傳到雲端」即可全員同步。也可把「附帶雲端網址的連結」傳給旅伴，對方點開即自動綁定！</p>
+<div class="add" style="margin-top:8px">
+<input class="w" id="gasUrl" type="url" placeholder="貼上 https://script.google.com/macros/s/.../exec">
+<button class="btn-sm" id="btnSaveGas" type="button">💾 綁定雲端網址</button>
+<button class="btn-sm sec" id="btnCopyGasLink" type="button">🔗 複製旅伴自動綁定連結</button>
+</div>
+<div class="add" style="margin-top:8px">
+<button class="btn-sm" id="btnCloudPush" type="button" style="background:var(--acc2)">⬆️ 立即上傳到雲端</button>
+<button class="btn-sm sec" id="btnCloudPull" type="button">⬇️ 從雲端重新拉取</button>
+</div>
+<p class="tk" id="cloudStatus">尚未設定 Google 雲端網址（目前僅儲存於本機）。</p>
+</section>
+<section class="box">
+<h2>資料備份、分享與匯出 HTML</h2>
+<p class="tk" style="margin-top:0">修改的行程、想去地點、清單與費用都存在本機。可複製帶資料的分享連結傳給朋友，或直接下載「已寫入最新資料的 index.html」拿去 Netlify 覆蓋更新。</p>
+<div class="add" style="margin-top:10px">
+<button class="btn-sm" id="btnExport" type="button">🔗 複製帶資料的分享連結</button>
+<button class="btn-sm sec" id="btnImport" type="button">📥 匯入下方同步碼或連結</button>
+<button class="btn-sm sec" id="btnDownloadHtml" type="button" style="flex:1 1 100%">⬇️ 下載最新 index.html（含目前所有資料）</button>
+</div>
+<textarea class="sync-ta" id="syncBox" placeholder="在此貼上朋友傳來的帶資料網址或同步碼後，點「匯入下方同步碼或連結」…"></textarea>
+</section>
+</div>
+<div id="view-wish" hidden>
+<section class="box">
+<h2>想去地點與地圖 <span class="prog" id="wishCount"></span></h2>
+<div class="map-wrap">
+<div id="wishMap" aria-label="大阪想去地點互動地圖"></div>
+<div class="map-ctrls">
+<button id="locBtn" type="button">📡 開啟即時定位</button>
+<button id="fitBtn" type="button">🗺️ 顯示全部標記</button>
+<button id="hotelPinBtn" type="button">🏨 聚焦住宿</button>
+</div>
+<div class="map-legend">
+<span><i class="dot" style="background:#b3282d"></i>住宿</span>
+<span><i class="dot" style="background:#d97706"></i>美食</span>
+<span><i class="dot" style="background:#1f4e5f"></i>購物</span>
+<span><i class="dot" style="background:#2e7d5b"></i>景點／其他</span>
+<span><i class="dot" style="background:#2563eb"></i>我的位置</span>
+</div>
+<p class="tk" id="locStatus" style="margin:0">點擊地圖圖釘可查看詳情與開啟 Google 導航；點「開啟即時定位」可在地圖上即時追蹤你的位置與距離。</p>
+</div>
+<details class="add-panel">
+<summary>新增想去地點</summary>
+<div class="add" style="margin-top:10px">
+<input class="w" id="wn" placeholder="新增想去地點（例：一蘭拉麵 道頓堀店）">
+<select id="wa" style="flex:1 1 60%">
+<option value="心齋橋・美國村・堀江">心齋橋・美國村・堀江</option>
+<option value="難波・道頓堀・千日前">難波・道頓堀・千日前</option>
+<option value="日本橋・黑門市場">日本橋・黑門市場</option>
+<option value="通天閣・新世界・天王寺">通天閣・新世界・天王寺</option>
+<option value="梅田・北新地・本町">梅田・北新地・本町</option>
+<option value="奈良・其他地區">奈良・其他地區</option>
+</select>
+<select id="wc" style="flex:1 1 32%">
+<option value="美食">美食</option>
+<option value="購物">購物</option>
+<option value="景點">景點</option>
+<option value="伴手禮">伴手禮</option>
+</select>
+<input class="w" id="wm" placeholder="備註（選填：必吃、營業時間）">
+<div class="img-row">
+<label class="img-pick">📷 插入店家／美食圖片<input type="file" accept="image/*" multiple data-imgkey="wish"></label>
+<span id="prev-wish"></span>
+</div>
+<button class="w" id="wb" type="button">加入並標記地圖</button>
+</div>
+</details>
+<div class="search-bar">
+<input id="wishSearch" type="search" placeholder="🔍 搜尋店名、地區、備註（例：燒肉、牛舌、心齋橋）">
+<button id="wishSearchClr" type="button" hidden>清除</button>
+</div>
+<div class="pills" id="wishAreaPills"></div>
+<div class="pills" id="wishCatPills"></div>
+<div id="wishList"></div>
+</section>
+</div>
 </main>
-
 <nav class="bnav" aria-label="主導覽">
-  <div class="bnav-in" id="bnav">
-    <button data-v="itin" aria-selected="true"><span class="ic">🗓️</span><span class="lb">行程</span></button>
-    <button data-v="prep"><span class="ic">✅</span><span class="lb">準備</span></button>
-    <button data-v="tix"><span class="ic">🎫</span><span class="lb">票券</span></button>
-    <button data-v="cost"><span class="ic">💰</span><span class="lb">費用</span></button>
-    <button data-v="wish"><span class="ic">📍</span><span class="lb">想去</span></button>
-    <button data-v="info"><span class="ic">🏨</span><span class="lb">資訊</span></button>
-  </div>
+<div class="bnav-in" id="bnav">
+<button data-v="itin" aria-selected="true"><span class="ic">🗓️</span><span class="lb">行程</span></button>
+<button data-v="prep"><span class="ic">✅</span><span class="lb">準備</span></button>
+<button data-v="tix"><span class="ic">🎫</span><span class="lb">票券</span></button>
+<button data-v="cost"><span class="ic">💰</span><span class="lb">費用</span></button>
+<button data-v="wish"><span class="ic">📍</span><span class="lb">想去</span></button>
+<button data-v="info"><span class="ic">🏨</span><span class="lb">資訊</span></button>
+</div>
 </nav>
-
 <div id="imgModal" hidden aria-label="圖片預覽"><img id="imgModalPic" alt="放大圖片"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script>
-const $=id=>document.getElementById(id);
+<script>const $=id=>document.getElementById(id);
 const G=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const N=q=>'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q);
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -646,1333 +604,1207 @@ const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(
 const SYNC_KEYS=new Set(['itin','chk2','tix','exp','wish','seats']);
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(SYNC_KEYS.has(k)&&typeof scheduleAutoPush==='function'&&!CLOUD_BUSY)scheduleAutoPush()};
 const S=(n,q,o={})=>Object.assign({n,q:q||n,tm:'',note:'',hop:''},o);
-
 let toastT=null;
 function toast(msg){
-  const t=$('toast');t.textContent=msg;t.classList.add('show');
-  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);
+const t=$('toast');t.textContent=msg;t.classList.add('show');
+clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);
 }
-
-/* ===== Multi-Image Compression & Preview Helper ===== */
 const DRAFT_IMGS={itin:[],edit:[],prep:[],tix:[],cost:[],wish:[]};
-
 function getImgs(obj){
-  if(!obj)return[];
-  if(Array.isArray(obj.imgs)&&obj.imgs.length)return obj.imgs;
-  if(obj.img)return[obj.img];
-  return[];
+if(!obj)return[];
+if(Array.isArray(obj.imgs)&&obj.imgs.length)return obj.imgs;
+if(obj.img)return[obj.img];
+return[];
 }
-
 function renderItemImgs(obj,alt,maxH){
-  const list=getImgs(obj);
-  if(!list.length)return '';
-  const cls=list.length>1?'img-gal multi':'img-gal';
-  const st=maxH?(' style="max-height:'+maxH+'px'+(list.length>1?';width:'+maxH+'px;height:'+maxH+'px':'')+'"'):'';
-  return '<div class="'+cls+'">'+list.map(u=>'<img class="item-img" src="'+u+'" alt="'+E(alt)+'"'+st+'>').join('')+'</div>';
+const list=getImgs(obj);
+if(!list.length)return '';
+const cls=list.length>1?'img-gal multi':'img-gal';
+const st=maxH?(' style="max-height:'+maxH+'px'+(list.length>1?';width:'+maxH+'px;height:'+maxH+'px':'')+'"'):'';
+return '<div class="'+cls+'">'+list.map(u=>'<img class="item-img" src="'+u+'" alt="'+E(alt)+'"'+st+'>').join('')+'</div>';
 }
-
 function compressImageFile(file){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=ev=>{
-      const img=new Image();
-      img.onload=()=>{
-        const maxSide=900;
-        let w=img.width,h=img.height;
-        if(w>maxSide||h>maxSide){
-          if(w>h){h=Math.round(h*maxSide/w);w=maxSide}
-          else{w=Math.round(w*maxSide/h);h=maxSide}
-        }
-        const canvas=document.createElement('canvas');
-        canvas.width=w;canvas.height=h;
-        canvas.getContext('2d').drawImage(img,0,0,w,h);
-        resolve(canvas.toDataURL('image/jpeg',0.7));
-      };
-      img.onerror=()=>reject(new Error('圖片讀取失敗'));
-      img.src=ev.target.result;
-    };
-    reader.onerror=()=>reject(new Error('檔案讀取失敗'));
-    reader.readAsDataURL(file);
-  });
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=ev=>{
+const img=new Image();
+img.onload=()=>{
+const maxSide=900;
+let w=img.width,h=img.height;
+if(w>maxSide||h>maxSide){
+if(w>h){h=Math.round(h*maxSide/w);w=maxSide}
+else{w=Math.round(w*maxSide/h);h=maxSide}
 }
-
+const canvas=document.createElement('canvas');
+canvas.width=w;canvas.height=h;
+canvas.getContext('2d').drawImage(img,0,0,w,h);
+resolve(canvas.toDataURL('image/jpeg',0.7));
+};
+img.onerror=()=>reject(new Error('圖片讀取失敗'));
+img.src=ev.target.result;
+};
+reader.onerror=()=>reject(new Error('檔案讀取失敗'));
+reader.readAsDataURL(file);
+});
+}
 function prevListHtml(key){
-  const arr=DRAFT_IMGS[key]||[];
-  if(!arr.length)return '';
-  return '<div class="img-prev-list">'+arr.map((src,idx)=>'<div class="img-prev"><img src="'+src+'" alt="預覽 '+(idx+1)+'"><button type="button" data-imgclr="'+key+'" data-imgidx="'+idx+'" aria-label="移除圖片">×</button></div>').join('')+'</div>';
+const arr=DRAFT_IMGS[key]||[];
+if(!arr.length)return '';
+return '<div class="img-prev-list">'+arr.map((src,idx)=>'<div class="img-prev"><img src="'+src+'" alt="預覽 '+(idx+1)+'"><button type="button" data-imgclr="'+key+'" data-imgidx="'+idx+'" aria-label="移除圖片">×</button></div>').join('')+'</div>';
 }
-
 function imgPickerHtml(key,label='📷 插入圖片（可多張）'){
-  return '<div class="img-row">'
-    +'<label class="img-pick">'+label+'<input type="file" accept="image/*" multiple data-imgkey="'+key+'"></label>'
-    +prevListHtml(key)
-    +'</div>';
+return '<div class="img-row">'
++'<label class="img-pick">'+label+'<input type="file" accept="image/*" multiple data-imgkey="'+key+'"></label>'
++prevListHtml(key)
++'</div>';
 }
 function syncStaticImgPrev(key){
-  const box=$('prev-'+key);
-  if(!box)return;
-  box.innerHTML=prevListHtml(key);
+const box=$('prev-'+key);
+if(!box)return;
+box.innerHTML=prevListHtml(key);
 }
 async function copyText(txt,msg='已複製到剪貼簿'){
-  try{
-    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt)}
-    else{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
-    toast(msg);
-  }catch(e){toast('複製失敗，請手動選取')}
+try{
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt)}
+else{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+toast(msg);
+}catch(e){toast('複製失敗，請手動選取')}
 }
-
-/* ===== Theme Toggle ===== */
 function applyTheme(t){
-  const root=document.documentElement;
-  if(t==='dark'||t==='light')root.setAttribute('data-theme',t);
-  else root.removeAttribute('data-theme');
-  const isDark=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);
-  $('themeBtn').textContent=isDark?'☀️':'🌙';
-  $('themeColor').content=isDark?'#171513':'#f5f0e6';
+const root=document.documentElement;
+if(t==='dark'||t==='light')root.setAttribute('data-theme',t);
+else root.removeAttribute('data-theme');
+const isDark=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);
+$('themeBtn').textContent=isDark?'☀️':'🌙';
+$('themeColor').content=isDark?'#171513':'#f5f0e6';
 }
 let THEME=ld('theme','');
 applyTheme(THEME);
 $('themeBtn').onclick=()=>{
-  const isDark=THEME==='dark'||(!THEME&&matchMedia('(prefers-color-scheme:dark)').matches);
-  THEME=isDark?'light':'dark';sv('theme',THEME);applyTheme(THEME);
-  toast(THEME==='dark'?'已切換為深色模式':'已切換為淺色模式');
+const isDark=THEME==='dark'||(!THEME&&matchMedia('(prefers-color-scheme:dark)').matches);
+THEME=isDark?'light':'dark';sv('theme',THEME);applyTheme(THEME);
+toast(THEME==='dark'?'已切換為深色模式':'已切換為淺色模式');
 };
-
-/* ===== Default Data ===== */
 const HOTEL_COORDS=[34.6562,135.5082]; // 榮-和inn401 (日本橋東3-15-3)
-
 const DEF_D=()=>[
 {d:'1/3 日',t:'出發 · 抵達大阪',stops:[
-  S('包車前往高雄機場','高雄國際機場',{tm:'12:00',note:'車程約 1 小時；確認帶齊物品（★護照）'}),
-  S('高雄國際機場','高雄國際機場',{tm:'約 13:00',note:'CI176｜15:25 登機',hop:'飛行'}),
-  S('關西國際機場','關西國際機場 第一航廈',{tm:'19:10 抵達',note:'搭南海特急前往通天閣',hop:'南海特急約 1 小時'}),
-  S('通天閣（住宿）','通天閣 大阪',{note:'辦理入住，周邊晃晃吃晚餐'})]},
+S('包車前往高雄機場','高雄國際機場',{tm:'12:00',note:'車程約 1 小時；確認帶齊物品（★護照）'}),
+S('高雄國際機場','高雄國際機場',{tm:'約 13:00',note:'CI176｜15:25 登機',hop:'飛行'}),
+S('關西國際機場','關西國際機場 第一航廈',{tm:'19:10 抵達',note:'搭南海特急前往通天閣',hop:'南海特急約 1 小時'}),
+S('通天閣（住宿）','通天閣 大阪',{note:'辦理入住，周邊晃晃吃晚餐'})]},
 {d:'1/4 一',s:'京都',t:'京都 🍵',stops:[
-  S('清水寺','清水寺 京都',{note:'現場買票',hop:'步行 14 分'}),
-  S('二年坂・三年坂・八坂塔','八坂の塔 京都',{hop:'步行 14 分'}),
-  S('祇園 八坂神社・花見小路','八坂神社 京都',{hop:'步行 14 分'}),
-  S('鴨川（四條大橋）','四条大橋 京都',{hop:'公車 17 分'}),
-  S('平等寺','平等寺 京都',{hop:'JR 20 分'}),
-  S('伏見稻荷大社','伏見稲荷大社',{note:'之後晚餐',hop:'JR 1.5 小時'}),
-  S('通天閣（返回）','通天閣 大阪')]},
+S('清水寺','清水寺 京都',{note:'現場買票',hop:'步行 14 分'}),
+S('二年坂・三年坂・八坂塔','八坂の塔 京都',{hop:'步行 14 分'}),
+S('祇園 八坂神社・花見小路','八坂神社 京都',{hop:'步行 14 分'}),
+S('鴨川（四條大橋）','四条大橋 京都',{hop:'公車 17 分'}),
+S('平等寺','平等寺 京都',{hop:'JR 20 分'}),
+S('伏見稻荷大社','伏見稲荷大社',{note:'之後晚餐',hop:'JR 1.5 小時'}),
+S('通天閣（返回）','通天閣 大阪')]},
 {d:'1/5 二',s:'奈良',t:'奈良 🦌',stops:[
-  S('奈良公園','奈良公園',{hop:'步行 3 分'}),
-  S('東大寺','東大寺',{note:'現場買票',hop:'公車 12 分'}),
-  S('奈良東向商店街・中谷堂','中谷堂 奈良',{hop:'JR 1 小時'}),
-  S('天王寺・阿倍野','阿倍野 天王寺',{hop:'JR 14 分'}),
-  S('通天閣（返回）','通天閣 大阪')]},
+S('奈良公園','奈良公園',{hop:'步行 3 分'}),
+S('東大寺','東大寺',{note:'現場買票',hop:'公車 12 分'}),
+S('奈良東向商店街・中谷堂','中谷堂 奈良',{hop:'JR 1 小時'}),
+S('天王寺・阿倍野','阿倍野 天王寺',{hop:'JR 14 分'}),
+S('通天閣（返回）','通天閣 大阪')]},
 {d:'1/6 三',s:'USJ',t:'環球影城 🌍',stops:[
-  S('日本環球影城','ユニバーサル・スタジオ・ジャパン',{note:'需訂票；已訂 Studio Pass＋Express Pass 4',hop:'JR 30 分'}),
-  S('通天閣（返回）','通天閣 大阪')]},
+S('日本環球影城','ユニバーサル・スタジオ・ジャパン',{note:'需訂票；已訂 Studio Pass＋Express Pass 4',hop:'JR 30 分'}),
+S('通天閣（返回）','通天閣 大阪')]},
 {d:'1/7 四',s:'大阪',t:'大阪 🏯',stops:[
-  S('大鳥大社','大鳥大社',{note:'透明御守',hop:'JR 1 小時'}),
-  S('大阪城','大阪城天守閣',{note:'天守閣需買票',hop:'JR 34 分'}),
-  S('心齋橋','心斎橋',{hop:'步行 8 分'}),
-  S('道頓堀川水上觀光船','道頓堀リバークルーズ',{note:'約 20 分鐘',hop:'JR 15 分'}),
-  S('住宿','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
+S('大鳥大社','大鳥大社',{note:'透明御守',hop:'JR 1 小時'}),
+S('大阪城','大阪城天守閣',{note:'天守閣需買票',hop:'JR 34 分'}),
+S('心齋橋','心斎橋',{hop:'步行 8 分'}),
+S('道頓堀川水上觀光船','道頓堀リバークルーズ',{note:'約 20 分鐘',hop:'JR 15 分'}),
+S('住宿','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
 {d:'1/8 五',s:'勝尾寺',t:'勝尾寺 👹',stops:[
-  S('勝尾寺','勝尾寺',{note:'需訂票',hop:'JR 1 小時'}),
-  S('綱敷天神社（哥吉拉）','綱敷天神社 御旅所',{hop:'步行 8 分'}),
-  S('HEP FIVE（摩天輪）','HEP FIVE 大阪',{hop:'步行 15 分'}),
-  S('梅田藍天大廈','梅田スカイビル',{hop:'JR 34 分'}),
-  S('日本橋','日本橋 大阪',{hop:'步行'}),
-  S('住宿','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
+S('勝尾寺','勝尾寺',{note:'需訂票',hop:'JR 1 小時'}),
+S('綱敷天神社（哥吉拉）','綱敷天神社 御旅所',{hop:'步行 8 分'}),
+S('HEP FIVE（摩天輪）','HEP FIVE 大阪',{hop:'步行 15 分'}),
+S('梅田藍天大廈','梅田スカイビル',{hop:'JR 34 分'}),
+S('日本橋','日本橋 大阪',{hop:'步行'}),
+S('住宿','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
 {d:'1/9 六',s:'梅田',t:'梅田 🛍️',stops:[
-  S('木津市場','木津市場 大阪',{hop:'步行 10 分'}),
-  S('難波八阪神社','難波八阪神社',{hop:'JR 30 分'}),
-  S('梅田購物','LUCUA 大阪',{note:'LUCUA、Grand Front、阪急',hop:'JR 21 分'}),
-  S('難波 PARKS','なんばパークス',{hop:'JR 9 分'}),
-  S('住宿','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
+S('木津市場','木津市場 大阪',{hop:'步行 10 分'}),
+S('難波八阪神社','難波八阪神社',{hop:'JR 30 分'}),
+S('梅田購物','LUCUA 大阪',{note:'LUCUA、Grand Front、阪急',hop:'JR 21 分'}),
+S('難波 PARKS','なんばパークス',{hop:'JR 9 分'}),
+S('住宿','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
 {d:'1/10 日',s:'回程',t:'返程 ✈️',stops:[
-  S('住宿退房','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{tm:'最晚 11:00',hop:'JR 5 分'}),
-  S('臨空城','りんくうタウン',{hop:'JR 5 分'}),
-  S('關西機場','関西国際空港 第一ターミナル',{tm:'最晚 16:00',note:'提早辦退稅；CI177｜20:10 登機，22:45 抵高雄',hop:'飛行'}),
-  S('高雄國際機場','高雄国際空港',{note:'包車回台南'})]}
+S('住宿退房','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{tm:'最晚 11:00',hop:'JR 5 分'}),
+S('臨空城','りんくうタウン',{hop:'JR 5 分'}),
+S('關西機場','関西国際空港 第一ターミナル',{tm:'最晚 16:00',note:'提早辦退稅；CI177｜20:10 登機，22:45 抵高雄',hop:'飛行'}),
+S('高雄國際機場','高雄国際空港',{note:'包車回台南'})]}
 ];
-
 const DEF_CK=()=>[
-  '護照（效期 6 個月以上）','Visit Japan Web 入境申辦並存 QR','eSIM 購買並設定',
-  '機票／環球影城票券截圖','住宿訂房確認','日幣現金','信用卡、海外保險',
-  '行動電源、轉接頭','南海特急／ICOCA 交通票卡','勝尾寺、大阪城預約確認','退稅用護照與收據'
+'護照（效期 6 個月以上）','Visit Japan Web 入境申辦並存 QR','eSIM 購買並設定',
+'機票／環球影城票券截圖','住宿訂房確認','日幣現金','信用卡、海外保險',
+'行動電源、轉接頭','南海特急／ICOCA 交通票卡','勝尾寺、大阪城預約確認','退稅用護照與收據'
 ].map(t=>({t,d:false}));
-
 const DEF_TX=()=>[
-  {t:'環球影城 1 Day Studio Pass 成人 ×3',g:'已訂',d:'1/6｜$6,600／人（含快通）\n查詢編號 USJ-P1X000000K9FLJ\n莞云 P_1302.0.261204.2269\n奕霆 P_1302.0.261204.2268\n永謙 P_1302.0.261204.2267'},
-  {t:'Universal Express Pass 4 ×3',g:'已訂',d:'Flying Dinosaur & Mine Cart，全年齡\n查詢編號 USJ-P1X000000K9GWH\n莞云 P_1302.0.261204.2272\n奕霆 P_1302.0.261204.2271\n永謙 P_1302.0.261204.2270'},
-  {t:'機票 華航 CI176／CI177',g:'已訂',d:'$50,082（每人 $16,694）\n去程 1/3 15:25 KHH → 19:10 KIX\n回程 1/10 20:10 KIX → 22:45 KHH'},
-  {t:'接送機包車',g:'已訂',d:'$2,900，現場付\n1/3 12:00 出發往高雄機場；1/10 抵達後回台南'},
-  {t:'南海特急 關西機場 ⇄ 通天閣方向',g:'待訂',d:'來回 $616／人'},
-  {t:'勝尾寺',g:'待訂',d:'1/8｜需先訂票'},
-  {t:'清水寺、東大寺、大阪城天守閣',g:'現場買',d:'清水寺 1/4、東大寺 1/5、大阪城 1/7 現場買票'},
-  {t:'入境與網路',g:'待訂',d:'Visit Japan Web：https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/\neSIM 待購買'}
+{t:'環球影城 1 Day Studio Pass 成人 ×3',g:'已訂',d:'1/6｜$6,600／人（含快通）\n查詢編號 USJ-P1X000000K9FLJ\n莞云 P_1302.0.261204.2269\n奕霆 P_1302.0.261204.2268\n永謙 P_1302.0.261204.2267'},
+{t:'Universal Express Pass 4 ×3',g:'已訂',d:'Flying Dinosaur & Mine Cart，全年齡\n查詢編號 USJ-P1X000000K9GWH\n莞云 P_1302.0.261204.2272\n奕霆 P_1302.0.261204.2271\n永謙 P_1302.0.261204.2270'},
+{t:'機票 華航 CI176／CI177',g:'已訂',d:'$50,082（每人 $16,694）\n去程 1/3 15:25 KHH → 19:10 KIX\n回程 1/10 20:10 KIX → 22:45 KHH'},
+{t:'接送機包車',g:'已訂',d:'$2,900，現場付\n1/3 12:00 出發往高雄機場；1/10 抵達後回台南'},
+{t:'南海特急 關西機場 ⇄ 通天閣方向',g:'待訂',d:'來回 $616／人'},
+{t:'勝尾寺',g:'待訂',d:'1/8｜需先訂票'},
+{t:'清水寺、東大寺、大阪城天守閣',g:'現場買',d:'清水寺 1/4、東大寺 1/5、大阪城 1/7 現場買票'},
+{t:'入境與網路',g:'待訂',d:'Visit Japan Web：https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/\neSIM 待購買'}
 ];
-
 const DEF_EX=()=>({rate:0.205,people:3,items:[
-  {n:'來回機票（3 人）',a:50082,c:'TWD',s:0,note:'每人 16,694'},
-  {n:'環球門票＋快通 4（3 人）',a:19800,c:'TWD',s:0,note:'每人 6,600'},
-  {n:'住宿 榮-和inn401',a:19216,c:'TWD',s:1,note:'每人 6,405'},
-  {n:'接送機包車',a:2900,c:'TWD',s:1,note:'現場付'},
-  {n:'南海特急來回（3 人）',a:1848,c:'TWD',s:2,note:'每人 616'},
-  {n:'勝尾寺',a:0,c:'TWD',s:2,note:'金額待填'},
-  {n:'梅田藍天大廈',a:0,c:'TWD',s:2,note:'金額待填'},
-  {n:'餐飲・購物預算',a:0,c:'JPY',s:2,note:'金額待填'}
+{n:'來回機票（3 人）',a:50082,c:'TWD',s:0,note:'每人 16,694'},
+{n:'環球門票＋快通 4（3 人）',a:19800,c:'TWD',s:0,note:'每人 6,600'},
+{n:'住宿 榮-和inn401',a:19216,c:'TWD',s:1,note:'每人 6,405'},
+{n:'接送機包車',a:2900,c:'TWD',s:1,note:'現場付'},
+{n:'南海特急來回（3 人）',a:1848,c:'TWD',s:2,note:'每人 616'},
+{n:'勝尾寺',a:0,c:'TWD',s:2,note:'金額待填'},
+{n:'梅田藍天大廈',a:0,c:'TWD',s:2,note:'金額待填'},
+{n:'餐飲・購物預算',a:0,c:'JPY',s:2,note:'金額待填'}
 ]});
-
 const WAREAS=[
-  '全部',
-  '心齋橋・美國村・堀江',
-  '難波・道頓堀・千日前',
-  '日本橋・黑門市場',
-  '通天閣・新世界・天王寺',
-  '梅田・北新地・本町',
-  '奈良・其他地區'
+'全部',
+'心齋橋・美國村・堀江',
+'難波・道頓堀・千日前',
+'日本橋・黑門市場',
+'通天閣・新世界・天王寺',
+'梅田・北新地・本町',
+'奈良・其他地區'
 ];
-
 const DEF_WISH=()=>[
-  /* 心齋橋・美國村・堀江 */
-  {n:'大丸百貨心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'百貨、寶可夢中心 DX',q:'大丸心斎橋店',lat:34.6733,lng:135.5012,d:false},
-  {n:'心齋橋 PARCO',a:'心齋橋・美國村・堀江',c:'購物',m:'潮流品牌、動漫周邊',q:'心斎橋PARCO',lat:34.6743,lng:135.5011,d:false},
-  {n:'Orange Street（橘子街）',a:'心齋橋・美國村・堀江',c:'購物',m:'堀江潮流選物、古著與咖啡店',q:'Orange Street Osaka',lat:34.6716,lng:135.4955,d:false},
-  {n:'ABC-MART GRAND STAGE 大阪店',a:'心齋橋・美國村・堀江',c:'購物',m:'心齋橋筋大型鞋款旗艦店',q:'ABC-MART GRAND STAGE 大阪',lat:34.6725,lng:135.5014,d:false},
-  {n:'Sports Lab by Atmos 心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'限量球鞋與運動潮流',q:'atmos 心斎橋',lat:34.6728,lng:135.5013,d:false},
-  {n:'薩洛蒙大阪心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'Salomon 機能鞋款專賣店',q:'Salomon Store Osaka Shinsaibashi',lat:34.6748,lng:135.5005,d:false},
-  {n:'Pet Paradise 心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'寵物服飾與用品',q:'Pet Paradise 心斎橋',lat:34.6738,lng:135.5013,d:false},
-  {n:'BATTEN YOKATO AMERIKAMURA',a:'心齋橋・美國村・堀江',c:'美食',m:'美國村人氣串燒／居酒屋',q:'BATTEN YOKATO AMERIKAMURA 大阪',lat:34.6721,lng:135.4986,d:false},
-  {n:'燒肉 Dotombori-Mitsuru 心齋橋店',a:'心齋橋・美國村・堀江',c:'美食',m:'道頓堀みつる黑毛和牛燒肉',q:'道頓堀みつる 心斎橋店',lat:34.6713,lng:135.5016,d:false},
-  {n:'Yakiniku Gorichan 心齋橋店',a:'心齋橋・美國村・堀江',c:'美食',m:'人氣和牛燒肉（另設有梅田本店）',q:'焼肉ごりちゃん 心斎橋店',lat:34.6731,lng:135.5025,d:false},
-  {n:'和牛燒肉 MowMow 南堀江店',a:'心齋橋・美國村・堀江',c:'美食',m:'南堀江和牛燒肉',q:'和牛焼肉 MowMow 南堀江店',lat:34.6708,lng:135.4938,d:false},
-
-  /* 難波・道頓堀・千日前 */
-  {n:'道頓堀',a:'難波・道頓堀・千日前',c:'景點',m:'固力果跑跑人看板、商圈逛街',q:'道頓堀 大阪',lat:34.6687,lng:135.5013,d:false},
-  {n:'FREAK\'S STORE 南海難波店',a:'難波・道頓堀・千日前',c:'購物',m:'Namba Parks 內日系選物店',q:'FREAK\'S STORE なんばパークス',lat:34.6616,lng:135.5018,d:false},
-  {n:'唐吉訶德 道頓堀店',a:'難波・道頓堀・千日前',c:'購物',m:'24 小時營業、可退稅、摩天輪',q:'ドン・キホーテ 道頓堀店',lat:34.6693,lng:135.5029,d:false},
-  {n:'福太郎大阪燒',a:'難波・道頓堀・千日前',c:'美食',m:'千日前排隊大阪燒、蔥燒名店',q:'福太郎 本店 大阪',lat:34.6661,lng:135.5038,d:false},
-  {n:'蟹道樂 道頓堀總店',a:'難波・道頓堀・千日前',c:'美食',m:'招牌大螃蟹、螃蟹料理（建議預約）',q:'かに道楽 道頓堀本店',lat:34.6686,lng:135.5016,d:false},
-  {n:'Yakiniku Gyogyu 宗右衛門町本店',a:'難波・道頓堀・千日前',c:'美食',m:'宗右衛門町燒肉',q:'Yakiniku Gyogyu 宗右衛門町',lat:34.6696,lng:135.5042,d:false},
-  {n:'板前燒肉一牛 道頓堀難波店',a:'難波・道頓堀・千日前',c:'美食',m:'板前手切和牛燒肉',q:'板前焼肉一牛 道頓堀難波店',lat:34.6689,lng:135.5035,d:false},
-  {n:'燒肉力丸 千日前店',a:'難波・道頓堀・千日前',c:'美食',m:'千日前人氣燒肉吃到飽',q:'焼肉力丸 千日前店',lat:34.6668,lng:135.5032,d:false},
-  {n:'Stamina Yakiniku Harada',a:'難波・道頓堀・千日前',c:'美食',m:'難波中人氣秘傳醬汁燒肉（營業至凌晨）',q:'スタミナ焼肉 はらだ 難波',lat:34.6626,lng:135.4998,d:false},
-  {n:'Premium 298 燒肉難波店',a:'難波・道頓堀・千日前',c:'美食',m:'平價高 CP 值燒肉吃到飽',q:'プレミアム 298 難波店',lat:34.6673,lng:135.5021,d:false},
-
-  /* 日本橋・黑門市場 */
-  {n:'黑門市場',a:'日本橋・黑門市場',c:'美食',m:'海鮮、水果、和牛串（離住宿近）',q:'黒門市場 大阪',lat:34.6654,lng:135.5063,d:false},
-  {n:'燒肉園忍鬨 日本橋店',a:'日本橋・黑門市場',c:'美食',m:'近鐵日本橋站步行 1 分、厚切蔥鹽牛舌名店',q:'YAKINIKUEN 忍鬨 日本橋店',lat:34.6666,lng:135.5069,d:false},
-
-  /* 通天閣・新世界・天王寺 */
-  {n:'Nonkiya（のんきや）',a:'通天閣・新世界・天王寺',c:'美食',m:'新世界ジャンジャン横丁老字號關東煮、土手燒',q:'のんきや 大阪 恵美須東',lat:34.6503,lng:135.5059,d:false},
-  {n:'FREAK\'S STORE 天王寺MIO店',a:'通天閣・新世界・天王寺',c:'購物',m:'天王寺 MIO 內日系服飾選物',q:'FREAK\'S STORE 天王寺MIO',lat:34.6468,lng:135.5144,d:false},
-
-  /* 梅田・北新地・本町 */
-  {n:'香川烏龍麵 北新地店',a:'梅田・北新地・本町',c:'美食',m:'北新地人氣讚岐烏龍麵',q:'香川 北新地 うどん',lat:34.6975,lng:135.4981,d:false},
-  {n:'New Babe 豐崎店',a:'梅田・北新地・本町',c:'美食',m:'中津・豐崎人氣炸豬排名店',q:'ニューベイブ 豊崎店',lat:34.7091,lng:135.5015,d:false},
-  {n:'肉屋金星 本町店',a:'梅田・北新地・本町',c:'美食',m:'本町人氣燒肉',q:'肉屋金星 本町店',lat:34.6836,lng:135.5032,d:false},
-
-  /* 奈良・其他地區 */
-  {n:'永旺夢樂城大和郡山',a:'奈良・其他地區',c:'購物',m:'奈良大型購物中心（AEON MALL）',q:'イオンモール大和郡山',lat:34.6422,lng:135.7989,d:false}
+{n:'大丸百貨心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'百貨、寶可夢中心 DX',q:'大丸心斎橋店',lat:34.6733,lng:135.5012,d:false},
+{n:'心齋橋 PARCO',a:'心齋橋・美國村・堀江',c:'購物',m:'潮流品牌、動漫周邊',q:'心斎橋PARCO',lat:34.6743,lng:135.5011,d:false},
+{n:'Orange Street（橘子街）',a:'心齋橋・美國村・堀江',c:'購物',m:'堀江潮流選物、古著與咖啡店',q:'Orange Street Osaka',lat:34.6716,lng:135.4955,d:false},
+{n:'ABC-MART GRAND STAGE 大阪店',a:'心齋橋・美國村・堀江',c:'購物',m:'心齋橋筋大型鞋款旗艦店',q:'ABC-MART GRAND STAGE 大阪',lat:34.6725,lng:135.5014,d:false},
+{n:'Sports Lab by Atmos 心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'限量球鞋與運動潮流',q:'atmos 心斎橋',lat:34.6728,lng:135.5013,d:false},
+{n:'薩洛蒙大阪心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'Salomon 機能鞋款專賣店',q:'Salomon Store Osaka Shinsaibashi',lat:34.6748,lng:135.5005,d:false},
+{n:'Pet Paradise 心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'寵物服飾與用品',q:'Pet Paradise 心斎橋',lat:34.6738,lng:135.5013,d:false},
+{n:'BATTEN YOKATO AMERIKAMURA',a:'心齋橋・美國村・堀江',c:'美食',m:'美國村人氣串燒／居酒屋',q:'BATTEN YOKATO AMERIKAMURA 大阪',lat:34.6721,lng:135.4986,d:false},
+{n:'燒肉 Dotombori-Mitsuru 心齋橋店',a:'心齋橋・美國村・堀江',c:'美食',m:'道頓堀みつる黑毛和牛燒肉',q:'道頓堀みつる 心斎橋店',lat:34.6713,lng:135.5016,d:false},
+{n:'Yakiniku Gorichan 心齋橋店',a:'心齋橋・美國村・堀江',c:'美食',m:'人氣和牛燒肉（另設有梅田本店）',q:'焼肉ごりちゃん 心斎橋店',lat:34.6731,lng:135.5025,d:false},
+{n:'和牛燒肉 MowMow 南堀江店',a:'心齋橋・美國村・堀江',c:'美食',m:'南堀江和牛燒肉',q:'和牛焼肉 MowMow 南堀江店',lat:34.6708,lng:135.4938,d:false},
+{n:'道頓堀',a:'難波・道頓堀・千日前',c:'景點',m:'固力果跑跑人看板、商圈逛街',q:'道頓堀 大阪',lat:34.6687,lng:135.5013,d:false},
+{n:'FREAK\'S STORE 南海難波店',a:'難波・道頓堀・千日前',c:'購物',m:'Namba Parks 內日系選物店',q:'FREAK\'S STORE なんばパークス',lat:34.6616,lng:135.5018,d:false},
+{n:'唐吉訶德 道頓堀店',a:'難波・道頓堀・千日前',c:'購物',m:'24 小時營業、可退稅、摩天輪',q:'ドン・キホーテ 道頓堀店',lat:34.6693,lng:135.5029,d:false},
+{n:'福太郎大阪燒',a:'難波・道頓堀・千日前',c:'美食',m:'千日前排隊大阪燒、蔥燒名店',q:'福太郎 本店 大阪',lat:34.6661,lng:135.5038,d:false},
+{n:'蟹道樂 道頓堀總店',a:'難波・道頓堀・千日前',c:'美食',m:'招牌大螃蟹、螃蟹料理（建議預約）',q:'かに道楽 道頓堀本店',lat:34.6686,lng:135.5016,d:false},
+{n:'Yakiniku Gyogyu 宗右衛門町本店',a:'難波・道頓堀・千日前',c:'美食',m:'宗右衛門町燒肉',q:'Yakiniku Gyogyu 宗右衛門町',lat:34.6696,lng:135.5042,d:false},
+{n:'板前燒肉一牛 道頓堀難波店',a:'難波・道頓堀・千日前',c:'美食',m:'板前手切和牛燒肉',q:'板前焼肉一牛 道頓堀難波店',lat:34.6689,lng:135.5035,d:false},
+{n:'燒肉力丸 千日前店',a:'難波・道頓堀・千日前',c:'美食',m:'千日前人氣燒肉吃到飽',q:'焼肉力丸 千日前店',lat:34.6668,lng:135.5032,d:false},
+{n:'Stamina Yakiniku Harada',a:'難波・道頓堀・千日前',c:'美食',m:'難波中人氣秘傳醬汁燒肉（營業至凌晨）',q:'スタミナ焼肉 はらだ 難波',lat:34.6626,lng:135.4998,d:false},
+{n:'Premium 298 燒肉難波店',a:'難波・道頓堀・千日前',c:'美食',m:'平價高 CP 值燒肉吃到飽',q:'プレミアム 298 難波店',lat:34.6673,lng:135.5021,d:false},
+{n:'黑門市場',a:'日本橋・黑門市場',c:'美食',m:'海鮮、水果、和牛串（離住宿近）',q:'黒門市場 大阪',lat:34.6654,lng:135.5063,d:false},
+{n:'燒肉園忍鬨 日本橋店',a:'日本橋・黑門市場',c:'美食',m:'近鐵日本橋站步行 1 分、厚切蔥鹽牛舌名店',q:'YAKINIKUEN 忍鬨 日本橋店',lat:34.6666,lng:135.5069,d:false},
+{n:'Nonkiya（のんきや）',a:'通天閣・新世界・天王寺',c:'美食',m:'新世界ジャンジャン横丁老字號關東煮、土手燒',q:'のんきや 大阪 恵美須東',lat:34.6503,lng:135.5059,d:false},
+{n:'FREAK\'S STORE 天王寺MIO店',a:'通天閣・新世界・天王寺',c:'購物',m:'天王寺 MIO 內日系服飾選物',q:'FREAK\'S STORE 天王寺MIO',lat:34.6468,lng:135.5144,d:false},
+{n:'香川烏龍麵 北新地店',a:'梅田・北新地・本町',c:'美食',m:'北新地人氣讚岐烏龍麵',q:'香川 北新地 うどん',lat:34.6975,lng:135.4981,d:false},
+{n:'New Babe 豐崎店',a:'梅田・北新地・本町',c:'美食',m:'中津・豐崎人氣炸豬排名店',q:'ニューベイブ 豊崎店',lat:34.7091,lng:135.5015,d:false},
+{n:'肉屋金星 本町店',a:'梅田・北新地・本町',c:'美食',m:'本町人氣燒肉',q:'肉屋金星 本町店',lat:34.6836,lng:135.5032,d:false},
+{n:'永旺夢樂城大和郡山',a:'奈良・其他地區',c:'購物',m:'奈良大型購物中心（AEON MALL）',q:'イオンモール大和郡山',lat:34.6422,lng:135.7989,d:false}
 ];
-
 let BAKED=null;
 try{const bt=$('bakedData');if(bt&&bt.textContent.trim())BAKED=JSON.parse(bt.textContent)}catch(e){}
-
 let D=ld('itin',null);if(!Array.isArray(D)||D.length!==8)D=(BAKED&&Array.isArray(BAKED.D)&&BAKED.D.length===8)?BAKED.D:DEF_D();
 let CK=ld('chk2',null);if(!Array.isArray(CK))CK=(BAKED&&Array.isArray(BAKED.CK))?BAKED.CK:DEF_CK();
 let TX=ld('tix',null);if(!Array.isArray(TX))TX=(BAKED&&Array.isArray(BAKED.TX))?BAKED.TX:DEF_TX();
 let EX=ld('exp',null);if(!EX||!Array.isArray(EX.items))EX=(BAKED&&BAKED.EX&&Array.isArray(BAKED.EX.items))?BAKED.EX:DEF_EX();
 let SEATS=ld('seats',null);if(!SEATS)SEATS=(BAKED&&BAKED.SEATS)?BAKED.SEATS:{out:'',back:''};
-
-/* Auto-migrate & attach coordinates */
 let WISH=ld('wish',null);
 if(!Array.isArray(WISH)&&BAKED&&Array.isArray(BAKED.WISH)){WISH=BAKED.WISH;sv('wish',WISH);sv('wish_v4_coords',true)}
 const DEF_MAP=new Map(DEF_WISH().map(x=>[x.n,x]));
 if(!ld('wish_v4_coords',false)){
-  const defList=DEF_WISH();
-  if(Array.isArray(WISH)&&WISH.length){
-    const custom=WISH.filter(w=>w&&w.n&&!(w.m&&w.m.includes('範例，可刪除'))).map(w=>{
-      const ref=DEF_MAP.get(w.n);
-      return {
-        n:w.n,a:w.a||(ref&&ref.a)||'奈良・其他地區',c:w.c||(ref&&ref.c)||'景點',
-        m:w.m||'',q:w.q||(ref&&ref.q)||w.n,
-        lat:w.lat||(ref&&ref.lat)||null,lng:w.lng||(ref&&ref.lng)||null,d:!!w.d
-      };
-    });
-    const names=new Set(custom.map(x=>x.n));
-    WISH=[...custom,...defList.filter(x=>!names.has(x.n))];
-  }else{
-    WISH=defList;
-  }
-  sv('wish',WISH);
-  sv('wish_v4_coords',true);
+const defList=DEF_WISH();
+if(Array.isArray(WISH)&&WISH.length){
+const custom=WISH.filter(w=>w&&w.n&&!(w.m&&w.m.includes('範例，可刪除'))).map(w=>{
+const ref=DEF_MAP.get(w.n);
+return {
+n:w.n,a:w.a||(ref&&ref.a)||'奈良・其他地區',c:w.c||(ref&&ref.c)||'景點',
+m:w.m||'',q:w.q||(ref&&ref.q)||w.n,
+lat:w.lat||(ref&&ref.lat)||null,lng:w.lng||(ref&&ref.lng)||null,d:!!w.d
+};
+});
+const names=new Set(custom.map(x=>x.n));
+WISH=[...custom,...defList.filter(x=>!names.has(x.n))];
+}else{
+WISH=defList;
+}
+sv('wish',WISH);
+sv('wish_v4_coords',true);
 }
 if(!Array.isArray(WISH))WISH=DEF_WISH();
-
 let CUR=0,EDIT_K=-1,WISH_AREA='全部',WISH_CAT='全部',WISH_Q='',CUR_VIEW='itin';
-
-/* ===== Navigation (Wish moved to last) ===== */
 const dayTabs=$('dayTabs'),box=$('day');
 const VIEWS=['itin','prep','tix','cost','wish','info'];
-
 function buildDayTabs(){
-  dayTabs.innerHTML='';
-  D.forEach((x,i)=>{
-    const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');
-    b.innerHTML='Day '+(i+1)+'<small>'+E(x.d)+'</small>';
-    b.onclick=()=>showDay(i);
-    dayTabs.appendChild(b);
-  });
+dayTabs.innerHTML='';
+D.forEach((x,i)=>{
+const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');
+b.innerHTML='Day '+(i+1)+'<small>'+E(x.d)+'</small>';
+b.onclick=()=>showDay(i);
+dayTabs.appendChild(b);
+});
 }
 buildDayTabs();
-
 const ctr=b=>b&&dayTabs.scrollTo({left:b.offsetLeft-(dayTabs.clientWidth-b.offsetWidth)/2,behavior:'smooth'});
-
 function switchView(v,keepHash){
-  if(!VIEWS.includes(v))v='itin';
-  CUR_VIEW=v;
-  VIEWS.forEach(k=>$('view-'+k).hidden=(k!==v));
-  dayTabs.hidden=(v!=='itin');
-  [...$('bnav').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
-  if(v==='itin')showDay(CUR,true);
-  if(v==='wish')setTimeout(initOrRefreshMap,60);
-  if(!keepHash){
-    const h=v==='itin'?'#day'+(CUR+1):'#tab-'+v;
-    if(location.hash!==h)history.replaceState(null,'',h);
-    window.scrollTo({top:0});
-  }
+if(!VIEWS.includes(v))v='itin';
+CUR_VIEW=v;
+VIEWS.forEach(k=>$('view-'+k).hidden=(k!==v));
+dayTabs.hidden=(v!=='itin');
+[...$('bnav').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+if(v==='itin')showDay(CUR,true);
+if(v==='wish')setTimeout(initOrRefreshMap,60);
+if(!keepHash){
+const h=v==='itin'?'#day'+(CUR+1):'#tab-'+v;
+if(location.hash!==h)history.replaceState(null,'',h);
+window.scrollTo({top:0});
 }
-
+}
 $('bnav').addEventListener('click',ev=>{
-  const b=ev.target.closest('button[data-v]');
-  if(b)switchView(b.dataset.v);
+const b=ev.target.closest('button[data-v]');
+if(b)switchView(b.dataset.v);
 });
-
-/* ===== Itinerary ===== */
 function showDay(i,keepScroll){
-  CUR=i;EDIT_K=-1;
-  if(CUR_VIEW!=='itin')switchView('itin',true);
-  [...dayTabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
-  ctr(dayTabs.children[i]);
-  renderDay();
-  if(location.hash!=='#day'+(i+1))history.replaceState(null,'','#day'+(i+1));
-  if(!keepScroll)window.scrollTo({top:0});
+CUR=i;EDIT_K=-1;
+if(CUR_VIEW!=='itin')switchView('itin',true);
+[...dayTabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ctr(dayTabs.children[i]);
+renderDay();
+if(location.hash!=='#day'+(i+1))history.replaceState(null,'','#day'+(i+1));
+if(!keepScroll)window.scrollTo({top:0});
 }
-
 function renderDay(){
-  const x=D[CUR];
-  let h='<div class="day-head"><h2 class="day-h">Day '+(CUR+1)+'｜'+E(x.t)+'</h2></div>'
-    +'<div class="day-s">'+E(x.d)+'　按住 ≡ 可拖曳排序，點 ✎ 可編輯</div>';
-  x.stops.forEach((s,k)=>{
-    h+='<div class="it" data-k="'+k+'"><article class="stop">';
-    if(s.tm)h+='<div class="tm">'+E(s.tm)+'</div>';
-    h+='<div class="stop-top"><h3><span class="hd" aria-label="拖曳排序">≡</span><span>'+E(s.n)+'</span></h3>'
-      +'<div class="stop-acts">'
-      +'<button class="ed-btn" data-ed="'+k+'" aria-label="編輯景點" title="編輯">✎</button>'
-      +'<button class="x" data-ds="'+k+'" aria-label="刪除景點" title="刪除">×</button>'
-      +'</div></div>';
-    if(s.note)h+='<p>'+E(s.note)+'</p>';
-    h+=renderItemImgs(s,s.n);
-    h+='<div class="btns">'
-      +'<a href="'+G(s.q||s.n)+'" target="_blank" rel="noopener">地圖搜尋</a>'
-      +'<a class="go" href="'+N(s.q||s.n)+'" target="_blank" rel="noopener">大眾運輸導航</a>'
-      +'</div>';
-    if(EDIT_K===k){
-      h+='<div class="edit-form">'
-        +'<input class="w" id="en" value="'+E(s.n)+'" placeholder="景點名稱">'
-        +'<input class="half" id="etm" value="'+E(s.tm||'')+'" placeholder="時間（選填）">'
-        +'<input class="half" id="ehop" value="'+E(s.hop||'')+'" placeholder="往下一站交通（選填）">'
-        +'<input class="w" id="enote" value="'+E(s.note||'')+'" placeholder="備註（選填）">'
-        +'<input class="w" id="eq" value="'+E(s.q||s.n)+'" placeholder="Google 地圖搜尋關鍵字">'
-        +imgPickerHtml('edit','📷 新增／管理圖片（可多張）')
-        +'<div class="edit-acts">'
-        +'<button class="btn-sm" data-save="'+k+'" type="button">儲存修改</button>'
-        +'<button class="btn-sm sec" data-cancel="1" type="button">取消</button>'
-        +'</div></div>';
-    }
-    h+='</article>';
-    if(s.hop&&k<x.stops.length-1)h+='<div class="hop">↓ '+E(s.hop)+'</div>';
-    h+='</div>';
-  });
-  h+='<section class="box" style="margin-top:14px;padding:12px"><div class="nm">新增景點到 Day '+(CUR+1)+'</div>'
-    +'<div class="add">'
-    +'<input class="w" id="in" placeholder="景點名稱">'
-    +'<input id="it" placeholder="時間（選填）" style="width:7.2em">'
-    +'<input id="inn" placeholder="備註（選填）" style="flex:1">'
-    +'<input class="w" id="ih" placeholder="從上一站過來的交通（選填，例：JR 20 分）">'
-    +imgPickerHtml('itin','📷 插入景點圖片（可多張）')
-    +'<button id="ia" type="button">新增景點</button></div></section>';
-  box.innerHTML=h;
+const x=D[CUR];
+let h='<div class="day-head"><h2 class="day-h">Day '+(CUR+1)+'｜'+E(x.t)+'</h2></div>'
++'<div class="day-s">'+E(x.d)+'　按住 ≡ 可拖曳排序，點 ✎ 可編輯</div>';
+x.stops.forEach((s,k)=>{
+h+='<div class="it" data-k="'+k+'"><article class="stop">';
+if(s.tm)h+='<div class="tm">'+E(s.tm)+'</div>';
+h+='<div class="stop-top"><h3><span class="hd" aria-label="拖曳排序">≡</span><span>'+E(s.n)+'</span></h3>'
++'<div class="stop-acts">'
++'<button class="ed-btn" data-ed="'+k+'" aria-label="編輯景點" title="編輯">✎</button>'
++'<button class="x" data-ds="'+k+'" aria-label="刪除景點" title="刪除">×</button>'
++'</div></div>';
+if(s.note)h+='<p>'+E(s.note)+'</p>';
+h+=renderItemImgs(s,s.n);
+h+='<div class="btns">'
++'<a href="'+G(s.q||s.n)+'" target="_blank" rel="noopener">地圖搜尋</a>'
++'<a class="go" href="'+N(s.q||s.n)+'" target="_blank" rel="noopener">大眾運輸導航</a>'
++'</div>';
+if(EDIT_K===k){
+h+='<div class="edit-form">'
++'<input class="w" id="en" value="'+E(s.n)+'" placeholder="景點名稱">'
++'<input class="half" id="etm" value="'+E(s.tm||'')+'" placeholder="時間（選填）">'
++'<input class="half" id="ehop" value="'+E(s.hop||'')+'" placeholder="往下一站交通（選填）">'
++'<input class="w" id="enote" value="'+E(s.note||'')+'" placeholder="備註（選填）">'
++'<input class="w" id="eq" value="'+E(s.q||s.n)+'" placeholder="Google 地圖搜尋關鍵字">'
++imgPickerHtml('edit','📷 新增／管理圖片（可多張）')
++'<div class="edit-acts">'
++'<button class="btn-sm" data-save="'+k+'" type="button">儲存修改</button>'
++'<button class="btn-sm sec" data-cancel="1" type="button">取消</button>'
++'</div></div>';
 }
-
-/* Drag & Drop */
+h+='</article>';
+if(s.hop&&k<x.stops.length-1)h+='<div class="hop">↓ '+E(s.hop)+'</div>';
+h+='</div>';
+});
+h+='<section class="box" style="margin-top:14px;padding:12px"><div class="nm">新增景點到 Day '+(CUR+1)+'</div>'
++'<div class="add">'
++'<input class="w" id="in" placeholder="景點名稱">'
++'<input id="it" placeholder="時間（選填）" style="width:7.2em">'
++'<input id="inn" placeholder="備註（選填）" style="flex:1">'
++'<input class="w" id="ih" placeholder="從上一站過來的交通（選填，例：JR 20 分）">'
++imgPickerHtml('itin','📷 插入景點圖片（可多張）')
++'<button id="ia" type="button">新增景點</button></div></section>';
+box.innerHTML=h;
+}
 let DR=null;
 document.addEventListener('pointerdown',ev=>{
-  const hd=ev.target.closest&&ev.target.closest('.hd');
-  if(!hd||EDIT_K>=0)return;
-  ev.preventDefault();
-  const el=hd.closest('.it');
-  DR={el,y:ev.clientY,id:ev.pointerId};
-  try{hd.setPointerCapture(ev.pointerId)}catch(e){}
-  el.classList.add('drag');
+const hd=ev.target.closest&&ev.target.closest('.hd');
+if(!hd||EDIT_K>=0)return;
+ev.preventDefault();
+const el=hd.closest('.it');
+DR={el,y:ev.clientY,id:ev.pointerId};
+try{hd.setPointerCapture(ev.pointerId)}catch(e){}
+el.classList.add('drag');
 });
 document.addEventListener('pointermove',ev=>{
-  if(!DR||ev.pointerId!==DR.id)return;
-  const el=DR.el;
-  el.style.transform='translateY('+(ev.clientY-DR.y)+'px)';
-  const r=el.getBoundingClientRect(),mid=r.top+r.height/2,nx=el.nextElementSibling,pv=el.previousElementSibling;
-  let mv=null;
-  if(nx&&nx.classList.contains('it')){const q=nx.getBoundingClientRect();if(mid>q.top+q.height/2)mv=()=>el.parentNode.insertBefore(nx,el)}
-  if(!mv&&pv&&pv.classList.contains('it')){const q=pv.getBoundingClientRect();if(mid<q.top+q.height/2)mv=()=>el.parentNode.insertBefore(el,pv)}
-  if(mv){
-    el.style.transform='';
-    const a=el.getBoundingClientRect().top;mv();const b=el.getBoundingClientRect().top;
-    DR.y+=b-a;el.style.transform='translateY('+(ev.clientY-DR.y)+'px)';
-  }
+if(!DR||ev.pointerId!==DR.id)return;
+const el=DR.el;
+el.style.transform='translateY('+(ev.clientY-DR.y)+'px)';
+const r=el.getBoundingClientRect(),mid=r.top+r.height/2,nx=el.nextElementSibling,pv=el.previousElementSibling;
+let mv=null;
+if(nx&&nx.classList.contains('it')){const q=nx.getBoundingClientRect();if(mid>q.top+q.height/2)mv=()=>el.parentNode.insertBefore(nx,el)}
+if(!mv&&pv&&pv.classList.contains('it')){const q=pv.getBoundingClientRect();if(mid<q.top+q.height/2)mv=()=>el.parentNode.insertBefore(el,pv)}
+if(mv){
+el.style.transform='';
+const a=el.getBoundingClientRect().top;mv();const b=el.getBoundingClientRect().top;
+DR.y+=b-a;el.style.transform='translateY('+(ev.clientY-DR.y)+'px)';
+}
 });
 const dend=ev=>{
-  if(!DR||ev.pointerId!==DR.id)return;
-  const el=DR.el;DR=null;el.style.transform='';el.classList.remove('drag');
-  const st=D[CUR].stops,o=[...box.querySelectorAll('.it')].map(e=>+e.dataset.k);
-  if(o.length===st.length){D[CUR].stops=o.map(k=>st[k]);sv('itin',D)}
-  renderDay();
+if(!DR||ev.pointerId!==DR.id)return;
+const el=DR.el;DR=null;el.style.transform='';el.classList.remove('drag');
+const st=D[CUR].stops,o=[...box.querySelectorAll('.it')].map(e=>+e.dataset.k);
+if(o.length===st.length){D[CUR].stops=o.map(k=>st[k]);sv('itin',D)}
+renderDay();
 };
 document.addEventListener('pointerup',dend);
 document.addEventListener('pointercancel',dend);
-
-/* ===== Interactive Map (Leaflet + Geolocation) ===== */
 let MAP=null,MARKERS_LAYER=null,MARKER_BY_IDX={},USER_MARKER=null,USER_CIRCLE=null,WATCH_ID=null,USER_POS=null;
-
 function pinIcon(color,emoji){
-  return L.divIcon({
-    className:'',
-    html:'<div class="custom-pin" style="background:'+color+'">'+emoji+'</div>',
-    iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-14]
-  });
+return L.divIcon({
+className:'',
+html:'<div class="custom-pin" style="background:'+color+'">'+emoji+'</div>',
+iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-14]
+});
 }
 function catStyle(c){
-  if(c==='美食')return{color:'#d97706',emoji:'🍽️'};
-  if(c==='購物')return{color:'#1f4e5f',emoji:'🛍️'};
-  return{color:'#2e7d5b',emoji:'📍'};
+if(c==='美食')return{color:'#d97706',emoji:'🍽️'};
+if(c==='購物')return{color:'#1f4e5f',emoji:'🛍️'};
+return{color:'#2e7d5b',emoji:'📍'};
 }
 function distText(lat,lng){
-  if(!USER_POS)return '';
-  const R=6371000,toRad=x=>x*Math.PI/180;
-  const dLat=toRad(lat-USER_POS[0]),dLng=toRad(lng-USER_POS[1]);
-  const a=Math.sin(dLat/2)**2+Math.cos(toRad(USER_POS[0]))*Math.cos(toRad(lat))*Math.sin(dLng/2)**2;
-  const d=2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-  return d<1000?('距離目前位置約 '+Math.round(d)+' 公尺'):('距離目前位置約 '+(d/1000).toFixed(1)+' 公里');
+if(!USER_POS)return '';
+const R=6371000,toRad=x=>x*Math.PI/180;
+const dLat=toRad(lat-USER_POS[0]),dLng=toRad(lng-USER_POS[1]);
+const a=Math.sin(dLat/2)**2+Math.cos(toRad(USER_POS[0]))*Math.cos(toRad(lat))*Math.sin(dLng/2)**2;
+const d=2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+return d<1000?('距離目前位置約 '+Math.round(d)+' 公尺'):('距離目前位置約 '+(d/1000).toFixed(1)+' 公里');
 }
-
 function initOrRefreshMap(){
-  if(typeof L==='undefined'){
-    $('locStatus').textContent='地圖元件載入中或目前離線，仍可點擊下方卡片開啟 Google 地圖。';
-    return;
-  }
-  if(!MAP){
-    MAP=L.map('wishMap',{zoomControl:true}).setView([34.6687,135.5025],14);
-    const gRoad=L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}',{
-      subdomains:['0','1','2','3'],
-      maxZoom:20,
-      attribution:'&copy; Google Maps'
-    });
-    const gHybrid=L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-TW&x={x}&y={y}&z={z}',{
-      subdomains:['0','1','2','3'],
-      maxZoom:20,
-      attribution:'&copy; Google Maps'
-    });
-    const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-      maxZoom:19,
-      attribution:'&copy; OpenStreetMap'
-    });
-    gRoad.on('tileerror',()=>{
-      if(!MAP.hasLayer(osm)){MAP.removeLayer(gRoad);osm.addTo(MAP)}
-    });
-    gRoad.addTo(MAP);
-    L.control.layers({'Google 街道地圖':gRoad,'Google 衛星混合':gHybrid,'OpenStreetMap':osm},null,{position:'topright'}).addTo(MAP);
-    MARKERS_LAYER=L.layerGroup().addTo(MAP);
-  }
-  MAP.invalidateSize();
-  updateMapMarkers(true);
+if(typeof L==='undefined'){
+$('locStatus').textContent='地圖元件載入中或目前離線，仍可點擊下方卡片開啟 Google 地圖。';
+return;
 }
-
+if(!MAP){
+MAP=L.map('wishMap',{zoomControl:true}).setView([34.6687,135.5025],14);
+const gRoad=L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}',{
+subdomains:['0','1','2','3'],
+maxZoom:20,
+attribution:'&copy; Google Maps'
+});
+const gHybrid=L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-TW&x={x}&y={y}&z={z}',{
+subdomains:['0','1','2','3'],
+maxZoom:20,
+attribution:'&copy; Google Maps'
+});
+const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19,
+attribution:'&copy; OpenStreetMap'
+});
+gRoad.on('tileerror',()=>{
+if(!MAP.hasLayer(osm)){MAP.removeLayer(gRoad);osm.addTo(MAP)}
+});
+gRoad.addTo(MAP);
+L.control.layers({'Google 街道地圖':gRoad,'Google 衛星混合':gHybrid,'OpenStreetMap':osm},null,{position:'topright'}).addTo(MAP);
+MARKERS_LAYER=L.layerGroup().addTo(MAP);
+}
+MAP.invalidateSize();
+updateMapMarkers(true);
+}
 function matchWish(w){
-  const area=w.a||'奈良・其他地區';
-  if(WISH_AREA!=='全部'&&area!==WISH_AREA)return false;
-  if(WISH_CAT!=='全部'&&w.c!==WISH_CAT)return false;
-  if(WISH_Q){
-    const hay=(w.n+' '+area+' '+w.c+' '+(w.m||'')+' '+(w.q||'')).toLowerCase();
-    if(!hay.includes(WISH_Q))return false;
-  }
-  return true;
+const area=w.a||'奈良・其他地區';
+if(WISH_AREA!=='全部'&&area!==WISH_AREA)return false;
+if(WISH_CAT!=='全部'&&w.c!==WISH_CAT)return false;
+if(WISH_Q){
+const hay=(w.n+' '+area+' '+w.c+' '+(w.m||'')+' '+(w.q||'')).toLowerCase();
+if(!hay.includes(WISH_Q))return false;
 }
-
+return true;
+}
 function updateMapMarkers(autoFit){
-  if(!MAP||!MARKERS_LAYER)return;
-  MARKERS_LAYER.clearLayers();
-  MARKER_BY_IDX={};
-  const bounds=[];
-
-  /* Hotel pin */
-  const hPop='<b>🏨 住宿：榮-和inn401</b><div>日本橋東 3-15-3</div>'
-    +(USER_POS?'<div style="color:#2563eb;font-size:12px;margin-top:2px">'+distText(HOTEL_COORDS[0],HOTEL_COORDS[1])+'</div>':'')
-    +'<div class="pop-links"><a href="'+G('3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')+'" target="_blank" rel="noopener">Google 地圖</a>'
-    +'<a class="go" href="'+N('3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')+'" target="_blank" rel="noopener">導航回住宿</a></div>';
-  L.marker(HOTEL_COORDS,{icon:pinIcon('#b3282d','🏨')}).bindPopup(hPop).addTo(MARKERS_LAYER);
-  bounds.push(HOTEL_COORDS);
-
-  /* Filtered Wish pins */
-  WISH.forEach((w,i)=>{
-    const area=w.a||'奈良・其他地區';
-    if(!matchWish(w))return;
-    if(typeof w.lat==='number'&&typeof w.lng==='number'){
-      const st=catStyle(w.c);
-      const q=w.q||(w.n+' 大阪');
-      const dStr=distText(w.lat,w.lng);
-      const pop='<b>'+E(w.n)+'</b>'
-        +'<div style="color:#6b7280;font-size:12px">'+E(area)+'｜'+E(w.c)+'</div>'
-        +(w.m?'<div style="margin-top:3px">'+E(w.m)+'</div>':'')
-        +(dStr?'<div style="color:#2563eb;font-size:12px;margin-top:3px">'+dStr+'</div>':'')
-        +'<div class="pop-links"><a href="'+G(q)+'" target="_blank" rel="noopener">Google 地圖</a>'
-        +'<a class="go" href="'+N(q)+'" target="_blank" rel="noopener">大眾運輸導航</a></div>';
-      const mk=L.marker([w.lat,w.lng],{icon:pinIcon(st.color,st.emoji)}).bindPopup(pop).addTo(MARKERS_LAYER);
-      MARKER_BY_IDX[i]=mk;
-      bounds.push([w.lat,w.lng]);
-    }
-  });
-
-  if(USER_POS)bounds.push(USER_POS);
-  if(autoFit&&bounds.length>1){
-    MAP.fitBounds(bounds,{padding:[32,32],maxZoom:16});
-  }
+if(!MAP||!MARKERS_LAYER)return;
+MARKERS_LAYER.clearLayers();
+MARKER_BY_IDX={};
+const bounds=[];
+const hPop='<b>🏨 住宿：榮-和inn401</b><div>日本橋東 3-15-3</div>'
++(USER_POS?'<div style="color:#2563eb;font-size:12px;margin-top:2px">'+distText(HOTEL_COORDS[0],HOTEL_COORDS[1])+'</div>':'')
++'<div class="pop-links"><a href="'+G('3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')+'" target="_blank" rel="noopener">Google 地圖</a>'
++'<a class="go" href="'+N('3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')+'" target="_blank" rel="noopener">導航回住宿</a></div>';
+L.marker(HOTEL_COORDS,{icon:pinIcon('#b3282d','🏨')}).bindPopup(hPop).addTo(MARKERS_LAYER);
+bounds.push(HOTEL_COORDS);
+WISH.forEach((w,i)=>{
+const area=w.a||'奈良・其他地區';
+if(!matchWish(w))return;
+if(typeof w.lat==='number'&&typeof w.lng==='number'){
+const st=catStyle(w.c);
+const q=w.q||(w.n+' 大阪');
+const dStr=distText(w.lat,w.lng);
+const pop='<b>'+E(w.n)+'</b>'
++'<div style="color:#6b7280;font-size:12px">'+E(area)+'｜'+E(w.c)+'</div>'
++(w.m?'<div style="margin-top:3px">'+E(w.m)+'</div>':'')
++(dStr?'<div style="color:#2563eb;font-size:12px;margin-top:3px">'+dStr+'</div>':'')
++'<div class="pop-links"><a href="'+G(q)+'" target="_blank" rel="noopener">Google 地圖</a>'
++'<a class="go" href="'+N(q)+'" target="_blank" rel="noopener">大眾運輸導航</a></div>';
+const mk=L.marker([w.lat,w.lng],{icon:pinIcon(st.color,st.emoji)}).bindPopup(pop).addTo(MARKERS_LAYER);
+MARKER_BY_IDX[i]=mk;
+bounds.push([w.lat,w.lng]);
 }
-
+});
+if(USER_POS)bounds.push(USER_POS);
+if(autoFit&&bounds.length>1){
+MAP.fitBounds(bounds,{padding:[32,32],maxZoom:16});
+}
+}
 function toggleLiveLocation(){
-  if(!navigator.geolocation){
-    toast('此裝置不支援 GPS 定位');return;
-  }
-  if(WATCH_ID!==null){
-    navigator.geolocation.clearWatch(WATCH_ID);
-    WATCH_ID=null;
-    $('locBtn').classList.remove('on');
-    $('locBtn').textContent='📡 開啟即時定位';
-    $('locStatus').textContent='已關閉即時定位。';
-    toast('已關閉即時定位');
-    return;
-  }
-  $('locBtn').classList.add('on');
-  $('locBtn').textContent='📡 定位追蹤中…';
-  $('locStatus').textContent='正在取得你的 GPS 位置（請允許瀏覽器存取位置權限）…';
-  let firstFix=true;
-  WATCH_ID=navigator.geolocation.watchPosition(pos=>{
-    const lat=pos.coords.latitude,lng=pos.coords.longitude,acc=Math.round(pos.coords.accuracy);
-    USER_POS=[lat,lng];
-    if(MAP){
-      if(!USER_MARKER){
-        USER_MARKER=L.marker(USER_POS,{icon:L.divIcon({className:'',html:'<div class="me-pulse"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000}).bindPopup('<b>📍 你目前的位置</b><div>精確度約 ±'+acc+' 公尺</div>').addTo(MAP);
-        USER_CIRCLE=L.circle(USER_POS,{radius:acc,color:'#2563eb',fillColor:'#2563eb',fillOpacity:0.1,weight:1}).addTo(MAP);
-      }else{
-        USER_MARKER.setLatLng(USER_POS);
-        USER_CIRCLE.setLatLng(USER_POS).setRadius(acc);
-      }
-      if(firstFix){MAP.setView(USER_POS,15);firstFix=false}
-      updateMapMarkers(false);
-    }
-    $('locBtn').textContent='🟢 即時定位中（點此關閉）';
-    $('locStatus').textContent='已開啟即時定位（精確度約 ±'+acc+' 公尺），點圖釘可看與你的距離。';
-    rw(false);
-  },err=>{
-    WATCH_ID=null;
-    $('locBtn').classList.remove('on');
-    $('locBtn').textContent='📡 開啟即時定位';
-    const msg=err.code===1?'你拒絕了位置權限，請到手機設定開啟 Safari 定位權限。':'目前無法取得 GPS 訊號，請稍後再試。';
-    $('locStatus').textContent=msg;
-    toast('無法取得位置');
-  },{enableHighAccuracy:true,maximumAge:5000,timeout:15000});
+if(!navigator.geolocation){
+toast('此裝置不支援 GPS 定位');return;
 }
-
+if(WATCH_ID!==null){
+navigator.geolocation.clearWatch(WATCH_ID);
+WATCH_ID=null;
+$('locBtn').classList.remove('on');
+$('locBtn').textContent='📡 開啟即時定位';
+$('locStatus').textContent='已關閉即時定位。';
+toast('已關閉即時定位');
+return;
+}
+$('locBtn').classList.add('on');
+$('locBtn').textContent='📡 定位追蹤中…';
+$('locStatus').textContent='正在取得你的 GPS 位置（請允許瀏覽器存取位置權限）…';
+let firstFix=true;
+WATCH_ID=navigator.geolocation.watchPosition(pos=>{
+const lat=pos.coords.latitude,lng=pos.coords.longitude,acc=Math.round(pos.coords.accuracy);
+USER_POS=[lat,lng];
+if(MAP){
+if(!USER_MARKER){
+USER_MARKER=L.marker(USER_POS,{icon:L.divIcon({className:'',html:'<div class="me-pulse"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000}).bindPopup('<b>📍 你目前的位置</b><div>精確度約 ±'+acc+' 公尺</div>').addTo(MAP);
+USER_CIRCLE=L.circle(USER_POS,{radius:acc,color:'#2563eb',fillColor:'#2563eb',fillOpacity:0.1,weight:1}).addTo(MAP);
+}else{
+USER_MARKER.setLatLng(USER_POS);
+USER_CIRCLE.setLatLng(USER_POS).setRadius(acc);
+}
+if(firstFix){MAP.setView(USER_POS,15);firstFix=false}
+updateMapMarkers(false);
+}
+$('locBtn').textContent='🟢 即時定位中（點此關閉）';
+$('locStatus').textContent='已開啟即時定位（精確度約 ±'+acc+' 公尺），點圖釘可看與你的距離。';
+rw(false);
+},err=>{
+WATCH_ID=null;
+$('locBtn').classList.remove('on');
+$('locBtn').textContent='📡 開啟即時定位';
+const msg=err.code===1?'你拒絕了位置權限，請到手機設定開啟 Safari 定位權限。':'目前無法取得 GPS 訊號，請稍後再試。';
+$('locStatus').textContent=msg;
+toast('無法取得位置');
+},{enableHighAccuracy:true,maximumAge:5000,timeout:15000});
+}
 $('locBtn').onclick=toggleLiveLocation;
 $('fitBtn').onclick=()=>{updateMapMarkers(true);toast('已縮放顯示全部標記')};
 $('hotelPinBtn').onclick=()=>{
-  if(MAP){MAP.setView(HOTEL_COORDS,16);toast('已移動至住宿：榮-和inn401')}
+if(MAP){MAP.setView(HOTEL_COORDS,16);toast('已移動至住宿：榮-和inn401')}
 };
-
 async function geocodePlace(query){
-  try{
-    const url='https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(query+' Osaka Japan');
-    const res=await fetch(url,{headers:{'Accept-Language':'ja,zh-TW'}});
-    const arr=await res.json();
-    if(Array.isArray(arr)&&arr[0])return{lat:parseFloat(arr[0].lat),lng:parseFloat(arr[0].lon)};
-  }catch(e){}
-  return null;
+try{
+const url='https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(query+' Osaka Japan');
+const res=await fetch(url,{headers:{'Accept-Language':'ja,zh-TW'}});
+const arr=await res.json();
+if(Array.isArray(arr)&&arr[0])return{lat:parseFloat(arr[0].lat),lng:parseFloat(arr[0].lon)};
+}catch(e){}
+return null;
 }
-
-/* ===== Wishlist (Grouped by Area) ===== */
 const WCATS=['全部','美食','購物','景點','伴手禮'];
 function rw(refreshMap=true){
-  $('wishAreaPills').innerHTML=WAREAS.map(a=>'<button class="pill area'+(WISH_AREA===a?' on':'')+'" data-wa="'+E(a)+'" type="button">'+(a==='全部'?'全部地區':E(a))+'</button>').join('');
-  $('wishCatPills').innerHTML=WCATS.map(c=>'<button class="pill'+(WISH_CAT===c?' on':'')+'" data-wc="'+E(c)+'" type="button">'+(c==='全部'?'全部分類':E(c))+'</button>').join('');
-
-  const filtered=WISH.map((w,i)=>({...w,a:w.a||'奈良・其他地區',i})).filter(matchWish);
-  const isFiltering=WISH_AREA!=='全部'||WISH_CAT!=='全部'||!!WISH_Q;
-  $('wishCount').textContent=isFiltering?('符合 '+filtered.length+' / 共 '+WISH.length+' 處'):('共 '+WISH.length+' 處');
-
-  if(!filtered.length){
-    $('wishList').innerHTML='<p class="tk">這個篩選條件下還沒有想去地點。</p>';
-    sv('wish',WISH);
-    if(refreshMap)updateMapMarkers(true);
-    return;
-  }
-
-  const groups={};
-  filtered.forEach(w=>{
-    const key=w.a||'奈良・其他地區';
-    if(!groups[key])groups[key]=[];
-    groups[key].push(w);
-  });
-  const areaOrder=[...WAREAS.slice(1),...Object.keys(groups).filter(k=>!WAREAS.includes(k))];
-  let html='';
-  areaOrder.forEach(area=>{
-    const arr=groups[area];
-    if(!arr||!arr.length)return;
-    html+='<div class="area-grp"><div class="area-hd"><span>📍 '+E(area)+'</span><span class="cnt">'+arr.length+' 處（左右滑動 →）</span></div><div class="wstrip">';
-    html+=arr.map(w=>{
-      const q=w.q||(w.n+' 大阪');
-      const hasPin=typeof w.lat==='number'&&typeof w.lng==='number';
-      const dStr=hasPin?distText(w.lat,w.lng):'';
-      return '<div class="wcard"><div>'
-        +'<div class="l1" style="display:flex;align-items:flex-start;gap:6px">'
-        +'<span class="nm" style="flex:1">'+E(w.n)+' <span class="tag">'+E(w.c)+'</span></span>'
-        +'<button class="x" data-wx="'+w.i+'" aria-label="刪除" style="margin:-4px -4px 0 0">×</button>'
-        +'</div>'
-        +(w.m?'<div class="cv" style="margin:5px 0 0">'+E(w.m)+'</div>':'')
-        +(dStr?'<div class="cv" style="margin:4px 0 0;color:#2563eb">'+E(dStr)+'</div>':'')
-        +renderItemImgs(w,w.n,120)
-        +'</div><div class="btns">'
-        +(hasPin?'<button data-fly="'+w.i+'" type="button">📌 定位</button>':'')
-        +'<a href="'+G(q)+'" target="_blank" rel="noopener">地圖</a>'
-        +'<a class="go" href="'+N(q)+'" target="_blank" rel="noopener">導航</a>'
-        +'</div></div>';
-    }).join('');
-    html+='</div></div>';
-  });
-  $('wishList').innerHTML=html;
-  sv('wish',WISH);
-  if(refreshMap)updateMapMarkers(true);
+$('wishAreaPills').innerHTML=WAREAS.map(a=>'<button class="pill area'+(WISH_AREA===a?' on':'')+'" data-wa="'+E(a)+'" type="button">'+(a==='全部'?'全部地區':E(a))+'</button>').join('');
+$('wishCatPills').innerHTML=WCATS.map(c=>'<button class="pill'+(WISH_CAT===c?' on':'')+'" data-wc="'+E(c)+'" type="button">'+(c==='全部'?'全部分類':E(c))+'</button>').join('');
+const filtered=WISH.map((w,i)=>({...w,a:w.a||'奈良・其他地區',i})).filter(matchWish);
+const isFiltering=WISH_AREA!=='全部'||WISH_CAT!=='全部'||!!WISH_Q;
+$('wishCount').textContent=isFiltering?('符合 '+filtered.length+' / 共 '+WISH.length+' 處'):('共 '+WISH.length+' 處');
+if(!filtered.length){
+$('wishList').innerHTML='<p class="tk">這個篩選條件下還沒有想去地點。</p>';
+sv('wish',WISH);
+if(refreshMap)updateMapMarkers(true);
+return;
 }
-
+const groups={};
+filtered.forEach(w=>{
+const key=w.a||'奈良・其他地區';
+if(!groups[key])groups[key]=[];
+groups[key].push(w);
+});
+const areaOrder=[...WAREAS.slice(1),...Object.keys(groups).filter(k=>!WAREAS.includes(k))];
+let html='';
+areaOrder.forEach(area=>{
+const arr=groups[area];
+if(!arr||!arr.length)return;
+html+='<div class="area-grp"><div class="area-hd"><span>📍 '+E(area)+'</span><span class="cnt">'+arr.length+' 處（左右滑動 →）</span></div><div class="wstrip">';
+html+=arr.map(w=>{
+const q=w.q||(w.n+' 大阪');
+const hasPin=typeof w.lat==='number'&&typeof w.lng==='number';
+const dStr=hasPin?distText(w.lat,w.lng):'';
+return '<div class="wcard"><div>'
++'<div class="l1" style="display:flex;align-items:flex-start;gap:6px">'
++'<span class="nm" style="flex:1">'+E(w.n)+' <span class="tag">'+E(w.c)+'</span></span>'
++'<button class="x" data-wx="'+w.i+'" aria-label="刪除" style="margin:-4px -4px 0 0">×</button>'
++'</div>'
++(w.m?'<div class="cv" style="margin:5px 0 0">'+E(w.m)+'</div>':'')
++(dStr?'<div class="cv" style="margin:4px 0 0;color:#2563eb">'+E(dStr)+'</div>':'')
++renderItemImgs(w,w.n,120)
++'</div><div class="btns">'
++(hasPin?'<button data-fly="'+w.i+'" type="button">📌 定位</button>':'')
++'<a href="'+G(q)+'" target="_blank" rel="noopener">地圖</a>'
++'<a class="go" href="'+N(q)+'" target="_blank" rel="noopener">導航</a>'
++'</div></div>';
+}).join('');
+html+='</div></div>';
+});
+$('wishList').innerHTML=html;
+sv('wish',WISH);
+if(refreshMap)updateMapMarkers(true);
+}
 $('wishSearch').addEventListener('input',e=>{
-  WISH_Q=e.target.value.trim().toLowerCase();
-  $('wishSearchClr').hidden=!WISH_Q;
-  rw(true);
+WISH_Q=e.target.value.trim().toLowerCase();
+$('wishSearchClr').hidden=!WISH_Q;
+rw(true);
 });
 $('wishSearchClr').onclick=()=>{
-  WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;rw(true);
+WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;rw(true);
 };
-
 $('wb').onclick=async()=>{
-  const n=$('wn').value.trim();if(!n)return;
-  const area=$('wa').value,cat=$('wc').value,m=$('wm').value.trim();
-  const item={n,a:area,c:cat,m,q:n+' 大阪',lat:null,lng:null,d:false,imgs:[...DRAFT_IMGS.wish]};
-  DRAFT_IMGS.wish=[];syncStaticImgPrev('wish');
-  WISH.unshift(item);
-  $('wn').value=$('wm').value='';WISH_AREA='全部';WISH_CAT='全部';WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;
-  rw(true);toast('已加入，正在搜尋地圖座標…');
-  const coords=await geocodePlace(n);
-  if(coords){
-    item.lat=coords.lat;item.lng=coords.lng;
-    sv('wish',WISH);rw(false);updateMapMarkers(false);
-    if(MAP&&MARKER_BY_IDX[0]){MAP.setView([coords.lat,coords.lng],16);MARKER_BY_IDX[0].openPopup()}
-    toast('已標記到地圖上！');
-  }else{
-    toast('已加入清單（可點 Google 地圖查看位置）');
-  }
+const n=$('wn').value.trim();if(!n)return;
+const area=$('wa').value,cat=$('wc').value,m=$('wm').value.trim();
+const item={n,a:area,c:cat,m,q:n+' 大阪',lat:null,lng:null,d:false,imgs:[...DRAFT_IMGS.wish]};
+DRAFT_IMGS.wish=[];syncStaticImgPrev('wish');
+WISH.unshift(item);
+$('wn').value=$('wm').value='';WISH_AREA='全部';WISH_CAT='全部';WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;
+rw(true);toast('已加入，正在搜尋地圖座標…');
+const coords=await geocodePlace(n);
+if(coords){
+item.lat=coords.lat;item.lng=coords.lng;
+sv('wish',WISH);rw(false);updateMapMarkers(false);
+if(MAP&&MARKER_BY_IDX[0]){MAP.setView([coords.lat,coords.lng],16);MARKER_BY_IDX[0].openPopup()}
+toast('已標記到地圖上！');
+}else{
+toast('已加入清單（可點 Google 地圖查看位置）');
+}
 };
-
-/* ===== Checklist ===== */
 function rk(){
-  const done=CK.filter(k=>k.d).length;
-  $('chkProg').textContent=done+'/'+CK.length;
-  $('chk').innerHTML=CK.map((k,i)=>'<div class="chk">'
-    +'<label style="display:flex;gap:10px;flex:1;align-items:flex-start">'
-    +'<input type="checkbox" data-k="'+i+'"'+(k.d?' checked':'')+'>'
-    +'<span style="flex:1">'+E(k.t)+renderItemImgs(k,k.t)+'</span></label>'
-    +'<button class="x" data-kx="'+i+'" aria-label="刪除">×</button></div>').join('');
-  sv('chk2',CK);
+const done=CK.filter(k=>k.d).length;
+$('chkProg').textContent=done+'/'+CK.length;
+$('chk').innerHTML=CK.map((k,i)=>'<div class="chk">'
++'<label style="display:flex;gap:10px;flex:1;align-items:flex-start">'
++'<input type="checkbox" data-k="'+i+'"'+(k.d?' checked':'')+'>'
++'<span style="flex:1">'+E(k.t)+renderItemImgs(k,k.t)+'</span></label>'
++'<button class="x" data-kx="'+i+'" aria-label="刪除">×</button></div>').join('');
+sv('chk2',CK);
 }
 $('kb').onclick=()=>{const t=$('kn').value.trim();if(!t)return;CK.push({t,d:false,imgs:[...DRAFT_IMGS.prep]});DRAFT_IMGS.prep=[];syncStaticImgPrev('prep');$('kn').value='';rk();toast('已新增準備項目')};
-
-/* ===== Tickets ===== */
 function extractCodes(text){
-  const m=text.match(/(?:USJ-[A-Z0-9]+|P_[0-9.]+)/g);
-  return m?[...new Set(m)]:[];
+const m=text.match(/(?:USJ-[A-Z0-9]+|P_[0-9.]+)/g);
+return m?[...new Set(m)]:[];
 }
 function rt(){
-  $('tl').innerHTML=TX.map((t,i)=>{
-    const codes=extractCodes(t.d);
-    const chips=codes.length?'<div class="code-chips">'+codes.map(c=>'<button class="code-chip" data-cp="'+E(c)+'" type="button" title="點擊複製">📋 '+E(c)+'</button>').join('')+'</div>':'';
-    return '<div class="ex"><div class="l1"><span class="nm">'+E(t.t)+' <span class="tag">'+E(t.g)+'</span></span>'
-      +'<div style="display:flex;align-items:center;gap:4px;flex:none">'
-      +'<button class="cp-btn" data-cp="'+E(t.t+'\n'+t.d)+'" type="button">複製</button>'
-      +'<button class="x" data-tx="'+i+'" aria-label="刪除">×</button></div></div>'
-      +'<div class="cv" style="margin-top:4px;line-height:1.7">'+lk(t.d)+'</div>'
-      +renderItemImgs(t,t.t)
-      +chips+'</div>';
-  }).join('')||'<p class="tk">尚無項目</p>';
-  sv('tix',TX);
+$('tl').innerHTML=TX.map((t,i)=>{
+const codes=extractCodes(t.d);
+const chips=codes.length?'<div class="code-chips">'+codes.map(c=>'<button class="code-chip" data-cp="'+E(c)+'" type="button" title="點擊複製">📋 '+E(c)+'</button>').join('')+'</div>':'';
+return '<div class="ex"><div class="l1"><span class="nm">'+E(t.t)+' <span class="tag">'+E(t.g)+'</span></span>'
++'<div style="display:flex;align-items:center;gap:4px;flex:none">'
++'<button class="cp-btn" data-cp="'+E(t.t+'\n'+t.d)+'" type="button">複製</button>'
++'<button class="x" data-tx="'+i+'" aria-label="刪除">×</button></div></div>'
++'<div class="cv" style="margin-top:4px;line-height:1.7">'+lk(t.d)+'</div>'
++renderItemImgs(t,t.t)
++chips+'</div>';
+}).join('')||'<p class="tk">尚無項目</p>';
+sv('tix',TX);
 }
 $('tb').onclick=()=>{
-  const t=$('tn').value.trim();if(!t)return;
-  TX.push({t,g:$('tg').value,d:$('td').value.trim(),imgs:[...DRAFT_IMGS.tix]});
-  DRAFT_IMGS.tix=[];syncStaticImgPrev('tix');
-  $('tn').value=$('td').value='';rt();toast('已新增票券');
+const t=$('tn').value.trim();if(!t)return;
+TX.push({t,g:$('tg').value,d:$('td').value.trim(),imgs:[...DRAFT_IMGS.tix]});
+DRAFT_IMGS.tix=[];syncStaticImgPrev('tix');
+$('tn').value=$('td').value='';rt();toast('已新增票券');
 };
-
-/* ===== Expenses & Live FX ===== */
 const ST=['已付','已訂','預計'];
 const tw=e=>e.c==='TWD'?e.a:e.a*EX.rate;
 const nt=n=>'NT$'+Math.round(n).toLocaleString('en-US'),jp=n=>'¥'+Math.round(n).toLocaleString('en-US');
-
 function syncConverter(from){
-  if(from==='T'&&$('cT').value!=='')$('cJ').value=Math.round(+$('cT').value/EX.rate);
-  else if(from==='J'&&$('cJ').value!=='')$('cT').value=Math.round(+$('cJ').value*EX.rate);
-  else if($('cJ').value!=='')$('cT').value=Math.round(+$('cJ').value*EX.rate);
-  else if($('cT').value!=='')$('cJ').value=Math.round(+$('cT').value/EX.rate);
+if(from==='T'&&$('cT').value!=='')$('cJ').value=Math.round(+$('cT').value/EX.rate);
+else if(from==='J'&&$('cJ').value!=='')$('cT').value=Math.round(+$('cJ').value*EX.rate);
+else if($('cJ').value!=='')$('cT').value=Math.round(+$('cJ').value*EX.rate);
+else if($('cT').value!=='')$('cJ').value=Math.round(+$('cT').value/EX.rate);
 }
-
 function re(){
-  $('rate').value=Number(EX.rate.toFixed(4));
-  $('ppl').value=EX.people;
-  $('el').innerHTML=EX.items.map((e,i)=>{
-    const o='≈ '+(e.c==='TWD'?jp(e.a/EX.rate):nt(e.a*EX.rate));
-    return '<div class="ex"><div class="l1"><span class="nm">'+E(e.n)+'</span><button class="x" data-ex="'+i+'" aria-label="刪除">×</button></div>'
-      +(e.note?'<div class="cv">'+E(e.note)+'</div>':'')
-      +renderItemImgs(e,e.n)
-      +'<div class="l2"><input type="number" inputmode="decimal" min="0" value="'+e.a+'" data-a="'+i+'">'
-      +'<select data-c="'+i+'"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select>'
-      +'<span class="cv">'+o+'</span>'
-      +'<button class="st s'+e.s+'" data-s="'+i+'" type="button">'+ST[e.s]+'</button></div></div>';
-  }).join('');
-  const sm=[0,1,2].map(k=>EX.items.filter(e=>e.s===k).reduce((a,e)=>a+tw(e),0)),all=sm[0]+sm[1]+sm[2];
-  const L=(n,v,b)=>'<div class="row"><span>'+n+'</span><span>'+(b?'<b>':'')+nt(v)+' ≈ '+jp(v/EX.rate)+(b?'</b>':'')+'</span></div>';
-  $('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('合計',all,1)+L('每人（'+EX.people+' 人）',all/EX.people,1);
-  syncConverter();
-  sv('exp',EX);
+$('rate').value=Number(EX.rate.toFixed(4));
+$('ppl').value=EX.people;
+$('el').innerHTML=EX.items.map((e,i)=>{
+const o='≈ '+(e.c==='TWD'?jp(e.a/EX.rate):nt(e.a*EX.rate));
+return '<div class="ex"><div class="l1"><span class="nm">'+E(e.n)+'</span><button class="x" data-ex="'+i+'" aria-label="刪除">×</button></div>'
++(e.note?'<div class="cv">'+E(e.note)+'</div>':'')
++renderItemImgs(e,e.n)
++'<div class="l2"><input type="number" inputmode="decimal" min="0" value="'+e.a+'" data-a="'+i+'">'
++'<select data-c="'+i+'"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select>'
++'<span class="cv">'+o+'</span>'
++'<button class="st s'+e.s+'" data-s="'+i+'" type="button">'+ST[e.s]+'</button></div></div>';
+}).join('');
+const sm=[0,1,2].map(k=>EX.items.filter(e=>e.s===k).reduce((a,e)=>a+tw(e),0)),all=sm[0]+sm[1]+sm[2];
+const L=(n,v,b)=>'<div class="row"><span>'+n+'</span><span>'+(b?'<b>':'')+nt(v)+' ≈ '+jp(v/EX.rate)+(b?'</b>':'')+'</span></div>';
+$('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('合計',all,1)+L('每人（'+EX.people+' 人）',all/EX.people,1);
+syncConverter();
+sv('exp',EX);
 }
-
 async function fetchFX(manual){
-  $('fxNote').textContent='正在取得即時日幣匯率…';
-  try{
-    const res=await fetch('https://open.er-api.com/v6/latest/JPY');
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const data=await res.json();
-    const r=data&&data.rates&&data.rates.TWD;
-    if(r>0){
-      EX.rate=Number(r.toFixed(4));
-      const now=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
-      $('fxNote').textContent='即時參考匯率已更新（'+now+'），也可手動微調。';
-      re();
-      if(manual)toast('已更新即時匯率：'+EX.rate);
-      return;
-    }
-    throw new Error('No TWD rate');
-  }catch(e){
-    $('fxNote').textContent='目前離線或無法連線，維持上次／手動匯率（¥1 = NT$'+EX.rate+'）。';
-    if(manual)toast('無法連線，請手動輸入匯率');
-  }
+$('fxNote').textContent='正在取得即時日幣匯率…';
+try{
+const res=await fetch('https://open.er-api.com/v6/latest/JPY');
+if(!res.ok)throw new Error('HTTP '+res.status);
+const data=await res.json();
+const r=data&&data.rates&&data.rates.TWD;
+if(r>0){
+EX.rate=Number(r.toFixed(4));
+const now=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+$('fxNote').textContent='即時參考匯率已更新（'+now+'），也可手動微調。';
+re();
+if(manual)toast('已更新即時匯率：'+EX.rate);
+return;
+}
+throw new Error('No TWD rate');
+}catch(e){
+$('fxNote').textContent='目前離線或無法連線，維持上次／手動匯率（¥1 = NT$'+EX.rate+'）。';
+if(manual)toast('無法連線，請手動輸入匯率');
+}
 }
 $('fxBtn').onclick=()=>fetchFX(true);
-
 $('cT').addEventListener('input',()=>{$('cJ').value=$('cT').value?Math.round(+$('cT').value/EX.rate):''});
 $('cJ').addEventListener('input',()=>{$('cT').value=$('cJ').value?Math.round(+$('cJ').value*EX.rate):''});
 $('ab').onclick=()=>{
-  const n=$('an').value.trim();if(!n)return;
-  const raw=Math.max(0,+$('aa').value||0);
-  const mode=$('am').value;
-  const amt=mode==='each'?raw*EX.people:raw;
-  const note=mode==='each'?('每人 '+($('ac').value==='TWD'?'NT$':'¥')+raw.toLocaleString('en-US')):'';
-  EX.items.push({n,a:amt,c:$('ac').value,s:+$('as').value,note,imgs:[...DRAFT_IMGS.cost]});
-  DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');
-  $('an').value=$('aa').value='';re();toast('已新增支出');
+const n=$('an').value.trim();if(!n)return;
+const raw=Math.max(0,+$('aa').value||0);
+const mode=$('am').value;
+const amt=mode==='each'?raw*EX.people:raw;
+const note=mode==='each'?('每人 '+($('ac').value==='TWD'?'NT$':'¥')+raw.toLocaleString('en-US')):'';
+EX.items.push({n,a:amt,c:$('ac').value,s:+$('as').value,note,imgs:[...DRAFT_IMGS.cost]});
+DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');
+$('an').value=$('aa').value='';re();toast('已新增支出');
 };
-
-/* ===== Seats & Hotel Copy ===== */
 $('seatOut').value=SEATS.out||'';
 $('seatBack').value=SEATS.back||'';
 $('seatOut').addEventListener('input',()=>{SEATS.out=$('seatOut').value;sv('seats',SEATS)});
 $('seatBack').addEventListener('input',()=>{SEATS.back=$('seatBack').value;sv('seats',SEATS)});
 $('cpAddr').onclick=()=>copyText($('hotelAddr').textContent.trim(),'已複製住宿地址');
-
-/* ===== Backup & Shareable Data URL ===== */
-
-
-/* ===== Google Drive + Apps Script Cloud Sync ===== */
 let GAS_URL=ld('gas_url','');
 if(!GAS_URL&&BAKED&&BAKED.GAS_URL){GAS_URL=BAKED.GAS_URL;sv('gas_url',GAS_URL)}
 let CLOUD_BUSY=false,AUTO_PUSH_TIMER=null;
-
 function updateCloudUi(msg,isOk){
-  const topBtn=$('topSyncBtn');
-  const st=$('cloudStatus');
-  if(!GAS_URL){
-    topBtn.textContent='☁️ 未綁定雲端';
-    topBtn.classList.remove('ok','busy');
-    if(st)st.textContent=msg||'尚未設定 Google 雲端網址（設定後即可三人即時同步行程與圖片）。';
-    return;
-  }
-  topBtn.textContent=CLOUD_BUSY?'⏳ 同步中…':'☁️ 雲端同步';
-  topBtn.classList.toggle('busy',CLOUD_BUSY);
-  topBtn.classList.toggle('ok',!CLOUD_BUSY&&(isOk!==false));
-  if(st&&msg)st.textContent=msg;
+const topBtn=$('topSyncBtn');
+const st=$('cloudStatus');
+if(!GAS_URL){
+topBtn.textContent='☁️ 未綁定雲端';
+topBtn.classList.remove('ok','busy');
+if(st)st.textContent=msg||'尚未設定 Google 雲端網址（設定後即可三人即時同步行程與圖片）。';
+return;
 }
-
+topBtn.textContent=CLOUD_BUSY?'⏳ 同步中…':'☁️ 雲端同步';
+topBtn.classList.toggle('busy',CLOUD_BUSY);
+topBtn.classList.toggle('ok',!CLOUD_BUSY&&(isOk!==false));
+if(st&&msg)st.textContent=msg;
+}
 function collectAllImagesInState(state){
-  // Walk D, CK, TX, EX.items, WISH and replace any base64 data:image/... with uploaded Drive URLs via GAS
-  const refs=[];
-  const scanArr=(arr)=>{
-    if(!Array.isArray(arr))return;
-    arr.forEach(item=>{
-      if(!item)return;
-      if(Array.isArray(item.imgs)){
-        item.imgs.forEach((u,idx)=>{
-          if(typeof u==='string'&&u.startsWith('data:image/'))refs.push({holder:item.imgs,key:idx,dataUrl:u});
-        });
-      }
-      if(typeof item.img==='string'&&item.img.startsWith('data:image/')){
-        refs.push({holder:item,key:'img',dataUrl:item.img});
-      }
-    });
-  };
-  (state.D||[]).forEach(day=>scanArr(day.stops));
-  scanArr(state.CK);
-  scanArr(state.TX);
-  if(state.EX)scanArr(state.EX.items);
-  scanArr(state.WISH);
-  return refs;
+const refs=[];
+const scanArr=(arr)=>{
+if(!Array.isArray(arr))return;
+arr.forEach(item=>{
+if(!item)return;
+if(Array.isArray(item.imgs)){
+item.imgs.forEach((u,idx)=>{
+if(typeof u==='string'&&u.startsWith('data:image/'))refs.push({holder:item.imgs,key:idx,dataUrl:u});
+});
 }
-
+if(typeof item.img==='string'&&item.img.startsWith('data:image/')){
+refs.push({holder:item,key:'img',dataUrl:item.img});
+}
+});
+};
+(state.D||[]).forEach(day=>scanArr(day.stops));
+scanArr(state.CK);
+scanArr(state.TX);
+if(state.EX)scanArr(state.EX.items);
+scanArr(state.WISH);
+return refs;
+}
 async function gasPost(bodyObj){
-  // Use text/plain to avoid CORS preflight OPTIONS on Google Apps Script Web App
-  const res=await fetch(GAS_URL,{
-    method:'POST',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify(bodyObj)
-  });
-  const text=await res.text();
-  let json;
-  try{json=JSON.parse(text)}catch(e){throw new Error('雲端回應格式異常，請確認部署權限為「所有人」')}
-  if(!json||json.ok===false)throw new Error((json&&json.error)||'雲端同步失敗');
-  return json;
+const res=await fetch(GAS_URL,{
+method:'POST',
+headers:{'Content-Type':'text/plain;charset=utf-8'},
+body:JSON.stringify(bodyObj)
+});
+const text=await res.text();
+let json;
+try{json=JSON.parse(text)}catch(e){throw new Error('雲端回應格式異常，請確認部署權限為「所有人」')}
+if(!json||json.ok===false)throw new Error((json&&json.error)||'雲端同步失敗');
+return json;
 }
-
 async function cloudPush(silent){
-  if(!GAS_URL){
-    if(!silent){switchView('info');toast('請先在「資訊」分頁貼上 Google 雲端網址')}
-    return false;
-  }
-  if(CLOUD_BUSY)return false;
-  CLOUD_BUSY=true;
-  updateCloudUi('正在上傳最新資料與圖片到 Google 雲端…',true);
-  try{
-    const state={v:8,updatedAt:Date.now(),D,CK,TX,EX,WISH,SEATS};
-    const pendingImgs=collectAllImagesInState(state);
-    if(pendingImgs.length){
-      if(!silent)toast('正在上傳 '+pendingImgs.length+' 張圖片到 Google 雲端…');
-      for(let i=0;i<pendingImgs.length;i++){
-        const ref=pendingImgs[i];
-        const up=await gasPost({action:'uploadImage',dataUrl:ref.dataUrl,name:'osaka_'+Date.now()+'_'+i+'.jpg'});
-        if(up&&up.url){
-          ref.holder[ref.key]=up.url;
-        }
-      }
-      // Persist replaced Drive URLs back to localStorage so we don't re-upload them next time
-      sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);
-    }
-    const resp=await gasPost({action:'save',payload:state});
-    const tStr=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    CLOUD_BUSY=false;
-    updateCloudUi('已同步至 Google 雲端（'+tStr+'）',true);
-    if(!silent)toast('☁️ 已上傳並同步到 Google 雲端！');
-    return true;
-  }catch(e){
-    CLOUD_BUSY=false;
-    updateCloudUi('上傳失敗：'+e.message,false);
-    if(!silent)toast('雲端上傳失敗：'+e.message);
-    return false;
-  }
+if(!GAS_URL){
+if(!silent){switchView('info');toast('請先在「資訊」分頁貼上 Google 雲端網址')}
+return false;
 }
-
+if(CLOUD_BUSY)return false;
+CLOUD_BUSY=true;
+updateCloudUi('正在上傳最新資料與圖片到 Google 雲端…',true);
+try{
+const state={v:8,updatedAt:Date.now(),D,CK,TX,EX,WISH,SEATS};
+const pendingImgs=collectAllImagesInState(state);
+if(pendingImgs.length){
+if(!silent)toast('正在上傳 '+pendingImgs.length+' 張圖片到 Google 雲端…');
+for(let i=0;i<pendingImgs.length;i++){
+const ref=pendingImgs[i];
+const up=await gasPost({action:'uploadImage',dataUrl:ref.dataUrl,name:'osaka_'+Date.now()+'_'+i+'.jpg'});
+if(up&&up.url){
+ref.holder[ref.key]=up.url;
+}
+}
+sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);
+}
+const resp=await gasPost({action:'save',payload:state});
+const tStr=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+CLOUD_BUSY=false;
+updateCloudUi('已同步至 Google 雲端（'+tStr+'）',true);
+if(!silent)toast('☁️ 已上傳並同步到 Google 雲端！');
+return true;
+}catch(e){
+CLOUD_BUSY=false;
+updateCloudUi('上傳失敗：'+e.message,false);
+if(!silent)toast('雲端上傳失敗：'+e.message);
+return false;
+}
+}
 async function cloudPull(silent){
-  if(!GAS_URL)return false;
-  if(CLOUD_BUSY)return false;
-  CLOUD_BUSY=true;
-  updateCloudUi('正在從 Google 雲端檢查最新進度…',true);
-  try{
-    const sep=GAS_URL.includes('?')?'&':'?';
-    const res=await fetch(GAS_URL+sep+'action=load&_t='+Date.now());
-    const text=await res.text();
-    let json;
-    try{json=JSON.parse(text)}catch(e){throw new Error('讀取雲端格式異常')}
-    if(!json||json.ok===false)throw new Error((json&&json.error)||'讀取失敗');
-    CLOUD_BUSY=false;
-    const tStr=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    if(json.empty||!json.payload){
-      updateCloudUi('雲端目前尚無資料（'+tStr+'），可按「立即上傳到雲端」建立首份資料。',true);
-      if(!silent)toast('雲端尚無資料，已保留目前畫面');
-      return true;
-    }
-    const p=json.payload;
-    if(Array.isArray(p.D)&&p.D.length===8){
-      D=p.D;
-      CK=Array.isArray(p.CK)?p.CK:CK;
-      TX=Array.isArray(p.TX)?p.TX:TX;
-      EX=(p.EX&&Array.isArray(p.EX.items))?p.EX:EX;
-      WISH=Array.isArray(p.WISH)?p.WISH:WISH;
-      SEATS=p.SEATS||SEATS;
-      sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);sv('seats',SEATS);
-      $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
-      buildDayTabs();renderDay();rw(true);rk();rt();re();
-    }
-    updateCloudUi('已從 Google 雲端載入最新進度（'+tStr+'）',true);
-    if(!silent)toast('☁️ 已同步 Google 雲端最新資料！');
-    return true;
-  }catch(e){
-    CLOUD_BUSY=false;
-    updateCloudUi('雲端讀取失敗：'+e.message,false);
-    if(!silent)toast('雲端讀取失敗：'+e.message);
-    return false;
-  }
+if(!GAS_URL)return false;
+if(CLOUD_BUSY)return false;
+CLOUD_BUSY=true;
+updateCloudUi('正在從 Google 雲端檢查最新進度…',true);
+try{
+const sep=GAS_URL.includes('?')?'&':'?';
+const res=await fetch(GAS_URL+sep+'action=load&_t='+Date.now());
+const text=await res.text();
+let json;
+try{json=JSON.parse(text)}catch(e){throw new Error('讀取雲端格式異常')}
+if(!json||json.ok===false)throw new Error((json&&json.error)||'讀取失敗');
+CLOUD_BUSY=false;
+const tStr=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+if(json.empty||!json.payload){
+updateCloudUi('雲端目前尚無資料（'+tStr+'），可按「立即上傳到雲端」建立首份資料。',true);
+if(!silent)toast('雲端尚無資料，已保留目前畫面');
+return true;
 }
-
+const p=json.payload;
+if(Array.isArray(p.D)&&p.D.length===8){
+D=p.D;
+CK=Array.isArray(p.CK)?p.CK:CK;
+TX=Array.isArray(p.TX)?p.TX:TX;
+EX=(p.EX&&Array.isArray(p.EX.items))?p.EX:EX;
+WISH=Array.isArray(p.WISH)?p.WISH:WISH;
+SEATS=p.SEATS||SEATS;
+sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);sv('seats',SEATS);
+$('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
+buildDayTabs();renderDay();rw(true);rk();rt();re();
+}
+updateCloudUi('已從 Google 雲端載入最新進度（'+tStr+'）',true);
+if(!silent)toast('☁️ 已同步 Google 雲端最新資料！');
+return true;
+}catch(e){
+CLOUD_BUSY=false;
+updateCloudUi('雲端讀取失敗：'+e.message,false);
+if(!silent)toast('雲端讀取失敗：'+e.message);
+return false;
+}
+}
 function scheduleAutoPush(){
-  if(!GAS_URL)return;
-  clearTimeout(AUTO_PUSH_TIMER);
-  updateCloudUi('偵測到變更，即將自動同步至雲端…',true);
-  AUTO_PUSH_TIMER=setTimeout(()=>cloudPush(true),1800);
+if(!GAS_URL)return;
+clearTimeout(AUTO_PUSH_TIMER);
+updateCloudUi('偵測到變更，即將自動同步至雲端…',true);
+AUTO_PUSH_TIMER=setTimeout(()=>cloudPush(true),1800);
 }
-
 $('gasUrl').value=GAS_URL;
 updateCloudUi();
-
 $('btnSaveGas').onclick=async()=>{
-  const u=$('gasUrl').value.trim();
-  if(!u){
-    GAS_URL='';sv('gas_url','');updateCloudUi('已清除 Google 雲端網址。',false);toast('已解除雲端綁定');return;
-  }
-  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(u)){
-    toast('網址格式不正確，應為 https://script.google.com/macros/s/.../exec');return;
-  }
-  GAS_URL=u;sv('gas_url',GAS_URL);
-  toast('已儲存雲端網址，正在連線同步…');
-  await cloudPull(false);
+const u=$('gasUrl').value.trim();
+if(!u){
+GAS_URL='';sv('gas_url','');updateCloudUi('已清除 Google 雲端網址。',false);toast('已解除雲端綁定');return;
+}
+if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(u)){
+toast('網址格式不正確，應為 https://script.google.com/macros/s/.../exec');return;
+}
+GAS_URL=u;sv('gas_url',GAS_URL);
+toast('已儲存雲端網址，正在連線同步…');
+await cloudPull(false);
 };
-
 $('btnCopyGasLink').onclick=()=>{
-  if(!GAS_URL){toast('請先貼上並儲存 Google 雲端網址');return}
-  const base=location.origin+location.pathname;
-  const link=base+'#cloud='+encodeURIComponent(GAS_URL);
-  copyText(link,'已複製旅伴自動綁定連結！朋友點開即自動連上雲端');
+if(!GAS_URL){toast('請先貼上並儲存 Google 雲端網址');return}
+const base=location.origin+location.pathname;
+const link=base+'#cloud='+encodeURIComponent(GAS_URL);
+copyText(link,'已複製旅伴自動綁定連結！朋友點開即自動連上雲端');
 };
-
 $('btnCloudPush').onclick=()=>cloudPush(false);
 $('btnCloudPull').onclick=()=>cloudPull(false);
 $('topSyncBtn').onclick=()=>{
-  if(!GAS_URL){switchView('info');toast('請先在下方貼上 Google 雲端網址');return}
-  cloudPush(false);
+if(!GAS_URL){switchView('info');toast('請先在下方貼上 Google 雲端網址');return}
+cloudPush(false);
 };
-
-/* ===== Ultra-Short Delta + Deflate/LZW URL Codec ===== */
 function bytesToB64u(bytes){
-  let bin='';
-  for(let i=0;i<bytes.length;i+=0x8000){
-    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
-  }
-  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+let bin='';
+for(let i=0;i<bytes.length;i+=0x8000){
+bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+}
+return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 function b64uToBytes(b64u){
-  let b64=b64u.replace(/-/g,'+').replace(/_/g,'/');
-  while(b64.length%4)b64+='=';
-  const bin=atob(b64);
-  const out=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
-  return out;
+let b64=b64u.replace(/-/g,'+').replace(/_/g,'/');
+while(b64.length%4)b64+='=';
+const bin=atob(b64);
+const out=new Uint8Array(bin.length);
+for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+return out;
 }
 function packLzw(str){
-  const dict=new Map();
-  for(let i=0;i<256;i++)dict.set(String.fromCharCode(i),i);
-  let code=256,w='',out=[];
-  for(let i=0;i<str.length;i++){
-    const c=str[i],wc=w+c;
-    if(dict.has(wc))w=wc;
-    else{
-      out.push(dict.get(w));
-      if(code<65536){dict.set(wc,code++);w=c}
-      else{dict.clear();for(let j=0;j<256;j++)dict.set(String.fromCharCode(j),j);code=256;w=c}
-    }
-  }
-  if(w!=='')out.push(dict.get(w));
-  const bytes=new Uint8Array(out.length*2);
-  for(let i=0;i<out.length;i++){bytes[i*2]=(out[i]>>>8)&0xff;bytes[i*2+1]=out[i]&0xff}
-  return bytesToB64u(bytes);
+const dict=new Map();
+for(let i=0;i<256;i++)dict.set(String.fromCharCode(i),i);
+let code=256,w='',out=[];
+for(let i=0;i<str.length;i++){
+const c=str[i],wc=w+c;
+if(dict.has(wc))w=wc;
+else{
+out.push(dict.get(w));
+if(code<65536){dict.set(wc,code++);w=c}
+else{dict.clear();for(let j=0;j<256;j++)dict.set(String.fromCharCode(j),j);code=256;w=c}
+}
+}
+if(w!=='')out.push(dict.get(w));
+const bytes=new Uint8Array(out.length*2);
+for(let i=0;i<out.length;i++){bytes[i*2]=(out[i]>>>8)&0xff;bytes[i*2+1]=out[i]&0xff}
+return bytesToB64u(bytes);
 }
 function unpackLzw(b64u){
-  const bytes=b64uToBytes(b64u);
-  if(bytes.length%2!==0)throw new Error('Bad compact length');
-  const codes=[];
-  for(let i=0;i<bytes.length;i+=2)codes.push((bytes[i]<<8)|bytes[i+1]);
-  if(!codes.length)return '';
-  const dict=new Map();
-  for(let i=0;i<256;i++)dict.set(i,String.fromCharCode(i));
-  let code=256,w=String.fromCharCode(codes[0]),res=w;
-  for(let i=1;i<codes.length;i++){
-    const k=codes[i];
-    let entry=dict.has(k)?dict.get(k):(k===code?w+w[0]:null);
-    if(entry===null)throw new Error('Bad LZW code');
-    res+=entry;
-    if(code<65536){dict.set(code++,w+entry[0]);w=entry}
-    else{dict.clear();for(let j=0;j<256;j++)dict.set(j,String.fromCharCode(j));code=256;w=entry}
-  }
-  return res;
+const bytes=b64uToBytes(b64u);
+if(bytes.length%2!==0)throw new Error('Bad compact length');
+const codes=[];
+for(let i=0;i<bytes.length;i+=2)codes.push((bytes[i]<<8)|bytes[i+1]);
+if(!codes.length)return '';
+const dict=new Map();
+for(let i=0;i<256;i++)dict.set(i,String.fromCharCode(i));
+let code=256,w=String.fromCharCode(codes[0]),res=w;
+for(let i=1;i<codes.length;i++){
+const k=codes[i];
+let entry=dict.has(k)?dict.get(k):(k===code?w+w[0]:null);
+if(entry===null)throw new Error('Bad LZW code');
+res+=entry;
+if(code<65536){dict.set(code++,w+entry[0]);w=entry}
+else{dict.clear();for(let j=0;j<256;j++)dict.set(j,String.fromCharCode(j));code=256;w=entry}
+}
+return res;
 }
 async function compressTextUltra(str){
-  if(typeof CompressionStream!=='undefined'){
-    try{
-      const cs=new CompressionStream('deflate-raw');
-      const writer=cs.writable.getWriter();
-      writer.write(new TextEncoder().encode(str));
-      writer.close();
-      const buf=await new Response(cs.readable).arrayBuffer();
-      return 'z2.'+bytesToB64u(new Uint8Array(buf));
-    }catch(e){}
-  }
-  return 'z1.'+packLzw(str);
+if(typeof CompressionStream!=='undefined'){
+try{
+const cs=new CompressionStream('deflate-raw');
+const writer=cs.writable.getWriter();
+writer.write(new TextEncoder().encode(str));
+writer.close();
+const buf=await new Response(cs.readable).arrayBuffer();
+return 'z2.'+bytesToB64u(new Uint8Array(buf));
+}catch(e){}
+}
+return 'z1.'+packLzw(str);
 }
 async function decompressTextUltra(token){
-  if(token.startsWith('z2.')){
-    if(typeof DecompressionStream==='undefined')throw new Error('瀏覽器不支援 z2 解壓');
-    const ds=new DecompressionStream('deflate-raw');
-    const writer=ds.writable.getWriter();
-    writer.write(b64uToBytes(token.slice(3)));
-    writer.close();
-    const buf=await new Response(ds.readable).arrayBuffer();
-    return new TextDecoder().decode(buf);
-  }
-  if(token.startsWith('z1.'))return unpackLzw(token.slice(3));
-  return decodeURIComponent(escape(atob(token)));
+if(token.startsWith('z2.')){
+if(typeof DecompressionStream==='undefined')throw new Error('瀏覽器不支援 z2 解壓');
+const ds=new DecompressionStream('deflate-raw');
+const writer=ds.writable.getWriter();
+writer.write(b64uToBytes(token.slice(3)));
+writer.close();
+const buf=await new Response(ds.readable).arrayBuffer();
+return new TextDecoder().decode(buf);
 }
-
+if(token.startsWith('z1.'))return unpackLzw(token.slice(3));
+return decodeURIComponent(escape(atob(token)));
+}
 function stripImgs(item){
-  const c={...item};
-  delete c.img;delete c.imgs;
-  return c;
+const c={...item};
+delete c.img;delete c.imgs;
+return c;
 }
 function getBaseState(){
-  return BAKED||{D:DEF_D(),CK:DEF_CK(),TX:DEF_TX(),EX:DEF_EX(),WISH:DEF_WISH(),SEATS:{out:'',back:''}};
+return BAKED||{D:DEF_D(),CK:DEF_CK(),TX:DEF_TX(),EX:DEF_EX(),WISH:DEF_WISH(),SEATS:{out:'',back:''}};
 }
 function buildDeltaPayload(){
-  const base=getBaseState();
-  const delta={v:7};
-  // 1. Itinerary: only include days whose stops changed
-  const baseD=(base.D||DEF_D()).map(d=>({...d,stops:d.stops.map(stripImgs)}));
-  const curD=D.map(d=>({...d,stops:d.stops.map(stripImgs)}));
-  const dDiff={};
-  curD.forEach((day,i)=>{
-    if(JSON.stringify(day)!==JSON.stringify(baseD[i]))dDiff[i]=day.stops;
-  });
-  if(Object.keys(dDiff).length)delta.d=dDiff;
-
-  // 2. Checklist: only include if changed
-  const baseCk=(base.CK||DEF_CK()).map(stripImgs);
-  const curCk=CK.map(stripImgs);
-  if(JSON.stringify(curCk)!==JSON.stringify(baseCk))delta.k=curCk;
-
-  // 3. Tickets: only include if changed
-  const baseTx=(base.TX||DEF_TX()).map(stripImgs);
-  const curTx=TX.map(stripImgs);
-  if(JSON.stringify(curTx)!==JSON.stringify(baseTx))delta.t=curTx;
-
-  // 4. Expenses: only include changed fields/items
-  const baseEx=base.EX||DEF_EX();
-  const baseItems=(baseEx.items||[]).map(stripImgs);
-  const curItems=EX.items.map(stripImgs);
-  const eDiff={};
-  if(EX.rate!==baseEx.rate)eDiff.r=EX.rate;
-  if(EX.people!==baseEx.people)eDiff.p=EX.people;
-  if(JSON.stringify(curItems)!==JSON.stringify(baseItems))eDiff.i=curItems;
-  if(Object.keys(eDiff).length)delta.e=eDiff;
-
-  // 5. Wishlist: store only added items + removed names (huge savings over 29 default items!)
-  const baseWish=(base.WISH||DEF_WISH()).map(stripImgs);
-  const baseMap=new Map(baseWish.map(w=>[w.n,JSON.stringify(w)]));
-  const curWish=WISH.map(stripImgs);
-  const curNames=new Set(curWish.map(w=>w.n));
-  const addedOrMod=curWish.filter(w=>baseMap.get(w.n)!==JSON.stringify(w));
-  const removed=baseWish.filter(w=>!curNames.has(w.n)).map(w=>w.n);
-  if(addedOrMod.length||removed.length)delta.w={a:addedOrMod,r:removed};
-
-  // 6. Seats
-  const baseSeats=base.SEATS||{out:'',back:''};
-  if(SEATS.out!==baseSeats.out||SEATS.back!==baseSeats.back)delta.s=SEATS;
-
-  return delta;
+const base=getBaseState();
+const delta={v:7};
+const baseD=(base.D||DEF_D()).map(d=>({...d,stops:d.stops.map(stripImgs)}));
+const curD=D.map(d=>({...d,stops:d.stops.map(stripImgs)}));
+const dDiff={};
+curD.forEach((day,i)=>{
+if(JSON.stringify(day)!==JSON.stringify(baseD[i]))dDiff[i]=day.stops;
+});
+if(Object.keys(dDiff).length)delta.d=dDiff;
+const baseCk=(base.CK||DEF_CK()).map(stripImgs);
+const curCk=CK.map(stripImgs);
+if(JSON.stringify(curCk)!==JSON.stringify(baseCk))delta.k=curCk;
+const baseTx=(base.TX||DEF_TX()).map(stripImgs);
+const curTx=TX.map(stripImgs);
+if(JSON.stringify(curTx)!==JSON.stringify(baseTx))delta.t=curTx;
+const baseEx=base.EX||DEF_EX();
+const baseItems=(baseEx.items||[]).map(stripImgs);
+const curItems=EX.items.map(stripImgs);
+const eDiff={};
+if(EX.rate!==baseEx.rate)eDiff.r=EX.rate;
+if(EX.people!==baseEx.people)eDiff.p=EX.people;
+if(JSON.stringify(curItems)!==JSON.stringify(baseItems))eDiff.i=curItems;
+if(Object.keys(eDiff).length)delta.e=eDiff;
+const baseWish=(base.WISH||DEF_WISH()).map(stripImgs);
+const baseMap=new Map(baseWish.map(w=>[w.n,JSON.stringify(w)]));
+const curWish=WISH.map(stripImgs);
+const curNames=new Set(curWish.map(w=>w.n));
+const addedOrMod=curWish.filter(w=>baseMap.get(w.n)!==JSON.stringify(w));
+const removed=baseWish.filter(w=>!curNames.has(w.n)).map(w=>w.n);
+if(addedOrMod.length||removed.length)delta.w={a:addedOrMod,r:removed};
+const baseSeats=base.SEATS||{out:'',back:''};
+if(SEATS.out!==baseSeats.out||SEATS.back!==baseSeats.back)delta.s=SEATS;
+return delta;
 }
-
 async function encodePayload(){
-  const delta=buildDeltaPayload();
-  return await compressTextUltra(JSON.stringify(delta));
+const delta=buildDeltaPayload();
+return await compressTextUltra(JSON.stringify(delta));
 }
-
 async function decodePayload(str){
-  let clean=String(str||'').trim();
-  const mData=/[#&]data=([^&]+)/.exec(clean);
-  if(mData)clean=mData[1];
-  try{clean=decodeURIComponent(clean)}catch(e){}
-  const jsonStr=await decompressTextUltra(clean);
-  const obj=JSON.parse(jsonStr);
-  if(!obj||typeof obj!=='object')throw new Error('格式不符');
-  return obj;
+let clean=String(str||'').trim();
+const mData=/[#&]data=([^&]+)/.exec(clean);
+if(mData)clean=mData[1];
+try{clean=decodeURIComponent(clean)}catch(e){}
+const jsonStr=await decompressTextUltra(clean);
+const obj=JSON.parse(jsonStr);
+if(!obj||typeof obj!=='object')throw new Error('格式不符');
+return obj;
 }
-
 function applyImportedPayload(obj,notifyMsg='已套用最新行程資料！'){
-  if(obj.v===7){
-    const base=getBaseState();
-    const nextD=JSON.parse(JSON.stringify(base.D||DEF_D()));
-    if(obj.d){
-      Object.keys(obj.d).forEach(idx=>{
-        const i=+idx;
-        if(nextD[i])nextD[i].stops=obj.d[idx];
-      });
-    }
-    D=nextD;
-    CK=Array.isArray(obj.k)?obj.k:JSON.parse(JSON.stringify(base.CK||DEF_CK()));
-    TX=Array.isArray(obj.t)?obj.t:JSON.parse(JSON.stringify(base.TX||DEF_TX()));
-    const nextEx=JSON.parse(JSON.stringify(base.EX||DEF_EX()));
-    if(obj.e){
-      if(typeof obj.e.r==='number')nextEx.rate=obj.e.r;
-      if(typeof obj.e.p==='number')nextEx.people=obj.e.p;
-      if(Array.isArray(obj.e.i))nextEx.items=obj.e.i;
-    }
-    EX=nextEx;
-    const baseWish=JSON.parse(JSON.stringify(base.WISH||DEF_WISH()));
-    if(obj.w){
-      const rem=new Set(obj.w.r||[]);
-      const mod=obj.w.a||[];
-      const modNames=new Set(mod.map(x=>x.n));
-      WISH=[...mod,...baseWish.filter(w=>!rem.has(w.n)&&!modNames.has(w.n))];
-    }else{
-      WISH=baseWish;
-    }
-    SEATS=obj.s?{out:obj.s.out||'',back:obj.s.back||''}:JSON.parse(JSON.stringify(base.SEATS||{out:'',back:''}));
-  }else{
-    if(!Array.isArray(obj.D)||obj.D.length!==8)throw new Error('格式不符');
-    D=obj.D;
-    CK=Array.isArray(obj.CK)?obj.CK:DEF_CK();
-    TX=Array.isArray(obj.TX)?obj.TX:DEF_TX();
-    EX=(obj.EX&&Array.isArray(obj.EX.items))?obj.EX:DEF_EX();
-    WISH=Array.isArray(obj.WISH)?obj.WISH:DEF_WISH();
-    SEATS=obj.SEATS||{out:'',back:''};
-  }
-  sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);sv('seats',SEATS);
-  $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
-  buildDayTabs();renderDay();rw(true);rk();rt();re();
-  toast(notifyMsg);
+if(obj.v===7){
+const base=getBaseState();
+const nextD=JSON.parse(JSON.stringify(base.D||DEF_D()));
+if(obj.d){
+Object.keys(obj.d).forEach(idx=>{
+const i=+idx;
+if(nextD[i])nextD[i].stops=obj.d[idx];
+});
 }
-
+D=nextD;
+CK=Array.isArray(obj.k)?obj.k:JSON.parse(JSON.stringify(base.CK||DEF_CK()));
+TX=Array.isArray(obj.t)?obj.t:JSON.parse(JSON.stringify(base.TX||DEF_TX()));
+const nextEx=JSON.parse(JSON.stringify(base.EX||DEF_EX()));
+if(obj.e){
+if(typeof obj.e.r==='number')nextEx.rate=obj.e.r;
+if(typeof obj.e.p==='number')nextEx.people=obj.e.p;
+if(Array.isArray(obj.e.i))nextEx.items=obj.e.i;
+}
+EX=nextEx;
+const baseWish=JSON.parse(JSON.stringify(base.WISH||DEF_WISH()));
+if(obj.w){
+const rem=new Set(obj.w.r||[]);
+const mod=obj.w.a||[];
+const modNames=new Set(mod.map(x=>x.n));
+WISH=[...mod,...baseWish.filter(w=>!rem.has(w.n)&&!modNames.has(w.n))];
+}else{
+WISH=baseWish;
+}
+SEATS=obj.s?{out:obj.s.out||'',back:obj.s.back||''}:JSON.parse(JSON.stringify(base.SEATS||{out:'',back:''}));
+}else{
+if(!Array.isArray(obj.D)||obj.D.length!==8)throw new Error('格式不符');
+D=obj.D;
+CK=Array.isArray(obj.CK)?obj.CK:DEF_CK();
+TX=Array.isArray(obj.TX)?obj.TX:DEF_TX();
+EX=(obj.EX&&Array.isArray(obj.EX.items))?obj.EX:DEF_EX();
+WISH=Array.isArray(obj.WISH)?obj.WISH:DEF_WISH();
+SEATS=obj.SEATS||{out:'',back:''};
+}
+sv('itin',D);sv('chk2',CK);sv('tix',TX);sv('exp',EX);sv('wish',WISH);sv('seats',SEATS);
+$('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
+buildDayTabs();renderDay();rw(true);rk();rt();re();
+toast(notifyMsg);
+}
 $('btnExport').onclick=async()=>{
-  const base=location.origin+location.pathname;
-  const token=await encodePayload();
-  const shareUrl=base+'#day'+(CUR+1)+'&data='+token;
-  $('syncBox').value=shareUrl;
-  copyText(shareUrl,'已複製超短分享連結（'+shareUrl.length+' 字元）');
+const base=location.origin+location.pathname;
+const token=await encodePayload();
+const shareUrl=base+'#day'+(CUR+1)+'&data='+token;
+$('syncBox').value=shareUrl;
+copyText(shareUrl,'已複製超短分享連結（'+shareUrl.length+' 字元）');
 };
 $('btnImport').onclick=async()=>{
-  const raw=$('syncBox').value.trim();
-  if(!raw){toast('請先貼上分享連結或同步碼');return}
-  try{
-    const obj=await decodePayload(raw);
-    if(!confirm('確定要套用這份資料嗎？這會覆蓋你目前手機上的行程、清單與費用紀錄。'))return;
-    applyImportedPayload(obj,'資料匯入並套用成功！');
-    $('syncBox').value='';
-  }catch(e){toast('內容格式錯誤，請確認是否完整複製')}
+const raw=$('syncBox').value.trim();
+if(!raw){toast('請先貼上分享連結或同步碼');return}
+try{
+const obj=await decodePayload(raw);
+if(!confirm('確定要套用這份資料嗎？這會覆蓋你目前手機上的行程、清單與費用紀錄。'))return;
+applyImportedPayload(obj,'資料匯入並套用成功！');
+$('syncBox').value='';
+}catch(e){toast('內容格式錯誤，請確認是否完整複製')}
 };
-
 $('btnDownloadHtml').onclick=()=>{
-  try{
-    const baked=JSON.stringify({v:8,GAS_URL,D,CK,TX,EX,WISH,SEATS}).replace(/<\//g,'<\/');
-    let html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-    // Strip runtime Leaflet injected DOM & dynamic lists so the exported HTML is clean
-    const parser=new DOMParser();
-    const doc=parser.parseFromString(html,'text/html');
-    const cleanIds=['dayTabs','day','wishAreaPills','wishCatPills','wishList','chk','tl','el','sum','wishMap','prev-prep','prev-tix','prev-cost','prev-wish'];
-    cleanIds.forEach(id=>{const el=doc.getElementById(id);if(el)el.innerHTML=''});
-    const sb=doc.getElementById('syncBox');if(sb)sb.value='';
-    const toastEl=doc.getElementById('toast');if(toastEl)toastEl.classList.remove('show');
-    // Embed or update baked default data script tag
-    let bakedTag=doc.getElementById('bakedData');
-    if(!bakedTag){
-      bakedTag=doc.createElement('script');
-      bakedTag.id='bakedData';
-      bakedTag.type='application/json';
-      doc.body.insertBefore(bakedTag,doc.body.querySelector('script[src]')||doc.body.lastElementChild);
-    }
-    bakedTag.textContent=baked;
-    const finalHtml='<!DOCTYPE html>\n'+doc.documentElement.outerHTML;
-    const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;
-    a.download='index.html';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),3000);
-    toast('已匯出最新版 index.html！');
-  }catch(e){
-    toast('匯出 HTML 失敗：'+e.message);
-  }
-};
-
-async function consumeUrlData(){
-  const mc=/[#&]cloud=([^&]+)/.exec(location.hash);
-  if(mc){
-    try{
-      const u=decodeURIComponent(mc[1]).trim();
-      if(/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(u)){
-        GAS_URL=u;sv('gas_url',GAS_URL);
-        if($('gasUrl'))$('gasUrl').value=GAS_URL;
-        history.replaceState(null,'','#day1');
-        toast('已自動綁定旅伴共用雲端！正在載入最新資料…');
-        await cloudPull(false);
-        return true;
-      }
-    }catch(e){}
-  }
-  const m=/[#&]data=([^&]+)/.exec(location.hash);
-  if(!m)return false;
-  try{
-    const obj=await decodePayload(m[1]);
-    applyImportedPayload(obj,'已自動套用分享連結中的資料！');
-    const dayMatch=/#day(\d)/.exec(location.hash);
-    const cleanHash=dayMatch?('#day'+dayMatch[1]):'#day1';
-    history.replaceState(null,'',cleanHash);
-    return true;
-  }catch(e){
-    toast('分享連結中的資料已損毀或未完整複製');
-    return false;
-  }
+try{
+const baked=JSON.stringify({v:8,GAS_URL,D,CK,TX,EX,WISH,SEATS}).replace(/<\//g,'<\/');
+let html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const parser=new DOMParser();
+const doc=parser.parseFromString(html,'text/html');
+const cleanIds=['dayTabs','day','wishAreaPills','wishCatPills','wishList','chk','tl','el','sum','wishMap','prev-prep','prev-tix','prev-cost','prev-wish'];
+cleanIds.forEach(id=>{const el=doc.getElementById(id);if(el)el.innerHTML=''});
+const sb=doc.getElementById('syncBox');if(sb)sb.value='';
+const toastEl=doc.getElementById('toast');if(toastEl)toastEl.classList.remove('show');
+let bakedTag=doc.getElementById('bakedData');
+if(!bakedTag){
+bakedTag=doc.createElement('script');
+bakedTag.id='bakedData';
+bakedTag.type='application/json';
+doc.body.insertBefore(bakedTag,doc.body.querySelector('script[src]')||doc.body.lastElementChild);
 }
-
-/* ===== Global Click & Change Delegation ===== */
+bakedTag.textContent=baked;
+const finalHtml='<!DOCTYPE html>\n'+doc.documentElement.outerHTML;
+const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='index.html';
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),3000);
+toast('已匯出最新版 index.html！');
+}catch(e){
+toast('匯出 HTML 失敗：'+e.message);
+}
+};
+async function consumeUrlData(){
+const mc=/[#&]cloud=([^&]+)/.exec(location.hash);
+if(mc){
+try{
+const u=decodeURIComponent(mc[1]).trim();
+if(/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(u)){
+GAS_URL=u;sv('gas_url',GAS_URL);
+if($('gasUrl'))$('gasUrl').value=GAS_URL;
+history.replaceState(null,'','#day1');
+toast('已自動綁定旅伴共用雲端！正在載入最新資料…');
+await cloudPull(false);
+return true;
+}
+}catch(e){}
+}
+const m=/[#&]data=([^&]+)/.exec(location.hash);
+if(!m)return false;
+try{
+const obj=await decodePayload(m[1]);
+applyImportedPayload(obj,'已自動套用分享連結中的資料！');
+const dayMatch=/#day(\d)/.exec(location.hash);
+const cleanHash=dayMatch?('#day'+dayMatch[1]):'#day1';
+history.replaceState(null,'',cleanHash);
+return true;
+}catch(e){
+toast('分享連結中的資料已損毀或未完整複製');
+return false;
+}
+}
 document.addEventListener('click',ev=>{
-  const t=ev.target.closest('button');if(!t)return;
-  const d=t.dataset;
-  if(d.cp!==undefined){copyText(d.cp,'已複製：'+d.cp.slice(0,22)+(d.cp.length>22?'…':''))}
-  else if(d.imgclr!==undefined){
-    const k=d.imgclr,idx=+d.imgidx;
-    if(Array.isArray(DRAFT_IMGS[k]))DRAFT_IMGS[k].splice(idx,1);
-    if(k==='itin'||k==='edit')renderDay();
-    else syncStaticImgPrev(k);
-    toast('已移除該張圖片');
-  }
-  else if(d.ed!==undefined){
-    EDIT_K=(EDIT_K===+d.ed)?-1:+d.ed;
-    DRAFT_IMGS.edit=(EDIT_K>=0)?[...getImgs(D[CUR].stops[EDIT_K])]:[];
-    renderDay();
-  }
-  else if(d.cancel!==undefined){EDIT_K=-1;DRAFT_IMGS.edit=[];renderDay()}
-  else if(d.save!==undefined){
-    const k=+d.save,n=$('en').value.trim();if(!n)return;
-    D[CUR].stops[k]={n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:$('eq').value.trim()||n,imgs:[...DRAFT_IMGS.edit]};
-    DRAFT_IMGS.edit=[];
-    sv('itin',D);EDIT_K=-1;renderDay();toast('已更新景點');
-  }
-  else if(d.ds!==undefined){
-    const s=D[CUR].stops[+d.ds];
-    if(confirm('確定要刪除景點「'+s.n+'」嗎？')){D[CUR].stops.splice(+d.ds,1);sv('itin',D);EDIT_K=-1;renderDay();toast('已刪除景點')}
-  }
-  else if(t.id==='ia'){
-    const n=$('in').value.trim();if(!n)return;
-    const st=D[CUR].stops,h=$('ih').value.trim();
-    if(h&&st.length)st[st.length-1].hop=h;
-    st.push({n,q:n,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:[...DRAFT_IMGS.itin]});
-    DRAFT_IMGS.itin=[];
-    sv('itin',D);renderDay();toast('已新增景點');
-  }
-  else if(d.wa!==undefined){WISH_AREA=d.wa;rw(true)}
-  else if(d.wc!==undefined){WISH_CAT=d.wc;rw(true)}
-  else if(d.fly!==undefined){
-    const idx=+d.fly,w=WISH[idx];
-    if(w&&MAP&&typeof w.lat==='number'){
-      $('wishMap').scrollIntoView({behavior:'smooth',block:'center'});
-      MAP.setView([w.lat,w.lng],17);
-      if(MARKER_BY_IDX[idx])MARKER_BY_IDX[idx].openPopup();
-    }
-  }
-  else if(d.wx!==undefined){
-    const w=WISH[+d.wx];
-    if(confirm('確定要刪除想去地點「'+w.n+'」嗎？')){WISH.splice(+d.wx,1);rw(true);toast('已刪除地點')}
-  }
-  else if(d.kx!==undefined){
-    const k=CK[+d.kx];
-    if(confirm('確定要刪除準備項目「'+k.t+'」嗎？')){CK.splice(+d.kx,1);rk()}
-  }
-  else if(d.tx!==undefined){
-    const x=TX[+d.tx];
-    if(confirm('確定要刪除票券「'+x.t+'」嗎？')){TX.splice(+d.tx,1);rt()}
-  }
-  else if(d.ex!==undefined){
-    const e=EX.items[+d.ex];
-    if(confirm('確定要刪除支出「'+e.n+'」嗎？')){EX.items.splice(+d.ex,1);re()}
-  }
-  else if(d.s!==undefined){
-    const e=EX.items[+d.s];e.s=(e.s+1)%3;re();
-  }
+const t=ev.target.closest('button');if(!t)return;
+const d=t.dataset;
+if(d.cp!==undefined){copyText(d.cp,'已複製：'+d.cp.slice(0,22)+(d.cp.length>22?'…':''))}
+else if(d.imgclr!==undefined){
+const k=d.imgclr,idx=+d.imgidx;
+if(Array.isArray(DRAFT_IMGS[k]))DRAFT_IMGS[k].splice(idx,1);
+if(k==='itin'||k==='edit')renderDay();
+else syncStaticImgPrev(k);
+toast('已移除該張圖片');
+}
+else if(d.ed!==undefined){
+EDIT_K=(EDIT_K===+d.ed)?-1:+d.ed;
+DRAFT_IMGS.edit=(EDIT_K>=0)?[...getImgs(D[CUR].stops[EDIT_K])]:[];
+renderDay();
+}
+else if(d.cancel!==undefined){EDIT_K=-1;DRAFT_IMGS.edit=[];renderDay()}
+else if(d.save!==undefined){
+const k=+d.save,n=$('en').value.trim();if(!n)return;
+D[CUR].stops[k]={n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:$('eq').value.trim()||n,imgs:[...DRAFT_IMGS.edit]};
+DRAFT_IMGS.edit=[];
+sv('itin',D);EDIT_K=-1;renderDay();toast('已更新景點');
+}
+else if(d.ds!==undefined){
+const s=D[CUR].stops[+d.ds];
+if(confirm('確定要刪除景點「'+s.n+'」嗎？')){D[CUR].stops.splice(+d.ds,1);sv('itin',D);EDIT_K=-1;renderDay();toast('已刪除景點')}
+}
+else if(t.id==='ia'){
+const n=$('in').value.trim();if(!n)return;
+const st=D[CUR].stops,h=$('ih').value.trim();
+if(h&&st.length)st[st.length-1].hop=h;
+st.push({n,q:n,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:[...DRAFT_IMGS.itin]});
+DRAFT_IMGS.itin=[];
+sv('itin',D);renderDay();toast('已新增景點');
+}
+else if(d.wa!==undefined){WISH_AREA=d.wa;rw(true)}
+else if(d.wc!==undefined){WISH_CAT=d.wc;rw(true)}
+else if(d.fly!==undefined){
+const idx=+d.fly,w=WISH[idx];
+if(w&&MAP&&typeof w.lat==='number'){
+$('wishMap').scrollIntoView({behavior:'smooth',block:'center'});
+MAP.setView([w.lat,w.lng],17);
+if(MARKER_BY_IDX[idx])MARKER_BY_IDX[idx].openPopup();
+}
+}
+else if(d.wx!==undefined){
+const w=WISH[+d.wx];
+if(confirm('確定要刪除想去地點「'+w.n+'」嗎？')){WISH.splice(+d.wx,1);rw(true);toast('已刪除地點')}
+}
+else if(d.kx!==undefined){
+const k=CK[+d.kx];
+if(confirm('確定要刪除準備項目「'+k.t+'」嗎？')){CK.splice(+d.kx,1);rk()}
+}
+else if(d.tx!==undefined){
+const x=TX[+d.tx];
+if(confirm('確定要刪除票券「'+x.t+'」嗎？')){TX.splice(+d.tx,1);rt()}
+}
+else if(d.ex!==undefined){
+const e=EX.items[+d.ex];
+if(confirm('確定要刪除支出「'+e.n+'」嗎？')){EX.items.splice(+d.ex,1);re()}
+}
+else if(d.s!==undefined){
+const e=EX.items[+d.s];e.s=(e.s+1)%3;re();
+}
 });
-
 document.addEventListener('click',ev=>{
-  const img=ev.target.closest&&ev.target.closest('.item-img');
-  if(img){$('imgModalPic').src=img.src;$('imgModal').hidden=false;return}
-  if(ev.target.id==='imgModal'||ev.target.id==='imgModalPic'){$('imgModal').hidden=true}
+const img=ev.target.closest&&ev.target.closest('.item-img');
+if(img){$('imgModalPic').src=img.src;$('imgModal').hidden=false;return}
+if(ev.target.id==='imgModal'||ev.target.id==='imgModalPic'){$('imgModal').hidden=true}
 });
-
 document.addEventListener('change',async ev=>{
-  const t=ev.target,d=t.dataset;
-  if(d.imgkey!==undefined&&t.files&&t.files.length){
-    const k=d.imgkey;
-    const files=[...t.files];
-    toast('正在處理 '+files.length+' 張圖片…');
-    try{
-      for(const f of files){
-        const dataUrl=await compressImageFile(f);
-        DRAFT_IMGS[k].push(dataUrl);
-      }
-      if(k==='itin'||k==='edit')renderDay();
-      else syncStaticImgPrev(k);
-      toast('已加入 '+files.length+' 張圖片（共 '+DRAFT_IMGS[k].length+' 張）');
-    }catch(e){toast('部分圖片載入失敗')}
-    t.value='';
-    return;
-  }
-  if(d.k!==undefined){CK[+d.k].d=t.checked;rk()}
-  else if(d.a!==undefined){EX.items[+d.a].a=Math.max(0,+t.value||0);re()}
-  else if(d.c!==undefined){EX.items[+d.c].c=t.value;re()}
-  else if(t.id==='rate'){if(+t.value>0){EX.rate=+t.value;$('fxNote').textContent='已套用手動匯率（¥1 = NT$'+EX.rate+'）。'}re()}
-  else if(t.id==='ppl'){EX.people=Math.max(1,Math.round(+t.value)||1);re()}
+const t=ev.target,d=t.dataset;
+if(d.imgkey!==undefined&&t.files&&t.files.length){
+const k=d.imgkey;
+const files=[...t.files];
+toast('正在處理 '+files.length+' 張圖片…');
+try{
+for(const f of files){
+const dataUrl=await compressImageFile(f);
+DRAFT_IMGS[k].push(dataUrl);
+}
+if(k==='itin'||k==='edit')renderDay();
+else syncStaticImgPrev(k);
+toast('已加入 '+files.length+' 張圖片（共 '+DRAFT_IMGS[k].length+' 張）');
+}catch(e){toast('部分圖片載入失敗')}
+t.value='';
+return;
+}
+if(d.k!==undefined){CK[+d.k].d=t.checked;rk()}
+else if(d.a!==undefined){EX.items[+d.a].a=Math.max(0,+t.value||0);re()}
+else if(d.c!==undefined){EX.items[+d.c].c=t.value;re()}
+else if(t.id==='rate'){if(+t.value>0){EX.rate=+t.value;$('fxNote').textContent='已套用手動匯率（¥1 = NT$'+EX.rate+'）。'}re()}
+else if(t.id==='ppl'){EX.people=Math.max(1,Math.round(+t.value)||1);re()}
 });
-
-/* ===== Hash Routing & Init ===== */
 function route(){
-  const m=/^#day(\d)$/.exec(location.hash),s=/^#tab-(\w+)$/.exec(location.hash);
-  if(s&&VIEWS.includes(s[1])){switchView(s[1],true)}
-  else{showDay(m&&D[m[1]-1]?m[1]-1:0,true)}
+const m=/^#day(\d)$/.exec(location.hash),s=/^#tab-(\w+)$/.exec(location.hash);
+if(s&&VIEWS.includes(s[1])){switchView(s[1],true)}
+else{showDay(m&&D[m[1]-1]?m[1]-1:0,true)}
 }
 rw(false);rk();rt();re();
 (async()=>{
-  if(!(await consumeUrlData())){
-    route();
-    if(GAS_URL)cloudPull(true);
-  }
+if(!(await consumeUrlData())){
+route();
+if(GAS_URL)cloudPull(true);
+}
 })();
 addEventListener('hashchange',async()=>{
-  if(!(await consumeUrlData()))route();
+if(!(await consumeUrlData()))route();
 });
-fetchFX(false);
-</script>
+fetchFX(false);</script>
 </body>
 </html>
