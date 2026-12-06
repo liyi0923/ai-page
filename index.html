@@ -2227,20 +2227,17 @@ function normalizeReceiptData(raw){
 async function callGeminiDirect(dataUrl,apiKey){
   var m=/^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(dataUrl);
   if(!m)throw new Error('圖片格式無效');
-  var body={
-    contents:[{parts:[{text:RECEIPT_PROMPT},{inline_data:{mime_type:m[1],data:m[2]}}]}],
-    generationConfig:{
-      responseMimeType:'application/json',
-      responseSchema:RECEIPT_SCHEMA,
-      temperature:0.1,
-      maxOutputTokens:300,
-      thinkingConfig:{thinkingLevel:'LOW'}
-    }
-  };
-  var models=['gemini-3.8-flash','gemini-3.1-flash-lite','gemini-2.5-flash'];
+  var tries=[
+    {id:'gemini-3.5-flash-lite',cfg:{responseMimeType:'application/json',responseSchema:RECEIPT_SCHEMA}},
+    {id:'gemini-3.8-flash',cfg:{responseMimeType:'application/json',responseSchema:RECEIPT_SCHEMA,thinkingConfig:{thinkingLevel:'LOW'}}}
+  ];
   var lastErr=null;
-  for(var i=0;i<models.length;i++){
-    var url='https://generativelanguage.googleapis.com/v1beta/models/'+models[i]+':generateContent';
+  for(var i=0;i<tries.length;i++){
+    var url='https://generativelanguage.googleapis.com/v1beta/models/'+tries[i].id+':generateContent';
+    var body={
+      contents:[{role:'user',parts:[{text:RECEIPT_PROMPT},{inline_data:{mime_type:m[1],data:m[2]}}]}],
+      generationConfig:tries[i].cfg
+    };
     var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
     var tm=ctrl?setTimeout(function(){ctrl.abort()},25000):null;
     try{
@@ -2354,12 +2351,9 @@ var GAS_RECEIPT_SNIPPET=[
   '  if (!m) return { ok: false, error: "收據圖片格式無效" };',
   '  var prompt = "你是日本與台灣旅遊收據辨識助手。辨識這張收據並只回傳 JSON：store(繁中或常見店名)、total(實際付款含稅總額純數字，勿抓找零或收現)、currency(JPY或TWD)、category(餐飲/購物/交通/門票/住宿/其他)、date(如1/5)、summary(品項簡述最多28字)、taxFree(布林)。";',
   '  var payload = {',
-  '    contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: m[1], data: m[2] } }] }],',
+  '    contents: [{ role: "user", parts: [{ text: prompt }, { inline_data: { mime_type: m[1], data: m[2] } }] }],',
   '    generationConfig: {',
   '      responseMimeType: "application/json",',
-  '      temperature: 0.1,',
-  '      maxOutputTokens: 300,',
-  '      thinkingConfig: { thinkingLevel: "LOW" },',
   '      responseSchema: {',
   '        type: "OBJECT",',
   '        properties: {',
@@ -2372,7 +2366,7 @@ var GAS_RECEIPT_SNIPPET=[
   '      }',
   '    }',
   '  };',
-  '  var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";',
+  '  var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";',
   '  var resp = UrlFetchApp.fetch(url, {',
   '    method: "post", contentType: "application/json",',
   '    headers: { "x-goog-api-key": apiKey },',
