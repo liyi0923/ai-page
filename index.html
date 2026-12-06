@@ -452,6 +452,32 @@ a.tel{
 .tag-btn.tg-spot{background:var(--acc-tint);border-color:transparent;color:var(--acc)}
 .sum{background:var(--card-sub);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14px}
 .sum .row{border:0;padding:4px 0}
+/* AI 收據掃描自動記帳 */
+.scan-card{
+  margin-top:14px;padding:14px;border-radius:18px;
+  background:var(--card-sub);border:1.5px dashed var(--line-strong);
+}
+.scan-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.scan-title{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--ink);margin:0}
+.scan-sub{font-size:12px;color:var(--mute);margin:2px 0 0}
+.scan-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 15px;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);
+  font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+  box-shadow:0 3px 10px rgba(39,78,59,.2);
+}
+.scan-btn.busy{opacity:.65;pointer-events:none}
+.scan-btn input{display:none}
+.scan-res{
+  margin-top:12px;padding:12px 13px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line-strong);
+  animation:viewFade .2s ease;
+}
+.scan-res[hidden]{display:none}
+.scan-res-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scan-amt{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.scan-acts{display:flex;gap:7px;margin-top:10px}
+.scan-acts button{flex:1}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add .w{flex:1 1 100%}
 .add button,.btn-sm{
@@ -778,8 +804,24 @@ nav.bnav{
       </div>
       <div id="el"></div>
       <div class="sum" id="sum"></div>
+
+      <div class="scan-card">
+        <div class="scan-head">
+          <div>
+            <p class="scan-title">🧾 拍收據 AI 自動記帳</p>
+            <p class="scan-sub">拍日本／台灣收據，自動填入店名、含稅總額、幣別並附圖</p>
+          </div>
+          <label class="scan-btn" id="receiptScanBtn">
+            📸 拍照／選收據
+            <input id="receiptScanInput" type="file" accept="image/*">
+          </label>
+        </div>
+        <div class="scan-res" id="receiptScanRes" hidden></div>
+      </div>
+
       <div class="add">
         <input class="w" id="an" placeholder="新增支出項目（例：燒肉、藥妝、車票）">
+        <input class="w" id="anote" placeholder="備註（選填：品項摘要、日期、免稅紀錄）">
         <input id="aa" type="number" inputmode="decimal" placeholder="金額" style="width:6.5em">
         <select id="ac"><option value="TWD">NT$</option><option value="JPY">¥</option></select>
         <select id="am"><option value="total">總額</option><option value="each">每人</option></select>
@@ -919,6 +961,21 @@ nav.bnav{
       <p class="tk" id="cloudStatus">已內建雲端同步網址，準備連線中…</p>
     </section>
 
+    <section class="box" id="aiReceiptSettingsBox">
+      <h2>🤖 AI 收據自動記帳設定</h2>
+      <p class="tk" style="margin-top:0">
+        <b>方式一（推薦・三人共用）：</b>將下方 <code>scanReceipt</code> 程式碼加入 Google Apps Script，並於「專案設定 → 指令碼屬性」新增 <code>GEMINI_API_KEY</code>，三人皆免設定即可直接拍收據記帳。<br>
+        <b>方式二（單機快速啟用）：</b>直接在此貼上免費 Google AI Studio 的 Gemini API Key（僅存於本機瀏覽器，不會上傳雲端）。
+      </p>
+      <div class="add" style="margin-top:8px">
+        <input class="w" id="geminiKey" type="password" autocomplete="off" placeholder="選填：本機 Gemini API Key（AIza...）">
+        <button class="btn-sm" id="btnSaveGeminiKey" type="button">💾 儲存本機 Key</button>
+        <button class="btn-sm sec" id="btnClearGeminiKey" type="button">清除 Key</button>
+        <button class="btn-sm sec" id="btnCopyGasSnippet" type="button">📋 複製 GAS 程式碼</button>
+      </div>
+      <p class="tk" id="aiReceiptStatus">目前模式：優先透過 Google Apps Script 辨識</p>
+    </section>
+
     <section class="box">
       <h2>🆘 緊急聯絡</h2>
       <div class="row"><span>日本 警察</span><a class="tel" href="tel:110">110</a></div>
@@ -1047,13 +1104,13 @@ function renderItemImgs(obj,alt){
   var cls=list.length>1?'img-gal multi':'img-gal';
   return '<div class="'+cls+'">'+list.map(function(u){return '<img class="item-img" src="'+E(u)+'" alt="'+E(alt)+'" loading="lazy">'}).join('')+'</div>';
 }
-function compressImageFile(file){
+function compressImageFile(file,maxSideOpt,qualOpt){
   return new Promise(function(resolve,reject){
     var reader=new FileReader();
     reader.onload=function(ev){
       var img=new Image();
       img.onload=function(){
-        var maxSide=1200,w=img.width,h=img.height;
+        var maxSide=maxSideOpt||1200,w=img.width,h=img.height;
         if(w>maxSide||h>maxSide){
           if(w>h){h=Math.round(h*maxSide/w);w=maxSide}
           else{w=Math.round(w*maxSide/h);h=maxSide}
@@ -1064,7 +1121,7 @@ function compressImageFile(file){
         ctx.fillStyle='#ffffff';
         ctx.fillRect(0,0,w,h);
         ctx.drawImage(img,0,0,w,h);
-        resolve(canvas.toDataURL('image/jpeg',0.78));
+        resolve(canvas.toDataURL('image/jpeg',qualOpt||0.78));
       };
       img.onerror=function(){reject(new Error('圖片讀取失敗'))};
       img.src=ev.target.result;
@@ -2112,10 +2169,214 @@ $('ab').onclick=function(){
   var raw=Math.max(0,+$('aa').value||0);
   var mode=$('am').value;
   var amt=mode==='each'?raw*EX.people:raw;
-  var note=mode==='each'?('每人 '+($('ac').value==='TWD'?'NT$':'¥')+raw.toLocaleString('en-US')):'';
+  var eachNote=mode==='each'?('每人 '+($('ac').value==='TWD'?'NT$':'¥')+raw.toLocaleString('en-US')):'';
+  var extraNote=$('anote')?$('anote').value.trim():'';
+  var note=[eachNote,extraNote].filter(Boolean).join('｜');
   EX.items.push({n:n,a:amt,c:$('ac').value,s:+$('as').value,note:note,imgs:DRAFT_IMGS.cost.slice()});
-  DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');$('an').value=$('aa').value='';
+  DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');
+  $('an').value=$('aa').value='';
+  if($('anote'))$('anote').value='';
+  if($('receiptScanRes')){$('receiptScanRes').hidden=true;$('receiptScanRes').innerHTML='';}
   sv('exp',EX);re();toast('已新增支出');
+};
+
+/* 拍收據 AI 自動記帳（支援 Google Apps Script 共用 / 本機 Gemini Key 直連） */
+var GEMINI_KEY=ld('gemini_api_key','');
+var RECEIPT_PROMPT='你是專業的日本與台灣旅遊收據辨識助手。請仔細辨識這張收據圖片，只回傳符合 JSON Schema 的結果：\n'
+  +'1. store：店家名稱（優先用繁體中文或常見店名，例：「一蘭拉麵 道頓堀店」「唐吉訶德」「7-ELEVEN」；辨識不出填「消費收據」）。\n'
+  +'2. total：實際付款總金額（純數字，務必抓「合計 / 税込合計 / お買上げ計 / 領収金額 / TOTAL / 總計」；絕對不可誤抓「お預り(收現)」「お釣り(找零)」「小計(未稅)」或點數）。\n'
+  +'3. currency：日文收據或出現 ¥/円/税込 填 "JPY"；台灣收據或出現 NT$/新台幣/統一發票 填 "TWD"。\n'
+  +'4. category：從 ["餐飲","購物","交通","門票","住宿","其他"] 擇一。\n'
+  +'5. date：收據日期（格式如 "1/5"，看不清則回傳空字串 ""）。\n'
+  +'6. summary：簡短品項摘要（繁體中文，最多 28 字，例："和牛燒肉、生啤酒×2"，看不清則空字串）。\n'
+  +'7. taxFree：若收據顯示已免稅／Tax-Free 為 true，否則 false。';
+
+var RECEIPT_SCHEMA={
+  type:'OBJECT',
+  properties:{
+    store:{type:'STRING'},
+    total:{type:'NUMBER'},
+    currency:{type:'STRING',enum:['JPY','TWD']},
+    category:{type:'STRING',enum:['餐飲','購物','交通','門票','住宿','其他']},
+    date:{type:'STRING'},
+    summary:{type:'STRING'},
+    taxFree:{type:'BOOLEAN'}
+  },
+  required:['store','total','currency','category','date','summary','taxFree']
+};
+
+function updateAiReceiptStatus(){
+  var st=$('aiReceiptStatus');if(!st)return;
+  if(GEMINI_KEY)st.textContent='目前模式：使用本機 Gemini API Key 直連辨識（快速模式）';
+  else if(GAS_URL)st.textContent='目前模式：透過 Google Apps Script 辨識（需於 GAS 加入 scanReceipt 與 GEMINI_API_KEY）';
+  else st.textContent='尚未設定 Google Apps Script 或本機 Gemini API Key';
+}
+if($('geminiKey'))$('geminiKey').value=GEMINI_KEY;
+
+function normalizeReceiptData(raw){
+  var total=Math.max(0,Math.round(Number(raw&&raw.total)||0));
+  var cur=(raw&&raw.currency==='TWD')?'TWD':'JPY';
+  var store=String((raw&&raw.store)||'').trim()||'消費收據';
+  var cat=String((raw&&raw.category)||'').trim();
+  var date=String((raw&&raw.date)||'').trim();
+  var summary=String((raw&&raw.summary)||'').trim();
+  var taxFree=!!(raw&&raw.taxFree);
+  return{store:store,total:total,currency:cur,category:cat,date:date,summary:summary,taxFree:taxFree};
+}
+
+async function callGeminiDirect(dataUrl,apiKey){
+  var m=/^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(dataUrl);
+  if(!m)throw new Error('圖片格式無效');
+  var body={
+    contents:[{parts:[{text:RECEIPT_PROMPT},{inline_data:{mime_type:m[1],data:m[2]}}]}],
+    generationConfig:{responseMimeType:'application/json',responseSchema:RECEIPT_SCHEMA,temperature:0.1}
+  };
+  var models=['gemini-2.5-flash','gemini-2.0-flash'];
+  var lastErr=null;
+  for(var i=0;i<models.length;i++){
+    var url='https://generativelanguage.googleapis.com/v1beta/models/'+models[i]+':generateContent';
+    var res=await fetch(url,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
+      body:JSON.stringify(body)
+    });
+    var json=await res.json().catch(function(){return null});
+    if(res.ok&&json&&json.candidates&&json.candidates[0]){
+      var txt=json.candidates[0].content&&json.candidates[0].content.parts&&json.candidates[0].content.parts[0]&&json.candidates[0].content.parts[0].text;
+      if(!txt)throw new Error('AI 未回傳內容');
+      return normalizeReceiptData(JSON.parse(txt));
+    }
+    var msg=(json&&json.error&&json.error.message)||('HTTP '+res.status);
+    lastErr=new Error(msg);
+    if(res.status!==404)break;
+  }
+  throw lastErr||new Error('Gemini 辨識失敗');
+}
+
+async function scanReceiptImage(dataUrl){
+  if(GEMINI_KEY)return await callGeminiDirect(dataUrl,GEMINI_KEY);
+  if(GAS_URL){
+    var r=await gasPost({action:'scanReceipt',dataUrl:dataUrl});
+    return normalizeReceiptData(r.receipt||r);
+  }
+  throw new Error('尚未設定 AI 收據辨識');
+}
+
+var SCAN_BUSY=false;
+if($('receiptScanInput'))$('receiptScanInput').addEventListener('change',async function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  ev.target.value='';
+  if(!file||SCAN_BUSY)return;
+  SCAN_BUSY=true;
+  var btn=$('receiptScanBtn'),resBox=$('receiptScanRes');
+  if(btn)btn.classList.add('busy');
+  if(resBox){
+    resBox.hidden=false;
+    resBox.innerHTML='<div class="cv" style="font-weight:600;color:var(--acc)">⏳ 正在壓縮並透過 AI 辨識收據店名與金額…</div>';
+  }
+  try{
+    var dataUrl=await compressImageFile(file,1400,0.84);
+    DRAFT_IMGS.cost.push(dataUrl);
+    syncStaticImgPrev('cost');
+    var info=await scanReceiptImage(dataUrl);
+    if($('an'))$('an').value=info.store;
+    if($('aa'))$('aa').value=info.total||'';
+    if($('ac'))$('ac').value=info.currency;
+    if($('am'))$('am').value='total';
+    if($('as'))$('as').value='0';
+    var noteParts=[info.category,info.date,info.taxFree?'免稅':'',info.summary].filter(Boolean);
+    if($('anote'))$('anote').value=noteParts.join('｜');
+    sanitizeEx();
+    var mainAmt=info.currency==='JPY'?jp(info.total):nt(info.total);
+    var subAmt=info.currency==='JPY'?nt(info.total*EX.rate):jp(info.total/EX.rate);
+    if(resBox){
+      resBox.innerHTML='<div class="scan-res-top">'
+        +'<div><span class="nm">✨ '+E(info.store)+'</span>'
+        +(info.category?'<span class="tag">'+E(info.category)+'</span>':'')
+        +(info.taxFree?'<span class="tag" style="background:var(--acc-tint);color:var(--acc)">免稅</span>':'')
+        +'</div><span class="scan-amt">'+E(mainAmt)+'</span></div>'
+        +'<div class="cv" style="margin-top:4px">約 '+E(subAmt)+(noteParts.length?' · '+E(noteParts.join('｜')):'')+'</div>'
+        +'<div class="tk" style="margin-top:4px">已自動填入下方欄位並附上收據圖片，可直接確認或微調。</div>'
+        +'<div class="scan-acts">'
+        +'<button class="btn-sm" id="btnScanConfirm" type="button">✓ 一鍵確認記帳</button>'
+        +'<button class="btn-sm sec" id="btnScanClear" type="button">✕ 清除</button>'
+        +'</div>';
+    }
+    toast('✨ 收據辨識完成：'+info.store+' '+mainAmt);
+  }catch(err){
+    var errMsg=(err&&err.message)||'辨識失敗';
+    if(resBox){
+      resBox.innerHTML='<div class="cv" style="color:var(--warn);font-weight:600">⚠️ 收據 AI 辨識未完成：'+E(errMsg)+'</div>'
+        +'<div class="tk" style="margin-top:4px">收據照片已先幫你附在下方，可直接手動填金額，或前往「資訊」分頁啟用 AI 收據辨識（支援 GAS 三人共用或本機免費 Gemini Key）。</div>'
+        +'<div class="scan-acts">'
+        +'<button class="btn-sm sec" id="btnGoAiSet" type="button">⚙️ 前往設定 AI 辨識</button>'
+        +'<button class="btn-sm sec" id="btnScanClear" type="button">關閉提示</button>'
+        +'</div>';
+    }
+    toast('收據辨識未完成，已先附上圖片');
+  }finally{
+    SCAN_BUSY=false;
+    if(btn)btn.classList.remove('busy');
+  }
+});
+
+var GAS_RECEIPT_SNIPPET=[
+  '// 1. 在原本 doPost(e) 裡加上這行：',
+  '// if (body.action === "scanReceipt" && body.dataUrl) return jsonOut_(handleScanReceipt_(body.dataUrl));',
+  '// 2. 到 Apps Script「專案設定 → 指令碼屬性」新增 GEMINI_API_KEY（免費申請：https://aistudio.google.com/apikey）',
+  '// 3. 貼上以下函式並重新部署「新版本」即可三人共用：',
+  'function handleScanReceipt_(dataUrl) {',
+  '  var apiKey = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY");',
+  '  if (!apiKey) return { ok: false, error: "GAS 尚未設定指令碼屬性 GEMINI_API_KEY" };',
+  '  var m = /^data:(image\\/[a-z0-9.+-]+);base64,(.+)$/i.exec(String(dataUrl || ""));',
+  '  if (!m) return { ok: false, error: "收據圖片格式無效" };',
+  '  var prompt = "你是日本與台灣旅遊收據辨識助手。辨識這張收據並只回傳 JSON：store(繁中或常見店名)、total(實際付款含稅總額純數字，勿抓找零或收現)、currency(JPY或TWD)、category(餐飲/購物/交通/門票/住宿/其他)、date(如1/5)、summary(品項簡述最多28字)、taxFree(布林)。";',
+  '  var payload = {',
+  '    contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: m[1], data: m[2] } }] }],',
+  '    generationConfig: {',
+  '      responseMimeType: "application/json",',
+  '      temperature: 0.1,',
+  '      responseSchema: {',
+  '        type: "OBJECT",',
+  '        properties: {',
+  '          store: { type: "STRING" }, total: { type: "NUMBER" },',
+  '          currency: { type: "STRING", enum: ["JPY", "TWD"] },',
+  '          category: { type: "STRING", enum: ["餐飲", "購物", "交通", "門票", "住宿", "其他"] },',
+  '          date: { type: "STRING" }, summary: { type: "STRING" }, taxFree: { type: "BOOLEAN" }',
+  '        },',
+  '        required: ["store", "total", "currency", "category", "date", "summary", "taxFree"]',
+  '      }',
+  '    }',
+  '  };',
+  '  var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";',
+  '  var resp = UrlFetchApp.fetch(url, {',
+  '    method: "post", contentType: "application/json",',
+  '    headers: { "x-goog-api-key": apiKey },',
+  '    payload: JSON.stringify(payload), muteHttpExceptions: true',
+  '  });',
+  '  var code = resp.getResponseCode();',
+  '  var data = JSON.parse(resp.getContentText());',
+  '  if (code !== 200) return { ok: false, error: (data.error && data.error.message) || ("Gemini HTTP " + code) };',
+  '  var text = data.candidates[0].content.parts[0].text;',
+  '  return { ok: true, receipt: JSON.parse(text) };',
+  '}'
+].join('\n');
+
+if($('btnSaveGeminiKey'))$('btnSaveGeminiKey').onclick=function(){
+  var k=$('geminiKey').value.trim();
+  if(!k){toast('請輸入 Gemini API Key');return;}
+  GEMINI_KEY=k;svLocal('gemini_api_key',GEMINI_KEY);
+  updateAiReceiptStatus();
+  toast('✅ 已儲存本機 Gemini API Key（僅存此裝置）');
+};
+if($('btnClearGeminiKey'))$('btnClearGeminiKey').onclick=function(){
+  GEMINI_KEY='';svLocal('gemini_api_key','');
+  if($('geminiKey'))$('geminiKey').value='';
+  updateAiReceiptStatus();
+  toast('已清除本機 Gemini API Key，切回 GAS 模式');
+};
+if($('btnCopyGasSnippet'))$('btnCopyGasSnippet').onclick=function(){
+  copyText(GAS_RECEIPT_SNIPPET,'已複製 Apps Script 收據辨識程式碼');
 };
 
 $('seatOut').value=SEATS.out||'';
@@ -2284,11 +2545,12 @@ function scheduleAutoPush(){
 
 $('gasUrl').value=GAS_URL;
 updateCloudUi();
+updateAiReceiptStatus();
 $('btnSaveGas').onclick=function(){
   var u=$('gasUrl').value.trim();
   if(!u){toast('請輸入雲端網址');return}
   if(!/^https?:\/\//i.test(u)){toast('網址格式需以 https:// 開頭');return}
-  GAS_URL=u;svLocal('gas_url',GAS_URL);toast('已儲存雲端網址');cloudPull(false);
+  GAS_URL=u;svLocal('gas_url',GAS_URL);updateAiReceiptStatus();toast('已儲存雲端網址');cloudPull(false);
 };
 $('btnCloudPush').onclick=function(){cloudPush(false)};
 $('btnCloudPull').onclick=function(){cloudPull(false)};
@@ -2498,6 +2760,16 @@ document.addEventListener('click',function(ev){
     $('cJ').value=d.jpy;
     updateTaxCalc('J');
   }
+  else if(t.id==='btnScanConfirm'){
+    $('ab').click();
+  }
+  else if(t.id==='btnScanClear'){
+    if($('receiptScanRes')){$('receiptScanRes').hidden=true;$('receiptScanRes').innerHTML='';}
+  }
+  else if(t.id==='btnGoAiSet'){
+    switchView('info',false);
+    setTimeout(function(){var box=$('aiReceiptSettingsBox');if(box)box.scrollIntoView({behavior:'smooth',block:'center'});},100);
+  }
   else if(d.hjpy!==undefined){
     $('homeJ').value=d.hjpy;
     document.querySelectorAll('[data-hjpy]').forEach(function(b){b.classList.toggle('on',b===t);});
@@ -2522,7 +2794,7 @@ document.addEventListener('keydown',function(ev){
     var id=ev.target.id;
     if(id==='kn'){$('kb').click();}
     else if(id==='wn'||id==='wm'){$('wb').click();}
-    else if(id==='an'||id==='aa'){$('ab').click();}
+    else if(id==='an'||id==='anote'||id==='aa'){$('ab').click();}
     else if(id==='in'||id==='it'||id==='inn'||id==='ih'){if($('ia'))$('ia').click();}
   }
 });
