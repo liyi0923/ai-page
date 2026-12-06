@@ -2229,26 +2229,42 @@ async function callGeminiDirect(dataUrl,apiKey){
   if(!m)throw new Error('圖片格式無效');
   var body={
     contents:[{parts:[{text:RECEIPT_PROMPT},{inline_data:{mime_type:m[1],data:m[2]}}]}],
-    generationConfig:{responseMimeType:'application/json',responseSchema:RECEIPT_SCHEMA,temperature:0.1}
+    generationConfig:{
+      responseMimeType:'application/json',
+      responseSchema:RECEIPT_SCHEMA,
+      temperature:0.1,
+      maxOutputTokens:300,
+      thinkingConfig:{thinkingLevel:'LOW'}
+    }
   };
-  var models=['gemini-2.5-flash','gemini-2.0-flash'];
+  var models=['gemini-3.8-flash','gemini-3.1-flash-lite','gemini-2.5-flash'];
   var lastErr=null;
   for(var i=0;i<models.length;i++){
     var url='https://generativelanguage.googleapis.com/v1beta/models/'+models[i]+':generateContent';
-    var res=await fetch(url,{
-      method:'POST',
-      headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
-      body:JSON.stringify(body)
-    });
-    var json=await res.json().catch(function(){return null});
-    if(res.ok&&json&&json.candidates&&json.candidates[0]){
-      var txt=json.candidates[0].content&&json.candidates[0].content.parts&&json.candidates[0].content.parts[0]&&json.candidates[0].content.parts[0].text;
-      if(!txt)throw new Error('AI 未回傳內容');
-      return normalizeReceiptData(JSON.parse(txt));
-    }
-    var msg=(json&&json.error&&json.error.message)||('HTTP '+res.status);
-    lastErr=new Error(msg);
-    if(res.status!==404)break;
+    var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+    var tm=ctrl?setTimeout(function(){ctrl.abort()},25000):null;
+    try{
+      var res=await fetch(url,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
+        body:JSON.stringify(body),
+        signal:ctrl?ctrl.signal:undefined
+      });
+      var json=await res.json().catch(function(){return null});
+      if(res.ok&&json&&json.candidates&&json.candidates[0]){
+        var parts=(json.candidates[0].content&&json.candidates[0].content.parts)||[];
+        var ans=parts.find(function(p){return p&&!p.thought&&p.text})||parts[parts.length-1];
+        var txt=ans&&ans.text;
+        if(!txt)throw new Error('AI 未回傳內容');
+        return normalizeReceiptData(JSON.parse(txt.replace(/^```json\s*|\s*```$/g,'').trim()));
+      }
+      var msg=(json&&json.error&&json.error.message)||('HTTP '+res.status);
+      lastErr=new Error(msg);
+      if(res.status!==404&&res.status!==400)break;
+    }catch(e){
+      lastErr=(e&&e.name==='AbortError')?new Error('連線逾時（超過 25 秒），請再試一次'):e;
+      break;
+    }finally{if(tm)clearTimeout(tm);}
   }
   throw lastErr||new Error('Gemini 辨識失敗');
 }
@@ -2256,7 +2272,7 @@ async function callGeminiDirect(dataUrl,apiKey){
 async function scanReceiptImage(dataUrl){
   if(GEMINI_KEY)return await callGeminiDirect(dataUrl,GEMINI_KEY);
   if(GAS_URL){
-    var r=await gasPost({action:'scanReceipt',dataUrl:dataUrl});
+    var r=await gasPost({action:'scanReceipt',dataUrl:dataUrl},30000);
     return normalizeReceiptData(r.receipt||r);
   }
   throw new Error('尚未設定 AI 收據辨識');
@@ -2268,14 +2284,19 @@ if($('receiptScanInput'))$('receiptScanInput').addEventListener('change',async f
   ev.target.value='';
   if(!file||SCAN_BUSY)return;
   SCAN_BUSY=true;
-  var btn=$('receiptScanBtn'),resBox=$('receiptScanRes');
+  var btn=$('receiptScanBtn'),resBox=$('receiptScanRes'),sec=0,secTimer=null;
   if(btn)btn.classList.add('busy');
   if(resBox){
     resBox.hidden=false;
-    resBox.innerHTML='<div class="cv" style="font-weight:600;color:var(--acc)">⏳ 正在壓縮並透過 AI 辨識收據店名與金額…</div>';
+    resBox.innerHTML='<div class="cv" id="scanWaitTxt" style="font-weight:600;color:var(--acc)">⏳ 正在壓縮並透過 AI 辨識收據…（0 秒）</div>';
+    secTimer=setInterval(function(){
+      sec++;
+      var el=$('scanWaitTxt');
+      if(el)el.textContent='⏳ AI 正在辨識收據店名與金額…（'+sec+' 秒）';
+    },1000);
   }
   try{
-    var dataUrl=await compressImageFile(file,1400,0.84);
+    var dataUrl=await compressImageFile(file,960,0.72);
     DRAFT_IMGS.cost.push(dataUrl);
     syncStaticImgPrev('cost');
     var info=await scanReceiptImage(dataUrl);
@@ -2315,6 +2336,7 @@ if($('receiptScanInput'))$('receiptScanInput').addEventListener('change',async f
     }
     toast('收據辨識未完成，已先附上圖片');
   }finally{
+    if(secTimer)clearInterval(secTimer);
     SCAN_BUSY=false;
     if(btn)btn.classList.remove('busy');
   }
@@ -2336,6 +2358,8 @@ var GAS_RECEIPT_SNIPPET=[
   '    generationConfig: {',
   '      responseMimeType: "application/json",',
   '      temperature: 0.1,',
+  '      maxOutputTokens: 300,',
+  '      thinkingConfig: { thinkingLevel: "LOW" },',
   '      responseSchema: {',
   '        type: "OBJECT",',
   '        properties: {',
@@ -2348,7 +2372,7 @@ var GAS_RECEIPT_SNIPPET=[
   '      }',
   '    }',
   '  };',
-  '  var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";',
+  '  var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";',
   '  var resp = UrlFetchApp.fetch(url, {',
   '    method: "post", contentType: "application/json",',
   '    headers: { "x-goog-api-key": apiKey },',
@@ -2357,8 +2381,9 @@ var GAS_RECEIPT_SNIPPET=[
   '  var code = resp.getResponseCode();',
   '  var data = JSON.parse(resp.getContentText());',
   '  if (code !== 200) return { ok: false, error: (data.error && data.error.message) || ("Gemini HTTP " + code) };',
-  '  var text = data.candidates[0].content.parts[0].text;',
-  '  return { ok: true, receipt: JSON.parse(text) };',
+  '  var parts = data.candidates[0].content.parts || [];',
+  '  var ans = parts.find(function(p){ return p && !p.thought && p.text; }) || parts[parts.length - 1];',
+  '  return { ok: true, receipt: JSON.parse(ans.text.replace(/^```json\\s*|\\s*```$/g, "").trim()) };',
   '}'
 ].join('\n');
 
@@ -2448,12 +2473,18 @@ function parseGasResponse(res){
   });
 }
 
-function gasPost(bodyObj){
+function gasPost(bodyObj,timeoutMs){
+  var ctrl=(timeoutMs&&typeof AbortController!=='undefined')?new AbortController():null;
+  var tm=ctrl?setTimeout(function(){ctrl.abort()},timeoutMs):null;
   return fetch(GAS_URL,{
     method:'POST',
     headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify(bodyObj)
-  }).then(parseGasResponse);
+    body:JSON.stringify(bodyObj),
+    signal:ctrl?ctrl.signal:undefined
+  }).then(parseGasResponse).catch(function(e){
+    if(e&&e.name==='AbortError')throw new Error('雲端回應逾時，請再試一次');
+    throw e;
+  }).finally(function(){if(tm)clearTimeout(tm);});
 }
 
 async function cloudPush(silent){
