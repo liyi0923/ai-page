@@ -478,49 +478,6 @@ a.tel{
 .scan-amt{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
 .scan-acts{display:flex;gap:7px;margin-top:10px}
 .scan-acts button{flex:1}
-/* 分帳結算卡片與付款／分攤膠囊 */
-.settle-card{
-  margin-top:14px;padding:15px;border-radius:18px;
-  background:var(--card-sub);border:1px solid var(--line);
-}
-.settle-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.settle-title{font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--ink);margin:0}
-.settle-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.settle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-bottom:10px}
-.settle-mem{
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:9px 8px;text-align:center;font-variant-numeric:tabular-nums;
-}
-.settle-mem .mname{font-weight:700;font-size:13.5px;color:var(--ink)}
-.settle-mem .msub{font-size:11px;color:var(--mute);margin-top:2px;line-height:1.4}
-.settle-mem .mnet{
-  display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;
-  font-family:var(--mono);font-size:11.5px;font-weight:700;
-}
-.settle-mem .mnet.pos{background:var(--acc-tint);color:var(--acc)}
-.settle-mem .mnet.neg{background:var(--warn-soft);color:var(--warn)}
-.settle-mem .mnet.zero{background:var(--panel);color:var(--mute)}
-.settle-xfers{display:flex;flex-direction:column;gap:6px}
-.settle-xfer{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;
-  font-size:13px;font-variant-numeric:tabular-nums;
-}
-.settle-xfer .xamt{font-family:var(--mono);font-weight:700;color:var(--acc)}
-.sp-box{
-  width:100%;display:flex;flex-direction:column;gap:6px;
-  padding:8px 10px;border-radius:12px;background:var(--card-sub);border:1px solid var(--line);
-}
-.sp-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
-.sp-lbl{font-weight:600;color:var(--mute);white-space:nowrap;margin-right:2px}
-.sp-chip{
-  border:1px solid var(--line-strong);background:var(--card);color:var(--mute);
-  border-radius:999px;padding:3px 9px;font:inherit;font-size:11.5px;font-weight:500;cursor:pointer;
-}
-.sp-chip.on{background:var(--acc-tint);border-color:transparent;color:var(--acc);font-weight:600}
-.sp-chip.pay-on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink);font-weight:600}
-.ex .l3{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px;font-size:11.5px;color:var(--mute)}
-.ex .l3 select{font:inherit;font-size:11.5px;padding:3px 7px;border:1px solid var(--line-strong);border-radius:999px;background:var(--card-sub);color:var(--ink)}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add .w{flex:1 1 100%}
 .add button,.btn-sm{
@@ -847,13 +804,12 @@ nav.bnav{
       </div>
       <div id="el"></div>
       <div class="sum" id="sum"></div>
-      <div class="settle-card" id="settleBox"></div>
 
       <div class="scan-card">
         <div class="scan-head">
           <div>
             <p class="scan-title">🧾 拍收據 AI 自動記帳</p>
-            <p class="scan-sub">拍日本／台灣收據，自動辨識店名、總額並選誰付／誰分</p>
+            <p class="scan-sub">拍日本／台灣收據，自動填入店名、含稅總額、幣別並附圖</p>
           </div>
           <label class="scan-btn" id="receiptScanBtn">
             📸 拍照／選收據
@@ -870,7 +826,6 @@ nav.bnav{
         <select id="ac"><option value="TWD">NT$</option><option value="JPY">¥</option></select>
         <select id="am"><option value="total">總額</option><option value="each">每人</option></select>
         <select id="as"><option value="2">預計</option><option value="1">已訂</option><option value="0">已付</option></select>
-        <div class="sp-box" id="addSplitBox"></div>
         <div class="img-row">
           <label class="img-pick">📷 插入收據圖片<input type="file" accept="image/*" multiple data-imgkey="cost"></label>
           <span id="prev-cost"></span>
@@ -1367,26 +1322,10 @@ function DEF_WISH(){return[
 var D=ld('itin',null);if(!Array.isArray(D)||D.length!==8)D=DEF_D();
 var CK=ld('chk2',null);if(!Array.isArray(CK))CK=DEF_CK();
 var TX=ld('tix',null);if(!Array.isArray(TX))TX=DEF_TX();
-var DEF_MEMBERS=['莞云','奕霆','詠謙'];
 var EX=ld('exp',null);if(!EX||!Array.isArray(EX.items))EX=DEF_EX();
 function sanitizeEx(){
   if(!(EX.rate>0&&isFinite(EX.rate)))EX.rate=0.205;
-  if(!Array.isArray(EX.members)||!EX.members.length){
-    EX.members=DEF_MEMBERS.slice();
-  }else{
-    var clean=[];
-    EX.members.forEach(function(m){
-      var s=String(m||'').trim().replace(/^永謙$/,'詠謙');
-      if(s&&clean.indexOf(s)<0)clean.push(s);
-    });
-    EX.members=clean.length?clean:DEF_MEMBERS.slice();
-  }
-  (EX.items||[]).forEach(function(e){
-    if(!e)return;
-    if(e.payer==='永謙')e.payer='詠謙';
-    if(Array.isArray(e.split))e.split=e.split.map(function(m){return m==='永謙'?'詠謙':m});
-  });
-  EX.people=Math.max(1,Math.round(EX.people)||EX.members.length);
+  EX.people=Math.max(1,Math.round(EX.people)||3);
 }
 sanitizeEx();
 var SEATS=ld('seats',null)||{out:'',back:''};
@@ -2062,149 +2001,12 @@ $('tb').onclick=function(){
   sv('tix',TX);rt();toast('已新增票券');
 };
 
-/* 費用與分帳結算（首頁＋費用頁連動） */
+/* 費用與雙向匯率換算（首頁＋費用頁連動） */
 var ST=['已付','已訂','預計'];
 var TAX_FREE=false;
 var AUTO_FX=ld('auto_fx',true);
 var FX_DATE=ld('fx_date','');
-var SETTLE_INC_BOOKED=!!ld('settle_booked',false);
-var DRAFT_PAYER=ld('last_payer','');
-var DRAFT_SPLIT=EX.members.slice();
-var LAST_SCAN_INFO=null;
 if($('homeAutoFx'))$('homeAutoFx').checked=!!AUTO_FX;
-
-function getItemSplit(e){
-  var mems=EX.members;
-  if(e&&Array.isArray(e.split)&&e.split.length){
-    var valid=e.split.filter(function(m){return mems.indexOf(m)>=0});
-    if(valid.length)return valid;
-  }
-  return mems.slice();
-}
-function ensureDraftSplit(){
-  var valid=DRAFT_SPLIT.filter(function(m){return EX.members.indexOf(m)>=0});
-  DRAFT_SPLIT=valid.length?valid:EX.members.slice();
-  if(DRAFT_PAYER&&EX.members.indexOf(DRAFT_PAYER)<0)DRAFT_PAYER='';
-}
-function draftSplitHtml(){
-  ensureDraftSplit();
-  var payBtns='<button type="button" class="sp-chip'+(!DRAFT_PAYER?' pay-on':'')+'" data-dpayer="">未指定</button>'
-    +EX.members.map(function(m){
-      return '<button type="button" class="sp-chip'+(DRAFT_PAYER===m?' pay-on':'')+'" data-dpayer="'+E(m)+'">'+E(m)+'</button>';
-    }).join('');
-  var spBtns=EX.members.map(function(m){
-    var on=DRAFT_SPLIT.indexOf(m)>=0;
-    return '<button type="button" class="sp-chip'+(on?' on':'')+'" data-dsplit="'+E(m)+'">'+(on?'✓ ':'')+E(m)+'</button>';
-  }).join('');
-  return '<div class="sp-line"><span class="sp-lbl">誰付的</span>'+payBtns+'</div>'
-    +'<div class="sp-line"><span class="sp-lbl">誰要分</span>'+spBtns+'</div>';
-}
-function renderDraftSplitControls(){
-  var box=$('addSplitBox');
-  if(box)box.innerHTML=draftSplitHtml();
-  if(LAST_SCAN_INFO)renderScanPreviewCard(LAST_SCAN_INFO);
-}
-function computeSettlement(){
-  sanitizeEx();
-  var mems=EX.members;
-  var stats={};
-  mems.forEach(function(m){stats[m]={name:m,paid:0,share:0,net:0};});
-  var count=0,totalTwd=0;
-  EX.items.forEach(function(e){
-    if(!e||!(e.a>0))return;
-    var okStatus=(e.s===0)||(SETTLE_INC_BOOKED&&e.s===1);
-    if(!okStatus)return;
-    if(!e.payer||!stats[e.payer])return;
-    var val=tw(e);
-    var targets=getItemSplit(e);
-    var per=val/targets.length;
-    stats[e.payer].paid+=val;
-    targets.forEach(function(m){stats[m].share+=per;});
-    count++;
-    totalTwd+=val;
-  });
-  var debtors=[],creditors=[];
-  mems.forEach(function(m){
-    var st=stats[m];
-    st.net=st.paid-st.share;
-    if(st.net<-0.5)debtors.push({name:m,amt:-st.net});
-    else if(st.net>0.5)creditors.push({name:m,amt:st.net});
-  });
-  debtors.sort(function(a,b){return b.amt-a.amt});
-  creditors.sort(function(a,b){return b.amt-a.amt});
-  var transfers=[];
-  var di=0,ci=0;
-  while(di<debtors.length&&ci<creditors.length){
-    var give=Math.min(debtors[di].amt,creditors[ci].amt);
-    if(give>=0.5){
-      transfers.push({from:debtors[di].name,to:creditors[ci].name,twd:give});
-    }
-    debtors[di].amt-=give;
-    creditors[ci].amt-=give;
-    if(debtors[di].amt<0.5)di++;
-    if(creditors[ci].amt<0.5)ci++;
-  }
-  return{count:count,totalTwd:totalTwd,stats:stats,transfers:transfers};
-}
-function renderSettlement(){
-  var box=$('settleBox');if(!box)return;
-  var res=computeSettlement();
-  var head='<div class="settle-head">'
-    +'<p class="settle-title">🤝 分帳結算'+(res.count?' <span class="prog">'+res.count+' 筆</span>':'')+'</p>'
-    +'<div class="settle-tools">'
-    +'<button class="cp-btn'+(SETTLE_INC_BOOKED?' on':'')+'" id="btnSettleBooked" type="button" style="'+(SETTLE_INC_BOOKED?'background:var(--acc-tint);color:var(--acc);border-color:transparent':'')+'">'+(SETTLE_INC_BOOKED?'✓ 含已訂':'僅已付')+'</button>'
-    +'<button class="cp-btn" id="btnCopySettle" type="button">📋 複製傳 LINE</button>'
-    +'<button class="cp-btn" id="btnEditMembers" type="button">✎ 成員</button>'
-    +'</div></div>';
-  if(!res.count){
-    box.innerHTML=head+'<p class="tk" style="margin:0">在下方支出或「AI 拍收據」選好「誰付的」並設為已付（或點右上「僅已付」切換含已訂），這裡就會自動算出最少轉帳次數的結算！</p>';
-    return;
-  }
-  var grid='<div class="settle-grid">'+EX.members.map(function(m){
-    var s=res.stats[m];
-    var rNet=Math.round(s.net);
-    var cls=rNet>0?'pos':(rNet<0?'neg':'zero');
-    var netTxt=rNet>0?('收 '+nt(rNet)):(rNet<0?('付 '+nt(-rNet)):'已結清');
-    return '<div class="settle-mem">'
-      +'<div class="mname">'+E(m)+'</div>'
-      +'<div class="msub">先付 '+nt(s.paid)+'<br>應攤 '+nt(s.share)+'</div>'
-      +'<span class="mnet '+cls+'">'+netTxt+'</span>'
-      +'</div>';
-  }).join('')+'</div>';
-  var xfers=res.transfers.length
-    ?('<div class="settle-xfers">'+res.transfers.map(function(x){
-      return '<div class="settle-xfer">'
-        +'<span><b>'+E(x.from)+'</b> → <b>'+E(x.to)+'</b></span>'
-        +'<span class="xamt">'+nt(x.twd)+' <small style="font-weight:500;color:var(--mute)">(≈ '+jp(x.twd/EX.rate)+')</small></span>'
-        +'</div>';
-    }).join('')+'</div>')
-    :'<div class="settle-xfer" style="justify-content:center;color:var(--acc);font-weight:600">✅ 目前收支已平衡，不需轉帳！</div>';
-  box.innerHTML=head+grid+xfers
-    +'<p class="tk" style="margin:8px 2px 0">共計入 '+res.count+' 筆分帳支出（合計 '+nt(res.totalTwd)+' ≈ '+jp(res.totalTwd/EX.rate)+'），依即時匯率 ¥1 = NT$'+EX.rate+' 換算。</p>';
-}
-function buildSettlementShareText(){
-  var res=computeSettlement();
-  if(!res.count)return '';
-  var lines=['🧾 2027 關西大阪行｜分帳結算（'+(SETTLE_INC_BOOKED?'含已訂':'僅計已付')+'，共 '+res.count+' 筆）'];
-  lines.push('合計：'+nt(res.totalTwd)+'（≈ '+jp(res.totalTwd/EX.rate)+'，匯率 '+EX.rate+'）');
-  lines.push('');
-  lines.push('【個人明細】');
-  EX.members.forEach(function(m){
-    var s=res.stats[m],rNet=Math.round(s.net);
-    var tag=rNet>0?('應收 '+nt(rNet)):(rNet<0?('應付 '+nt(-rNet)):'已結清');
-    lines.push('・'+m+'：先付 '+nt(s.paid)+'／應攤 '+nt(s.share)+' → '+tag);
-  });
-  lines.push('');
-  lines.push('【建議轉帳（最少次數）】');
-  if(!res.transfers.length){
-    lines.push('目前收支已平衡，無需轉帳！');
-  }else{
-    res.transfers.forEach(function(x){
-      lines.push('・'+x.from+' → '+x.to+'：'+nt(x.twd)+'（≈ '+jp(x.twd/EX.rate)+'）');
-    });
-  }
-  return lines.join('\n');
-}
 
 function todayStamp(){
   var now=new Date();
@@ -2276,30 +2078,18 @@ function re(){
   if($('ppl'))$('ppl').value=EX.people;
   $('el').innerHTML=EX.items.map(function(e,i){
     var o='≈ '+(e.c==='TWD'?jp(e.a/EX.rate):nt(e.a*EX.rate));
-    var sp=getItemSplit(e);
-    var pBadge=e.payer?('<span class="tag" style="background:var(--acc-tint);color:var(--acc)">'+E(e.payer)+'付 · '+sp.length+'人分</span>'):'';
-    var pOpts='<option value="">誰付的？</option>'+EX.members.map(function(m){
-      return '<option value="'+E(m)+'"'+(e.payer===m?' selected':'')+'>'+E(m)+'付</option>';
-    }).join('');
-    var spBtns=EX.members.map(function(m){
-      var on=sp.indexOf(m)>=0;
-      return '<button type="button" class="sp-chip'+(on?' on':'')+'" data-sp="'+i+'" data-m="'+E(m)+'">'+(on?'✓ ':'')+E(m)+'</button>';
-    }).join('');
-    return '<div class="ex"><div class="l1"><span class="nm">'+E(e.n)+pBadge+'</span><button class="x" data-ex="'+i+'" type="button" title="刪除">×</button></div>'
+    return '<div class="ex"><div class="l1"><span class="nm">'+E(e.n)+'</span><button class="x" data-ex="'+i+'" type="button" title="刪除">×</button></div>'
       +(e.note?'<div class="cv">'+E(e.note)+'</div>':'')
       +renderItemImgs(e,e.n)
       +'<div class="l2"><input type="number" inputmode="decimal" min="0" value="'+e.a+'" data-a="'+i+'">'
       +'<select data-c="'+i+'"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select>'
       +'<span class="cv">'+o+'</span>'
-      +'<button class="st s'+e.s+'" data-s="'+i+'" type="button">'+ST[e.s]+'</button></div>'
-      +'<div class="l3"><select data-p="'+i+'" aria-label="付款人">'+pOpts+'</select><span class="sp-lbl">分攤</span>'+spBtns+'</div></div>';
+      +'<button class="st s'+e.s+'" data-s="'+i+'" type="button">'+ST[e.s]+'</button></div></div>';
   }).join('');
   var sm=[0,1,2].map(function(k){return EX.items.filter(function(e){return e.s===k}).reduce(function(a,e){return a+tw(e)},0)});
   var all=sm[0]+sm[1]+sm[2];
   var L=function(n,v,b){return '<div class="row"><span>'+n+'</span><span>'+(b?'<b>':'')+nt(v)+' ≈ '+jp(v/EX.rate)+(b?'</b>':'')+'</span></div>'};
   $('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('合計',all,1)+L('每人（'+EX.people+' 人）',all/EX.people,1);
-  renderSettlement();
-  renderDraftSplitControls();
   if($('cJ').value!=='')updateTaxCalc('J');
   else if($('cT').value!=='')updateTaxCalc('T');
   if($('homeJ')&&$('homeJ').value!=='')updateHomeCalc('J');
@@ -2376,22 +2166,18 @@ if($('homeRate'))$('homeRate').addEventListener('change',function(e){
 
 $('ab').onclick=function(){
   var n=$('an').value.trim();if(!n)return;
-  ensureDraftSplit();
   var raw=Math.max(0,+$('aa').value||0);
   var mode=$('am').value;
-  var splitList=DRAFT_SPLIT.slice();
-  var amt=mode==='each'?raw*splitList.length:raw;
+  var amt=mode==='each'?raw*EX.people:raw;
   var eachNote=mode==='each'?('每人 '+($('ac').value==='TWD'?'NT$':'¥')+raw.toLocaleString('en-US')):'';
   var extraNote=$('anote')?$('anote').value.trim():'';
   var note=[eachNote,extraNote].filter(Boolean).join('｜');
-  EX.items.push({n:n,a:amt,c:$('ac').value,s:+$('as').value,note:note,payer:DRAFT_PAYER||'',split:splitList,imgs:DRAFT_IMGS.cost.slice()});
+  EX.items.push({n:n,a:amt,c:$('ac').value,s:+$('as').value,note:note,imgs:DRAFT_IMGS.cost.slice()});
   DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');
-  DRAFT_SPLIT=EX.members.slice();
-  LAST_SCAN_INFO=null;
   $('an').value=$('aa').value='';
   if($('anote'))$('anote').value='';
   if($('receiptScanRes')){$('receiptScanRes').hidden=true;$('receiptScanRes').innerHTML='';}
-  sv('exp',EX);re();toast(DRAFT_PAYER?('已記帳（'+DRAFT_PAYER+'付 · '+splitList.length+'人分）'):'已新增支出');
+  sv('exp',EX);re();toast('已新增支出');
 };
 
 /* 拍收據 AI 自動記帳（支援 Google Apps Script 共用 / 本機 Gemini Key 直連） */
@@ -2491,33 +2277,6 @@ async function scanReceiptImage(dataUrl){
   throw new Error('尚未設定 AI 收據辨識');
 }
 
-function renderScanPreviewCard(info){
-  var resBox=$('receiptScanRes');if(!resBox||!info)return;
-  sanitizeEx();ensureDraftSplit();
-  var noteParts=[info.category,info.date,info.taxFree?'免稅':'',info.summary].filter(Boolean);
-  var effTotal=($('aa')&&$('aa').value!=='')?Math.max(0,+$('aa').value||0):info.total;
-  var effCur=($('ac')&&$('ac').value)?$('ac').value:info.currency;
-  var mainAmt=effCur==='JPY'?jp(effTotal):nt(effTotal);
-  var subAmt=effCur==='JPY'?nt(effTotal*EX.rate):jp(effTotal/EX.rate);
-  var perAmt=DRAFT_SPLIT.length?(effTotal/DRAFT_SPLIT.length):effTotal;
-  var perStr=effCur==='JPY'?(jp(perAmt)+' ≈ '+nt(perAmt*EX.rate)):(nt(perAmt)+' ≈ '+jp(perAmt/EX.rate));
-  resBox.hidden=false;
-  resBox.innerHTML='<div class="scan-res-top">'
-    +'<div><span class="nm">✨ '+E(info.store)+'</span>'
-    +(info.category?'<span class="tag">'+E(info.category)+'</span>':'')
-    +(info.taxFree?'<span class="tag" style="background:var(--acc-tint);color:var(--acc)">免稅</span>':'')
-    +'</div><span class="scan-amt">'+E(mainAmt)+'</span></div>'
-    +'<div class="cv" style="margin-top:4px">約 '+E(subAmt)+(noteParts.length?' · '+E(noteParts.join('｜')):'')+'</div>'
-    +'<div class="sp-box" style="margin-top:9px">'+draftSplitHtml()
-    +'<div class="tk" style="margin:2px 0 0;color:var(--acc);font-weight:600">'
-    +(DRAFT_PAYER?('💳 '+E(DRAFT_PAYER)+'先付 · '):'💡 點上方選「誰付的」即可計入分帳 · ')
-    +DRAFT_SPLIT.length+' 人分攤，每人 '+E(perStr)+'</div></div>'
-    +'<div class="scan-acts">'
-    +'<button class="btn-sm" id="btnScanConfirm" type="button">✓ 一鍵確認記帳</button>'
-    +'<button class="btn-sm sec" id="btnScanClear" type="button">✕ 清除</button>'
-    +'</div>';
-}
-
 var SCAN_BUSY=false;
 if($('receiptScanInput'))$('receiptScanInput').addEventListener('change',async function(ev){
   var file=ev.target.files&&ev.target.files[0];
@@ -2547,9 +2306,22 @@ if($('receiptScanInput'))$('receiptScanInput').addEventListener('change',async f
     if($('as'))$('as').value='0';
     var noteParts=[info.category,info.date,info.taxFree?'免稅':'',info.summary].filter(Boolean);
     if($('anote'))$('anote').value=noteParts.join('｜');
-    LAST_SCAN_INFO=info;
-    renderDraftSplitControls();
+    sanitizeEx();
     var mainAmt=info.currency==='JPY'?jp(info.total):nt(info.total);
+    var subAmt=info.currency==='JPY'?nt(info.total*EX.rate):jp(info.total/EX.rate);
+    if(resBox){
+      resBox.innerHTML='<div class="scan-res-top">'
+        +'<div><span class="nm">✨ '+E(info.store)+'</span>'
+        +(info.category?'<span class="tag">'+E(info.category)+'</span>':'')
+        +(info.taxFree?'<span class="tag" style="background:var(--acc-tint);color:var(--acc)">免稅</span>':'')
+        +'</div><span class="scan-amt">'+E(mainAmt)+'</span></div>'
+        +'<div class="cv" style="margin-top:4px">約 '+E(subAmt)+(noteParts.length?' · '+E(noteParts.join('｜')):'')+'</div>'
+        +'<div class="tk" style="margin-top:4px">已自動填入下方欄位並附上收據圖片，可直接確認或微調。</div>'
+        +'<div class="scan-acts">'
+        +'<button class="btn-sm" id="btnScanConfirm" type="button">✓ 一鍵確認記帳</button>'
+        +'<button class="btn-sm sec" id="btnScanClear" type="button">✕ 清除</button>'
+        +'</div>';
+    }
     toast('✨ 收據辨識完成：'+info.store+' '+mainAmt);
   }catch(err){
     var errMsg=(err&&err.message)||'辨識失敗';
@@ -3015,62 +2787,10 @@ document.addEventListener('click',function(ev){
     $('cJ').value=d.jpy;
     updateTaxCalc('J');
   }
-  else if(d.dpayer!==undefined){
-    DRAFT_PAYER=d.dpayer;
-    svLocal('last_payer',DRAFT_PAYER);
-    renderDraftSplitControls();
-  }
-  else if(d.dsplit!==undefined){
-    ensureDraftSplit();
-    var m=d.dsplit,idx=DRAFT_SPLIT.indexOf(m);
-    if(idx>=0){
-      if(DRAFT_SPLIT.length<=1){toast('至少保留 1 位分攤成員');return;}
-      DRAFT_SPLIT.splice(idx,1);
-    }else{
-      DRAFT_SPLIT.push(m);
-    }
-    renderDraftSplitControls();
-  }
-  else if(d.sp!==undefined){
-    var item=EX.items[+d.sp],m=d.m;
-    if(!item||!m)return;
-    var sp=getItemSplit(item),idx=sp.indexOf(m);
-    if(idx>=0){
-      if(sp.length<=1){toast('至少保留 1 位分攤成員');return;}
-      sp.splice(idx,1);
-    }else{
-      sp.push(m);
-    }
-    item.split=sp;
-    sv('exp',EX);re();
-  }
-  else if(t.id==='btnSettleBooked'){
-    SETTLE_INC_BOOKED=!SETTLE_INC_BOOKED;
-    svLocal('settle_booked',SETTLE_INC_BOOKED);
-    renderSettlement();
-  }
-  else if(t.id==='btnCopySettle'){
-    var txt=buildSettlementShareText();
-    if(!txt){toast('目前還沒有指定付款人的支出可結算');return;}
-    copyText(txt,'已複製分帳結算，可直接貼到 LINE！');
-  }
-  else if(t.id==='btnEditMembers'){
-    var cur=EX.members.join('、');
-    var ans=prompt('請輸入分帳成員名稱（以頓號或逗號分隔）：',cur);
-    if(ans===null)return;
-    var next=ans.split(/[、,，\s]+/).map(function(s){return s.trim()}).filter(Boolean);
-    var uniq=[];next.forEach(function(s){if(uniq.indexOf(s)<0)uniq.push(s)});
-    if(!uniq.length){toast('至少需保留 1 位成員');return;}
-    EX.members=uniq;
-    EX.people=uniq.length;
-    DRAFT_SPLIT=uniq.slice();
-    sv('exp',EX);re();toast('已更新分帳成員：'+uniq.join('、'));
-  }
   else if(t.id==='btnScanConfirm'){
     $('ab').click();
   }
   else if(t.id==='btnScanClear'){
-    LAST_SCAN_INFO=null;
     if($('receiptScanRes')){$('receiptScanRes').hidden=true;$('receiptScanRes').innerHTML='';}
   }
   else if(t.id==='btnGoAiSet'){
@@ -3125,7 +2845,6 @@ document.addEventListener('change',async function(ev){
   if(d.k!==undefined){CK[+d.k].d=t.checked;sv('chk2',CK);rk()}
   else if(d.a!==undefined){EX.items[+d.a].a=Math.max(0,+t.value||0);sv('exp',EX);re()}
   else if(d.c!==undefined){EX.items[+d.c].c=t.value;sv('exp',EX);re()}
-  else if(d.p!==undefined){EX.items[+d.p].payer=t.value;sv('exp',EX);re()}
   else if(t.id==='rate'){
     if(+t.value>0&&isFinite(+t.value)){
       EX.rate=+t.value;
