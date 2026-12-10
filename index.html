@@ -593,22 +593,55 @@ a.tel{
 .plan-grid button:hover{border-color:var(--acc);background:var(--acc-tint)}
 .plan-grid button small{display:block;font-size:11px;font-weight:400;color:var(--mute);margin-top:2px}
 
+/* 想買購物清單卡片 */
+.buy-card{
+  background:var(--card-sub);border:1px solid var(--line);border-radius:18px;
+  padding:13px 14px;margin-bottom:10px;transition:opacity .15s ease;
+}
+.buy-card.bought{opacity:.68}
+.buy-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.buy-left{display:flex;align-items:flex-start;gap:9px;min-width:0;flex:1}
+.buy-chk{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none;cursor:pointer}
+.buy-name{font-weight:700;font-size:15px;line-height:1.35;word-break:break-word}
+.buy-card.bought .buy-name{text-decoration:line-through;color:var(--mute-soft)}
+.buy-qty{
+  display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;
+  background:var(--acc-soft);color:var(--acc);font-family:var(--mono);font-size:11.5px;font-weight:700;
+}
+.buy-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+.buy-chip{
+  display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:600;
+  padding:2px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute);
+}
+.buy-chip.who{background:var(--acc-tint);border-color:transparent;color:var(--acc)}
+.buy-price{
+  margin-top:7px;font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--acc);
+  font-variant-numeric:tabular-nums;
+}
+.buy-acts{display:flex;align-items:center;gap:2px;flex:none}
+.buy-foot{display:flex;gap:7px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.buy-foot button{
+  flex:1;padding:7px 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.buy-foot button.go{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+
 /* 底部京都和紙毛玻璃導覽列（Stitch 圓膠囊激活態） */
 nav.bnav{
   position:fixed;left:0;right:0;bottom:0;z-index:25;
   background:var(--nav-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   border-top:1px solid var(--line);
-  padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));
+  padding:7px 4px calc(7px + env(safe-area-inset-bottom,0px));
 }
-.bnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.bnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .bnav button{
   border:0;background:none;color:var(--mute);font:inherit;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:2px;padding:6px 2px;cursor:pointer;border-radius:999px;
+  gap:2px;padding:6px 1px;cursor:pointer;border-radius:999px;
 }
-.bnav button .ic{display:inline-flex;align-items:center;justify-content:center;height:22px}
-.bnav button .ic svg{width:20px;height:20px;stroke-width:1.85}
-.bnav button .lb{font-size:11px;font-weight:500;line-height:1.15}
+.bnav button .ic{display:inline-flex;align-items:center;justify-content:center;height:21px}
+.bnav button .ic svg{width:19px;height:19px;stroke-width:1.85}
+.bnav button .lb{font-size:10.5px;font-weight:500;line-height:1.15;white-space:nowrap}
 .bnav button[aria-selected="true"]{color:var(--acc);background:var(--acc-soft)}
 .bnav button[aria-selected="true"] .lb{font-weight:700}
 .bnav button[aria-selected="true"] .ic svg{stroke-width:2.2}
@@ -885,6 +918,54 @@ nav.bnav{
     </section>
   </div>
 
+  <!-- 想買分頁 -->
+  <div id="view-buy" hidden>
+    <div class="sec-head">
+      <h2>想買購物清單</h2>
+      <p>藥妝、伴手禮、代購一次記錄，附圖給店員看超方便</p>
+    </div>
+    <section class="box">
+      <h2>購物清單 <span class="prog" id="buyProg">已買 0 / 0</span></h2>
+      <div class="prog-track" style="margin-top:0;margin-bottom:12px"><div class="prog-fill" id="buyBar" style="width:0%"></div></div>
+      <div class="search-bar">
+        <input id="buySearch" type="search" placeholder="🔍 搜尋品名、店名、誰要買、備註">
+        <button id="buySearchClr" type="button" hidden>清除</button>
+      </div>
+      <div class="pills" id="buyStatPills"></div>
+      <div class="pills" id="buyCatPills"></div>
+      <div class="add" style="margin:8px 0 14px">
+        <input class="w" id="bn" placeholder="想買什麼？（例：合利他命 EX、小倉山莊仙貝、Salomon 鞋）">
+        <select id="bc" style="flex:1 1 46%">
+          <option value="藥妝">藥妝</option>
+          <option value="零食伴手禮">零食伴手禮</option>
+          <option value="服飾鞋包">服飾鞋包</option>
+          <option value="動漫雜貨">動漫雜貨</option>
+          <option value="電器">電器</option>
+          <option value="代購">代購</option>
+        </select>
+        <input id="bw" list="buyOwnerList" placeholder="誰要買（選填）" style="flex:1 1 46%">
+        <datalist id="buyOwnerList">
+          <option value="莞云">
+          <option value="奕霆">
+          <option value="詠謙">
+          <option value="共用">
+          <option value="幫家人代購">
+        </datalist>
+        <input id="bq" type="number" inputmode="numeric" min="1" value="1" placeholder="數量" style="width:4.8em">
+        <input id="bp" type="number" inputmode="decimal" min="0" placeholder="預估單價 ¥（選填）" style="flex:1">
+        <input class="w" id="bs" placeholder="預計購買地點（選填：唐吉訶德、大丸百貨、松本清）">
+        <input class="w" id="bm" placeholder="備註／商品連結（選填：藍色包裝、尺寸、免稅）">
+        <div class="img-row">
+          <label class="img-pick">📷 插入商品參考圖<input type="file" accept="image/*" multiple data-imgkey="buy"></label>
+          <span id="prev-buy"></span>
+        </div>
+        <button class="w" id="bb" type="button">＋ 加入想買清單</button>
+      </div>
+      <div id="buyList"></div>
+      <div class="sum" id="buySum" hidden></div>
+    </section>
+  </div>
+
   <!-- 航班資訊與同步分頁 -->
   <div id="view-info" hidden>
     <div class="sec-head">
@@ -998,6 +1079,7 @@ nav.bnav{
     <button id="nav-tix" type="button" role="tab" data-v="tix" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg></span><span class="lb">票券</span></button>
     <button id="nav-cost" type="button" role="tab" data-v="cost" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M16 12.5h.01M2.5 10h19"/></svg></span><span class="lb">費用</span></button>
     <button id="nav-wish" type="button" role="tab" data-v="wish" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 12 3.5 6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="lb">想去</span></button>
+    <button id="nav-buy" type="button" role="tab" data-v="buy" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="lb">想買</span></button>
     <button id="nav-info" type="button" role="tab" data-v="info" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><span class="lb">資訊</span></button>
   </div>
 </nav>
@@ -1061,7 +1143,7 @@ function ld(k,d){
   }catch(e){}
   return(k in MEM_STORE)?MEM_STORE[k]:d;
 }
-var SYNC_KEYS={itin:1,chk2:1,tix:1,exp:1,wish:1,seats:1};
+var SYNC_KEYS={itin:1,chk2:1,tix:1,exp:1,wish:1,buy:1,seats:1};
 var CLOUD_BUSY=false,PENDING_PUSH=false,AUTO_PUSH_TIMER=null,QUOTA_WARNED=false;
 function svLocal(k,v){
   MEM_STORE[k]=v;
@@ -1094,7 +1176,7 @@ function toast(msg){
   t.textContent=msg;t.classList.add('show');
   clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2400);
 }
-var DRAFT_IMGS={itin:[],edit:[],prep:[],tix:[],cost:[],tixEdit:[]};
+var DRAFT_IMGS={itin:[],edit:[],prep:[],tix:[],cost:[],tixEdit:[],buy:[],buyEdit:[]};
 function getImgs(obj){
   if(!obj)return[];
   if(Array.isArray(obj.imgs)&&obj.imgs.length)return obj.imgs;
@@ -1345,10 +1427,11 @@ function sanitizeEx(){
 sanitizeEx();
 var SEATS=ld('seats',null)||{out:'',back:''};
 var WISH=ld('wish',null);if(!Array.isArray(WISH))WISH=DEF_WISH();
+var BUY=ld('buy',null);if(!Array.isArray(BUY))BUY=[];
 
-var CUR=0,EDIT_K=-1,EDIT_TX=-1,WISH_AREA='全部',WISH_CAT='全部',WISH_Q='',CUR_VIEW='home';
+var CUR=0,EDIT_K=-1,EDIT_TX=-1,EDIT_BUY=-1,WISH_AREA='全部',WISH_CAT='全部',WISH_Q='',BUY_STAT='全部',BUY_CAT='全部',BUY_Q='',CUR_VIEW='home';
 var dayTabs=$('dayTabs'),box=$('day');
-var VIEWS=['home','itin','tix','cost','wish','info'];
+var VIEWS=['home','itin','tix','cost','wish','buy','info'];
 
 function syncDayTabActive(){
   var tabs=dayTabs.children;
@@ -2109,6 +2192,7 @@ function re(){
   else if($('cT').value!=='')updateTaxCalc('T');
   if($('homeJ')&&$('homeJ').value!=='')updateHomeCalc('J');
   else if($('homeT')&&$('homeT').value!=='')updateHomeCalc('T');
+  if(typeof rb==='function')rb();
 }
 
 function fetchFX(manual){
@@ -2417,6 +2501,128 @@ if($('btnCopyGasSnippet'))$('btnCopyGasSnippet').onclick=function(){
 
 $('seatOut').value=SEATS.out||'';
 $('seatBack').value=SEATS.back||'';
+/* 想買購物清單 */
+var BUY_STATS=['全部','未買','已買'];
+var BUY_CATS=['全部','藥妝','零食伴手禮','服飾鞋包','動漫雜貨','電器','代購'];
+function matchBuy(b){
+  if(BUY_STAT==='未買'&&b.d)return false;
+  if(BUY_STAT==='已買'&&!b.d)return false;
+  if(BUY_CAT!=='全部'&&(b.c||'藥妝')!==BUY_CAT)return false;
+  if(BUY_Q){
+    var hay=(b.n+' '+(b.c||'')+' '+(b.who||'')+' '+(b.shop||'')+' '+(b.m||'')).toLowerCase();
+    if(hay.indexOf(BUY_Q)<0)return false;
+  }
+  return true;
+}
+function rb(){
+  var listEl=$('buyList'),progEl=$('buyProg'),barEl=$('buyBar'),sumEl=$('buySum');
+  if(!listEl)return;
+  var doneCnt=BUY.filter(function(b){return!!b.d}).length;
+  if(progEl)progEl.textContent='已買 '+doneCnt+' / '+BUY.length;
+  if(barEl)barEl.style.width=(BUY.length?Math.round(doneCnt/BUY.length*100):0)+'%';
+  if($('buyStatPills')){
+    $('buyStatPills').innerHTML=BUY_STATS.map(function(st){
+      var cnt=st==='全部'?BUY.length:(st==='未買'?(BUY.length-doneCnt):doneCnt);
+      return '<button class="pill'+(BUY_STAT===st?' on':'')+'" data-bstat="'+E(st)+'" type="button">'+E(st)+' ('+cnt+')</button>';
+    }).join('');
+  }
+  if($('buyCatPills')){
+    $('buyCatPills').innerHTML=BUY_CATS.map(function(ct){
+      var cnt=ct==='全部'?BUY.length:BUY.filter(function(b){return(b.c||'藥妝')===ct}).length;
+      return '<button class="pill'+(BUY_CAT===ct?' on':'')+'" data-bcat="'+E(ct)+'" type="button">'+E(ct)+(ct==='全部'?'':' ('+cnt+')')+'</button>';
+    }).join('');
+  }
+  var rows=BUY.map(function(b,i){return{b:b,i:i}}).filter(function(r){return matchBuy(r.b)});
+  rows.sort(function(a,c){
+    if(!!a.b.d!==!!c.b.d)return a.b.d?1:-1;
+    return a.i-c.i;
+  });
+  if(!rows.length){
+    listEl.innerHTML='<p class="tk" style="text-align:center;padding:18px 8px">'+(BUY.length?'找不到符合條件的想買項目，試試切換篩選或清空搜尋。':'還沒有想買的商品～把藥妝、伴手禮或代購清單加進來，附圖給店員看超方便！')+'</p>';
+  }else{
+    listEl.innerHTML=rows.map(function(r){
+      var b=r.b,i=r.i,qty=Math.max(1,Math.round(+b.q)||1),unit=Math.max(0,+b.p||0),tot=unit*qty;
+      var h='<article class="buy-card'+(b.d?' bought':'')+'">';
+      h+='<div class="buy-top"><label class="buy-left"><input class="buy-chk" type="checkbox" data-bchk="'+i+'"'+(b.d?' checked':'')+'>'
+        +'<div><span class="buy-name">'+E(b.n)+'</span>'+(qty>1?'<span class="buy-qty">×'+qty+'</span>':'')+'</div></label>'
+        +'<div class="buy-acts"><button class="ed-btn" data-bed="'+i+'" type="button" title="編輯">✎</button>'
+        +'<button class="x" data-bx="'+i+'" type="button" title="刪除">×</button></div></div>';
+      h+='<div class="buy-meta"><span class="buy-chip">'+E(b.c||'藥妝')+'</span>'
+        +(b.who?'<span class="buy-chip who">👤 '+E(b.who)+'</span>':'')
+        +(b.shop?'<span class="buy-chip">📍 '+E(b.shop)+'</span>':'')
+        +'</div>';
+      if(unit>0){
+        h+='<div class="buy-price">'+(qty>1?(jp(unit)+' × '+qty+' = '+jp(tot)):jp(tot))+'（約 '+nt(tot*EX.rate)+'）</div>';
+      }
+      if(b.m)h+='<p class="tk" style="margin-top:6px">'+lk(b.m)+'</p>';
+      h+=renderItemImgs(b,b.n);
+      if(EDIT_BUY===i){
+        h+='<div class="edit-form">'
+          +'<input class="w" id="ebn" value="'+E(b.n)+'" placeholder="商品名稱">'
+          +'<select class="half" id="ebc">'+BUY_CATS.slice(1).map(function(ct){return '<option value="'+E(ct)+'"'+((b.c||'藥妝')===ct?' selected':'')+'>'+E(ct)+'</option>'}).join('')+'</select>'
+          +'<input class="half" id="ebw" list="buyOwnerList" value="'+E(b.who||'')+'" placeholder="誰要買">'
+          +'<input class="half" id="ebq" type="number" inputmode="numeric" min="1" value="'+qty+'" placeholder="數量">'
+          +'<input class="half" id="ebp" type="number" inputmode="decimal" min="0" value="'+(unit||'')+'" placeholder="預估單價 ¥">'
+          +'<input class="w" id="ebs" value="'+E(b.shop||'')+'" placeholder="購買地點（選填）">'
+          +'<input class="w" id="ebm" value="'+E(b.m||'')+'" placeholder="備註／連結（選填）">'
+          +imgPickerHtml('buyEdit','📷 新增／管理商品圖')
+          +'<div class="edit-acts">'
+          +'<button class="btn-sm" data-bsave="'+i+'" type="button">儲存修改</button>'
+          +'<button class="btn-sm sec" data-bcancel="1" type="button">取消</button>'
+          +'</div></div>';
+      }else{
+        h+='<div class="buy-foot">'
+          +'<button type="button" data-bchkbtn="'+i+'">'+(b.d?'↩ 改回未買':'✓ 標記已買')+'</button>'
+          +'<button class="go" type="button" data-bexp="'+i+'">💸 轉記到費用</button>'
+          +'</div>';
+      }
+      h+='</article>';
+      return h;
+    }).join('');
+  }
+  if(sumEl){
+    var unboughtJpy=0,boughtJpy=0;
+    BUY.forEach(function(b){
+      var amt=Math.max(0,+b.p||0)*Math.max(1,Math.round(+b.q)||1);
+      if(b.d)boughtJpy+=amt;else unboughtJpy+=amt;
+    });
+    var totalJpy=unboughtJpy+boughtJpy;
+    if(totalJpy>0){
+      sumEl.hidden=false;
+      var rowL=function(lbl,j,bold){return '<div class="row"><span>'+lbl+'</span><span>'+(bold?'<b>':'')+jp(j)+' ≈ '+nt(j*EX.rate)+(bold?'</b>':'')+'</span></div>'};
+      sumEl.innerHTML=rowL('未買預估',unboughtJpy)+rowL('已買小計',boughtJpy)+rowL('購物清單合計',totalJpy,1);
+    }else{
+      sumEl.hidden=true;
+    }
+  }
+}
+if($('bb'))$('bb').onclick=function(){
+  var n=$('bn').value.trim();if(!n){toast('請先輸入想買的商品名稱');$('bn').focus();return;}
+  var item={
+    n:n,
+    c:$('bc').value||'藥妝',
+    who:$('bw').value.trim(),
+    q:Math.max(1,Math.round(+$('bq').value)||1),
+    p:Math.max(0,+$('bp').value||0),
+    shop:$('bs').value.trim(),
+    m:$('bm').value.trim(),
+    d:false,
+    imgs:DRAFT_IMGS.buy.slice()
+  };
+  BUY.push(item);
+  $('bn').value='';$('bw').value='';$('bq').value='1';$('bp').value='';$('bs').value='';$('bm').value='';
+  DRAFT_IMGS.buy=[];syncStaticImgPrev('buy');
+  sv('buy',BUY);rb();toast('🛍️ 已加入想買清單');
+};
+if($('buySearch'))$('buySearch').addEventListener('input',function(e){
+  BUY_Q=e.target.value.trim().toLowerCase();
+  if($('buySearchClr'))$('buySearchClr').hidden=!BUY_Q;
+  rb();
+});
+if($('buySearchClr'))$('buySearchClr').onclick=function(){
+  $('buySearch').value='';BUY_Q='';$('buySearchClr').hidden=true;rb();
+};
+
 $('seatOut').addEventListener('input',function(){SEATS.out=$('seatOut').value;sv('seats',SEATS)});
 $('seatBack').addEventListener('input',function(){SEATS.back=$('seatBack').value;sv('seats',SEATS)});
 $('cpAddr').onclick=function(){copyText($('hotelAddr').textContent.trim(),'已複製住宿地址')};
@@ -2471,6 +2677,7 @@ function collectAllImagesInState(state){
   scanArr(state.CK);scanArr(state.TX);
   if(state.EX)scanArr(state.EX.items);
   scanArr(state.WISH);
+  scanArr(state.BUY);
   return refs;
 }
 
@@ -2505,7 +2712,7 @@ async function cloudPush(silent){
   CLOUD_BUSY=true;
   updateCloudUi('正在上傳最新進度到 Google 雲端…',true);
   try{
-    var state={v:9,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,SEATS:SEATS};
+    var state={v:10,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS};
     var pendingImgs=collectAllImagesInState(state);
     if(pendingImgs.length){
       var uploadedUrlCache={};
@@ -2527,10 +2734,11 @@ async function cloudPush(silent){
           ref.holder[ref.key]=up.url;
         }
       }
-      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);
+      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);
       if(EDIT_K<0)renderDay();
       rk();
       if(EDIT_TX<0)rt();
+      if(EDIT_BUY<0)rb();
       re();
     }
     await gasPost({action:'save',payload:state});
@@ -2571,12 +2779,13 @@ async function cloudPull(silent){
       if(Array.isArray(p.TX))TX=p.TX;
       if(p.EX&&Array.isArray(p.EX.items)){EX=p.EX;sanitizeEx();}
       if(Array.isArray(p.WISH))WISH=p.WISH;
+      if(Array.isArray(p.BUY))BUY=p.BUY;
       if(p.SEATS)SEATS=p.SEATS;
-      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('seats',SEATS);
+      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);svLocal('seats',SEATS);
       $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
       buildDayTabs();syncDayTabActive();renderDay();
       if(CUR_VIEW==='itin')refreshItinMap();
-      rw(false);rk();rt();re();
+      rw(false);rk();rt();re();rb();
     }
     CLOUD_BUSY=false;
     updateCloudUi('已從 Google 雲端載入最新進度（'+tStr+'）',true);
@@ -2624,7 +2833,7 @@ if($('topPullBtn'))$('topPullBtn').onclick=function(){cloudPull(false)};
 
 if($('btnExportJson'))$('btnExportJson').onclick=function(){
   try{
-    var state={v:9,exportedAt:new Date().toISOString(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,SEATS:SEATS};
+    var state={v:10,exportedAt:new Date().toISOString(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS};
     var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
     var a=document.createElement('a');
     var dt=new Date(),ymd=dt.getFullYear()+String(dt.getMonth()+1).padStart(2,'0')+String(dt.getDate()).padStart(2,'0');
@@ -2650,10 +2859,11 @@ if($('importJsonInput'))$('importJsonInput').addEventListener('change',function(
       if(Array.isArray(p.TX))TX=p.TX;
       if(p.EX&&Array.isArray(p.EX.items)){EX=p.EX;sanitizeEx();}
       if(Array.isArray(p.WISH))WISH=p.WISH;
+      if(Array.isArray(p.BUY))BUY=p.BUY;
       if(p.SEATS)SEATS=p.SEATS;
-      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);sv('seats',SEATS);
+      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);sv('seats',SEATS);
       $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
-      buildDayTabs();syncDayTabActive();renderDay();rw(false);rk();rt();re();
+      buildDayTabs();syncDayTabActive();renderDay();rw(false);rk();rt();re();rb();
       toast('✅ 已成功匯入備份檔');
     }catch(err){toast('備份檔格式錯誤，無法匯入')}
   };
@@ -2777,6 +2987,65 @@ document.addEventListener('click',function(ev){
     var w=WISH[+d.wx];
     if(confirm('確定要刪除「'+w.n+'」嗎？')){WISH.splice(+d.wx,1);sv('wish',WISH);rw();toast('已刪除地點')}
   }
+  else if(d.bstat!==undefined){BUY_STAT=d.bstat;rb()}
+  else if(d.bcat!==undefined){BUY_CAT=d.bcat;rb()}
+  else if(d.bchkbtn!==undefined){
+    var bi=+d.bchkbtn;
+    if(BUY[bi]){BUY[bi].d=!BUY[bi].d;sv('buy',BUY);rb();toast(BUY[bi].d?'✓ 已標記買到了！':'已改回未買');}
+  }
+  else if(d.bed!==undefined){
+    EDIT_BUY=(EDIT_BUY===+d.bed)?-1:+d.bed;
+    DRAFT_IMGS.buyEdit=(EDIT_BUY>=0)?getImgs(BUY[EDIT_BUY]).slice():[];
+    rb();
+  }
+  else if(d.bcancel!==undefined){EDIT_BUY=-1;DRAFT_IMGS.buyEdit=[];rb()}
+  else if(d.bsave!==undefined){
+    var bi=+d.bsave,bn=$('ebn')?$('ebn').value.trim():'';if(!bn)return;
+    var prevB=BUY[bi]||{};
+    BUY[bi]={
+      n:bn,
+      c:$('ebc')?$('ebc').value:'藥妝',
+      who:$('ebw')?$('ebw').value.trim():'',
+      q:Math.max(1,Math.round(+($('ebq')&&$('ebq').value))||1),
+      p:Math.max(0,+($('ebp')&&$('ebp').value)||0),
+      shop:$('ebs')?$('ebs').value.trim():'',
+      m:$('ebm')?$('ebm').value.trim():'',
+      d:!!prevB.d,
+      imgs:DRAFT_IMGS.buyEdit.slice()
+    };
+    EDIT_BUY=-1;DRAFT_IMGS.buyEdit=[];
+    sv('buy',BUY);rb();toast('已更新想買項目');
+  }
+  else if(d.bx!==undefined){
+    var bi=+d.bx,bItem=BUY[bi];
+    if(bItem&&confirm('確定要刪除「'+bItem.n+'」嗎？')){
+      BUY.splice(bi,1);
+      if(EDIT_BUY===bi){EDIT_BUY=-1;DRAFT_IMGS.buyEdit=[];}
+      else if(EDIT_BUY>bi)EDIT_BUY--;
+      sv('buy',BUY);rb();toast('已刪除想買項目');
+    }
+  }
+  else if(d.bexp!==undefined){
+    var bi=+d.bexp,bItem=BUY[bi];
+    if(bItem){
+      var qty=Math.max(1,Math.round(+bItem.q)||1),unit=Math.max(0,+bItem.p||0),tot=unit*qty;
+      var label=bItem.n+(qty>1?' ×'+qty:'');
+      var noteParts=[bItem.who?('買家：'+bItem.who):'',bItem.shop||'',bItem.m||''].filter(Boolean);
+      if(tot>0){
+        EX.items.push({n:label,a:tot,c:'JPY',s:0,note:noteParts.join('｜'),imgs:getImgs(bItem).slice()});
+        bItem.d=true;
+        svLocal('buy',BUY);sv('exp',EX);re();rb();
+        toast('💸 已記到費用（'+jp(tot)+'）並標記已買！');
+      }else{
+        $('an').value=label;
+        if($('anote'))$('anote').value=noteParts.join('｜');
+        $('ac').value='JPY';$('am').value='total';$('as').value='0';
+        switchView('cost',false);
+        setTimeout(function(){if($('aa')){$('aa').scrollIntoView({behavior:'smooth',block:'center'});$('aa').focus();}},120);
+        toast('已帶入品名，請輸入實際金額後按「新增支出」');
+      }
+    }
+  }
   else if(d.kx!==undefined){
     var k=CK[+d.kx];
     if(confirm('確定要刪除「'+k.t+'」嗎？')){CK.splice(+d.kx,1);sv('chk2',CK);rk()}
@@ -2860,6 +3129,7 @@ document.addEventListener('keydown',function(ev){
     if(id==='kn'){$('kb').click();}
     else if(id==='wn'||id==='wm'){$('wb').click();}
     else if(id==='an'||id==='anote'||id==='aa'){$('ab').click();}
+    else if(id==='bn'||id==='bp'||id==='bs'||id==='bm'){if($('bb'))$('bb').click();}
     else if(id==='in'||id==='it'||id==='inn'||id==='ih'){if($('ia'))$('ia').click();}
   }
 });
@@ -2881,6 +3151,7 @@ document.addEventListener('change',async function(ev){
     t.value='';return;
   }
   if(d.k!==undefined){CK[+d.k].d=t.checked;sv('chk2',CK);rk()}
+  else if(d.bchk!==undefined){var bi=+d.bchk;if(BUY[bi]){BUY[bi].d=t.checked;sv('buy',BUY);rb();}}
   else if(d.a!==undefined){EX.items[+d.a].a=Math.max(0,+t.value||0);sv('exp',EX);re()}
   else if(d.c!==undefined){EX.items[+d.c].c=t.value;sv('exp',EX);re()}
   else if(t.id==='rate'){
@@ -3010,6 +3281,7 @@ function route(){
 window.renderDay=renderDay;
 try{updateCountdown();}catch(e){}
 try{rw(false);}catch(e){}
+try{rb();}catch(e){}
 try{rk();}catch(e){}
 try{rt();}catch(e){}
 try{re();}catch(e){}
