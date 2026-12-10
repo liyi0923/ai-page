@@ -478,6 +478,16 @@ a.tel{
 .scan-amt{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
 .scan-acts{display:flex;gap:7px;margin-top:10px}
 .scan-acts button{flex:1}
+.scan-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.scan-item{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:12px;
+  background:var(--card-sub);border:1px solid var(--line);cursor:pointer;
+}
+.scan-item input{width:18px;height:18px;margin-top:3px;accent-color:var(--acc);flex:none}
+.scan-item img{width:46px;height:46px;border-radius:9px;object-fit:cover;border:1px solid var(--line);flex:none;background:#fff}
+.scan-item-body{min-width:0;flex:1}
+.scan-item-name{font-size:13.5px;font-weight:700;line-height:1.3;word-break:break-word}
+.scan-item-sub{font-size:11.5px;color:var(--mute);margin-top:3px;line-height:1.4;word-break:break-word}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add .w{flex:1 1 100%}
 .add button,.btn-sm{
@@ -922,11 +932,26 @@ nav.bnav{
   <div id="view-buy" hidden>
     <div class="sec-head">
       <h2>想買購物清單</h2>
-      <p>藥妝、伴手禮、代購一次記錄，附圖給店員看超方便</p>
+      <p>直接丟截圖讓 AI 自動辨識品名、日文與價格，附圖給店員看超方便</p>
     </div>
     <section class="box">
       <h2>購物清單 <span class="prog" id="buyProg">已買 0 / 0</span></h2>
       <div class="prog-track" style="margin-top:0;margin-bottom:12px"><div class="prog-fill" id="buyBar" style="width:0%"></div></div>
+
+      <div class="scan-card" style="margin-top:0;margin-bottom:14px">
+        <div class="scan-head">
+          <div>
+            <p class="scan-title">✨ 截圖 AI 自動辨識想買</p>
+            <p class="scan-sub">選 IG／小紅書／網拍／必買攻略截圖（支援多張或單圖多品項），自動填入並附圖</p>
+          </div>
+          <label class="scan-btn" id="buyScanBtn">
+            📸 選截圖 AI 辨識
+            <input id="buyScanInput" type="file" accept="image/*" multiple>
+          </label>
+        </div>
+        <div class="scan-res" id="buyScanRes" hidden></div>
+      </div>
+
       <div class="search-bar">
         <input id="buySearch" type="search" placeholder="🔍 搜尋品名、店名、誰要買、備註">
         <button id="buySearchClr" type="button" hidden>清除</button>
@@ -1044,9 +1069,9 @@ nav.bnav{
     </section>
 
     <section class="box" id="aiReceiptSettingsBox">
-      <h2>🤖 AI 收據自動記帳設定</h2>
+      <h2>🤖 AI 圖片自動辨識設定（收據＋想買截圖）</h2>
       <p class="tk" style="margin-top:0">
-        <b>方式一（推薦・三人共用）：</b>將下方 <code>scanReceipt</code> 程式碼加入 Google Apps Script，並於「專案設定 → 指令碼屬性」新增 <code>GEMINI_API_KEY</code>，三人皆免設定即可直接拍收據記帳。<br>
+        <b>方式一（推薦・三人共用）：</b>將下方 <code>scanReceipt</code> 與 <code>scanBuy</code> 程式碼加入 Google Apps Script，並於「專案設定 → 指令碼屬性」新增 <code>GEMINI_API_KEY</code>，三人皆免設定即可直接拍收據記帳與截圖辨識想買商品。<br>
         <b>方式二（單機快速啟用）：</b>直接在此貼上免費 Google AI Studio 的 Gemini API Key（僅存於本機瀏覽器，不會上傳雲端）。
       </p>
       <div class="add" style="margin-top:8px">
@@ -2306,8 +2331,8 @@ var RECEIPT_SCHEMA={
 
 function updateAiReceiptStatus(){
   var st=$('aiReceiptStatus');if(!st)return;
-  if(GEMINI_KEY)st.textContent='目前模式：使用本機 Gemini API Key 直連辨識（快速模式）';
-  else if(GAS_URL)st.textContent='目前模式：透過 Google Apps Script 辨識（需於 GAS 加入 scanReceipt 與 GEMINI_API_KEY）';
+  if(GEMINI_KEY)st.textContent='目前模式：使用本機 Gemini API Key 直連辨識（收據＋想買截圖皆已啟用）';
+  else if(GAS_URL)st.textContent='目前模式：透過 Google Apps Script 辨識（需於 GAS 加入 scanReceipt／scanBuy 與 GEMINI_API_KEY）';
   else st.textContent='尚未設定 Google Apps Script 或本機 Gemini API Key';
 }
 if($('geminiKey'))$('geminiKey').value=GEMINI_KEY;
@@ -2323,20 +2348,22 @@ function normalizeReceiptData(raw){
   return{store:store,total:total,currency:cur,category:cat,date:date,summary:summary,taxFree:taxFree};
 }
 
-async function callGeminiDirect(dataUrl,apiKey){
+async function callGeminiDirect(dataUrl,apiKey,promptText,schemaObj){
   var m=/^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(dataUrl);
   if(!m)throw new Error('圖片格式無效');
+  var pr=promptText||RECEIPT_PROMPT;
+  var sc=schemaObj||RECEIPT_SCHEMA;
   var tries=[
-    {id:'gemini-flash-lite-latest',cfg:{responseMimeType:'application/json',responseSchema:RECEIPT_SCHEMA}},
-    {id:'gemini-3.5-flash-lite',cfg:{responseMimeType:'application/json',responseSchema:RECEIPT_SCHEMA}},
-    {id:'gemini-3.1-flash-lite',cfg:{responseMimeType:'application/json',responseSchema:RECEIPT_SCHEMA}},
-    {id:'gemini-3.8-flash',cfg:{responseMimeType:'application/json',responseSchema:RECEIPT_SCHEMA,thinkingConfig:{thinkingLevel:'LOW'}}}
+    {id:'gemini-flash-lite-latest',cfg:{responseMimeType:'application/json',responseSchema:sc}},
+    {id:'gemini-3.5-flash-lite',cfg:{responseMimeType:'application/json',responseSchema:sc}},
+    {id:'gemini-3.1-flash-lite',cfg:{responseMimeType:'application/json',responseSchema:sc}},
+    {id:'gemini-3.8-flash',cfg:{responseMimeType:'application/json',responseSchema:sc,thinkingConfig:{thinkingLevel:'LOW'}}}
   ];
   var lastErr=null;
   for(var i=0;i<tries.length;i++){
     var url='https://generativelanguage.googleapis.com/v1beta/models/'+tries[i].id+':generateContent';
     var body={
-      contents:[{role:'user',parts:[{text:RECEIPT_PROMPT},{inline_data:{mime_type:m[1],data:m[2]}}]}],
+      contents:[{role:'user',parts:[{text:pr},{inline_data:{mime_type:m[1],data:m[2]}}]}],
       generationConfig:tries[i].cfg
     };
     var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
@@ -2354,13 +2381,13 @@ async function callGeminiDirect(dataUrl,apiKey){
         var ans=parts.find(function(p){return p&&!p.thought&&p.text})||parts[parts.length-1];
         var txt=ans&&ans.text;
         if(!txt)throw new Error('AI 未回傳內容');
-        return normalizeReceiptData(JSON.parse(txt.replace(/^```json\s*|\s*```$/g,'').trim()));
+        return JSON.parse(txt.replace(/^```json\s*|\s*```$/g,'').trim());
       }
       var msg=(json&&json.error&&json.error.message)||('HTTP '+res.status);
       lastErr=new Error(msg);
       if(res.status!==404&&res.status!==400)break;
     }catch(e){
-      lastErr=(e&&e.name==='AbortError')?new Error('連線逾時（超過 25 秒），請再試一次'):e;
+      lastErr=(e&&e.name==='AbortError')?new Error('連線逾時，請再試一次'):e;
       break;
     }finally{if(tm)clearTimeout(tm);}
   }
@@ -2368,12 +2395,12 @@ async function callGeminiDirect(dataUrl,apiKey){
 }
 
 async function scanReceiptImage(dataUrl){
-  if(GEMINI_KEY)return await callGeminiDirect(dataUrl,GEMINI_KEY);
+  if(GEMINI_KEY)return normalizeReceiptData(await callGeminiDirect(dataUrl,GEMINI_KEY,RECEIPT_PROMPT,RECEIPT_SCHEMA));
   if(GAS_URL){
     var r=await gasPost({action:'scanReceipt',dataUrl:dataUrl},60000);
     return normalizeReceiptData(r.receipt||r);
   }
-  throw new Error('尚未設定 AI 收據辨識');
+  throw new Error('尚未設定 AI 辨識');
 }
 
 var SCAN_BUSY=false;
@@ -2441,44 +2468,80 @@ if($('receiptScanInput'))$('receiptScanInput').addEventListener('change',async f
 });
 
 var GAS_RECEIPT_SNIPPET=[
-  '// 1. 在原本 doPost(e) 裡加上這行：',
+  '// 1. 在原本 doPost(e) 裡加上這兩行：',
   '// if (body.action === "scanReceipt" && body.dataUrl) return jsonOut_(handleScanReceipt_(body.dataUrl));',
+  '// if (body.action === "scanBuy" && body.dataUrl) return jsonOut_(handleScanBuy_(body.dataUrl));',
   '// 2. 到 Apps Script「專案設定 → 指令碼屬性」新增 GEMINI_API_KEY（免費申請：https://aistudio.google.com/apikey）',
-  '// 3. 貼上以下函式並重新部署「新版本」即可三人共用：',
-  'function handleScanReceipt_(dataUrl) {',
+  '// 3. 貼上以下函式並重新部署「新版本」即可三人共用（收據記帳＋想買截圖辨識）：',
+  'function callGeminiGas_(dataUrl, prompt, schema) {',
   '  var apiKey = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY");',
   '  if (!apiKey) return { ok: false, error: "GAS 尚未設定指令碼屬性 GEMINI_API_KEY" };',
   '  var m = /^data:(image\\/[a-z0-9.+-]+);base64,(.+)$/i.exec(String(dataUrl || ""));',
-  '  if (!m) return { ok: false, error: "收據圖片格式無效" };',
-  '  var prompt = "你是日本與台灣旅遊收據辨識助手。辨識這張收據並只回傳 JSON：store(繁中或常見店名)、total(實際付款含稅總額純數字，勿抓找零或收現)、currency(JPY或TWD)、category(餐飲/購物/交通/門票/住宿/其他)、date(如1/5)、summary(品項簡述最多28字)、taxFree(布林)。";',
+  '  if (!m) return { ok: false, error: "圖片格式無效" };',
+  '  var models = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite"];',
   '  var payload = {',
   '    contents: [{ role: "user", parts: [{ text: prompt }, { inline_data: { mime_type: m[1], data: m[2] } }] }],',
-  '    generationConfig: {',
-  '      responseMimeType: "application/json",',
-  '      responseSchema: {',
-  '        type: "OBJECT",',
-  '        properties: {',
-  '          store: { type: "STRING" }, total: { type: "NUMBER" },',
-  '          currency: { type: "STRING", enum: ["JPY", "TWD"] },',
-  '          category: { type: "STRING", enum: ["餐飲", "購物", "交通", "門票", "住宿", "其他"] },',
-  '          date: { type: "STRING" }, summary: { type: "STRING" }, taxFree: { type: "BOOLEAN" }',
-  '        },',
-  '        required: ["store", "total", "currency", "category", "date", "summary", "taxFree"]',
-  '      }',
-  '    }',
+  '    generationConfig: { responseMimeType: "application/json", responseSchema: schema }',
   '  };',
-  '  var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";',
-  '  var resp = UrlFetchApp.fetch(url, {',
-  '    method: "post", contentType: "application/json",',
-  '    headers: { "x-goog-api-key": apiKey },',
-  '    payload: JSON.stringify(payload), muteHttpExceptions: true',
-  '  });',
-  '  var code = resp.getResponseCode();',
-  '  var data = JSON.parse(resp.getContentText());',
-  '  if (code !== 200) return { ok: false, error: (data.error && data.error.message) || ("Gemini HTTP " + code) };',
-  '  var parts = data.candidates[0].content.parts || [];',
-  '  var ans = parts.find(function(p){ return p && !p.thought && p.text; }) || parts[parts.length - 1];',
-  '  return { ok: true, receipt: JSON.parse(ans.text.replace(/^```json\\s*|\\s*```$/g, "").trim()) };',
+  '  var lastErr = "Gemini 辨識失敗";',
+  '  for (var i = 0; i < models.length; i++) {',
+  '    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + models[i] + ":generateContent";',
+  '    var resp = UrlFetchApp.fetch(url, {',
+  '      method: "post", contentType: "application/json",',
+  '      headers: { "x-goog-api-key": apiKey },',
+  '      payload: JSON.stringify(payload), muteHttpExceptions: true',
+  '    });',
+  '    var code = resp.getResponseCode();',
+  '    var data = JSON.parse(resp.getContentText());',
+  '    if (code === 200 && data.candidates && data.candidates[0]) {',
+  '      var parts = data.candidates[0].content.parts || [];',
+  '      var ans = parts.find(function(p){ return p && !p.thought && p.text; }) || parts[parts.length - 1];',
+  '      return { ok: true, data: JSON.parse(ans.text.replace(/^```json\\s*|\\s*```$/g, "").trim()) };',
+  '    }',
+  '    lastErr = (data.error && data.error.message) || ("Gemini HTTP " + code);',
+  '    if (code !== 404 && code !== 400) break;',
+  '  }',
+  '  return { ok: false, error: lastErr };',
+  '}',
+  '',
+  'function handleScanReceipt_(dataUrl) {',
+  '  var prompt = "你是日本與台灣旅遊收據辨識助手。辨識這張收據並只回傳 JSON：store(繁中或常見店名)、total(實際付款含稅總額純數字，勿抓找零或收現)、currency(JPY或TWD)、category(餐飲/購物/交通/門票/住宿/其他)、date(如1/5)、summary(品項簡述最多28字)、taxFree(布林)。";',
+  '  var schema = {',
+  '    type: "OBJECT",',
+  '    properties: {',
+  '      store: { type: "STRING" }, total: { type: "NUMBER" },',
+  '      currency: { type: "STRING", enum: ["JPY", "TWD"] },',
+  '      category: { type: "STRING", enum: ["餐飲", "購物", "交通", "門票", "住宿", "其他"] },',
+  '      date: { type: "STRING" }, summary: { type: "STRING" }, taxFree: { type: "BOOLEAN" }',
+  '    },',
+  '    required: ["store", "total", "currency", "category", "date", "summary", "taxFree"]',
+  '  };',
+  '  var r = callGeminiGas_(dataUrl, prompt, schema);',
+  '  return r.ok ? { ok: true, receipt: r.data } : r;',
+  '}',
+  '',
+  'function handleScanBuy_(dataUrl) {',
+  '  var prompt = "你是日本旅遊購物清單截圖辨識助手。使用者會上傳 IG、Threads、小紅書、網拍或日本商品截圖。請辨識圖中想買的商品（單品回傳 1 筆；合集攻略圖依序列出最多 8 筆），忽略手機狀態列與社群按鈕，只回傳 JSON：items 陣列每筆包含 name(繁中商品含品牌名)、jpName(日文原名或英文型號，方便給日本店員看，無則空字串)、category(藥妝/零食伴手禮/服飾鞋包/動漫雜貨/電器/代購)、priceJpy(預估日幣單價純數字，若標台幣則約除以0.21換算，無標價填0)、shop(圖中有寫店名直接抓，否則推測大阪常見購買處如松本清/唐吉訶德/大丸百貨/關西機場，不確定填空字串)、note(規格/色號/口味/重點最多35字)。";',
+  '  var schema = {',
+  '    type: "OBJECT",',
+  '    properties: {',
+  '      items: {',
+  '        type: "ARRAY",',
+  '        items: {',
+  '          type: "OBJECT",',
+  '          properties: {',
+  '            name: { type: "STRING" }, jpName: { type: "STRING" },',
+  '            category: { type: "STRING", enum: ["藥妝", "零食伴手禮", "服飾鞋包", "動漫雜貨", "電器", "代購"] },',
+  '            priceJpy: { type: "NUMBER" }, shop: { type: "STRING" }, note: { type: "STRING" }',
+  '          },',
+  '          required: ["name", "jpName", "category", "priceJpy", "shop", "note"]',
+  '        }',
+  '      }',
+  '    },',
+  '    required: ["items"]',
+  '  };',
+  '  var r = callGeminiGas_(dataUrl, prompt, schema);',
+  '  return r.ok ? { ok: true, items: (r.data && r.data.items) || [] } : r;',
   '}'
 ].join('\n');
 
@@ -2496,7 +2559,7 @@ if($('btnClearGeminiKey'))$('btnClearGeminiKey').onclick=function(){
   toast('已清除本機 Gemini API Key，切回 GAS 模式');
 };
 if($('btnCopyGasSnippet'))$('btnCopyGasSnippet').onclick=function(){
-  copyText(GAS_RECEIPT_SNIPPET,'已複製 Apps Script 收據辨識程式碼');
+  copyText(GAS_RECEIPT_SNIPPET,'已複製 Apps Script 程式碼（含收據＋想買截圖辨識）');
 };
 
 $('seatOut').value=SEATS.out||'';
@@ -2612,6 +2675,8 @@ if($('bb'))$('bb').onclick=function(){
   BUY.push(item);
   $('bn').value='';$('bw').value='';$('bq').value='1';$('bp').value='';$('bs').value='';$('bm').value='';
   DRAFT_IMGS.buy=[];syncStaticImgPrev('buy');
+  if($('buyScanRes')){$('buyScanRes').hidden=true;$('buyScanRes').innerHTML='';}
+  PENDING_BUY_SCAN=[];
   sv('buy',BUY);rb();toast('🛍️ 已加入想買清單');
 };
 if($('buySearch'))$('buySearch').addEventListener('input',function(e){
@@ -2622,6 +2687,175 @@ if($('buySearch'))$('buySearch').addEventListener('input',function(e){
 if($('buySearchClr'))$('buySearchClr').onclick=function(){
   $('buySearch').value='';BUY_Q='';$('buySearchClr').hidden=true;rb();
 };
+
+/* 截圖 AI 自動辨識想買商品（支援單張／多張截圖與單圖多品項） */
+var BUY_SCAN_PROMPT='你是日本旅遊購物清單截圖辨識助手。使用者會上傳 IG、Threads、小紅書、網拍或日本商品截圖。請辨識圖中想買的商品（若為單一商品回傳 1 筆；若為多商品合集／必買攻略圖請依序列出各項商品，最多 8 筆），忽略手機狀態列與社群介面按鈕，只回傳符合 JSON Schema 的結果：\n'
+  +'1. name：商品繁體中文名稱（保留品牌名，例：「合利他命 EX PLUS」「Salomon XT-6 越野鞋」「小倉山莊仙貝」）。\n'
+  +'2. jpName：日文原名或英文型號（方便拿給日本店員看或搜尋，若無則填 ""）。\n'
+  +'3. category：從 ["藥妝","零食伴手禮","服飾鞋包","動漫雜貨","電器","代購"] 擇一。\n'
+  +'4. priceJpy：預估日幣單價（純數字；若圖中標台幣請以 ÷0.21 估算日幣，無標價填 0）。\n'
+  +'5. shop：建議購買地點（圖中有寫直接抓，否則依商品推測大阪常見購買處如「松本清／大國藥妝／唐吉訶德」「大丸百貨／阪急」「關西機場免稅店」，看不出則填 ""）。\n'
+  +'6. note：規格、色號、口味、容量或購買重點（繁體中文最多 35 字，無則填 ""）。';
+
+var BUY_SCAN_SCHEMA={
+  type:'OBJECT',
+  properties:{
+    items:{
+      type:'ARRAY',
+      items:{
+        type:'OBJECT',
+        properties:{
+          name:{type:'STRING'},
+          jpName:{type:'STRING'},
+          category:{type:'STRING',enum:['藥妝','零食伴手禮','服飾鞋包','動漫雜貨','電器','代購']},
+          priceJpy:{type:'NUMBER'},
+          shop:{type:'STRING'},
+          note:{type:'STRING'}
+        },
+        required:['name','jpName','category','priceJpy','shop','note']
+      }
+    }
+  },
+  required:['items']
+};
+
+function normalizeBuyScanItems(raw,imgDataUrl){
+  var arr=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.items)?raw.items:(raw&&raw.name?[raw]:[]));
+  var validCats=BUY_CATS.slice(1);
+  return arr.map(function(x){
+    var name=String((x&&x.name)||'').trim()||'想買商品';
+    var jpName=String((x&&x.jpName)||'').trim();
+    var cat=String((x&&x.category)||'').trim();
+    if(validCats.indexOf(cat)<0)cat='藥妝';
+    var price=Math.max(0,Math.round(Number(x&&x.priceJpy)||0));
+    var shop=String((x&&x.shop)||'').trim();
+    var note=String((x&&x.note)||'').trim();
+    var fullName=name;
+    var fullNote=note;
+    if(jpName&&name.toLowerCase().indexOf(jpName.toLowerCase())<0){
+      if(jpName.length<=26)fullName=name+'（'+jpName+'）';
+      else fullNote=['日文：'+jpName,note].filter(Boolean).join('｜');
+    }
+    return{n:fullName,c:cat,p:price,shop:shop,m:fullNote,img:imgDataUrl||''};
+  }).filter(function(x){return!!x.n});
+}
+
+async function scanBuyImage(dataUrl){
+  if(GEMINI_KEY){
+    var direct=await callGeminiDirect(dataUrl,GEMINI_KEY,BUY_SCAN_PROMPT,BUY_SCAN_SCHEMA);
+    return normalizeBuyScanItems(direct,dataUrl);
+  }
+  if(GAS_URL){
+    var r=await gasPost({action:'scanBuy',dataUrl:dataUrl},60000);
+    if(!r||(!Array.isArray(r.items)&&!(r.data&&Array.isArray(r.data.items)))){
+      throw new Error('GAS 尚未加入「想買截圖辨識 (scanBuy)」函式，請到「資訊」分頁複製最新 GAS 程式碼貼上並重新部署');
+    }
+    return normalizeBuyScanItems(r.items||(r.data&&r.data.items),dataUrl);
+  }
+  throw new Error('尚未設定 AI 辨識');
+}
+
+var BUY_SCAN_BUSY=false,PENDING_BUY_SCAN=[];
+if($('buyScanInput'))$('buyScanInput').addEventListener('change',async function(ev){
+  var rawFiles=ev.target.files?Array.prototype.slice.call(ev.target.files):[];
+  ev.target.value='';
+  if(!rawFiles.length||BUY_SCAN_BUSY)return;
+  if(rawFiles.length>8){rawFiles=rawFiles.slice(0,8);toast('一次最多辨識 8 張截圖，已取前 8 張');}
+  BUY_SCAN_BUSY=true;
+  PENDING_BUY_SCAN=[];
+  var btn=$('buyScanBtn'),resBox=$('buyScanRes'),sec=0,secTimer=null,curFileIdx=1;
+  if(btn)btn.classList.add('busy');
+  if(resBox){
+    resBox.hidden=false;
+    resBox.innerHTML='<div class="cv" id="buyScanWaitTxt" style="font-weight:600;color:var(--acc)">⏳ 正在壓縮並透過 AI 辨識截圖'+(rawFiles.length>1?('（1 / '+rawFiles.length+'）'):'')+'…（0 秒）</div>';
+    secTimer=setInterval(function(){
+      sec++;
+      var el=$('buyScanWaitTxt');
+      if(el)el.textContent='⏳ AI 正在辨識截圖商品'+(rawFiles.length>1?('（'+curFileIdx+' / '+rawFiles.length+'）'):'')+'…（'+sec+' 秒）';
+    },1000);
+  }
+  var allFound=[],uploadedImgs=[],lastErr=null;
+  try{
+    for(var f=0;f<rawFiles.length;f++){
+      curFileIdx=f+1;
+      var dataUrl=await compressImageFile(rawFiles[f],960,0.72);
+      uploadedImgs.push(dataUrl);
+      try{
+        var found=await scanBuyImage(dataUrl);
+        if(found.length)allFound=allFound.concat(found);
+      }catch(oneErr){
+        lastErr=oneErr;
+        if(f===0&&rawFiles.length===1)throw oneErr;
+      }
+    }
+    if(!allFound.length)throw (lastErr||new Error('未從截圖中辨識出商品，可手動填寫品名'));
+    if(allFound.length===1){
+      var it=allFound[0];
+      if($('bn'))$('bn').value=it.n;
+      if($('bc'))$('bc').value=it.c;
+      if($('bq'))$('bq').value='1';
+      if($('bp'))$('bp').value=it.p||'';
+      if($('bs'))$('bs').value=it.shop||'';
+      if($('bm'))$('bm').value=it.m||'';
+      if(it.img){DRAFT_IMGS.buy=[it.img];syncStaticImgPrev('buy');}
+      sanitizeEx();
+      var pTxt=it.p?(jp(it.p)+'（約 '+nt(it.p*EX.rate)+'）'):'未標價';
+      if(resBox){
+        resBox.innerHTML='<div class="scan-res-top">'
+          +'<div><span class="nm">✨ '+E(it.n)+'</span><span class="tag">'+E(it.c)+'</span></div>'
+          +(it.p?'<span class="scan-amt">'+E(jp(it.p))+'</span>':'')
+          +'</div>'
+          +'<div class="cv" style="margin-top:4px">'+(it.shop?('📍 '+E(it.shop)+' · '):'')+E(pTxt)+(it.m?(' · '+E(it.m)):'')+'</div>'
+          +'<div class="tk" style="margin-top:4px">已自動填入下方欄位並附上截圖，可直接確認加入或先補充「誰要買／數量」。</div>'
+          +'<div class="scan-acts">'
+          +'<button class="btn-sm" id="btnBuyScanConfirm" type="button">✓ 一鍵加入想買清單</button>'
+          +'<button class="btn-sm sec" id="btnBuyScanClear" type="button">✕ 清除</button>'
+          +'</div>';
+      }
+      toast('✨ 截圖辨識完成：'+it.n);
+    }else{
+      PENDING_BUY_SCAN=allFound;
+      sanitizeEx();
+      if(resBox){
+        resBox.innerHTML='<div class="scan-res-top"><span class="nm">✨ 共辨識出 '+allFound.length+' 項想買商品</span><span class="cv">取消勾選可排除不要的項目</span></div>'
+          +'<div class="scan-list">'+allFound.map(function(it,idx){
+            var sub=[it.c,it.shop?('📍'+it.shop):'',it.p?(jp(it.p)+'≈'+nt(it.p*EX.rate)):'',it.m].filter(Boolean).join(' · ');
+            return '<label class="scan-item"><input type="checkbox" data-bscanidx="'+idx+'" checked>'
+              +(it.img?'<img src="'+E(it.img)+'" alt="">':'')
+              +'<div class="scan-item-body"><div class="scan-item-name">'+E(it.n)+'</div>'
+              +'<div class="scan-item-sub">'+E(sub)+'</div></div></label>';
+          }).join('')+'</div>'
+          +'<div class="add" style="margin-top:10px">'
+          +'<input class="w" id="buyScanWho" list="buyOwnerList" placeholder="選填：批次指定誰要買（例：莞云、奕霆、詠謙）">'
+          +'</div>'
+          +'<div class="scan-acts">'
+          +'<button class="btn-sm" id="btnBuyScanBatch" type="button">✓ 一次加入勾選的 '+allFound.length+' 項</button>'
+          +'<button class="btn-sm sec" id="btnBuyScanClear" type="button">✕ 清除</button>'
+          +'</div>';
+      }
+      toast('✨ 共辨識出 '+allFound.length+' 項想買商品！');
+    }
+  }catch(err){
+    var errMsg=(err&&err.message)||'辨識失敗';
+    if(uploadedImgs.length){
+      DRAFT_IMGS.buy=DRAFT_IMGS.buy.concat(uploadedImgs);
+      syncStaticImgPrev('buy');
+    }
+    if(resBox){
+      resBox.innerHTML='<div class="cv" style="color:var(--warn);font-weight:600">⚠️ 截圖 AI 辨識未完成：'+E(errMsg)+'</div>'
+        +'<div class="tk" style="margin-top:4px">截圖已先幫你附在下方，可直接手動填寫品名，或前往「資訊」分頁複製最新 GAS 程式碼更新（支援收據＋想買截圖三人共用）。</div>'
+        +'<div class="scan-acts">'
+        +'<button class="btn-sm sec" id="btnGoAiSet" type="button">⚙️ 前往設定 AI 辨識</button>'
+        +'<button class="btn-sm sec" id="btnBuyScanClear" type="button">關閉提示</button>'
+        +'</div>';
+    }
+    toast('截圖辨識未完成，已先附上圖片');
+  }finally{
+    if(secTimer)clearInterval(secTimer);
+    BUY_SCAN_BUSY=false;
+    if(btn)btn.classList.remove('busy');
+  }
+});
 
 $('seatOut').addEventListener('input',function(){SEATS.out=$('seatOut').value;sv('seats',SEATS)});
 $('seatBack').addEventListener('input',function(){SEATS.back=$('seatBack').value;sv('seats',SEATS)});
@@ -3100,6 +3334,28 @@ document.addEventListener('click',function(ev){
   else if(t.id==='btnScanClear'){
     if($('receiptScanRes')){$('receiptScanRes').hidden=true;$('receiptScanRes').innerHTML='';}
   }
+  else if(t.id==='btnBuyScanConfirm'){
+    if($('bb'))$('bb').click();
+  }
+  else if(t.id==='btnBuyScanBatch'){
+    var who=$('buyScanWho')?$('buyScanWho').value.trim():'';
+    var checks=document.querySelectorAll('input[data-bscanidx]:checked');
+    if(!checks.length){toast('請至少勾選一項商品');return;}
+    var added=0;
+    checks.forEach(function(cb){
+      var it=PENDING_BUY_SCAN[+cb.dataset.bscanidx];
+      if(!it)return;
+      BUY.push({n:it.n,c:it.c,who:who,q:1,p:it.p,shop:it.shop,m:it.m,d:false,imgs:it.img?[it.img]:[]});
+      added++;
+    });
+    PENDING_BUY_SCAN=[];
+    if($('buyScanRes')){$('buyScanRes').hidden=true;$('buyScanRes').innerHTML='';}
+    if(added){sv('buy',BUY);rb();toast('🛍️ 已一次加入 '+added+' 項想買商品！');}
+  }
+  else if(t.id==='btnBuyScanClear'){
+    PENDING_BUY_SCAN=[];
+    if($('buyScanRes')){$('buyScanRes').hidden=true;$('buyScanRes').innerHTML='';}
+  }
   else if(t.id==='btnGoAiSet'){
     switchView('info',false);
     setTimeout(function(){var box=$('aiReceiptSettingsBox');if(box)box.scrollIntoView({behavior:'smooth',block:'center'});},100);
@@ -3152,6 +3408,10 @@ document.addEventListener('change',async function(ev){
   }
   if(d.k!==undefined){CK[+d.k].d=t.checked;sv('chk2',CK);rk()}
   else if(d.bchk!==undefined){var bi=+d.bchk;if(BUY[bi]){BUY[bi].d=t.checked;sv('buy',BUY);rb();}}
+  else if(d.bscanidx!==undefined){
+    var bBtn=$('btnBuyScanBatch');
+    if(bBtn){var cnt=document.querySelectorAll('input[data-bscanidx]:checked').length;bBtn.textContent='✓ 一次加入勾選的 '+cnt+' 項';}
+  }
   else if(d.a!==undefined){EX.items[+d.a].a=Math.max(0,+t.value||0);sv('exp',EX);re()}
   else if(d.c!==undefined){EX.items[+d.c].c=t.value;sv('exp',EX);re()}
   else if(t.id==='rate'){
