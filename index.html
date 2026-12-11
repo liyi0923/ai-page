@@ -524,11 +524,11 @@ a.tel{
   border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.32);
 }
 /* 首頁快捷工具列・今日下一站・多日天氣預報 */
-.quick-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.quick-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
 .quick-tools button{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  padding:11px 6px;border-radius:16px;border:1px solid var(--line);background:var(--card);
-  color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);
+  padding:10px 4px;border-radius:16px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);white-space:nowrap;
 }
 .quick-tools button .qt-ic{font-size:18px;line-height:1.1}
 .today-card{border:1.5px solid var(--acc-mid);background:linear-gradient(180deg,var(--card) 0%,var(--surface) 100%)}
@@ -581,13 +581,42 @@ a.tel{
   padding:26px 22px;text-align:center;border:1.5px solid #c1c8c2;box-shadow:0 16px 40px rgba(0,0,0,.42);
 }
 .jp-big-lead{font-size:13px;font-weight:700;color:#274e3b;margin:0 0 12px}
-.jp-big-main{font-family:var(--serif);font-size:29px;font-weight:700;line-height:1.42;margin:0 0 12px;word-break:break-word;color:#1b1c1a}
-.jp-big-kana{font-size:14.5px;color:#414843;margin:0 0 4px;line-height:1.5}
+.jp-big-main{font-family:var(--serif);font-size:29px;font-weight:700;line-height:1.42;margin:0 0 12px;word-break:break-word;color:#1b1c1a;white-space:pre-line}
+.jp-big-main.order{font-size:21px;text-align:left;background:#ffffff;border:1px solid #d5dbd6;border-radius:16px;padding:14px 16px}
+.jp-big-kana{font-size:14.5px;color:#414843;margin:0 0 4px;line-height:1.5;white-space:pre-line}
 .jp-big-romaji{font-family:var(--mono);font-size:12.5px;color:#717973;margin:0 0 14px}
-.jp-big-zh{display:inline-block;background:#efeeea;color:#274e3b;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.jp-big-zh{display:inline-block;background:#efeeea;color:#274e3b;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:16px;margin-bottom:16px;line-height:1.5;white-space:pre-line}
 .jp-big-acts{display:flex;gap:8px}
 .jp-big-acts button{flex:1;padding:12px 10px;border-radius:14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid #c1c8c2;background:#ffffff;color:#1b1c1a}
 .jp-big-acts button.go{background:#274e3b;border-color:#274e3b;color:#ffffff}
+/* 拍菜單點餐與拍藥妝包裝解說 */
+.menu-row{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card-sub);
+}
+.menu-row.picked{border-color:var(--acc);background:var(--acc-tint)}
+.menu-info{min-width:0;flex:1}
+.menu-zh{font-size:14px;font-weight:700;line-height:1.35;color:var(--ink)}
+.menu-jp{font-size:12px;color:var(--acc);font-weight:600;margin-top:2px}
+.menu-desc{font-size:11.5px;color:var(--mute);margin-top:3px;line-height:1.4}
+.menu-price{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);margin-top:4px}
+.menu-step{display:flex;align-items:center;gap:5px;flex:none;margin-top:2px}
+.menu-step button{
+  width:28px;height:28px;border-radius:50%;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.menu-step button.plus{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.menu-step span{min-width:1.4em;text-align:center;font-family:var(--mono);font-size:13.5px;font-weight:700}
+.menu-bar{
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.prod-card{
+  padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card-sub);
+}
+.prod-sec{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
+.prod-sec b{display:block;font-size:11.5px;color:var(--acc);margin-bottom:2px}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add .w{flex:1 1 100%}
 .add button,.btn-sm{
@@ -792,7 +821,8 @@ nav.bnav{
     </div>
 
     <div class="quick-tools">
-      <button id="btnOpenJpHome" type="button"><span class="qt-ic">🗣️</span>日語溝通卡</button>
+      <button id="btnOpenJpHome" type="button"><span class="qt-ic">🗣️</span>日語溝通</button>
+      <button id="btnOpenMenuHome" type="button"><span class="qt-ic">📸</span>菜單/藥妝</button>
       <button id="btnDriverQuick" type="button"><span class="qt-ic">🚕</span>給司機看</button>
       <button id="btnNearQuick" type="button"><span class="qt-ic">🧭</span>附近推薦</button>
     </div>
@@ -1298,7 +1328,34 @@ nav.bnav{
       </div>
       <p class="tk" id="jpAiStatus" style="margin-top:5px">翻譯紀錄會存在本機，沒網路也能再次打開給店員看。</p>
     </div>
+    <div id="jpMenuBox" hidden style="margin-bottom:8px">
+      <div class="scan-head" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
+        <div>
+          <p class="scan-title" style="font-size:14px">🍜 拍日文菜單翻譯點餐</p>
+          <p class="scan-sub">自動翻菜名＋台幣換算，勾選想吃的菜直接變點餐大字卡</p>
+        </div>
+        <label class="scan-btn" id="jpMenuBtn">
+          📸 拍菜單
+          <input id="jpMenuInput" type="file" accept="image/*">
+        </label>
+      </div>
+      <div id="jpMenuStatus" class="tk" style="margin-top:6px" hidden></div>
+    </div>
+    <div id="jpProdBox" hidden style="margin-bottom:8px">
+      <div class="scan-head" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
+        <div>
+          <p class="scan-title" style="font-size:14px">💊 拍藥妝／零食包裝解說</p>
+          <p class="scan-sub">拍正面或背面說明，立刻看功效、吃法、禁忌與免稅規定</p>
+        </div>
+        <label class="scan-btn" id="jpProdBtn">
+          📸 拍包裝
+          <input id="jpProdInput" type="file" accept="image/*">
+        </label>
+      </div>
+      <div id="jpProdStatus" class="tk" style="margin-top:6px" hidden></div>
+    </div>
     <div class="jp-list" id="jpList"></div>
+    <div class="menu-bar" id="jpMenuBar" hidden></div>
   </div>
 </div>
 
@@ -3861,6 +3918,48 @@ document.addEventListener('click',function(ev){
   }
   else if(d.wxcity!==undefined){renderWxForecast(+d.wxcity);}
   else if(d.jpcat!==undefined){JP_CAT=d.jpcat;renderJpModal();}
+  else if(d.minc!==undefined){var mi=+d.minc;MENU_QTY[mi]=(MENU_QTY[mi]||0)+1;renderJpModal();}
+  else if(d.mdec!==undefined){var mi=+d.mdec;MENU_QTY[mi]=Math.max(0,(MENU_QTY[mi]||0)-1);renderJpModal();}
+  else if(t.id==='btnMenuClrQty'){MENU_QTY={};renderJpModal();}
+  else if(t.id==='btnMenuOrderCard'){
+    var jpLines=[],zhLines=[],totJpy=0;
+    MENU_ITEMS.forEach(function(it,idx){
+      var q=MENU_QTY[idx]||0;
+      if(q>0){
+        jpLines.push('・'+(it.jp||it.zh)+' × '+q);
+        zhLines.push(it.zh+' ×'+q);
+        totJpy+=(Math.max(0,+it.priceJpy||0)*q);
+      }
+    });
+    if(!jpLines.length){toast('請先按 ＋ 選擇想點的菜');return;}
+    sanitizeEx();
+    openJpBigModal({
+      isOrder:true,
+      jp:'すみません、こちらをお願いします。\n\n'+jpLines.join('\n'),
+      kana:'すみません、こちら を おねがいします。',
+      romaji:'',
+      zh:'點餐明細：'+zhLines.join('、')+(totJpy?('\n預估合計：'+jp(totJpy)+'（約 '+nt(totJpy*EX.rate)+'）'):'')
+    });
+  }
+  else if(t.id==='btnProdAskClerk'){
+    if(CUR_PROD&&CUR_PROD.jpName){
+      openJpBigModal({
+        zh:'請問有賣「'+CUR_PROD.name+'」嗎？',
+        jp:'すみません、こちらの商品はありますか？\n\n'+CUR_PROD.jpName,
+        kana:'すみません、こちら の しょうひん は ありますか？',
+        romaji:'Sumimasen, kochira no shouhin wa arimasu ka?'
+      });
+    }else openJpBigModal(JP_PHRASES[1]);
+  }
+  else if(t.id==='btnProdAddBuy'){
+    if(!CUR_PROD)return;
+    var catGuess=/零食|伴手禮|餅乾|點心|飲/.test(CUR_PROD.category||'')?'零食伴手禮':(/電器|家電/.test(CUR_PROD.category||'')?'電器':(/服|鞋|包/.test(CUR_PROD.category||'')?'服飾鞋包':'藥妝'));
+    var fullN=CUR_PROD.name+(CUR_PROD.jpName&&CUR_PROD.jpName!==CUR_PROD.name&&CUR_PROD.jpName.length<=26?('（'+CUR_PROD.jpName+'）'):'');
+    var noteStr=[CUR_PROD.summary,CUR_PROD.usage?('用法：'+CUR_PROD.usage):''].filter(Boolean).join('｜');
+    BUY.push({n:fullN,c:catGuess,who:'',q:1,p:0,shop:'',m:noteStr,d:false,imgs:CUR_PROD_IMG?[CUR_PROD_IMG]:[]});
+    sv('buy',BUY);rb();
+    toast('🛍️ 已加入想買清單：'+CUR_PROD.name);
+  }
   else if(d.jpopen!==undefined){
     var parts=d.jpopen.split('_'),kind=parts[0],idx=+parts[1];
     var arr=(kind==='c')?JP_CUSTOM:JP_PHRASES.filter(function(p){return p.cat===JP_CAT});
@@ -3960,8 +4059,10 @@ if($('driverClose'))$('driverClose').onclick=closeDriverModal;
 if($('driverModal'))$('driverModal').addEventListener('click',function(ev){if(ev.target.id==='driverModal')closeDriverModal()});
 if($('btnNearQuick'))$('btnNearQuick').onclick=function(){if($('btnHomeNear'))$('btnHomeNear').click();};
 
-/* 🗣️ 日語大字溝通卡（離線常用句＋AI 即時翻譯） */
+/* 🗣️ 日語大字溝通卡（離線常用句＋AI 即時翻譯＋拍菜單點餐＋拍藥妝包裝） */
 var JP_CATS=[
+  {id:'menu',lb:'📸 拍菜單點餐'},
+  {id:'product',lb:'💊 拍藥妝包裝'},
   {id:'shop',lb:'🛍️ 購物退稅'},
   {id:'food',lb:'🍜 餐廳點餐'},
   {id:'move',lb:'🚃 交通問路'},
@@ -3984,7 +4085,24 @@ var JP_PHRASES=[
   {cat:'move',zh:'請問這班車有停這站嗎？',jp:'すみません、この電車はこの駅に停まりますか？',kana:'すみません、この でんしゃ は この えき に とまりますか？',romaji:'Sumimasen, kono densha wa kono eki ni tomarimasu ka?'}
 ];
 var JP_CAT='shop',JP_CUSTOM=ld('jp_custom_v1',null);if(!Array.isArray(JP_CUSTOM))JP_CUSTOM=[];
-var CUR_JP_CARD=null,JP_AI_BUSY=false;
+var CUR_JP_CARD=null,JP_AI_BUSY=false,JP_MENU_BUSY=false,JP_PROD_BUSY=false;
+var MENU_ITEMS=[],MENU_SHOP='',MENU_QTY={},CUR_PROD=null,CUR_PROD_IMG='';
+
+function renderMenuBar(){
+  var bar=$('jpMenuBar');if(!bar)return;
+  if(JP_CAT!=='menu'||!MENU_ITEMS.length){bar.hidden=true;return;}
+  var totalQty=0,totalJpy=0;
+  MENU_ITEMS.forEach(function(it,idx){
+    var q=MENU_QTY[idx]||0;
+    if(q>0){totalQty+=q;totalJpy+=(Math.max(0,+it.priceJpy||0)*q);}
+  });
+  if(!totalQty){bar.hidden=true;return;}
+  sanitizeEx();
+  bar.hidden=false;
+  bar.innerHTML='<div style="font-size:12.5px;font-weight:700;color:var(--ink)">已選 '+totalQty+' 份'+(totalJpy?(' · 約 '+jp(totalJpy)+'（'+nt(totalJpy*EX.rate)+'）'):'')+'</div>'
+    +'<div style="display:flex;gap:6px"><button class="btn-sm sec" id="btnMenuClrQty" type="button">清空</button>'
+    +'<button class="btn-sm" id="btnMenuOrderCard" type="button">🗣️ 產生點餐大字卡 →</button></div>';
+}
 
 function renderJpModal(){
   if($('jpCatPills')){
@@ -3993,7 +4111,67 @@ function renderJpModal(){
     }).join('');
   }
   if($('jpAiBox'))$('jpAiBox').hidden=(JP_CAT!=='ai');
+  if($('jpMenuBox'))$('jpMenuBox').hidden=(JP_CAT!=='menu');
+  if($('jpProdBox'))$('jpProdBox').hidden=(JP_CAT!=='product');
   var listEl=$('jpList');if(!listEl)return;
+
+  if(JP_CAT==='menu'){
+    if(!MENU_ITEMS.length){
+      listEl.innerHTML='<p class="tk" style="text-align:center;padding:18px 8px">點上方「📸 拍菜單」拍下日本餐廳菜單（手寫、直書皆可），AI 會幫你逐道翻譯＋換算台幣，勾選想點的菜直接產出日文點餐大字卡！</p>';
+      renderMenuBar();return;
+    }
+    sanitizeEx();
+    var mh=(MENU_SHOP?'<div class="cv" style="font-weight:600;margin-bottom:2px">🍽️ 辨識結果：'+E(MENU_SHOP)+'（點 ＋ 選菜產生點餐卡）</div>':'');
+    mh+=MENU_ITEMS.map(function(it,idx){
+      var q=MENU_QTY[idx]||0;
+      var p=Math.max(0,Math.round(+it.priceJpy||0));
+      return '<div class="menu-row'+(q>0?' picked':'')+'">'
+        +'<div class="menu-info">'
+        +'<div class="menu-zh">'+(it.hot?'🔥 ':'')+E(it.zh)+(it.tag?' <span class="tag">'+E(it.tag)+'</span>':'')+'</div>'
+        +(it.jp?'<div class="menu-jp">'+E(it.jp)+'</div>':'')
+        +(it.desc?'<div class="menu-desc">'+E(it.desc)+'</div>':'')
+        +(p?'<div class="menu-price">'+jp(p)+' <span class="cv">≈ '+nt(p*EX.rate)+'</span></div>':'')
+        +'</div>'
+        +'<div class="menu-step">'
+        +'<button type="button" data-mdec="'+idx+'" aria-label="減少">−</button>'
+        +'<span>'+q+'</span>'
+        +'<button type="button" class="plus" data-minc="'+idx+'" aria-label="增加">＋</button>'
+        +'</div></div>';
+    }).join('');
+    listEl.innerHTML=mh;
+    renderMenuBar();
+    return;
+  }
+
+  if(JP_CAT==='product'){
+    renderMenuBar();
+    if(!CUR_PROD){
+      listEl.innerHTML='<p class="tk" style="text-align:center;padding:18px 8px">在藥妝店或超市看不懂日文藥盒、保養品或零食成分？點上方「📸 拍包裝」，立刻看中文功效、吃法用法與退稅消耗品提醒！</p>';
+      return;
+    }
+    var p=CUR_PROD;
+    var taxPill=p.consumable
+      ?'<span class="buy-chip" style="background:var(--warn-soft);border-color:transparent;color:var(--warn)">🛍️ 免稅消耗品（密封袋出境前不可拆封）</span>'
+      :'<span class="buy-chip who">🛍️ 一般物品（免稅後旅途中可直接使用）</span>';
+    listEl.innerHTML='<div class="prod-card">'
+      +'<div style="display:flex;gap:11px;align-items:flex-start">'
+      +(CUR_PROD_IMG?'<img class="item-img" src="'+E(CUR_PROD_IMG)+'" alt="" style="width:68px;height:68px;object-fit:cover;flex:none">':'')
+      +'<div style="min-width:0;flex:1">'
+      +'<div class="nm">'+E(p.name)+(p.category?' <span class="tag">'+E(p.category)+'</span>':'')+'</div>'
+      +(p.jpName?'<div class="menu-jp" style="margin-top:3px">'+E(p.jpName)+'</div>':'')
+      +'<div style="margin-top:6px">'+taxPill+'</div>'
+      +'</div></div>'
+      +(p.summary?'<div class="prod-sec"><b>📌 這是什麼／主要功效</b>'+E(p.summary)+'</div>':'')
+      +(p.usage?'<div class="prod-sec"><b>💊 用法用量／怎麼吃</b>'+E(p.usage)+'</div>':'')
+      +(p.caution?'<div class="prod-sec" style="color:var(--warn)"><b style="color:var(--warn)">⚠️ 注意事項／過敏原</b>'+E(p.caution)+'</div>':'')
+      +'<div class="scan-acts" style="margin-top:12px">'
+      +'<button class="btn-sm sec" id="btnProdAskClerk" type="button">🗣️ 問店員有貨嗎</button>'
+      +'<button class="btn-sm" id="btnProdAddBuy" type="button">🛍️ 加入想買清單</button>'
+      +'</div></div>';
+    return;
+  }
+
+  renderMenuBar();
   var items=(JP_CAT==='ai')?JP_CUSTOM:JP_PHRASES.filter(function(p){return p.cat===JP_CAT});
   if(!items.length){
     listEl.innerHTML='<p class="tk" style="text-align:center;padding:16px 8px">在上方輸入任何你想說的中文，按一下立即翻成禮貌日文大字卡，並自動存在本機供離線重複使用！</p>';
@@ -4016,7 +4194,11 @@ function closeJpModal(){if($('jpModal'))$('jpModal').hidden=true}
 function openJpBigModal(item){
   if(!item)return;
   CUR_JP_CARD=item;
-  if($('jpBigText'))$('jpBigText').textContent=item.jp||'';
+  var mainEl=$('jpBigText');
+  if(mainEl){
+    mainEl.textContent=item.jp||'';
+    mainEl.classList.toggle('order',!!item.isOrder);
+  }
   if($('jpBigKana'))$('jpBigKana').textContent=item.kana||'';
   if($('jpBigRomaji'))$('jpBigRomaji').textContent=item.romaji||'';
   if($('jpBigZh'))$('jpBigZh').textContent=item.zh+(item.note?('（'+item.note+'）'):'');
@@ -4027,6 +4209,7 @@ function closeJpBigModal(){
   try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
 }
 if($('btnOpenJpHome'))$('btnOpenJpHome').onclick=function(){openJpModal('shop')};
+if($('btnOpenMenuHome'))$('btnOpenMenuHome').onclick=function(){openJpModal('menu')};
 if($('btnBuyAskJp'))$('btnBuyAskJp').onclick=function(){openJpBigModal(JP_PHRASES[1])};
 if($('jpClose'))$('jpClose').onclick=closeJpModal;
 if($('jpBigClose'))$('jpBigClose').onclick=closeJpBigModal;
@@ -4089,6 +4272,87 @@ if($('btnJpAiGo'))$('btnJpAiGo').onclick=async function(){
     if(btn){btn.disabled=false;btn.textContent='✨ AI 翻成禮貌日文大字卡';}
   }
 };
+
+/* 📸 拍日文菜單翻譯點餐 */
+if($('jpMenuInput'))$('jpMenuInput').addEventListener('change',async function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  ev.target.value='';
+  if(!file||JP_MENU_BUSY)return;
+  JP_MENU_BUSY=true;
+  var btn=$('jpMenuBtn'),st=$('jpMenuStatus'),sec=0,tm=null;
+  if(btn)btn.classList.add('busy');
+  if(st){
+    st.hidden=false;st.style.color='var(--acc)';
+    st.textContent='⏳ AI 正在辨識日文菜單與換算台幣…（0 秒）';
+    tm=setInterval(function(){sec++;st.textContent='⏳ AI 正在辨識日文菜單與換算台幣…（'+sec+' 秒）';},1000);
+  }
+  try{
+    var dataUrl=await compressImageFile(file,1100,0.76);
+    var res=null;
+    if(GEMINI_KEY){
+      var mp='你是日本餐廳菜單翻譯與點餐助手。請辨識菜單上清楚可辨的菜色（最多20項），只回傳 JSON：shopType(餐廳類型)、items陣列每筆含zh(繁中菜名)、jp(日文原名)、priceJpy(日幣純數字，無則0)、desc(白話說明最多28字)、tag(標籤如招牌必點/含牛/含豬/生食/辣/飲品，無則空字串)、hot(布林)。';
+      var ms={type:'OBJECT',properties:{shopType:{type:'STRING'},items:{type:'ARRAY',items:{type:'OBJECT',properties:{zh:{type:'STRING'},jp:{type:'STRING'},priceJpy:{type:'NUMBER'},desc:{type:'STRING'},tag:{type:'STRING'},hot:{type:'BOOLEAN'}},required:['zh','jp','priceJpy','desc','tag','hot']}}},required:['shopType','items']};
+      res={menu:await callGeminiDirect(dataUrl,GEMINI_KEY,mp,ms)};
+    }else if(GAS_URL){
+      res=await gasPost({action:'scanMenu',dataUrl:dataUrl},60000);
+    }else throw new Error('尚未設定 AI 後端');
+    var menu=res&&(res.menu||res);
+    if(!menu||!Array.isArray(menu.items)||!menu.items.length)throw new Error((res&&res.error)||'未辨識出菜單品項，請拍近一點再試');
+    MENU_SHOP=String(menu.shopType||'').trim();
+    MENU_ITEMS=menu.items;
+    MENU_QTY={};
+    if(st){st.style.color='var(--acc)';st.textContent='✅ 已辨識 '+MENU_ITEMS.length+' 道菜！按 ＋ 選好菜色即可產出日文點餐大字卡。';}
+    renderJpModal();
+    toast('🍜 已翻譯 '+MENU_ITEMS.length+' 道菜單品項！');
+  }catch(err){
+    if(st){st.hidden=false;st.style.color='var(--warn)';st.textContent='⚠️ 菜單辨識失敗：'+((err&&err.message)||'請稍後再試');}
+    toast('菜單辨識失敗');
+  }finally{
+    if(tm)clearInterval(tm);
+    JP_MENU_BUSY=false;
+    if(btn)btn.classList.remove('busy');
+  }
+});
+
+/* 💊 拍藥妝／零食包裝翻譯 */
+if($('jpProdInput'))$('jpProdInput').addEventListener('change',async function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  ev.target.value='';
+  if(!file||JP_PROD_BUSY)return;
+  JP_PROD_BUSY=true;
+  var btn=$('jpProdBtn'),st=$('jpProdStatus'),sec=0,tm=null;
+  if(btn)btn.classList.add('busy');
+  if(st){
+    st.hidden=false;st.style.color='var(--acc)';
+    st.textContent='⏳ AI 正在翻譯包裝功效、用法與成分…（0 秒）';
+    tm=setInterval(function(){sec++;st.textContent='⏳ AI 正在翻譯包裝功效、用法與成分…（'+sec+' 秒）';},1000);
+  }
+  try{
+    var dataUrl=await compressImageFile(file,1100,0.76);
+    var res=null;
+    if(GEMINI_KEY){
+      var pp='你是日本藥妝、保養品與伴手禮包裝翻譯助手。辨識這張正面或背面照片並只回傳 JSON：name(繁中含品牌名)、jpName(日文原名)、category(類別)、summary(用途功效2句內)、usage(用法用量或吃法)、caution(禁忌或過敏原)、consumable(是否為免稅消耗品布林)。';
+      var ps={type:'OBJECT',properties:{name:{type:'STRING'},jpName:{type:'STRING'},category:{type:'STRING'},summary:{type:'STRING'},usage:{type:'STRING'},caution:{type:'STRING'},consumable:{type:'BOOLEAN'}},required:['name','jpName','category','summary','usage','caution','consumable']};
+      res={product:await callGeminiDirect(dataUrl,GEMINI_KEY,pp,ps)};
+    }else if(GAS_URL){
+      res=await gasPost({action:'scanProduct',dataUrl:dataUrl},60000);
+    }else throw new Error('尚未設定 AI 後端');
+    var prod=res&&(res.product||res);
+    if(!prod||!prod.name)throw new Error((res&&res.error)||'未辨識出包裝資訊，請拍清楚一點再試');
+    CUR_PROD=prod;
+    CUR_PROD_IMG=dataUrl;
+    if(st){st.style.color='var(--acc)';st.textContent='✅ 包裝翻譯完成！';}
+    renderJpModal();
+    toast('💊 已完成包裝解說：'+prod.name);
+  }catch(err){
+    if(st){st.hidden=false;st.style.color='var(--warn)';st.textContent='⚠️ 包裝辨識失敗：'+((err&&err.message)||'請稍後再試');}
+    toast('包裝辨識失敗');
+  }finally{
+    if(tm)clearInterval(tm);
+    JP_PROD_BUSY=false;
+    if(btn)btn.classList.remove('busy');
+  }
+});
 
 /* 🧳 個人冬季行李打包清單（純本機儲存，不覆蓋別人） */
 function DEF_PACK(){return[
