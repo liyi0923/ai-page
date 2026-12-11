@@ -488,6 +488,37 @@ a.tel{
 .scan-item-body{min-width:0;flex:1}
 .scan-item-name{font-size:13.5px;font-weight:700;line-height:1.3;word-break:break-word}
 .scan-item-sub{font-size:11.5px;color:var(--mute);margin-top:3px;line-height:1.4;word-break:break-word}
+/* GPS 附近熱門推薦卡片 */
+.near-card{
+  background:var(--card-sub);border:1px solid var(--line);border-radius:16px;
+  padding:12px 13px;margin-top:9px;
+}
+.near-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.near-name{font-weight:700;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.near-jp{display:block;font-size:11.5px;color:var(--mute-soft);font-weight:500;margin-top:1px}
+.near-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+.near-star{
+  display:inline-flex;align-items:center;gap:2px;font-family:var(--mono);font-size:11.5px;font-weight:700;
+  padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);
+}
+.near-dist{
+  display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:11.5px;font-weight:600;
+  padding:2px 8px;border-radius:999px;background:var(--acc-tint);color:var(--acc);
+}
+.near-desc{font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.5}
+.near-btns{display:flex;gap:6px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+.near-btns a,.near-btns button{
+  flex:1;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font:inherit;font-size:11.5px;font-weight:600;text-align:center;text-decoration:none;
+  cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;
+}
+.near-btns a.go,.near-btns button.go{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.near-btns button.saved{background:var(--acc-tint);border-color:transparent;color:var(--acc)}
+.pin-near{
+  width:24px;height:24px;border-radius:50%;background:#904b2e;color:#fff;
+  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.32);
+}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add .w{flex:1 1 100%}
 .add button,.btn-sm{
@@ -770,6 +801,7 @@ nav.bnav{
       </div>
       <div class="base-acts">
         <button id="btnDriverTop" type="button">🚕 給司機看</button>
+        <button id="btnHomeNear" type="button">🧭 附近推薦</button>
         <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">🗺️ 地圖</a>
       </div>
     </div>
@@ -896,6 +928,24 @@ nav.bnav{
       </div>
       <p class="tk" id="wishLocStatus" style="margin:0;padding:0 14px 10px;background:var(--card-sub)">點「開啟即時定位」可在地圖追蹤目前位置與計算各店距離。</p>
     </div>
+
+    <section class="box" id="nearRecBox">
+      <h2>🧭 附近熱門推薦 <span class="prog" id="nearAreaBadge">GPS + AI</span></h2>
+      <p class="tk" style="margin-top:0">依你目前 GPS 位置自動推薦附近熱門美食、景點或咖啡廳，結果會同步標記在上方地圖，喜歡可一鍵存進口袋名單。</p>
+      <div class="pills" id="nearTypePills" style="margin-top:10px"></div>
+      <div class="add" style="margin-top:4px">
+        <select id="nearRadius" style="flex:0 0 auto">
+          <option value="800">步行 10 分內 (800m)</option>
+          <option value="1500" selected>附近 1.5 公里</option>
+          <option value="3000">附近 3 公里</option>
+        </select>
+        <input id="nearKw" style="flex:1" placeholder="選填條件（例：拉麵、燒肉、營業中、夜景）">
+        <button id="btnNearGps" type="button" style="flex:1 1 56%">📡 用目前位置推薦</button>
+        <button id="btnNearHotel" class="btn-sm sec" type="button" style="flex:1 1 36%">🏨 試用住宿附近</button>
+      </div>
+      <div id="nearRes" hidden style="margin-top:10px"></div>
+    </section>
+
     <section class="box">
       <h2>口袋名單 <span class="prog" id="wishCount"></span></h2>
       <div class="search-bar">
@@ -1201,7 +1251,7 @@ function toast(msg){
   t.textContent=msg;t.classList.add('show');
   clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2400);
 }
-var DRAFT_IMGS={itin:[],edit:[],prep:[],tix:[],cost:[],tixEdit:[],buy:[],buyEdit:[]};
+var DRAFT_IMGS={itin:[],edit:[],prep:[],tix:[],cost:[],costEdit:[],tixEdit:[],wishEdit:[],buy:[],buyEdit:[]};
 function getImgs(obj){
   if(!obj)return[];
   if(Array.isArray(obj.imgs)&&obj.imgs.length)return obj.imgs;
@@ -1454,7 +1504,7 @@ var SEATS=ld('seats',null)||{out:'',back:''};
 var WISH=ld('wish',null);if(!Array.isArray(WISH))WISH=DEF_WISH();
 var BUY=ld('buy',null);if(!Array.isArray(BUY))BUY=[];
 
-var CUR=0,EDIT_K=-1,EDIT_TX=-1,EDIT_BUY=-1,WISH_AREA='全部',WISH_CAT='全部',WISH_Q='',BUY_STAT='全部',BUY_CAT='全部',BUY_Q='',CUR_VIEW='home';
+var CUR=0,EDIT_K=-1,EDIT_TX=-1,EDIT_EX=-1,EDIT_WISH=-1,EDIT_BUY=-1,WISH_AREA='全部',WISH_CAT='全部',WISH_Q='',BUY_STAT='全部',BUY_CAT='全部',BUY_Q='',CUR_VIEW='home';
 var dayTabs=$('dayTabs'),box=$('day');
 var VIEWS=['home','itin','tix','cost','wish','buy','info'];
 
@@ -1682,7 +1732,7 @@ $('btnMapFit').onclick=function(){refreshItinMap();toast('已縮放至當日路�
 $('btnMapHotel').onclick=function(){if(ITIN_MAP){ITIN_MAP.setView(HOTEL_POS,16);toast('已聚焦住宿：榮-和inn401')}};
 
 /* 想去清單＋即時定位＋搜尋 */
-var WISH_MARKERS={},USER_POS=null,LAST_USER_POS=null,LAST_GEO_UI_TS=0,USER_MARKER=null,USER_CIRCLE=null,WISH_WATCH_ID=null;
+var WISH_MARKERS={},NEAR_MARKERS={},NEAR_PLACES=[],NEAR_TYPE='all',NEAR_BUSY=false,USER_POS=null,LAST_USER_POS=null,LAST_GEO_UI_TS=0,USER_MARKER=null,USER_CIRCLE=null,WISH_WATCH_ID=null;
 var WCATS=['全部','美食','購物','景點','伴手禮'];
 
 function distMeters(lat1,lng1,lat2,lng2){
@@ -1732,6 +1782,17 @@ function refreshWishMap(autoFit){
         .addTo(WISH_LAYER);
       WISH_MARKERS[idx]=mk;
       bounds.push([w.lat,w.lng]);
+    }
+  });
+  NEAR_MARKERS={};
+  NEAR_PLACES.forEach(function(p,idx){
+    if(typeof p.lat==='number'&&typeof p.lng==='number'){
+      var walkU='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(p.lat+','+p.lng);
+      var mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="pin-near">'+(idx+1)+'</div>',iconSize:[24,24],iconAnchor:[12,12]})})
+        .bindPopup('<b>✨ '+(idx+1)+'. '+E(p.n)+'</b>'+(p.rating?' ⭐'+E(p.rating):'')+(p.reason?'<br>'+E(p.reason):'')+'<br><a href="'+E(walkU)+'" target="_blank" rel="noopener">步行導航</a>')
+        .addTo(WISH_LAYER);
+      NEAR_MARKERS[idx]=mk;
+      bounds.push([p.lat,p.lng]);
     }
   });
   if(USER_POS)bounds.push(USER_POS);
@@ -1979,7 +2040,7 @@ function rw(autoFit){
   $('wishCatPills').innerHTML=WCATS.map(function(c){
     return '<button class="pill'+(WISH_CAT===c?' on':'')+'" data-wc="'+E(c)+'" type="button">'+(c==='全部'?'全部分類':E(c))+'</button>';
   }).join('');
-  var filtered=WISH.map(function(w,i){return{n:w.n,a:w.a||'奈良・其他地區',c:w.c||'景點',m:w.m||'',q:w.q||w.n,mapUrl:w.mapUrl||'',lat:w.lat,lng:w.lng,i:i}})
+  var filtered=WISH.map(function(w,i){return{n:w.n,a:w.a||'奈良・其他地區',c:w.c||'景點',m:w.m||'',q:w.q||w.n,mapUrl:w.mapUrl||'',lat:w.lat,lng:w.lng,imgs:getImgs(w),i:i}})
     .filter(matchWish);
   var isFiltering=WISH_AREA!=='全部'||WISH_CAT!=='全部'||!!WISH_Q;
   $('wishCount').textContent=isFiltering?('符合 '+filtered.length+' / 共 '+WISH.length+' 處'):('共 '+filtered.length+' 處');
@@ -1993,17 +2054,35 @@ function rw(autoFit){
     var dStr=hasPin?wishDistText(w.lat,w.lng):'';
     var mapHref=E(safeHref(w.mapUrl,G(q)));
     var navHref=E(hasPin?N(w.lat+','+w.lng):N(q));
-    return '<div class="wcard">'
-      +'<div style="display:flex;align-items:flex-start;gap:6px">'
+    var h='<div class="wcard">'
+      +'<div style="display:flex;align-items:flex-start;gap:4px">'
       +'<span class="nm" style="flex:1">'+E(w.n)+' <span class="tag">'+E(w.c)+'</span> <span class="tag">'+E(w.a)+'</span></span>'
+      +'<button class="ed-btn" data-wed="'+w.i+'" type="button" title="編輯">✎</button>'
       +'<button class="x" data-wx="'+w.i+'" type="button" title="刪除">×</button></div>'
-      +(w.m?'<div class="cv" style="margin-top:4px">'+E(w.m)+'</div>':'')
+      +(w.m?'<div class="cv" style="margin-top:4px">'+lk(w.m)+'</div>':'')
       +(dStr?'<div class="cv" style="margin-top:4px;color:var(--info);font-weight:500">📍 '+E(dStr)+'</div>':'')
-      +'<div class="btns">'
-      +'<button type="button" data-wadd="'+w.i+'" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button>'
-      +(hasPin?'<button type="button" data-wpin="'+w.i+'">定位</button>':'')
-      +'<a href="'+mapHref+'" target="_blank" rel="noopener">地圖</a>'
-      +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">導航</a></div></div>';
+      +renderItemImgs(w,w.n);
+    if(EDIT_WISH===w.i){
+      h+='<div class="edit-form">'
+        +'<input class="w" id="ewn" value="'+E(w.n)+'" placeholder="地點名稱（或貼上 Google Maps 連結）">'
+        +'<select class="half" id="ewa">'+WAREAS.slice(1).map(function(ar){return '<option value="'+E(ar)+'"'+(w.a===ar?' selected':'')+'>'+E(ar)+'</option>'}).join('')+'</select>'
+        +'<select class="half" id="ewc">'+WCATS.slice(1).map(function(ct){return '<option value="'+E(ct)+'"'+(w.c===ct?' selected':'')+'>'+E(ct)+'</option>'}).join('')+'</select>'
+        +'<input class="w" id="ewm" value="'+E(w.m||'')+'" placeholder="備註（必吃、營業時間、連結…）">'
+        +'<input class="w" id="ewq" value="'+E(w.q||w.n)+'" placeholder="Google 地圖搜尋關鍵字（更改會自動重新定位）">'
+        +imgPickerHtml('wishEdit','📷 新增／管理圖片')
+        +'<div class="edit-acts">'
+        +'<button class="btn-sm" data-wsave="'+w.i+'" type="button">儲存修改</button>'
+        +'<button class="btn-sm sec" data-wcancel="1" type="button">取消</button>'
+        +'</div></div>';
+    }else{
+      h+='<div class="btns">'
+        +'<button type="button" data-wadd="'+w.i+'" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button>'
+        +(hasPin?'<button type="button" data-wpin="'+w.i+'">定位</button>':'')
+        +'<a href="'+mapHref+'" target="_blank" rel="noopener">地圖</a>'
+        +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">導航</a></div>';
+    }
+    h+='</div>';
+    return h;
   }).join('');
   refreshWishMap(autoFit);
 }
@@ -2201,13 +2280,32 @@ function re(){
   if($('ppl'))$('ppl').value=EX.people;
   $('el').innerHTML=EX.items.map(function(e,i){
     var o='≈ '+(e.c==='TWD'?jp(e.a/EX.rate):nt(e.a*EX.rate));
-    return '<div class="ex"><div class="l1"><span class="nm">'+E(e.n)+'</span><button class="x" data-ex="'+i+'" type="button" title="刪除">×</button></div>'
-      +(e.note?'<div class="cv">'+E(e.note)+'</div>':'')
-      +renderItemImgs(e,e.n)
-      +'<div class="l2"><input type="number" inputmode="decimal" min="0" value="'+e.a+'" data-a="'+i+'">'
-      +'<select data-c="'+i+'"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select>'
-      +'<span class="cv">'+o+'</span>'
-      +'<button class="st s'+e.s+'" data-s="'+i+'" type="button">'+ST[e.s]+'</button></div></div>';
+    var h='<div class="ex"><div class="l1"><span class="nm">'+E(e.n)+'</span>'
+      +'<div style="display:flex;align-items:center;gap:2px;flex:none">'
+      +'<button class="ed-btn" data-eed="'+i+'" type="button" title="編輯">✎</button>'
+      +'<button class="x" data-ex="'+i+'" type="button" title="刪除">×</button></div></div>'
+      +(e.note?'<div class="cv">'+lk(e.note)+'</div>':'')
+      +renderItemImgs(e,e.n);
+    if(EDIT_EX===i){
+      h+='<div class="edit-form">'
+        +'<input class="w" id="een" value="'+E(e.n)+'" placeholder="支出項目名稱">'
+        +'<input class="w" id="eenote" value="'+E(e.note||'')+'" placeholder="備註（品項摘要、日期、免稅紀錄…）">'
+        +'<input class="half" id="eea" type="number" inputmode="decimal" min="0" value="'+e.a+'" placeholder="金額">'
+        +'<select class="half" id="eec"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select>'
+        +'<select class="w" id="ees"><option value="0"'+(e.s===0?' selected':'')+'>已付</option><option value="1"'+(e.s===1?' selected':'')+'>已訂</option><option value="2"'+(e.s===2?' selected':'')+'>預計</option></select>'
+        +imgPickerHtml('costEdit','📷 新增／管理收據圖')
+        +'<div class="edit-acts">'
+        +'<button class="btn-sm" data-esave="'+i+'" type="button">儲存修改</button>'
+        +'<button class="btn-sm sec" data-ecancel="1" type="button">取消</button>'
+        +'</div></div>';
+    }else{
+      h+='<div class="l2"><input type="number" inputmode="decimal" min="0" value="'+e.a+'" data-a="'+i+'">'
+        +'<select data-c="'+i+'"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select>'
+        +'<span class="cv">'+o+'</span>'
+        +'<button class="st s'+e.s+'" data-s="'+i+'" type="button">'+ST[e.s]+'</button></div>';
+    }
+    h+='</div>';
+    return h;
   }).join('');
   var sm=[0,1,2].map(function(k){return EX.items.filter(function(e){return e.s===k}).reduce(function(a,e){return a+tw(e)},0)});
   var all=sm[0]+sm[1]+sm[2];
@@ -2857,6 +2955,140 @@ if($('buyScanInput'))$('buyScanInput').addEventListener('change',async function(
   }
 });
 
+/* GPS 附近熱門景點／美食 AI 推薦 */
+var NEAR_TYPES=[
+  {id:'all',lb:'✨ 美食＋景點'},
+  {id:'food',lb:'🍜 熱門美食'},
+  {id:'spot',lb:'⛩️ 熱門景點'},
+  {id:'cafe',lb:'☕ 咖啡甜點'},
+  {id:'shop',lb:'🛍️ 逛街購物'}
+];
+function renderNearTypePills(){
+  var box=$('nearTypePills');if(!box)return;
+  box.innerHTML=NEAR_TYPES.map(function(t){
+    return '<button class="pill'+(NEAR_TYPE===t.id?' on':'')+'" data-ntype="'+t.id+'" type="button">'+t.lb+'</button>';
+  }).join('');
+}
+renderNearTypePills();
+
+function isNearSaved(p){
+  var nm=(p.n||'').toLowerCase();
+  return WISH.some(function(w){return (w.n||'').toLowerCase()===nm;});
+}
+function renderNearResults(meta){
+  var box=$('nearRes');if(!box)return;
+  if(!NEAR_PLACES.length){box.hidden=true;box.innerHTML='';return;}
+  box.hidden=false;
+  var srcLabel=meta&&meta.grounded==='googleMaps'?'Google Maps 即時資料':(meta&&meta.grounded==='googleSearch'?'Google 搜尋即時資料':'AI 位置推薦');
+  var areaTxt=(meta&&meta.area)||'目前位置附近';
+  if($('nearAreaBadge'))$('nearAreaBadge').textContent=areaTxt;
+  var h='<div class="cv" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">'
+    +'<span>📍 <b>'+E(areaTxt)+'</b> · '+E(srcLabel)+'</span>'
+    +'<button class="cp-btn" id="btnNearClear" type="button">✕ 收合結果</button></div>';
+  h+=NEAR_PLACES.map(function(p,idx){
+    var hasPin=typeof p.lat==='number'&&typeof p.lng==='number';
+    var distTxt='';
+    if(typeof p.distM==='number'){
+      var walkMin=Math.max(1,Math.round(p.distM/75));
+      distTxt=(p.distM<1000?(p.distM+'m'):((p.distM/1000).toFixed(1)+'km'))+' · 步行 '+walkMin+' 分';
+    }
+    var mapHref=E(safeHref(p.mapUrl,G(p.q||p.n)));
+    var walkHref=E('https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(hasPin?(p.lat+','+p.lng):(p.q||p.n)));
+    var saved=isNearSaved(p);
+    return '<article class="near-card">'
+      +'<div class="near-top"><div class="near-name">'+(idx+1)+'. '+E(p.n)
+      +(p.localName&&p.localName!==p.n?'<span class="near-jp">'+E(p.localName)+'</span>':'')
+      +'</div><span class="tag">'+E(p.c||'推薦')+'</span></div>'
+      +'<div class="near-badges">'
+      +(p.rating?'<span class="near-star">⭐ '+E(p.rating)+'</span>':'')
+      +(distTxt?'<span class="near-dist">🚶 '+E(distTxt)+'</span>':'')
+      +(p.hours?'<span class="buy-chip">🕒 '+E(p.hours)+'</span>':'')
+      +'</div>'
+      +(p.reason?'<p class="near-desc">'+E(p.reason)+'</p>':'')
+      +(p.mustTry?'<p class="tk" style="margin-top:4px;color:var(--acc);font-weight:600">🔥 必看／必點：'+E(p.mustTry)+'</p>':'')
+      +'<div class="near-btns">'
+      +(hasPin?'<button type="button" data-npin="'+idx+'">📍 標記</button>':'')
+      +'<a href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
+      +'<a class="go" href="'+walkHref+'" target="_blank" rel="noopener">🚶 導航</a>'
+      +'<button type="button" class="'+(saved?'saved':'')+'" data-nsave="'+idx+'">'+(saved?'✓ 已存口袋':'＋ 存口袋')+'</button>'
+      +'</div></article>';
+  }).join('');
+  box.innerHTML=h;
+}
+
+async function runNearbyRecommend(lat,lng,sourceLabel){
+  if(NEAR_BUSY)return;
+  if(!GAS_URL){toast('尚未設定雲端後端網址');return;}
+  NEAR_BUSY=true;
+  var radius=+($('nearRadius')&&$('nearRadius').value)||1500;
+  var kw=$('nearKw')?$('nearKw').value.trim():'';
+  var b1=$('btnNearGps'),b2=$('btnNearHotel'),box=$('nearRes');
+  if(b1)b1.disabled=true;if(b2)b2.disabled=true;
+  var sec=0,tm=null;
+  if(box){
+    box.hidden=false;
+    box.innerHTML='<div class="cv" id="nearWaitTxt" style="font-weight:600;color:var(--acc);padding:8px 2px">⏳ 正在探索「'+E(sourceLabel)+'」附近熱門推薦…（0 秒）</div>';
+    tm=setInterval(function(){
+      sec++;
+      var el=$('nearWaitTxt');
+      if(el)el.textContent='⏳ AI 正在搜尋附近熱門景點與美食…（'+sec+' 秒）';
+    },1000);
+  }
+  try{
+    var r=await gasPost({action:'recommendNearby',lat:lat,lng:lng,type:NEAR_TYPE,radius:radius,keyword:kw},60000);
+    if(!r||!Array.isArray(r.places)||!r.places.length)throw new Error((r&&r.error)||'附近暫時找不到推薦結果');
+    NEAR_PLACES=r.places;
+    renderNearResults(r);
+    refreshWishMap(false);
+    var fitPts=[[lat,lng]];
+    NEAR_PLACES.forEach(function(p){if(typeof p.lat==='number'&&typeof p.lng==='number')fitPts.push([p.lat,p.lng]);});
+    if(WISH_MAP&&fitPts.length>1)WISH_MAP.fitBounds(fitPts,{padding:[30,30],maxZoom:16});
+    else if(WISH_MAP)WISH_MAP.setView([lat,lng],15);
+    toast('🧭 找到 '+NEAR_PLACES.length+' 間附近熱門推薦！');
+  }catch(err){
+    if(box){
+      box.innerHTML='<div class="cv" style="color:var(--warn);font-weight:600">⚠️ 附近推薦查詢失敗：'+E((err&&err.message)||'請稍後再試')+'</div>';
+    }
+    toast('附近推薦查詢失敗');
+  }finally{
+    if(tm)clearInterval(tm);
+    NEAR_BUSY=false;
+    if(b1)b1.disabled=false;if(b2)b2.disabled=false;
+  }
+}
+
+if($('btnNearGps'))$('btnNearGps').onclick=function(){
+  if(NEAR_BUSY)return;
+  if(USER_POS){
+    runNearbyRecommend(USER_POS[0],USER_POS[1],'目前位置');
+    return;
+  }
+  if(!navigator.geolocation){toast('此瀏覽器不支援 GPS 定位');return;}
+  var box=$('nearRes');
+  if(box){box.hidden=false;box.innerHTML='<div class="cv" style="color:var(--acc);font-weight:600">📡 正在取得你目前的 GPS 位置…</div>';}
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude,lng=pos.coords.longitude;
+    USER_POS=[lat,lng];
+    if(WISH_MAP){
+      if(!USER_MARKER){
+        USER_MARKER=L.marker(USER_POS,{icon:L.divIcon({className:'',html:'<div class="me-pulse"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).bindPopup('<b>💠 我目前的位置</b>').addTo(WISH_MAP);
+      }else USER_MARKER.setLatLng(USER_POS);
+    }
+    runNearbyRecommend(lat,lng,'目前位置');
+  },function(err){
+    var msg=err.code===1?'請允許瀏覽器存取 GPS 定位權限（或點「試用住宿附近」預覽）':(err.code===3?'GPS 定位逾時，請到窗邊再試一次':'無法取得目前位置');
+    if(box)box.innerHTML='<div class="cv" style="color:var(--warn);font-weight:600">⚠️ '+E(msg)+'</div>';
+    toast(msg);
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+};
+if($('btnNearHotel'))$('btnNearHotel').onclick=function(){
+  runNearbyRecommend(HOTEL_POS[0],HOTEL_POS[1],'榮-和inn401 住宿附近');
+};
+if($('btnHomeNear'))$('btnHomeNear').onclick=function(){
+  switchView('wish',false);
+  setTimeout(function(){var el=$('nearRecBox');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},140);
+};
+
 $('seatOut').addEventListener('input',function(){SEATS.out=$('seatOut').value;sv('seats',SEATS)});
 $('seatBack').addEventListener('input',function(){SEATS.back=$('seatBack').value;sv('seats',SEATS)});
 $('cpAddr').onclick=function(){copyText($('hotelAddr').textContent.trim(),'已複製住宿地址')};
@@ -2973,7 +3205,8 @@ async function cloudPush(silent){
       rk();
       if(EDIT_TX<0)rt();
       if(EDIT_BUY<0)rb();
-      re();
+      if(EDIT_EX<0)re();
+      if(EDIT_WISH<0)rw(false);
     }
     await gasPost({action:'save',payload:state});
     var tStr=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -3017,6 +3250,7 @@ async function cloudPull(silent){
       if(p.SEATS)SEATS=p.SEATS;
       svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);svLocal('seats',SEATS);
       $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
+      EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
       buildDayTabs();syncDayTabActive();renderDay();
       if(CUR_VIEW==='itin')refreshItinMap();
       rw(false);rk();rt();re();rb();
@@ -3097,6 +3331,7 @@ if($('importJsonInput'))$('importJsonInput').addEventListener('change',function(
       if(p.SEATS)SEATS=p.SEATS;
       svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);sv('seats',SEATS);
       $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
+      EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
       buildDayTabs();syncDayTabActive();renderDay();rw(false);rk();rt();re();rb();
       toast('✅ 已成功匯入備份檔');
     }catch(err){toast('備份檔格式錯誤，無法匯入')}
@@ -3217,9 +3452,88 @@ document.addEventListener('click',function(ev){
       if(WISH_MARKERS[widx])WISH_MARKERS[widx].openPopup();
     }
   }
+  else if(d.wed!==undefined){
+    EDIT_WISH=(EDIT_WISH===+d.wed)?-1:+d.wed;
+    DRAFT_IMGS.wishEdit=(EDIT_WISH>=0)?getImgs(WISH[EDIT_WISH]).slice():[];
+    rw(false);
+  }
+  else if(d.wcancel!==undefined){EDIT_WISH=-1;DRAFT_IMGS.wishEdit=[];rw(false)}
+  else if(d.wsave!==undefined){
+    (async function(){
+      var wi=+d.wsave,rawN=$('ewn')?$('ewn').value.trim():'';if(!rawN)return;
+      var prevW=WISH[wi]||{};
+      var newA=$('ewa')?$('ewa').value:(prevW.a||'奈良・其他地區');
+      var newC=$('ewc')?$('ewc').value:(prevW.c||'景點');
+      var newM=$('ewm')?$('ewm').value.trim():'';
+      var newQ=$('ewq')?$('ewq').value.trim():'';
+      var lat=typeof prevW.lat==='number'?prevW.lat:null;
+      var lng=typeof prevW.lng==='number'?prevW.lng:null;
+      var mapUrl=prevW.mapUrl||'';
+      var finalN=rawN;
+      var needGeo=false;
+      if(/https?:\/\/[^\s]+/i.test(rawN)){
+        toast('🔗 正在解析新的 Google Maps 連結…');
+        var geo=await resolveMapsInput(rawN);
+        if(geo){
+          if(geo.name)finalN=geo.name;
+          if(typeof geo.lat==='number'&&typeof geo.lng==='number'){lat=geo.lat;lng=geo.lng;}
+          if(geo.mapUrl)mapUrl=safeHref(geo.mapUrl,'');
+          if(geo.area)newA=geo.area;
+        }
+        newQ=finalN;
+      }else{
+        if(!newQ)newQ=finalN;
+        if(newQ!==(prevW.q||prevW.n)){lat=null;lng=null;mapUrl='';needGeo=true;}
+      }
+      var updated={n:finalN,a:newA,c:newC,m:newM,q:newQ,mapUrl:mapUrl,lat:lat,lng:lng,imgs:DRAFT_IMGS.wishEdit.slice()};
+      WISH[wi]=updated;
+      EDIT_WISH=-1;DRAFT_IMGS.wishEdit=[];
+      sv('wish',WISH);rw(false);toast('已更新想去地點');
+      if(needGeo){
+        geocodeWishPlace(newQ).then(function(coords){
+          if(coords&&WISH.indexOf(updated)>=0){
+            updated.lat=coords.lat;updated.lng=coords.lng;
+            sv('wish',WISH);rw(false);toast('已重新更新地圖標記！');
+          }
+        });
+      }
+    })();
+  }
   else if(d.wx!==undefined){
-    var w=WISH[+d.wx];
-    if(confirm('確定要刪除「'+w.n+'」嗎？')){WISH.splice(+d.wx,1);sv('wish',WISH);rw();toast('已刪除地點')}
+    var wi=+d.wx,w=WISH[wi];
+    if(w&&confirm('確定要刪除「'+w.n+'」嗎？')){
+      WISH.splice(wi,1);
+      if(EDIT_WISH===wi){EDIT_WISH=-1;DRAFT_IMGS.wishEdit=[];}
+      else if(EDIT_WISH>wi)EDIT_WISH--;
+      sv('wish',WISH);rw();toast('已刪除地點');
+    }
+  }
+  else if(d.ntype!==undefined){NEAR_TYPE=d.ntype;renderNearTypePills();}
+  else if(d.npin!==undefined){
+    var ni=+d.npin,np=NEAR_PLACES[ni];
+    if(np&&WISH_MAP&&typeof np.lat==='number'){
+      $('wishMap').scrollIntoView({behavior:'smooth',block:'center'});
+      WISH_MAP.setView([np.lat,np.lng],17);
+      if(NEAR_MARKERS[ni])NEAR_MARKERS[ni].openPopup();
+    }
+  }
+  else if(d.nsave!==undefined){
+    var ni=+d.nsave,np=NEAR_PLACES[ni];
+    if(np){
+      if(isNearSaved(np)){toast('此地點已經在口袋名單裡了');return;}
+      var area=guessOsakaArea(np.lat,np.lng,np.q||np.n);
+      var memo=[np.rating?('⭐'+np.rating):'',np.reason,np.mustTry?('必看/必點：'+np.mustTry):'',np.hours?('營業：'+np.hours):''].filter(Boolean).join('｜');
+      WISH.unshift({n:np.n,a:area,c:np.c||'美食',m:memo,q:np.q||np.n,mapUrl:np.mapUrl||'',lat:typeof np.lat==='number'?np.lat:null,lng:typeof np.lng==='number'?np.lng:null,imgs:[]});
+      sv('wish',WISH);rw(false);
+      t.classList.add('saved');t.textContent='✓ 已存口袋';
+      toast('⭐ 已加入口袋名單：'+np.n);
+    }
+  }
+  else if(t.id==='btnNearClear'){
+    NEAR_PLACES=[];
+    if($('nearRes')){$('nearRes').hidden=true;$('nearRes').innerHTML='';}
+    if($('nearAreaBadge'))$('nearAreaBadge').textContent='GPS + AI';
+    refreshWishMap(false);
   }
   else if(d.bstat!==undefined){BUY_STAT=d.bstat;rb()}
   else if(d.bcat!==undefined){BUY_CAT=d.bcat;rb()}
@@ -3314,9 +3628,33 @@ document.addEventListener('click',function(ev){
       sv('tix',TX);rt();
     }
   }
+  else if(d.eed!==undefined){
+    EDIT_EX=(EDIT_EX===+d.eed)?-1:+d.eed;
+    DRAFT_IMGS.costEdit=(EDIT_EX>=0)?getImgs(EX.items[EDIT_EX]).slice():[];
+    re();
+  }
+  else if(d.ecancel!==undefined){EDIT_EX=-1;DRAFT_IMGS.costEdit=[];re()}
+  else if(d.esave!==undefined){
+    var ei=+d.esave,en=$('een')?$('een').value.trim():'';if(!en)return;
+    EX.items[ei]={
+      n:en,
+      a:Math.max(0,+($('eea')&&$('eea').value)||0),
+      c:$('eec')?$('eec').value:'TWD',
+      s:Math.min(2,Math.max(0,+($('ees')&&$('ees').value)||0)),
+      note:$('eenote')?$('eenote').value.trim():'',
+      imgs:DRAFT_IMGS.costEdit.slice()
+    };
+    EDIT_EX=-1;DRAFT_IMGS.costEdit=[];
+    sv('exp',EX);re();toast('已更新支出紀錄');
+  }
   else if(d.ex!==undefined){
-    var e=EX.items[+d.ex];
-    if(confirm('確定要刪除「'+e.n+'」嗎？')){EX.items.splice(+d.ex,1);sv('exp',EX);re()}
+    var ei=+d.ex,e=EX.items[ei];
+    if(e&&confirm('確定要刪除「'+e.n+'」嗎？')){
+      EX.items.splice(ei,1);
+      if(EDIT_EX===ei){EDIT_EX=-1;DRAFT_IMGS.costEdit=[];}
+      else if(EDIT_EX>ei)EDIT_EX--;
+      sv('exp',EX);re();
+    }
   }
   else if(d.s!==undefined){
     var e=EX.items[+d.s];e.s=(e.s+1)%3;sv('exp',EX);re();
