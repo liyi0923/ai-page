@@ -2979,7 +2979,7 @@ function renderNearResults(meta){
   var box=$('nearRes');if(!box)return;
   if(!NEAR_PLACES.length){box.hidden=true;box.innerHTML='';return;}
   box.hidden=false;
-  var srcLabel=meta&&meta.grounded==='googleMaps'?'Google Maps 即時資料':(meta&&meta.grounded==='googleSearch'?'Google 搜尋即時資料':'AI 位置推薦');
+  var srcLabel=meta&&meta.grounded==='osm'?'地圖實景座標 + AI 精選':(meta&&meta.grounded==='googleMaps'?'Google Maps 即時資料':'AI 位置推薦');
   var areaTxt=(meta&&meta.area)||'目前位置附近';
   if($('nearAreaBadge'))$('nearAreaBadge').textContent=areaTxt;
   var h='<div class="cv" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">'
