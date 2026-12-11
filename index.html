@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="關西八日行">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f5f4f0" id="themeColor">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>2027 Osaka · Kyoto · Nara｜關西大阪八日行</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -519,6 +523,71 @@ a.tel{
   font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;
   border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.32);
 }
+/* 首頁快捷工具列・今日下一站・多日天氣預報 */
+.quick-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.quick-tools button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:11px 6px;border-radius:16px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);
+}
+.quick-tools button .qt-ic{font-size:18px;line-height:1.1}
+.today-card{border:1.5px solid var(--acc-mid);background:linear-gradient(180deg,var(--card) 0%,var(--surface) 100%)}
+.today-stop-name{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);margin:4px 0 2px}
+.today-acts{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.today-acts a,.today-acts button{
+  flex:1;min-width:92px;padding:8px 8px;border-radius:11px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;white-space:nowrap;
+}
+.today-acts a.go,.today-acts button.go{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.wx-fc-wrap{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.wx-fc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.wx-fc-cities{display:flex;gap:5px}
+.wx-fc-cities button{
+  border:1px solid var(--line);background:var(--card-sub);color:var(--mute);
+  border-radius:999px;padding:3px 10px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;
+}
+.wx-fc-cities button.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.wx-fc-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.wx-fc-strip::-webkit-scrollbar{display:none}
+.wx-fc-day{
+  flex:none;min-width:74px;padding:8px 7px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card-sub);text-align:center;font-variant-numeric:tabular-nums;
+}
+.wx-fc-day.trip{border-color:var(--acc);background:var(--acc-tint)}
+.wx-fc-day .wd{font-size:11px;font-weight:600;color:var(--mute)}
+.wx-fc-day .wtag{display:inline-block;margin-top:2px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink)}
+.wx-fc-day .wi{font-size:20px;margin:3px 0 2px}
+.wx-fc-day .wt{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink)}
+.wx-fc-day .wr{font-family:var(--mono);font-size:10.5px;color:var(--info);margin-top:2px}
+/* 日語大字溝通卡彈窗 */
+.jp-sheet{
+  background:var(--card);color:var(--ink);width:100%;max-width:500px;max-height:86vh;
+  border-radius:24px;padding:18px;border:1px solid var(--line);box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.jp-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.jp-sheet-head h3{font-family:var(--serif);margin:0;font-size:18px}
+.jp-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px;margin-top:4px}
+.jp-item{
+  width:100%;text-align:left;padding:11px 13px;border-radius:15px;border:1px solid var(--line);
+  background:var(--card-sub);color:var(--ink);font:inherit;cursor:pointer;
+}
+.jp-item:hover{border-color:var(--acc);background:var(--acc-tint)}
+.jp-item .zh{font-size:14px;font-weight:700;display:block}
+.jp-item .jp{font-size:13px;color:var(--acc);font-weight:600;display:block;margin-top:3px}
+.jp-big-card{
+  background:#faf9f5;color:#1b1c1a;width:100%;max-width:520px;border-radius:26px;
+  padding:26px 22px;text-align:center;border:1.5px solid #c1c8c2;box-shadow:0 16px 40px rgba(0,0,0,.42);
+}
+.jp-big-lead{font-size:13px;font-weight:700;color:#274e3b;margin:0 0 12px}
+.jp-big-main{font-family:var(--serif);font-size:29px;font-weight:700;line-height:1.42;margin:0 0 12px;word-break:break-word;color:#1b1c1a}
+.jp-big-kana{font-size:14.5px;color:#414843;margin:0 0 4px;line-height:1.5}
+.jp-big-romaji{font-family:var(--mono);font-size:12.5px;color:#717973;margin:0 0 14px}
+.jp-big-zh{display:inline-block;background:#efeeea;color:#274e3b;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.jp-big-acts{display:flex;gap:8px}
+.jp-big-acts button{flex:1;padding:12px 10px;border-radius:14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid #c1c8c2;background:#ffffff;color:#1b1c1a}
+.jp-big-acts button.go{background:#274e3b;border-color:#274e3b;color:#ffffff}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add .w{flex:1 1 100%}
 .add button,.btn-sm{
@@ -719,11 +788,20 @@ nav.bnav{
     <div class="meta-row">
       <span class="meta-pill acc" id="tripCountdown">⏳ 計算倒數中…</span>
       <span class="meta-pill" id="topSyncMeta" style="display:none">🕒 尚無同步紀錄</span>
+      <span class="meta-pill" id="offlineMeta" style="display:none;background:var(--warn-soft);color:var(--warn)">📴 離線快取中</span>
     </div>
+
+    <div class="quick-tools">
+      <button id="btnOpenJpHome" type="button"><span class="qt-ic">🗣️</span>日語溝通卡</button>
+      <button id="btnDriverQuick" type="button"><span class="qt-ic">🚕</span>給司機看</button>
+      <button id="btnNearQuick" type="button"><span class="qt-ic">🧭</span>附近推薦</button>
+    </div>
+
+    <section class="soft-panel today-card" id="todayNextCard"></section>
 
     <section class="soft-panel">
       <div class="panel-head">
-        <h2 class="panel-title"><span class="ic-badge">⛅</span>現在的天氣</h2>
+        <h2 class="panel-title"><span class="ic-badge">⛅</span>關西天氣與預報</h2>
         <button class="cp-btn" id="wxRefreshBtn" type="button" title="重新整理即時天氣">↻ 更新</button>
       </div>
       <div class="wx-list" id="wxList">
@@ -731,8 +809,19 @@ nav.bnav{
         <div class="wx-row"><div class="wx-left"><span class="wx-ico">🌤️</span><div><span class="wx-city">京都</span><span class="wx-cond">讀取中…</span></div></div><div class="wx-info"><b>—</b><small>Open-Meteo</small></div></div>
         <div class="wx-row"><div class="wx-left"><span class="wx-ico">🌤️</span><div><span class="wx-city">奈良</span><span class="wx-cond">讀取中…</span></div></div><div class="wx-info"><b>—</b><small>Open-Meteo</small></div></div>
       </div>
+      <div class="wx-fc-wrap" id="wxFcWrap" hidden>
+        <div class="wx-fc-head">
+          <span class="cv" style="font-weight:600">📅 未來 16 日預報（含降雨機率）</span>
+          <div class="wx-fc-cities" id="wxFcCities">
+            <button type="button" class="on" data-wxcity="0">大阪</button>
+            <button type="button" data-wxcity="1">京都</button>
+            <button type="button" data-wxcity="2">奈良</button>
+          </div>
+        </div>
+        <div class="wx-fc-strip" id="wxFcStrip"></div>
+      </div>
       <div class="panel-foot">
-        <span>1/3 起可對照當日行程穿搭</span>
+        <span>1/3 – 1/10 行程日將自動綠框標註</span>
         <span>Open-Meteo</span>
       </div>
     </section>
@@ -790,6 +879,26 @@ nav.bnav{
             <label class="img-pick">📷 插入圖片<input type="file" accept="image/*" multiple data-imgkey="prep"></label>
             <span id="prev-prep"></span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="todo-panel" id="packPanel">
+      <div class="panel-head" style="margin-bottom:0">
+        <h2 class="panel-title"><span class="ic-badge">🧳</span>個人冬季行李</h2>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="prog" id="packProg">已收 0 / 0</span>
+          <button class="cp-btn" id="btnPackToggle" type="button">展開</button>
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="packBar" style="width:0%"></div></div>
+      <p class="tk" style="margin:6px 0 0">📱 僅存於你自己的手機，三人各自勾選不互相覆蓋</p>
+      <div id="packBody" hidden>
+        <div id="packList"></div>
+        <div class="add">
+          <input id="pkIn" placeholder="新增個人必帶物品（例：相機、眼罩）" style="flex:1">
+          <button id="pkAdd" type="button">新增</button>
+          <button id="btnPackReset" class="btn-sm sec" type="button" style="width:100%">↺ 全部取消勾選</button>
         </div>
       </div>
     </section>
@@ -985,7 +1094,7 @@ nav.bnav{
       <p>直接丟截圖讓 AI 自動辨識品名、日文與價格，附圖給店員看超方便</p>
     </div>
     <section class="box">
-      <h2>購物清單 <span class="prog" id="buyProg">已買 0 / 0</span></h2>
+      <h2>購物清單 <span style="display:inline-flex;align-items:center;gap:6px"><button class="cp-btn" id="btnBuyAskJp" type="button">🗣️ 問店員有貨嗎</button><span class="prog" id="buyProg">已買 0 / 0</span></span></h2>
       <div class="prog-track" style="margin-top:0;margin-bottom:12px"><div class="prog-fill" id="buyBar" style="width:0%"></div></div>
 
       <div class="scan-card" style="margin-top:0;margin-bottom:14px">
@@ -1172,6 +1281,39 @@ nav.bnav{
     <div class="driver-name">榮-和inn 401</div>
     <p class="driver-sub">（日本橋・恵美須町・通天閣エリア）</p>
     <button class="driver-close" id="driverClose" type="button">✕ 關閉全螢幕</button>
+  </div>
+</div>
+
+<div id="jpModal" class="modal-bg" hidden aria-label="日語溝通卡">
+  <div class="jp-sheet">
+    <div class="jp-sheet-head">
+      <h3>🗣️ 日語指指看溝通卡</h3>
+      <button class="cp-btn" id="jpClose" type="button">✕ 關閉</button>
+    </div>
+    <div class="pills" id="jpCatPills" style="margin-bottom:8px"></div>
+    <div id="jpAiBox" hidden style="margin-bottom:8px">
+      <div class="add" style="margin-top:0">
+        <input class="w" id="jpAiIn" placeholder="輸入你想對日本人說的中文（例：請問這雙鞋有 25 號嗎？）">
+        <button class="w" id="btnJpAiGo" type="button">✨ AI 翻成禮貌日文大字卡</button>
+      </div>
+      <p class="tk" id="jpAiStatus" style="margin-top:5px">翻譯紀錄會存在本機，沒網路也能再次打開給店員看。</p>
+    </div>
+    <div class="jp-list" id="jpList"></div>
+  </div>
+</div>
+
+<div id="jpBigModal" class="modal-bg" hidden aria-label="日語大字卡" style="z-index:98">
+  <div class="jp-big-card">
+    <p class="jp-big-lead">🗣️ 請給日本店員／司機看</p>
+    <p class="jp-big-main" id="jpBigText"></p>
+    <p class="jp-big-kana" id="jpBigKana"></p>
+    <p class="jp-big-romaji" id="jpBigRomaji"></p>
+    <div class="jp-big-zh" id="jpBigZh"></div>
+    <div class="jp-big-acts">
+      <button type="button" id="jpBigSpeak">🔊 唸出來</button>
+      <button type="button" id="jpBigCopy">📋 複製</button>
+      <button type="button" class="go" id="jpBigClose">✕ 關閉</button>
+    </div>
   </div>
 </div>
 
@@ -1548,6 +1690,7 @@ function switchView(v,keepHash){
   }
   var fab=$('fabQuickAdd');
   if(fab)fab.style.display=(v==='itin')?'flex':'none';
+  if(v==='home'&&typeof renderTodayCard==='function')renderTodayCard();
   if(v==='itin'){
     syncDayTabActive();
     renderDay();
@@ -3263,6 +3406,7 @@ async function cloudPull(silent){
       $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
       EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
       buildDayTabs();syncDayTabActive();renderDay();
+      if(typeof renderTodayCard==='function')renderTodayCard();
       if(CUR_VIEW==='itin')refreshItinMap();
       rw(false);rk();rt();re();rb();
     }
@@ -3715,6 +3859,29 @@ document.addEventListener('click',function(ev){
     document.querySelectorAll('[data-hjpy]').forEach(function(b){b.classList.toggle('on',b===t);});
     updateHomeCalc('J');
   }
+  else if(d.wxcity!==undefined){renderWxForecast(+d.wxcity);}
+  else if(d.jpcat!==undefined){JP_CAT=d.jpcat;renderJpModal();}
+  else if(d.jpopen!==undefined){
+    var parts=d.jpopen.split('_'),kind=parts[0],idx=+parts[1];
+    var arr=(kind==='c')?JP_CUSTOM:JP_PHRASES.filter(function(p){return p.cat===JP_CAT});
+    if(arr[idx])openJpBigModal(arr[idx]);
+  }
+  else if(d.pkx!==undefined){
+    var pi=+d.pkx;
+    if(PACK[pi]&&confirm('確定要移除「'+PACK[pi].t+'」嗎？')){
+      PACK.splice(pi,1);svLocal('pack_v1',PACK);rpack();
+    }
+  }
+  else if(d.tday!==undefined){showDay(+d.tday);}
+  else if(d.tdone!==undefined){
+    var ps=d.tdone.split('_'),di=+ps[0],si=+ps[1];
+    if(D[di]&&D[di].stops[si]){
+      D[di].stops[si].done=true;
+      sv('itin',D);renderTodayCard();
+      if(CUR===di)renderDay();
+      toast('✓ 已標記完成：'+D[di].stops[si].n);
+    }
+  }
 });
 
 document.addEventListener('click',function(ev){
@@ -3725,6 +3892,8 @@ document.addEventListener('click',function(ev){
 
 document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
+    if($('jpBigModal')&&!$('jpBigModal').hidden){closeJpBigModal();return;}
+    if($('jpModal')&&!$('jpModal').hidden){closeJpModal();return;}
     if($('imgModal')&&!$('imgModal').hidden)$('imgModal').hidden=true;
     if($('driverModal')&&!$('driverModal').hidden)closeDriverModal();
     if($('planModal')&&!$('planModal').hidden)closePlanModal();
@@ -3733,6 +3902,8 @@ document.addEventListener('keydown',function(ev){
   if(ev.key==='Enter'&&ev.target&&ev.target.tagName==='INPUT'&&!ev.isComposing){
     var id=ev.target.id;
     if(id==='kn'){$('kb').click();}
+    else if(id==='pkIn'){if($('pkAdd'))$('pkAdd').click();}
+    else if(id==='jpAiIn'){if($('btnJpAiGo'))$('btnJpAiGo').click();}
     else if(id==='wn'||id==='wm'){$('wb').click();}
     else if(id==='an'||id==='anote'||id==='aa'){$('ab').click();}
     else if(id==='bn'||id==='bp'||id==='bs'||id==='bm'){if($('bb'))$('bb').click();}
@@ -3757,6 +3928,7 @@ document.addEventListener('change',async function(ev){
     t.value='';return;
   }
   if(d.k!==undefined){CK[+d.k].d=t.checked;sv('chk2',CK);rk()}
+  else if(d.pk!==undefined){var pi=+d.pk;if(PACK[pi]){PACK[pi].d=t.checked;svLocal('pack_v1',PACK);rpack();}}
   else if(d.bchk!==undefined){var bi=+d.bchk;if(BUY[bi]){BUY[bi].d=t.checked;sv('buy',BUY);rb();}}
   else if(d.bscanidx!==undefined){
     var bBtn=$('btnBuyScanBatch');
@@ -3782,9 +3954,227 @@ document.addEventListener('change',async function(ev){
 function openDriverModal(){if($('driverModal'))$('driverModal').hidden=false}
 function closeDriverModal(){if($('driverModal'))$('driverModal').hidden=true}
 if($('btnDriverTop'))$('btnDriverTop').onclick=openDriverModal;
+if($('btnDriverQuick'))$('btnDriverQuick').onclick=openDriverModal;
 if($('btnDriverInfo'))$('btnDriverInfo').onclick=openDriverModal;
 if($('driverClose'))$('driverClose').onclick=closeDriverModal;
 if($('driverModal'))$('driverModal').addEventListener('click',function(ev){if(ev.target.id==='driverModal')closeDriverModal()});
+if($('btnNearQuick'))$('btnNearQuick').onclick=function(){if($('btnHomeNear'))$('btnHomeNear').click();};
+
+/* 🗣️ 日語大字溝通卡（離線常用句＋AI 即時翻譯） */
+var JP_CATS=[
+  {id:'shop',lb:'🛍️ 購物退稅'},
+  {id:'food',lb:'🍜 餐廳點餐'},
+  {id:'move',lb:'🚃 交通問路'},
+  {id:'ai',lb:'✨ AI 翻譯'}
+];
+var JP_PHRASES=[
+  {cat:'shop',zh:'請問可以辦免稅嗎？',jp:'すみません、免税（Tax-Free）できますか？',kana:'すみません、めんぜい できますか？',romaji:'Sumimasen, menzei dekimasu ka?'},
+  {cat:'shop',zh:'請問有賣這張照片的商品嗎？',jp:'すみません、この写真の商品はありますか？',kana:'すみません、この しゃしん の しょうひん は ありますか？',romaji:'Sumimasen, kono shashin no shouhin wa arimasu ka?'},
+  {cat:'shop',zh:'請問可以刷卡或刷 ICOCA 嗎？',jp:'クレジットカード、または ICOCA は使えますか？',kana:'くれじっとかーど、または いこか は つかえますか？',romaji:'Kurejitto kaado, matawa ICOCA wa tsukaemasu ka?'},
+  {cat:'shop',zh:'請問可以試穿嗎？／有其他尺寸嗎？',jp:'試着してもいいですか？他のサイズはありますか？',kana:'しちゃく しても いいですか？ ほか の さいず は ありますか？',romaji:'Shichaku shitemo ii desu ka? Hoka no saizu wa arimasu ka?'},
+  {cat:'shop',zh:'請給我一個購物袋（謝謝）',jp:'袋を一つお願いします。ありがとうございます。',kana:'ふくろ を ひとつ おねがいします。',romaji:'Fukuro o hitotsu onegaishimasu.'},
+  {cat:'food',zh:'請問 3 位有位子嗎？（想坐禁菸席）',jp:'3名です。禁煙席をお願いします。',kana:'さんめい です。きんえんせき を おねがいします。',romaji:'San-mei desu. Kin-en seki o onegaishimasu.'},
+  {cat:'food',zh:'不好意思，我們要結帳',jp:'すみません、お会計をお願いします。',kana:'すみません、おかいけい を おねがいします。',romaji:'Sumimasen, okaikei o onegaishimasu.'},
+  {cat:'food',zh:'不要蔥／不要芥末（麻煩了）',jp:'ネギ抜き・わさび抜きでお願いします。',kana:'ねぎぬき・わさびぬき で おねがいします。',romaji:'Negi-nuki / Wasabi-nuki de onegaishimasu.'},
+  {cat:'food',zh:'請問有中文或英文菜單嗎？',jp:'中国語か英語のメニューはありますか？',kana:'ちゅうごくご か えいご の めにゅー は ありますか？',romaji:'Chuugokugo ka Eigo no menyuu wa arimasu ka?'},
+  {cat:'food',zh:'可以請您推薦人氣餐點嗎？',jp:'一番おすすめのメニューは何ですか？',kana:'いちばん おすすめ の めにゅー は なんですか？',romaji:'Ichiban osusume no menyuu wa nan desu ka?'},
+  {cat:'move',zh:'請問寄物櫃在哪裡？',jp:'すみません、コインロッカーはどこですか？',kana:'すみません、こいんろっかー は どこですか？',romaji:'Sumimasen, koin rokkaa wa doko desu ka?'},
+  {cat:'move',zh:'請問洗手間在哪裡？',jp:'すみません、トイレはどこですか？',kana:'すみません、といれ は どこですか？',romaji:'Sumimasen, toire wa doko desu ka?'},
+  {cat:'move',zh:'不好意思，可以幫我們拍張合照嗎？',jp:'すみません、写真を撮っていただけますか？',kana:'すみません、しゃしん を とって いただけますか？',romaji:'Sumimasen, shashin o totte itadakemasu ka?'},
+  {cat:'move',zh:'請問這班車有停這站嗎？',jp:'すみません、この電車はこの駅に停まりますか？',kana:'すみません、この でんしゃ は この えき に とまりますか？',romaji:'Sumimasen, kono densha wa kono eki ni tomarimasu ka?'}
+];
+var JP_CAT='shop',JP_CUSTOM=ld('jp_custom_v1',null);if(!Array.isArray(JP_CUSTOM))JP_CUSTOM=[];
+var CUR_JP_CARD=null,JP_AI_BUSY=false;
+
+function renderJpModal(){
+  if($('jpCatPills')){
+    $('jpCatPills').innerHTML=JP_CATS.map(function(c){
+      return '<button class="pill'+(JP_CAT===c.id?' on':'')+'" data-jpcat="'+c.id+'" type="button">'+c.lb+'</button>';
+    }).join('');
+  }
+  if($('jpAiBox'))$('jpAiBox').hidden=(JP_CAT!=='ai');
+  var listEl=$('jpList');if(!listEl)return;
+  var items=(JP_CAT==='ai')?JP_CUSTOM:JP_PHRASES.filter(function(p){return p.cat===JP_CAT});
+  if(!items.length){
+    listEl.innerHTML='<p class="tk" style="text-align:center;padding:16px 8px">在上方輸入任何你想說的中文，按一下立即翻成禮貌日文大字卡，並自動存在本機供離線重複使用！</p>';
+    return;
+  }
+  listEl.innerHTML=items.map(function(p,idx){
+    return '<button class="jp-item" type="button" data-jpopen="'+(JP_CAT==='ai'?'c':'p')+'_'+idx+'">'
+      +'<span class="zh">'+E(p.zh)+'</span>'
+      +'<span class="jp">'+E(p.jp)+'</span>'
+      +(p.note?'<span class="tk" style="display:block;margin-top:2px">'+E(p.note)+'</span>':'')
+      +'</button>';
+  }).join('');
+}
+function openJpModal(catOpt){
+  if(catOpt)JP_CAT=catOpt;
+  renderJpModal();
+  if($('jpModal'))$('jpModal').hidden=false;
+}
+function closeJpModal(){if($('jpModal'))$('jpModal').hidden=true}
+function openJpBigModal(item){
+  if(!item)return;
+  CUR_JP_CARD=item;
+  if($('jpBigText'))$('jpBigText').textContent=item.jp||'';
+  if($('jpBigKana'))$('jpBigKana').textContent=item.kana||'';
+  if($('jpBigRomaji'))$('jpBigRomaji').textContent=item.romaji||'';
+  if($('jpBigZh'))$('jpBigZh').textContent=item.zh+(item.note?('（'+item.note+'）'):'');
+  if($('jpBigModal'))$('jpBigModal').hidden=false;
+}
+function closeJpBigModal(){
+  if($('jpBigModal'))$('jpBigModal').hidden=true;
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+}
+if($('btnOpenJpHome'))$('btnOpenJpHome').onclick=function(){openJpModal('shop')};
+if($('btnBuyAskJp'))$('btnBuyAskJp').onclick=function(){openJpBigModal(JP_PHRASES[1])};
+if($('jpClose'))$('jpClose').onclick=closeJpModal;
+if($('jpBigClose'))$('jpBigClose').onclick=closeJpBigModal;
+if($('jpModal'))$('jpModal').addEventListener('click',function(ev){if(ev.target.id==='jpModal')closeJpModal()});
+if($('jpBigModal'))$('jpBigModal').addEventListener('click',function(ev){if(ev.target.id==='jpBigModal')closeJpBigModal()});
+if($('jpBigCopy'))$('jpBigCopy').onclick=function(){if(CUR_JP_CARD)copyText(CUR_JP_CARD.jp,'已複製日文')};
+if($('jpBigSpeak'))$('jpBigSpeak').onclick=function(){
+  if(!CUR_JP_CARD||!CUR_JP_CARD.jp)return;
+  if(!window.speechSynthesis){toast('此瀏覽器不支援語音朗讀');return;}
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(CUR_JP_CARD.jp);
+    u.lang='ja-JP';u.rate=0.92;
+    window.speechSynthesis.speak(u);
+    toast('🔊 正在唸出日文…');
+  }catch(e){toast('語音播放失敗');}
+};
+if($('btnJpAiGo'))$('btnJpAiGo').onclick=async function(){
+  if(JP_AI_BUSY)return;
+  var txt=$('jpAiIn')?$('jpAiIn').value.trim():'';
+  if(!txt){toast('請先輸入想翻成日文的中文');if($('jpAiIn'))$('jpAiIn').focus();return;}
+  JP_AI_BUSY=true;
+  var btn=$('btnJpAiGo'),st=$('jpAiStatus');
+  if(btn){btn.disabled=true;btn.textContent='⏳ 翻譯中…';}
+  if(st)st.textContent='⏳ AI 正在翻成禮貌日文…';
+  try{
+    var res=null;
+    if(GEMINI_KEY){
+      var jpPrompt='你是日本旅遊現場溝通助手。請將以下台灣旅客想對日本店員／司機／路人說的中文，翻成自然、有禮貌（丁寧語）、直接給對方看就能懂的日文：「'+txt+'」。只回傳 JSON：jp(日文原文)、kana(平假名讀音)、romaji(羅馬拼音)、note(超簡短補充最多18字，沒有就留空)。';
+      var jpSchema={type:'OBJECT',properties:{jp:{type:'STRING'},kana:{type:'STRING'},romaji:{type:'STRING'},note:{type:'STRING'}},required:['jp','kana','romaji','note']};
+      var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{
+        method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
+        body:JSON.stringify({contents:[{role:'user',parts:[{text:jpPrompt}]}],generationConfig:{responseMimeType:'application/json',responseSchema:jpSchema}})
+      });
+      var gJson=await gResp.json().catch(function(){return null});
+      if(gResp.ok&&gJson&&gJson.candidates&&gJson.candidates[0]){
+        var gp=(gJson.candidates[0].content&&gJson.candidates[0].content.parts)||[];
+        var ga=gp.find(function(p){return p&&!p.thought&&p.text})||gp[gp.length-1];
+        if(ga&&ga.text)res=JSON.parse(ga.text.replace(/^```json\s*|\s*```$/g,'').trim());
+      }
+    }
+    if(!res||!res.jp){
+      if(!GAS_URL)throw new Error('尚未設定雲端後端');
+      res=await gasPost({action:'translateJp',text:txt},30000);
+    }
+    if(!res||!res.jp)throw new Error((res&&res.error)||'翻譯失敗');
+    var card={zh:txt,jp:res.jp,kana:res.kana||'',romaji:res.romaji||'',note:res.note||''};
+    JP_CUSTOM.unshift(card);
+    if(JP_CUSTOM.length>10)JP_CUSTOM=JP_CUSTOM.slice(0,10);
+    svLocal('jp_custom_v1',JP_CUSTOM);
+    if($('jpAiIn'))$('jpAiIn').value='';
+    if(st)st.textContent='✅ 翻譯完成！已存進下方離線紀錄。';
+    renderJpModal();
+    openJpBigModal(card);
+  }catch(err){
+    if(st)st.textContent='⚠️ 翻譯失敗：'+((err&&err.message)||'請稍後再試');
+    toast('翻譯失敗，請確認網路連線');
+  }finally{
+    JP_AI_BUSY=false;
+    if(btn){btn.disabled=false;btn.textContent='✨ AI 翻成禮貌日文大字卡';}
+  }
+};
+
+/* 🧳 個人冬季行李打包清單（純本機儲存，不覆蓋別人） */
+function DEF_PACK(){return[
+  '🪪 護照正本（效期 6 個月以上）',
+  '💴 日幣現金＋海外回饋信用卡',
+  '💳 ICOCA／手機 Suica（勝尾寺巴士無現金必備）',
+  '🔋 行動電源＋充電線（請放隨身行李）',
+  '🧥 發熱衣＋保暖中層（京都清晨 0–2°C）',
+  '🧣 防風厚外套、圍巾、手套、毛帽',
+  '🔥 暖暖包（貼式＋手握式）',
+  '👟 好走防滑的球鞋＋厚襪',
+  '🛍️ 摺疊大型購物袋（免稅裝戰利品）',
+  '💊 個人常備藥、腸胃藥、止痛藥、OK 繃',
+  '🧴 護唇膏＋高保濕乳液（日本冬天非常乾）',
+  '☂️ 輕便摺疊傘',
+  '👓 隱形眼鏡、保養液、盥洗用品',
+  '👝 零錢包＋夾鏈袋（裝退稅收據與小硬幣）',
+  '⚖️ 輕便行李秤／衣物壓縮袋',
+  '📱 手機掛繩（環球影城／逛街拍照防掉）'
+].map(function(t){return{t:t,d:false}})}
+var PACK=ld('pack_v1',null);if(!Array.isArray(PACK)||!PACK.length)PACK=DEF_PACK();
+function rpack(){
+  var el=$('packList'),pg=$('packProg'),bar=$('packBar');
+  if(!el)return;
+  var dn=PACK.filter(function(x){return!!x.d}).length;
+  if(pg)pg.textContent='已收 '+dn+' / '+PACK.length;
+  if(bar)bar.style.width=(PACK.length?Math.round(dn/PACK.length*100):0)+'%';
+  el.innerHTML=PACK.map(function(c,i){
+    return '<div class="chk"><input type="checkbox" data-pk="'+i+'"'+(c.d?' checked':'')+'>'
+      +'<span style="flex:1">'+E(c.t)+'</span>'
+      +'<button class="x" data-pkx="'+i+'" type="button" title="刪除">×</button></div>';
+  }).join('');
+}
+if($('btnPackToggle'))$('btnPackToggle').onclick=function(){
+  var bd=$('packBody');if(!bd)return;
+  bd.hidden=!bd.hidden;
+  $('btnPackToggle').textContent=bd.hidden?'展開':'收合';
+};
+if($('pkAdd'))$('pkAdd').onclick=function(){
+  var v=$('pkIn')?$('pkIn').value.trim():'';if(!v)return;
+  PACK.push({t:v,d:false});$('pkIn').value='';
+  svLocal('pack_v1',PACK);rpack();toast('🧳 已加入個人行李清單');
+};
+if($('btnPackReset'))$('btnPackReset').onclick=function(){
+  if(!confirm('確定要把個人行李清單全部取消勾選嗎？'))return;
+  PACK.forEach(function(p){p.d=false});
+  svLocal('pack_v1',PACK);rpack();toast('已重置行李勾選');
+};
+
+/* ⚡ 首頁「今日下一站」快捷卡 */
+function renderTodayCard(){
+  var card=$('todayNextCard');if(!card)return;
+  var diff=getTripDayToday();
+  var inTrip=(diff>=0&&diff<D.length);
+  var dayIdx=inTrip?diff:0;
+  var dayObj=D[dayIdx];
+  if(!dayObj||!Array.isArray(dayObj.stops)||!dayObj.stops.length){card.hidden=true;return;}
+  card.hidden=false;
+  var stops=dayObj.stops;
+  var doneCnt=stops.filter(function(s){return!!s.done}).length;
+  var nextIdx=-1;
+  for(var i=0;i<stops.length;i++){if(!stops[i].done){nextIdx=i;break;}}
+  var headTitle=inTrip?('⚡ 今日行程 · Day '+(dayIdx+1)+'（'+E(dayObj.t)+'）'):('🗓️ 下一趟出發 · Day 1 搶先看');
+  var h='<div class="panel-head"><h2 class="panel-title">'+headTitle+'</h2>'
+    +'<span class="prog">'+doneCnt+' / '+stops.length+' 站</span></div>';
+  if(nextIdx<0){
+    h+='<div class="today-stop-name">🎉 Day '+(dayIdx+1)+' 行程已全部走完！</div>'
+      +'<p class="tk" style="margin-top:2px">辛苦走了一整天，回民宿好好休息，準備明天的旅程～</p>'
+      +'<div class="today-acts"><button class="go" type="button" data-tday="'+Math.min(D.length-1,dayIdx+1)+'">看明天 Day '+Math.min(D.length,dayIdx+2)+' →</button></div>';
+  }else{
+    var s=stops[nextIdx];
+    var stopHasPin=typeof s.lat==='number'&&typeof s.lng==='number';
+    var navHref=E(stopHasPin?N(s.lat+','+s.lng):N(s.q||s.n));
+    h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+      +'<div class="today-stop-name">'+(nextIdx+1)+'. '+E(s.n)+'</div>'
+      +(s.tm?'<span class="pill-badge">'+E(s.tm)+'</span>':'')+'</div>'
+      +(s.note?'<p class="tk" style="margin-top:3px">'+E(s.note)+'</p>':'')
+      +(s.hop?'<p class="tk" style="margin-top:3px;color:var(--acc);font-weight:600">🚃 往下一站：'+E(s.hop)+'</p>':'')
+      +'<div class="today-acts">'
+      +(inTrip?'<button type="button" data-tdone="'+dayIdx+'_'+nextIdx+'">✓ 標記已訪</button>':'')
+      +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">🧭 導航前往</a>'
+      +'<button type="button" data-tday="'+dayIdx+'">完整 Day '+(dayIdx+1)+' →</button>'
+      +'</div>';
+  }
+  card.innerHTML=h;
+}
 
 /* 想去清單一鍵排入行程彈窗 */
 var PLAN_WISH_IDX=-1;
@@ -3835,7 +4225,36 @@ function updateCountdown(){
   }
 }
 
-/* 關西三城即時天氣卡片（大阪・京都・奈良｜Open-Meteo） */
+/* 關西三城即時天氣＋未來 16 日預報（大阪・京都・奈良｜Open-Meteo） */
+var WX_CACHE=null,WX_FC_CITY=0;
+var TRIP_DATES={'2027-01-03':'Day 1','2027-01-04':'Day 2','2027-01-05':'Day 3','2027-01-06':'Day 4','2027-01-07':'Day 5','2027-01-08':'Day 6','2027-01-09':'Day 7','2027-01-10':'Day 8'};
+var WEEK_ZH=['日','一','二','三','四','五','六'];
+function renderWxForecast(cityIdx){
+  var wrap=$('wxFcWrap'),strip=$('wxFcStrip');
+  if(!wrap||!strip||!WX_CACHE||!WX_CACHE[cityIdx]||!WX_CACHE[cityIdx].daily)return;
+  WX_FC_CITY=cityIdx;
+  document.querySelectorAll('[data-wxcity]').forEach(function(b){b.classList.toggle('on',+b.dataset.wxcity===cityIdx);});
+  var dl=WX_CACHE[cityIdx].daily;
+  var times=dl.time||[];
+  if(!times.length){wrap.hidden=true;return;}
+  wrap.hidden=false;
+  strip.innerHTML=times.map(function(iso,i){
+    var parts=iso.split('-'),md=Number(parts[1])+'/'+Number(parts[2]);
+    var wd=WEEK_ZH[new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2])).getDay()];
+    var m=wmoMeta((dl.weather_code&&dl.weather_code[i])||0);
+    var mn=Math.round((dl.temperature_2m_min&&dl.temperature_2m_min[i])||0);
+    var mx=Math.round((dl.temperature_2m_max&&dl.temperature_2m_max[i])||0);
+    var pop=dl.precipitation_probability_max&&dl.precipitation_probability_max[i]!=null?Math.round(dl.precipitation_probability_max[i]):null;
+    var tripLbl=TRIP_DATES[iso]||'';
+    return '<div class="wx-fc-day'+(tripLbl?' trip':'')+'">'
+      +'<div class="wd">'+md+' ('+wd+')</div>'
+      +(tripLbl?'<span class="wtag">'+tripLbl+'</span>':'')
+      +'<div class="wi">'+m.ic+'</div>'
+      +'<div class="wt">'+mn+'°–'+mx+'°</div>'
+      +(pop!==null?'<div class="wr">☔ '+pop+'%</div>':'')
+      +'</div>';
+  }).join('');
+}
 function wmoMeta(code){
   if(code===0)return{ic:'☀️',tx:'晴朗'};
   if(code<=2)return{ic:'🌤️',tx:'晴時多雲'};
@@ -3851,19 +4270,22 @@ function fetchKansaiWeather(manual){
   var wl=$('wxList');
   if(!wl)return;
   if(manual&&$('wxRefreshBtn'))$('wxRefreshBtn').textContent='更新中…';
-  var url='https://api.open-meteo.com/v1/forecast?latitude=34.6937,35.0116,34.6851&longitude=135.5023,135.7681,135.8048&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1';
+  var url='https://api.open-meteo.com/v1/forecast?latitude=34.6937,35.0116,34.6851&longitude=135.5023,135.7681,135.8048&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Asia%2FTokyo&forecast_days=16';
   var cities=['大阪','京都','奈良'];
   fetch(url).then(function(r){return r.json()}).then(function(arr){
     var list=Array.isArray(arr)?arr:[arr];
     if(!list[0]||!list[0].current)throw new Error('no weather');
-    wl.innerHTML=list.slice(0,3).map(function(c,idx){
+    WX_CACHE=list.slice(0,3);
+    wl.innerHTML=WX_CACHE.map(function(c,idx){
       var now=Math.round(c.current.temperature_2m);
       var mn=Math.round(c.daily.temperature_2m_min[0]);
       var mx=Math.round(c.daily.temperature_2m_max[0]);
+      var pop=c.daily.precipitation_probability_max&&c.daily.precipitation_probability_max[0]!=null?Math.round(c.daily.precipitation_probability_max[0]):null;
       var m=wmoMeta(c.current.weather_code||0);
-      return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+m.ic+'</span><div><span class="wx-city">'+cities[idx]+'</span><span class="wx-cond">'+m.tx+'</span></div></div><div class="wx-info"><b>現在 '+now+'°</b><small>今天 '+mn+'° – '+mx+'°</small></div></div>';
+      return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+m.ic+'</span><div><span class="wx-city">'+cities[idx]+'</span><span class="wx-cond">'+m.tx+(pop!==null?' · ☔'+pop+'%':'')+'</span></div></div><div class="wx-info"><b>現在 '+now+'°</b><small>今天 '+mn+'° – '+mx+'°</small></div></div>';
     }).join('');
-    if(manual)toast('已更新關西即時天氣');
+    renderWxForecast(WX_FC_CITY);
+    if(manual)toast('已更新關西即時天氣與 16 日預報');
   }).catch(function(){
     wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">🧥</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
     if(manual)toast('無法連線天氣服務');
@@ -3890,6 +4312,8 @@ function route(){
 
 window.renderDay=renderDay;
 try{updateCountdown();}catch(e){}
+try{renderTodayCard();}catch(e){}
+try{rpack();}catch(e){}
 try{rw(false);}catch(e){}
 try{rb();}catch(e){}
 try{rk();}catch(e){}
@@ -3900,6 +4324,20 @@ if(GAS_URL)try{cloudPull(true);}catch(e){}
 window.addEventListener('hashchange',function(){try{route();}catch(e){}});
 try{fetchFX(false);}catch(e){}
 try{fetchKansaiWeather(false);}catch(e){}
+
+/* 離線狀態提示與 PWA Service Worker 註冊 */
+function syncOnlineMeta(){
+  var el=$('offlineMeta');if(!el)return;
+  el.style.display=navigator.onLine?'none':'inline-flex';
+}
+window.addEventListener('online',function(){syncOnlineMeta();toast('📶 已恢復網路連線');});
+window.addEventListener('offline',function(){syncOnlineMeta();toast('📴 目前離線，已切換為快取模式');});
+syncOnlineMeta();
+if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
 </script>
 </body>
 </html>

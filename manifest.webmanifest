@@ -1,0 +1,26 @@
+{
+  "name": "2027 關西大阪八日行",
+  "short_name": "關西八日行",
+  "description": "2027/01/03 – 01/10 大阪・京都・奈良三人行行程、地圖、記帳與日語溝通卡",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f4f0",
+  "theme_color": "#274e3b",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
