@@ -1788,8 +1788,9 @@ function refreshWishMap(autoFit){
   NEAR_PLACES.forEach(function(p,idx){
     if(typeof p.lat==='number'&&typeof p.lng==='number'){
       var walkU='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(p.lat+','+p.lng);
+      var popRate=p.rating?(' ⭐'+E(p.rating)+(p.reviewCount?' ('+E(p.reviewCount)+'則)':'')):'';
       var mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="pin-near">'+(idx+1)+'</div>',iconSize:[24,24],iconAnchor:[12,12]})})
-        .bindPopup('<b>✨ '+(idx+1)+'. '+E(p.n)+'</b>'+(p.rating?' ⭐'+E(p.rating):'')+(p.reason?'<br>'+E(p.reason):'')+'<br><a href="'+E(walkU)+'" target="_blank" rel="noopener">步行導航</a>')
+        .bindPopup('<b>✨ '+(idx+1)+'. '+E(p.n)+'</b>'+popRate+(p.reason?'<br>'+E(p.reason):'')+'<br><a href="'+E(walkU)+'" target="_blank" rel="noopener">步行導航</a>')
         .addTo(WISH_LAYER);
       NEAR_MARKERS[idx]=mk;
       bounds.push([p.lat,p.lng]);
@@ -2979,7 +2980,8 @@ function renderNearResults(meta){
   var box=$('nearRes');if(!box)return;
   if(!NEAR_PLACES.length){box.hidden=true;box.innerHTML='';return;}
   box.hidden=false;
-  var srcLabel=meta&&meta.grounded==='osm'?'地圖實景座標 + AI 精選':(meta&&meta.grounded==='googleMaps'?'Google Maps 即時資料':'AI 位置推薦');
+  var isLiveG=meta&&meta.grounded==='googlePlaces';
+  var srcLabel=isLiveG?'Google 地圖即時評價':'AI 精選（星等與評價數為參考值）';
   var areaTxt=(meta&&meta.area)||'目前位置附近';
   if($('nearAreaBadge'))$('nearAreaBadge').textContent=areaTxt;
   var h='<div class="cv" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">'
@@ -2995,12 +2997,21 @@ function renderNearResults(meta){
     var mapHref=E(safeHref(p.mapUrl,G(p.q||p.n)));
     var walkHref=E('https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(hasPin?(p.lat+','+p.lng):(p.q||p.n)));
     var saved=isNearSaved(p);
+    var starTxt='';
+    if(p.rating){
+      var rc=p.reviewCount?((p.ratingSource==='google'?'':'約 ')+p.reviewCount+' 則'):'';
+      starTxt='⭐ '+p.rating+(rc?('（'+rc+'）'):'');
+    }else if(p.reviewCount){
+      starTxt='💬 '+(p.ratingSource==='google'?'':'約 ')+p.reviewCount+' 則評價';
+    }
+    var openBadge=p.openNow===true?'<span class="buy-chip who">🟢 營業中</span>':(p.openNow===false?'<span class="buy-chip" style="color:var(--warn)">🔴 已打烊</span>':'');
     return '<article class="near-card">'
       +'<div class="near-top"><div class="near-name">'+(idx+1)+'. '+E(p.n)
       +(p.localName&&p.localName!==p.n?'<span class="near-jp">'+E(p.localName)+'</span>':'')
       +'</div><span class="tag">'+E(p.c||'推薦')+'</span></div>'
       +'<div class="near-badges">'
-      +(p.rating?'<span class="near-star">⭐ '+E(p.rating)+'</span>':'')
+      +(starTxt?'<span class="near-star">'+E(starTxt)+'</span>':'')
+      +openBadge
       +(distTxt?'<span class="near-dist">🚶 '+E(distTxt)+'</span>':'')
       +(p.hours?'<span class="buy-chip">🕒 '+E(p.hours)+'</span>':'')
       +'</div>'
@@ -3522,7 +3533,8 @@ document.addEventListener('click',function(ev){
     if(np){
       if(isNearSaved(np)){toast('此地點已經在口袋名單裡了');return;}
       var area=guessOsakaArea(np.lat,np.lng,np.q||np.n);
-      var memo=[np.rating?('⭐'+np.rating):'',np.reason,np.mustTry?('必看/必點：'+np.mustTry):'',np.hours?('營業：'+np.hours):''].filter(Boolean).join('｜');
+      var rateMemo=np.rating?('⭐'+np.rating+(np.reviewCount?('('+np.reviewCount+'則)'):'')):'';
+      var memo=[rateMemo,np.reason,np.mustTry?('必看/必點：'+np.mustTry):'',np.hours?('營業：'+np.hours):''].filter(Boolean).join('｜');
       WISH.unshift({n:np.n,a:area,c:np.c||'美食',m:memo,q:np.q||np.n,mapUrl:np.mapUrl||'',lat:typeof np.lat==='number'?np.lat:null,lng:typeof np.lng==='number'?np.lng:null,imgs:[]});
       sv('wish',WISH);rw(false);
       t.classList.add('saved');t.textContent='✓ 已存口袋';
