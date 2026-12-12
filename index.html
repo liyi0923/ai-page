@@ -582,7 +582,7 @@ a.tel{
 }
 .jp-big-lead{font-size:13px;font-weight:700;color:#274e3b;margin:0 0 12px}
 .jp-big-main{font-family:var(--serif);font-size:29px;font-weight:700;line-height:1.42;margin:0 0 12px;word-break:break-word;color:#1b1c1a;white-space:pre-line}
-.jp-big-main.order{font-size:21px;text-align:left;background:#ffffff;border:1px solid #d5dbd6;border-radius:16px;padding:14px 16px}
+.jp-big-main.order{font-size:19px;line-height:1.5;text-align:left;background:#ffffff;border:1px solid #d5dbd6;border-radius:16px;padding:14px 15px}
 .jp-big-kana{font-size:14.5px;color:#414843;margin:0 0 4px;line-height:1.5;white-space:pre-line}
 .jp-big-romaji{font-family:var(--mono);font-size:12.5px;color:#717973;margin:0 0 14px}
 .jp-big-zh{display:inline-block;background:#efeeea;color:#274e3b;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:16px;margin-bottom:16px;line-height:1.5;white-space:pre-line}
@@ -4708,7 +4708,7 @@ if($('jpMenuInput'))$('jpMenuInput').addEventListener('change',async function(ev
     var dataUrl=await compressImageFile(file,1100,0.76);
     var res=null;
     if(GEMINI_KEY){
-      var mp='你是日本餐廳菜單翻譯與點餐助手。請辨識菜單上清楚可辨的菜色（最多20項），只回傳 JSON：shopType(餐廳類型)、items陣列每筆含zh(繁中菜名)、jp(日文原名)、priceJpy(日幣純數字，無則0)、desc(白話說明最多28字)、tag(標籤如招牌必點/含牛/含豬/生食/辣/飲品，無則空字串)、hot(布林)。';
+      var mp='你是日本餐廳菜單翻譯與點餐助手。請辨識菜單上清楚可辨的菜色（最多20項），只回傳 JSON：shopType(餐廳類型)、items陣列每筆含zh(繁中菜名)、jp(給日本店員看的純日文菜名，強制使用日文漢字/平假名/片假名，絕不可填英文；日英雙語菜單只取日文，純英文菜單請翻成道地日文菜名)、priceJpy(日幣純數字，無則0)、desc(白話說明最多28字)、tag(標籤如招牌必點/含牛/含豬/生食/辣/飲品，無則空字串)、hot(布林)。';
       var ms={type:'OBJECT',properties:{shopType:{type:'STRING'},items:{type:'ARRAY',items:{type:'OBJECT',properties:{zh:{type:'STRING'},jp:{type:'STRING'},priceJpy:{type:'NUMBER'},desc:{type:'STRING'},tag:{type:'STRING'},hot:{type:'BOOLEAN'}},required:['zh','jp','priceJpy','desc','tag','hot']}}},required:['shopType','items']};
       res={menu:await callGeminiDirect(dataUrl,GEMINI_KEY,mp,ms)};
     }else if(GAS_URL){
