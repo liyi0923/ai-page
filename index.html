@@ -4083,7 +4083,7 @@ document.addEventListener('click',function(ev){
   else if(d.jpcat!==undefined){if(JP_CAT==='voice'&&d.jpcat!=='voice')stopVoiceRec();JP_CAT=d.jpcat;renderJpModal();}
   else if(d.vspeak!==undefined){
     var vItem=VOICE_LOG[+d.vspeak];
-    if(vItem)speakJpText(vItem.dir==='zh2ja'?vItem.jp:vItem.src);
+    if(vItem)speakJpText(vItem.dir==='zh2ja'?vItem.jp:vItem.src,{isOrder:false,btn:t});
   }
   else if(d.vbig!==undefined){
     var vItem=VOICE_LOG[+d.vbig];
@@ -4276,20 +4276,211 @@ var VOICE_REC=null,VOICE_MODE='',VOICE_BUSY=false,VOICE_CAPTURED='';
 var CUR_JP_CARD=null,JP_AI_BUSY=false,JP_MENU_BUSY=false,JP_PROD_BUSY=false;
 var MENU_ITEMS=[],MENU_SHOP='',MENU_QTY={},CUR_PROD=null,CUR_PROD_IMG='';
 
-function speakJpText(text){
+var JP_AUDIO=null,JP_SILENT_WAV='',JP_SPEECH_SEQ=0,JP_SPEECH_TIMER=null,JP_SPEAKING=false,JP_SPEAK_BTN=null,JP_SPEAK_BTN_ORIG='';
+var TTS_CACHE={},TTS_CACHE_KEYS=[];
+
+function getSilentWavUrl(){
+  if(JP_SILENT_WAV)return JP_SILENT_WAV;
+  var samples=2000,buf=new ArrayBuffer(44+samples),v=new DataView(buf);
+  function ws(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+  ws(0,'RIFF');v.setUint32(4,36+samples,true);ws(8,'WAVE');ws(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);
+  ws(36,'data');v.setUint32(40,samples,true);
+  new Uint8Array(buf,44).fill(128);
+  JP_SILENT_WAV=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+  return JP_SILENT_WAV;
+}
+
+function jpCountWord(n){
+  var map=['','ひとつ','ふたつ','みっつ','よっつ','いつつ','むっつ','ななつ','やっつ','ここのつ','とお'];
+  if(n>=1&&n<=10)return map[n];
+  return n+'こ';
+}
+
+function buildJpSpeechLines(rawText,isOrder){
+  var rawLines=String(rawText||'').split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+  var out=[],hasDish=false;
+  rawLines.forEach(function(line){
+    var clean=line.replace(/^[・•\-]\s*/,'').trim();
+    if(!clean)return;
+    var m=/^(.+?)\s*[×xX]\s*(\d+)\s*$/.exec(clean);
+    if(m){
+      hasDish=true;
+      var dish=m[1].trim().replace(/[（(]([^）)]+)[）)]/g,'、$1').replace(/、+/g,'、');
+      out.push(dish+' を '+jpCountWord(parseInt(m[2],10))+'。');
+    }else{
+      var s=clean.replace(/[（(]([^）)]+)[）)]/g,'、$1');
+      if(!/[。？！?!]$/.test(s))s+='。';
+      out.push(s);
+    }
+  });
+  if(isOrder&&hasDish)out.push('以上です。よろしくお願いします。');
+  return out;
+}
+
+function pickBestJpVoice(){
+  try{
+    var voices=(window.speechSynthesis&&window.speechSynthesis.getVoices)?window.speechSynthesis.getVoices():[];
+    var jps=voices.filter(function(v){return v&&/^ja/i.test(v.lang);});
+    if(!jps.length)return null;
+    jps.sort(function(a,b){
+      function sc(v){
+        var s=0,nm=v.name||'';
+        if(/enhanced|premium|siri|neural|natural|google/i.test(nm))s+=50;
+        if(/o-ren|hattori|nanami|keita|kyoko|otoya|haruka/i.test(nm))s+=25;
+        if(/^ja-JP$/i.test(v.lang))s+=10;
+        if(/compact/i.test(nm))s-=25;
+        return s;
+      }
+      return sc(b)-sc(a);
+    });
+    return jps[0];
+  }catch(e){return null;}
+}
+
+function resetSpeakBtn(){
+  if(JP_SPEAK_BTN&&JP_SPEAK_BTN_ORIG&&document.body.contains(JP_SPEAK_BTN)){
+    JP_SPEAK_BTN.textContent=JP_SPEAK_BTN_ORIG;
+  }
+  JP_SPEAK_BTN=null;JP_SPEAK_BTN_ORIG='';
+}
+
+function stopJpSpeech(){
+  JP_SPEECH_SEQ++;
+  if(JP_SPEECH_TIMER){clearTimeout(JP_SPEECH_TIMER);JP_SPEECH_TIMER=null;}
+  if(JP_AUDIO){
+    try{JP_AUDIO.onended=null;JP_AUDIO.onerror=null;JP_AUDIO.loop=false;JP_AUDIO.pause();JP_AUDIO.currentTime=0;}catch(e){}
+  }
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+  JP_SPEAKING=false;
+  resetSpeakBtn();
+}
+
+function speakJpOfflineLines(lines,isOrder,seq){
+  if(!window.speechSynthesis||!lines.length){stopJpSpeech();toast('此瀏覽器不支援語音朗讀');return;}
+  try{window.speechSynthesis.cancel();}catch(e){}
+  var voice=pickBestJpVoice();
+  var idx=0;
+  if(JP_SPEAK_BTN)JP_SPEAK_BTN.textContent='⏹️ 停止播放';
+  toast('🔊 慢速分段唸出日文…');
+  function next(){
+    if(seq!==JP_SPEECH_SEQ)return;
+    if(idx>=lines.length){JP_SPEAKING=false;resetSpeakBtn();return;}
+    var u=new SpeechSynthesisUtterance(lines[idx++]);
+    u.lang='ja-JP';
+    u.rate=isOrder?0.76:0.82;
+    u.pitch=1.0;
+    if(voice)u.voice=voice;
+    u.onend=function(){
+      if(seq!==JP_SPEECH_SEQ)return;
+      if(idx<lines.length){
+        JP_SPEECH_TIMER=setTimeout(next,isOrder?720:420);
+      }else{
+        JP_SPEAKING=false;resetSpeakBtn();
+      }
+    };
+    u.onerror=function(){
+      if(seq===JP_SPEECH_SEQ){JP_SPEAKING=false;resetSpeakBtn();}
+    };
+    try{window.speechSynthesis.speak(u);}catch(e){stopJpSpeech();}
+  }
+  next();
+}
+
+function b64ToBlobUrl(b64,mime){
+  var bin=atob(b64),len=bin.length,bytes=new Uint8Array(len);
+  for(var i=0;i<len;i++)bytes[i]=bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes],{type:mime||'audio/wav'}));
+}
+
+async function speakJpText(text,opts){
+  opts=opts||{};
   var txt=String(text||'').trim();
   if(!txt)return;
-  if(!window.speechSynthesis){toast('此瀏覽器不支援語音朗讀');return;}
-  try{
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(txt);
-    u.lang='ja-JP';u.rate=0.92;
-    var voices=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];
-    var jaV=voices.find(function(v){return v&&/^ja/i.test(v.lang);});
-    if(jaV)u.voice=jaV;
-    window.speechSynthesis.speak(u);
-    toast('🔊 正在唸出日文…');
-  }catch(e){toast('語音播放失敗');}
+  if(JP_SPEAKING&&opts.btn&&opts.btn===JP_SPEAK_BTN){
+    stopJpSpeech();
+    toast('已停止播放');
+    return;
+  }
+  stopJpSpeech();
+  var seq=++JP_SPEECH_SEQ;
+  var isOrder=!!opts.isOrder;
+  var lines=buildJpSpeechLines(txt,isOrder);
+  if(!lines.length)return;
+  var aiScript=lines.join(' <short pause> ');
+  var cacheKey=(isOrder?'O:':'S:')+aiScript;
+
+  JP_SPEAKING=true;
+  if(opts.btn){
+    JP_SPEAK_BTN=opts.btn;
+    JP_SPEAK_BTN_ORIG=opts.btn.textContent;
+  }
+
+  function playBlobUrl(blobUrl){
+    if(seq!==JP_SPEECH_SEQ)return;
+    if(!JP_AUDIO){JP_AUDIO=new Audio();JP_AUDIO.playsInline=true;}
+    JP_AUDIO.loop=false;
+    JP_AUDIO.onended=function(){
+      if(seq===JP_SPEECH_SEQ){JP_SPEAKING=false;resetSpeakBtn();}
+    };
+    JP_AUDIO.onerror=function(){
+      if(seq===JP_SPEECH_SEQ){speakJpOfflineLines(lines,isOrder,seq);}
+    };
+    JP_AUDIO.src=blobUrl;
+    if(JP_SPEAK_BTN)JP_SPEAK_BTN.textContent='⏹️ 停止播放';
+    toast('🔊 正在播放真人日語語音…');
+    var pr=JP_AUDIO.play();
+    if(pr&&pr.catch){
+      pr.catch(function(){
+        if(seq!==JP_SPEECH_SEQ)return;
+        if(opts.fromAuto){
+          JP_SPEAKING=false;resetSpeakBtn();
+          toast('✅ 真人語音已就緒，點「🔊 唸給對方聽」即可播放');
+        }else{
+          speakJpOfflineLines(lines,isOrder,seq);
+        }
+      });
+    }
+  }
+
+  if(TTS_CACHE[cacheKey]){
+    playBlobUrl(TTS_CACHE[cacheKey]);
+    return;
+  }
+
+  if(navigator.onLine&&GAS_URL){
+    if(!opts.fromAuto){
+      try{
+        if(!JP_AUDIO){JP_AUDIO=new Audio();JP_AUDIO.playsInline=true;}
+        JP_AUDIO.onended=null;JP_AUDIO.onerror=null;
+        JP_AUDIO.loop=true;
+        JP_AUDIO.src=getSilentWavUrl();
+        var unlockPr=JP_AUDIO.play();
+        if(unlockPr&&unlockPr.catch)unlockPr.catch(function(){});
+      }catch(e){}
+    }
+    if(JP_SPEAK_BTN)JP_SPEAK_BTN.textContent='⏳ 準備語音…';
+    if(!opts.fromAuto)toast('⏳ 正在產生自然日語真人語音…');
+    try{
+      var r=await gasPost({action:'speakJp',text:aiScript,isOrder:isOrder},25000);
+      if(seq!==JP_SPEECH_SEQ)return;
+      if(!r||!r.audio)throw new Error((r&&r.error)||'TTS failed');
+      var blobUrl=b64ToBlobUrl(r.audio,r.mime||'audio/wav');
+      TTS_CACHE[cacheKey]=blobUrl;
+      TTS_CACHE_KEYS.push(cacheKey);
+      if(TTS_CACHE_KEYS.length>20){
+        var oldK=TTS_CACHE_KEYS.shift();
+        if(TTS_CACHE[oldK]){try{URL.revokeObjectURL(TTS_CACHE[oldK]);}catch(e){}delete TTS_CACHE[oldK];}
+      }
+      playBlobUrl(blobUrl);
+      return;
+    }catch(e){
+      if(seq!==JP_SPEECH_SEQ)return;
+      if(JP_AUDIO){try{JP_AUDIO.loop=false;JP_AUDIO.pause();}catch(_){}}
+    }
+  }
+  speakJpOfflineLines(lines,isOrder,seq);
 }
 
 function setVoiceStatus(msg,isErr){
@@ -4355,7 +4546,7 @@ async function runVoiceTranslate(mode,rawText){
       svLocal('jp_voice_v1',VOICE_LOG);
       setVoiceStatus('✅ 已翻成日文！可點「放大給店員看」或再次播放。',false);
       renderJpModal();
-      if($('voiceAutoSpeak')&&$('voiceAutoSpeak').checked)speakJpText(res.jp);
+      if($('voiceAutoSpeak')&&$('voiceAutoSpeak').checked)speakJpText(res.jp,{isOrder:false,fromAuto:true});
     }else{
       var resZ=null;
       if(GEMINI_KEY){
@@ -4405,7 +4596,7 @@ function startVoiceRec(mode){
     if($('voiceFallbackIn'))$('voiceFallbackIn').focus();
     return;
   }
-  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+  stopJpSpeech();
   try{
     var rec=new SR();
     rec.lang=(mode==='zh')?'zh-TW':'ja-JP';
@@ -4597,9 +4788,10 @@ function openJpModal(catOpt){
   renderJpModal();
   if($('jpModal'))$('jpModal').hidden=false;
 }
-function closeJpModal(){stopVoiceRec();if($('jpModal'))$('jpModal').hidden=true}
+function closeJpModal(){stopVoiceRec();stopJpSpeech();if($('jpModal'))$('jpModal').hidden=true}
 function openJpBigModal(item){
   if(!item)return;
+  stopJpSpeech();
   CUR_JP_CARD=item;
   var mainEl=$('jpBigText');
   if(mainEl){
@@ -4613,7 +4805,7 @@ function openJpBigModal(item){
 }
 function closeJpBigModal(){
   if($('jpBigModal'))$('jpBigModal').hidden=true;
-  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+  stopJpSpeech();
 }
 if($('btnOpenJpHome'))$('btnOpenJpHome').onclick=function(){openJpModal(navigator.onLine?'voice':'shop')};
 if($('btnOpenMenuHome'))$('btnOpenMenuHome').onclick=function(){openJpModal('menu')};
@@ -4648,7 +4840,7 @@ if($('jpBigModal'))$('jpBigModal').addEventListener('click',function(ev){if(ev.t
 if($('jpBigCopy'))$('jpBigCopy').onclick=function(){if(CUR_JP_CARD)copyText(CUR_JP_CARD.jp,'已複製日文')};
 if($('jpBigSpeak'))$('jpBigSpeak').onclick=function(){
   if(!CUR_JP_CARD||!CUR_JP_CARD.jp)return;
-  speakJpText(CUR_JP_CARD.jp);
+  speakJpText(CUR_JP_CARD.jp,{isOrder:!!CUR_JP_CARD.isOrder,btn:$('jpBigSpeak')});
 };
 if($('btnJpAiGo'))$('btnJpAiGo').onclick=async function(){
   if(JP_AI_BUSY)return;
