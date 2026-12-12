@@ -985,7 +985,7 @@ nav.bnav{
 
     <div class="quick-tools">
       <button id="btnOpenJpHome" type="button"><span class="qt-ic">🗣️</span>日語溝通</button>
-      <button id="btnOpenMenuHome" type="button"><span class="qt-ic">📸</span>菜單/藥妝</button>
+      <button id="btnOpenMenuHome" type="button"><span class="qt-ic">📸</span>拍照翻譯</button>
       <button id="btnDriverQuick" type="button"><span class="qt-ic">🚕</span>給司機看</button>
       <button id="btnNearQuick" type="button"><span class="qt-ic">🧭</span>附近推薦</button>
     </div>
@@ -1142,6 +1142,19 @@ nav.bnav{
     </div>
     <section class="box tcard">
       <h2>已彙整憑證</h2>
+      <div class="scan-card" style="margin-top:0;margin-bottom:14px">
+        <div class="scan-head">
+          <div>
+            <p class="scan-title">✨ 票券／訂位截圖 AI 一鍵匯入</p>
+            <p class="scan-sub">丟機票、USJ 門票、特急車票或餐廳預約截圖（可多選），自動抓代號時間並保留原圖 QR Code</p>
+          </div>
+          <label class="scan-btn" id="tixScanBtn">
+            📸 選截圖匯入
+            <input id="tixScanInput" type="file" accept="image/*" multiple>
+          </label>
+        </div>
+        <div class="scan-res" id="tixScanRes" hidden></div>
+      </div>
       <div id="tl"></div>
       <div class="add">
         <input class="w" id="tn" placeholder="新增票券／交通名稱">
@@ -1563,6 +1576,19 @@ nav.bnav{
         </label>
       </div>
       <div id="jpProdStatus" class="tk" style="margin-top:6px" hidden></div>
+    </div>
+    <div id="jpSignBox" hidden style="margin-bottom:8px">
+      <div class="scan-head" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
+        <div>
+          <p class="scan-title" style="font-size:14px">🪧 拍告示／售票機／候位牌／抽籤</p>
+          <p class="scan-sub">拍售票機按鈕、餐廳排隊規則、公休看板或神社籤詩，秒翻重點＋操作建議</p>
+        </div>
+        <label class="scan-btn" id="jpSignBtn">
+          📸 拍畫面
+          <input id="jpSignInput" type="file" accept="image/*">
+        </label>
+      </div>
+      <div id="jpSignStatus" class="tk" style="margin-top:6px" hidden></div>
     </div>
     <div class="jp-list" id="jpList"></div>
     <div class="menu-bar" id="jpMenuBar" hidden></div>
@@ -2679,10 +2705,12 @@ function tgClass(g){
   return 'tg-spot';
 }
 function extractCodes(text){
-  var m=String(text||'').match(/(?:USJ-[A-Z0-9]+|P_[0-9.]+)/g);
-  if(!m)return[];
-  var out=[];
-  m.forEach(function(c){if(out.indexOf(c)<0)out.push(c)});
+  var str=String(text||''),out=[];
+  function add(c){if(c&&c.length>=4&&out.indexOf(c)<0)out.push(c);}
+  var m=str.match(/(?:USJ-[A-Z0-9]+|P_[0-9.]+)/g);
+  if(m)m.forEach(add);
+  var re=/(?:訂位代號|預約代號|訂單編號|確認碼|憑證編號|票號|代號|代碼|PNR|Booking(?:\s*Ref)?|Ref)\s*[:：#]?\s*([A-Z0-9][A-Z0-9\-_]{3,24})/gi,rm;
+  while((rm=re.exec(str))!==null)add(rm[1]);
   return out;
 }
 function rt(){
@@ -2714,8 +2742,143 @@ $('tb').onclick=function(){
   var t=$('tn').value.trim();if(!t)return;
   TX.push({t:t,g:$('tg').value,d:$('td').value.trim(),imgs:DRAFT_IMGS.tix.slice()});
   DRAFT_IMGS.tix=[];syncStaticImgPrev('tix');$('tn').value=$('td').value='';
+  if($('tixScanRes')){$('tixScanRes').hidden=true;$('tixScanRes').innerHTML='';}
   sv('tix',TX);rt();toast('已新增票券');
 };
+
+/* 📸 票券／訂位截圖 AI 一鍵匯入（支援單張或多張，保留高解析原圖 QR Code） */
+var TIX_SCAN_BUSY=false,PENDING_TIX_SCAN=[];
+var TIX_SCAN_PROMPT='你是日本關西旅遊票券與預約截圖整理助手。從這張機票、USJ門票、車票、住宿或餐廳訂位截圖抽取資訊，只回傳 JSON：title(繁體中文清楚名稱)、status(已訂/待訂/現場買)、code(訂位代號/確認碼/PNR，無則空字串)、datetime(日期時間，無則空字串)、detail(精簡重要備註如航廈/人數/座席/集合地點，最多85字)。';
+var TIX_SCAN_SCHEMA={
+  type:'OBJECT',
+  properties:{
+    title:{type:'STRING'},
+    status:{type:'STRING',enum:['已訂','待訂','現場買']},
+    code:{type:'STRING'},
+    datetime:{type:'STRING'},
+    detail:{type:'STRING'}
+  },
+  required:['title','status','code','datetime','detail']
+};
+
+function formatTixDetail(tk){
+  var parts=[];
+  if(tk.datetime)parts.push('🕒 '+tk.datetime);
+  if(tk.code)parts.push('訂位代號：'+tk.code);
+  var head=parts.join('｜');
+  return [head,tk.detail].filter(Boolean).join('\n');
+}
+
+async function scanTicketImage(dataUrl){
+  var raw=null;
+  if(GEMINI_KEY){
+    raw=await callGeminiDirect(dataUrl,GEMINI_KEY,TIX_SCAN_PROMPT,TIX_SCAN_SCHEMA);
+  }else if(GAS_URL){
+    var r=await gasPost({action:'scanTicket',dataUrl:dataUrl},60000);
+    if(!r||!r.ticket)throw new Error((r&&r.error)||'票券截圖辨識失敗');
+    raw=r.ticket;
+  }else throw new Error('尚未設定 AI 後端');
+  var st=String((raw&&raw.status)||'已訂').trim();
+  if(TG_LIST.indexOf(st)<0)st='已訂';
+  return{
+    title:String((raw&&raw.title)||'旅遊票券／預約').trim(),
+    status:st,
+    code:String((raw&&raw.code)||'').trim(),
+    datetime:String((raw&&raw.datetime)||'').trim(),
+    detail:String((raw&&raw.detail)||'').trim(),
+    img:dataUrl
+  };
+}
+
+if($('tixScanInput'))$('tixScanInput').addEventListener('change',async function(ev){
+  var rawFiles=ev.target.files?Array.prototype.slice.call(ev.target.files):[];
+  ev.target.value='';
+  if(!rawFiles.length||TIX_SCAN_BUSY)return;
+  if(rawFiles.length>6){rawFiles=rawFiles.slice(0,6);toast('一次最多辨識 6 張票券截圖，已取前 6 張');}
+  TIX_SCAN_BUSY=true;
+  PENDING_TIX_SCAN=[];
+  var btn=$('tixScanBtn'),resBox=$('tixScanRes'),sec=0,secTimer=null,curIdx=1;
+  if(btn)btn.classList.add('busy');
+  if(resBox){
+    resBox.hidden=false;
+    resBox.innerHTML='<div class="cv" id="tixScanWaitTxt" style="font-weight:600;color:var(--acc)">⏳ AI 正在辨識票券名稱、日期與訂位代號'+(rawFiles.length>1?('（1 / '+rawFiles.length+'）'):'')+'…（0 秒）</div>';
+    secTimer=setInterval(function(){
+      sec++;
+      var el=$('tixScanWaitTxt');
+      if(el)el.textContent='⏳ AI 正在辨識票券名稱、日期與訂位代號'+(rawFiles.length>1?('（'+curIdx+' / '+rawFiles.length+'）'):'')+'…（'+sec+' 秒）';
+    },1000);
+  }
+  var foundList=[],uploadedImgs=[],lastErr=null;
+  try{
+    for(var i=0;i<rawFiles.length;i++){
+      curIdx=i+1;
+      var dataUrl=await compressImageFile(rawFiles[i],1100,0.80);
+      uploadedImgs.push(dataUrl);
+      try{
+        var tk=await scanTicketImage(dataUrl);
+        if(tk)foundList.push(tk);
+      }catch(oneErr){
+        lastErr=oneErr;
+        if(i===0&&rawFiles.length===1)throw oneErr;
+      }
+    }
+    if(!foundList.length)throw (lastErr||new Error('未辨識出票券內容，截圖已先附在下方'));
+    if(foundList.length===1){
+      var tk=foundList[0];
+      if($('tn'))$('tn').value=tk.title;
+      if($('tg'))$('tg').value=tk.status;
+      if($('td'))$('td').value=formatTixDetail(tk);
+      DRAFT_IMGS.tix=[tk.img];syncStaticImgPrev('tix');
+      if(resBox){
+        resBox.innerHTML='<div class="scan-res-top">'
+          +'<div><span class="nm">✨ '+E(tk.title)+'</span> <span class="tag '+tgClass(tk.status)+'">'+E(tk.status)+'</span></div>'
+          +'</div>'
+          +'<div class="cv" style="margin-top:4px">'
+          +(tk.datetime?('🕒 '+E(tk.datetime)+' · '):'')
+          +(tk.code?('📋 代號：<b>'+E(tk.code)+'</b> · '):'')
+          +E(tk.detail||'')+'</div>'
+          +'<div class="tk" style="margin-top:4px">已自動填入下方欄位並附上原圖（保留 QR Code），確認沒問題即可一鍵加入！</div>'
+          +'<div class="scan-acts">'
+          +'<button class="btn-sm" id="btnTixScanConfirm" type="button">✓ 一鍵加入票券</button>'
+          +'<button class="btn-sm sec" id="btnTixScanClear" type="button">✕ 清除</button>'
+          +'</div>';
+      }
+      toast('✨ 票券截圖辨識完成：'+tk.title);
+    }else{
+      PENDING_TIX_SCAN=foundList;
+      if(resBox){
+        resBox.innerHTML='<div class="scan-res-top"><span class="nm">✨ 共辨識出 '+foundList.length+' 張票券／預約</span><span class="cv">取消勾選可排除</span></div>'
+          +'<div class="scan-list">'+foundList.map(function(tk,idx){
+            var sub=[tk.status,tk.datetime,tk.code?('代號：'+tk.code):'',tk.detail].filter(Boolean).join(' · ');
+            return '<label class="scan-item"><input type="checkbox" data-tscanidx="'+idx+'" checked>'
+              +'<img src="'+E(tk.img)+'" alt="">'
+              +'<div class="scan-item-body"><div class="scan-item-name">'+E(tk.title)+'</div>'
+              +'<div class="scan-item-sub">'+E(sub)+'</div></div></label>';
+          }).join('')+'</div>'
+          +'<div class="scan-acts">'
+          +'<button class="btn-sm" id="btnTixScanBatch" type="button">✓ 一次匯入勾選的 '+foundList.length+' 張票券（含原圖）</button>'
+          +'<button class="btn-sm sec" id="btnTixScanClear" type="button">✕ 清除</button>'
+          +'</div>';
+      }
+      toast('✨ 共辨識出 '+foundList.length+' 張票券！');
+    }
+  }catch(err){
+    if(uploadedImgs.length){
+      DRAFT_IMGS.tix=DRAFT_IMGS.tix.concat(uploadedImgs);
+      syncStaticImgPrev('tix');
+    }
+    if(resBox){
+      resBox.innerHTML='<div class="cv" style="color:var(--warn);font-weight:600">⚠️ 票券辨識未完成：'+E((err&&err.message)||'請再試一次')+'</div>'
+        +'<div class="tk" style="margin-top:4px">原圖已先幫你附在下方，可直接手動填寫名稱。</div>'
+        +'<div class="scan-acts"><button class="btn-sm sec" id="btnTixScanClear" type="button">關閉提示</button></div>';
+    }
+    toast('票券辨識未完成，已先附上圖片');
+  }finally{
+    if(secTimer)clearInterval(secTimer);
+    TIX_SCAN_BUSY=false;
+    if(btn)btn.classList.remove('busy');
+  }
+});
 
 /* 費用與雙向匯率換算（首頁＋費用頁連動） */
 var ST=['已付','已訂','預計'];
@@ -4247,6 +4410,27 @@ document.addEventListener('click',function(ev){
     PENDING_WISH_SCAN=[];
     if($('wishScanRes')){$('wishScanRes').hidden=true;$('wishScanRes').innerHTML='';}
   }
+  else if(t.id==='btnTixScanConfirm'){
+    if($('tb'))$('tb').click();
+  }
+  else if(t.id==='btnTixScanBatch'){
+    var checks=document.querySelectorAll('input[data-tscanidx]:checked');
+    if(!checks.length){toast('請至少勾選一張票券');return;}
+    var added=0;
+    checks.forEach(function(cb){
+      var tk=PENDING_TIX_SCAN[+cb.dataset.tscanidx];
+      if(!tk)return;
+      TX.push({t:tk.title,g:tk.status,d:formatTixDetail(tk),imgs:tk.img?[tk.img]:[]});
+      added++;
+    });
+    PENDING_TIX_SCAN=[];
+    if($('tixScanRes')){$('tixScanRes').hidden=true;$('tixScanRes').innerHTML='';}
+    if(added){sv('tix',TX);rt();toast('🎫 已一次匯入 '+added+' 張票券並保留原圖！');}
+  }
+  else if(t.id==='btnTixScanClear'){
+    PENDING_TIX_SCAN=[];
+    if($('tixScanRes')){$('tixScanRes').hidden=true;$('tixScanRes').innerHTML='';}
+  }
   else if(t.id==='btnGoAiSet'){
     switchView('info',false);
     setTimeout(function(){var box=$('aiReceiptSettingsBox');if(box)box.scrollIntoView({behavior:'smooth',block:'center'});},100);
@@ -4408,6 +4592,10 @@ document.addEventListener('change',async function(ev){
     var wBtn=$('btnWishScanBatch');
     if(wBtn){var wcnt=document.querySelectorAll('input[data-wscanidx]:checked').length;wBtn.textContent='✓ 一次加入勾選的 '+wcnt+' 處並標記地圖';}
   }
+  else if(d.tscanidx!==undefined){
+    var tBtn=$('btnTixScanBatch');
+    if(tBtn){var tcnt=document.querySelectorAll('input[data-tscanidx]:checked').length;tBtn.textContent='✓ 一次匯入勾選的 '+tcnt+' 張票券（含原圖）';}
+  }
   else if(t.id==='eday'){
     var ep=$('epos'),di=parseInt(t.value,10);
     if(ep&&D[di]){
@@ -4444,11 +4632,12 @@ if($('driverClose'))$('driverClose').onclick=closeDriverModal;
 if($('driverModal'))$('driverModal').addEventListener('click',function(ev){if(ev.target.id==='driverModal')closeDriverModal()});
 if($('btnNearQuick'))$('btnNearQuick').onclick=function(){if($('btnHomeNear'))$('btnHomeNear').click();};
 
-/* 🗣️ 日語大字溝通卡（雙向語音＋離線常用句＋AI 即時翻譯＋拍菜單點餐＋拍藥妝包裝） */
+/* 🗣️ 日語大字溝通卡（雙向語音＋拍菜單＋拍藥妝＋拍告示抽籤＋離線常用句＋AI 翻譯） */
 var JP_CATS=[
   {id:'voice',lb:'🎙️ 雙向語音'},
   {id:'menu',lb:'📸 拍菜單點餐'},
   {id:'product',lb:'💊 拍藥妝包裝'},
+  {id:'sign',lb:'🪧 拍告示/抽籤'},
   {id:'shop',lb:'🛍️ 購物退稅'},
   {id:'food',lb:'🍜 餐廳點餐'},
   {id:'move',lb:'🚃 交通問路'},
@@ -4473,8 +4662,8 @@ var JP_PHRASES=[
 var JP_CAT='voice',JP_CUSTOM=ld('jp_custom_v1',null);if(!Array.isArray(JP_CUSTOM))JP_CUSTOM=[];
 var VOICE_LOG=ld('jp_voice_v1',null);if(!Array.isArray(VOICE_LOG))VOICE_LOG=[];
 var VOICE_REC=null,VOICE_MODE='',VOICE_BUSY=false,VOICE_CAPTURED='';
-var CUR_JP_CARD=null,JP_AI_BUSY=false,JP_MENU_BUSY=false,JP_PROD_BUSY=false;
-var MENU_ITEMS=[],MENU_SHOP='',MENU_QTY={},CUR_PROD=null,CUR_PROD_IMG='';
+var CUR_JP_CARD=null,JP_AI_BUSY=false,JP_MENU_BUSY=false,JP_PROD_BUSY=false,JP_SIGN_BUSY=false;
+var MENU_ITEMS=[],MENU_SHOP='',MENU_QTY={},CUR_PROD=null,CUR_PROD_IMG='',CUR_SIGN=null,CUR_SIGN_IMG='';
 
 var JP_AUDIO=null,JP_SILENT_WAV='',JP_SPEECH_SEQ=0,JP_SPEECH_TIMER=null,JP_SPEAKING=false,JP_SPEAK_BTN=null,JP_SPEAK_BTN_ORIG='';
 var TTS_CACHE={},TTS_CACHE_KEYS=[];
@@ -4878,6 +5067,7 @@ function renderJpModal(){
   if($('jpAiBox'))$('jpAiBox').hidden=(JP_CAT!=='ai');
   if($('jpMenuBox'))$('jpMenuBox').hidden=(JP_CAT!=='menu');
   if($('jpProdBox'))$('jpProdBox').hidden=(JP_CAT!=='product');
+  if($('jpSignBox'))$('jpSignBox').hidden=(JP_CAT!=='sign');
   var listEl=$('jpList');if(!listEl)return;
 
   if(JP_CAT==='voice'){
@@ -4966,6 +5156,27 @@ function renderJpModal(){
       +'<button class="btn-sm sec" id="btnProdAskClerk" type="button">🗣️ 問店員有貨嗎</button>'
       +'<button class="btn-sm" id="btnProdAddBuy" type="button">🛍️ 加入想買清單</button>'
       +'</div></div>';
+    return;
+  }
+
+  if(JP_CAT==='sign'){
+    renderMenuBar();
+    if(!CUR_SIGN){
+      listEl.innerHTML='<p class="tk" style="text-align:center;padding:18px 10px;line-height:1.65">遇到看不懂的<b>車站售票機、餐廳門口排隊／公休規則、月台看板、商店規定或神社日文籤詩</b>？<br>點上方「📸 拍畫面」，AI 直接告訴你重點結論＋下一步怎麼操作！</p>';
+      return;
+    }
+    var sg=CUR_SIGN;
+    listEl.innerHTML='<div class="prod-card">'
+      +'<div style="display:flex;gap:11px;align-items:flex-start">'
+      +(CUR_SIGN_IMG?'<img class="item-img" src="'+E(CUR_SIGN_IMG)+'" alt="" style="width:68px;height:68px;object-fit:cover;flex:none">':'')
+      +'<div style="min-width:0;flex:1">'
+      +(sg.kind?'<span class="tag" style="margin-bottom:4px;display:inline-block">'+E(sg.kind)+'</span>':'')
+      +'<div class="nm" style="color:var(--acc);font-size:15.5px;line-height:1.4">'+E(sg.headline)+'</div>'
+      +'</div></div>'
+      +(sg.action?'<div class="prod-sec"><b>👉 下一步建議／怎麼操作</b>'+E(sg.action).replace(/\n/g,'<br>')+'</div>':'')
+      +(sg.translation?'<div class="prod-sec"><b>📖 重點翻譯／白話解說</b>'+E(sg.translation).replace(/\n/g,'<br>')+'</div>':'')
+      +(sg.caution?'<div class="prod-sec" style="color:var(--warn)"><b style="color:var(--warn)">⚠️ 特別注意</b>'+E(sg.caution)+'</div>':'')
+      +'</div>';
     return;
   }
 
@@ -5165,6 +5376,46 @@ if($('jpProdInput'))$('jpProdInput').addEventListener('change',async function(ev
   }finally{
     if(tm)clearInterval(tm);
     JP_PROD_BUSY=false;
+    if(btn)btn.classList.remove('busy');
+  }
+});
+
+/* 🪧 拍日本告示牌／售票機／候位規則／神社籤詩秒懂翻譯 */
+if($('jpSignInput'))$('jpSignInput').addEventListener('change',async function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  ev.target.value='';
+  if(!file||JP_SIGN_BUSY)return;
+  JP_SIGN_BUSY=true;
+  var btn=$('jpSignBtn'),st=$('jpSignStatus'),sec=0,tm=null;
+  if(btn)btn.classList.add('busy');
+  if(st){
+    st.hidden=false;st.style.color='var(--acc)';
+    st.textContent='⏳ AI 正在判讀日文畫面重點與操作方式…（0 秒）';
+    tm=setInterval(function(){sec++;st.textContent='⏳ AI 正在判讀日文畫面重點與操作方式…（'+sec+' 秒）';},1000);
+  }
+  try{
+    var dataUrl=await compressImageFile(file,1100,0.78);
+    var res=null;
+    if(GEMINI_KEY){
+      var sp='你是日本旅遊現場拍照翻譯助手（售票機、餐廳候位告示、交通看板、神社籤詩、商店規定）。請用白話繁體中文解說並只回傳 JSON：kind(分類標籤)、headline(一句話核心結論22字內)、action(下一步怎麼操作建議1-2句)、translation(重要文字白話翻譯或逐項解籤，用換行排版)、caution(特別限制或禁忌，無則空字串)。';
+      var ss={type:'OBJECT',properties:{kind:{type:'STRING'},headline:{type:'STRING'},action:{type:'STRING'},translation:{type:'STRING'},caution:{type:'STRING'}},required:['kind','headline','action','translation','caution']};
+      res={sign:await callGeminiDirect(dataUrl,GEMINI_KEY,sp,ss)};
+    }else if(GAS_URL){
+      res=await gasPost({action:'scanSign',dataUrl:dataUrl},60000);
+    }else throw new Error('尚未設定 AI 後端');
+    var sg=res&&(res.sign||res);
+    if(!sg||!sg.headline)throw new Error((res&&res.error)||'未辨識出日文內容，請拍近一點再試');
+    CUR_SIGN=sg;
+    CUR_SIGN_IMG=dataUrl;
+    if(st){st.style.color='var(--acc)';st.textContent='✅ 畫面解讀完成！';}
+    renderJpModal();
+    toast('🪧 解讀完成：'+sg.headline);
+  }catch(err){
+    if(st){st.hidden=false;st.style.color='var(--warn)';st.textContent='⚠️ 辨識失敗：'+((err&&err.message)||'請稍後再試');}
+    toast('畫面辨識失敗');
+  }finally{
+    if(tm)clearInterval(tm);
+    JP_SIGN_BUSY=false;
     if(btn)btn.classList.remove('busy');
   }
 });
