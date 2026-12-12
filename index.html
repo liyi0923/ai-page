@@ -202,8 +202,25 @@ main{padding:16px 16px 26px}
 .wx-left{display:flex;align-items:center;gap:11px;min-width:0}
 .wx-ico{
   width:38px;height:38px;border-radius:13px;background:var(--card-sub);
-  display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex:none;overflow:hidden;
 }
+.wx-svg{width:28px;height:28px;display:block;overflow:visible}
+@keyframes wxSunSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes wxCloudFloat{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(2px)}}
+@keyframes wxRainDrop{0%{transform:translate(1px,-2px);opacity:0}25%{opacity:1}85%{opacity:1}100%{transform:translate(-2px,6px);opacity:0}}
+@keyframes wxSnowFall{0%{transform:translate(0,-2px) scale(.8);opacity:0}25%{opacity:1}80%{opacity:1}100%{transform:translate(2px,6px) scale(1);opacity:0}}
+@keyframes wxBoltFlash{0%,60%,100%{opacity:.25}72%{opacity:1}80%{opacity:.3}88%{opacity:1}}
+.wx-sun-rays{transform-origin:14px 14px;animation:wxSunSpin 18s linear infinite}
+.wx-sun-rays-sm{transform-origin:10px 10px;animation:wxSunSpin 18s linear infinite}
+.wx-cloud{animation:wxCloudFloat 4.6s ease-in-out infinite}
+.wx-cloud-b{animation:wxCloudFloat 6.2s ease-in-out -2s infinite}
+.wx-drop-1{animation:wxRainDrop 1.25s linear infinite}
+.wx-drop-2{animation:wxRainDrop 1.25s linear .42s infinite}
+.wx-drop-3{animation:wxRainDrop 1.25s linear .84s infinite}
+.wx-flake-1{animation:wxSnowFall 2.4s ease-in-out infinite}
+.wx-flake-2{animation:wxSnowFall 2.6s ease-in-out .8s infinite}
+.wx-flake-3{animation:wxSnowFall 2.2s ease-in-out 1.5s infinite}
+.wx-bolt{animation:wxBoltFlash 2.6s ease-in-out infinite}
 .wx-city{display:block;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.3}
 .wx-cond{display:block;font-size:12px;color:var(--mute);margin-top:1px}
 .wx-info{text-align:right;font-variant-numeric:tabular-nums;line-height:1.35}
@@ -375,6 +392,24 @@ main{padding:16px 16px 26px}
   padding:8px 12px;font-size:14px;font-weight:600;color:var(--ink);
 }
 .route-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center;margin-top:8px}
+.flight-track{
+  position:relative;width:44px;height:20px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.flight-track::before{
+  content:"";position:absolute;left:2px;right:2px;top:50%;border-top:1.5px dashed var(--line-strong);
+}
+.flight-plane{
+  position:relative;z-index:1;width:16px;height:16px;color:var(--acc);will-change:transform,opacity;
+  animation:planeFly 3.6s cubic-bezier(.42,0,.58,1) infinite;
+}
+.flight-track.ret .flight-plane{color:var(--warn)}
+@keyframes planeFly{
+  0%{transform:translateX(-18px) translateY(1px);opacity:0}
+  18%{opacity:1}
+  50%{transform:translateX(0) translateY(-1.5px);opacity:1}
+  82%{opacity:1}
+  100%{transform:translateX(18px) translateY(1px);opacity:0}
+}
 .route-node{
   background:var(--card);border:1px solid var(--line);border-radius:11px;
   padding:8px;text-align:center;font-size:13px;font-weight:600;
@@ -555,7 +590,13 @@ a.tel{
 .hero-scene .ky-m1{fill:#9cae8a}
 .hero-scene .ky-m2{fill:#6c8059}
 .hero-scene .ky-pg{fill:#425233}
-.hero-scene .ky-bm{stroke:#4f633e}
+.hero-scene .ky-bm{stroke:#4f633e;transform-origin:28px 220px;animation:bambooSway 6.8s ease-in-out infinite}
+.hero-scene .ky-mist-1{fill:#fffdf8;opacity:.42;animation:mistDrift 16s ease-in-out infinite}
+.hero-scene .ky-mist-2{fill:#f6efe0;opacity:.34;animation:mistDrift2 22s ease-in-out -6s infinite}
+.hero-scene .ky-birds{stroke:#546840;fill:none;opacity:.55;animation:birdGlide 19s linear infinite}
+.hero-scene .ky-train{animation:trainCruise 14s linear infinite}
+.hero-scene .ky-train-body{fill:#3b4a2e}
+.hero-scene .ky-train-win{fill:#f7e2a8}
 :root[data-theme="dark"] .hero-scene .ky-sky1{stop-color:#1d2419}
 :root[data-theme="dark"] .hero-scene .ky-sky2{stop-color:#272f21}
 :root[data-theme="dark"] .hero-scene .ky-sky3{stop-color:#2d281d}
@@ -563,6 +604,48 @@ a.tel{
 :root[data-theme="dark"] .hero-scene .ky-m2{fill:#222b1c}
 :root[data-theme="dark"] .hero-scene .ky-pg{fill:#141a11}
 :root[data-theme="dark"] .hero-scene .ky-bm{stroke:#7e9468}
+:root[data-theme="dark"] .hero-scene .ky-mist-1{fill:#9fb389;opacity:.16}
+:root[data-theme="dark"] .hero-scene .ky-mist-2{fill:#dfbe86;opacity:.12}
+:root[data-theme="dark"] .hero-scene .ky-birds{stroke:#e0be86;opacity:.46}
+:root[data-theme="dark"] .hero-scene .ky-train-body{fill:#161d12}
+:root[data-theme="dark"] .hero-scene .ky-train-win{fill:#ffd98a}
+@keyframes bambooSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.2deg)}}
+@keyframes mistDrift{0%,100%{transform:translateX(-16px)}50%{transform:translateX(18px)}}
+@keyframes mistDrift2{0%,100%{transform:translateX(16px)}50%{transform:translateX(-18px)}}
+@keyframes birdGlide{
+  0%{transform:translate(-60px,10px) scale(.85);opacity:0}
+  12%{opacity:.62}
+  50%{transform:translate(130px,-8px) scale(1);opacity:.55}
+  88%{opacity:.48}
+  100%{transform:translate(330px,-20px) scale(.8);opacity:0}
+}
+@keyframes trainCruise{
+  0%{transform:translateX(-110px)}
+  100%{transform:translateX(470px)}
+}
+/* 頂部 AI 助理呼吸光環 & 紙鶴歡迎動圖 & 思考波浪點 */
+.ai-pulse-btn{position:relative}
+.ai-pulse-btn::after{
+  content:"";position:absolute;inset:-3px;border-radius:999px;pointer-events:none;
+  border:1.5px solid rgba(178,138,79,.46);
+  animation:aiRingPulse 3.4s cubic-bezier(.22,1,.36,1) infinite;
+}
+@keyframes aiRingPulse{
+  0%{transform:scale(.94);opacity:.72}
+  70%{transform:scale(1.26);opacity:0}
+  100%{transform:scale(1.26);opacity:0}
+}
+.crane-welcome{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.crane-svg{width:38px;height:38px;flex:none;color:var(--gold);animation:craneFloat 3.6s ease-in-out infinite}
+@keyframes craneFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.typing-dots{display:inline-flex;align-items:center;gap:4px;margin-right:6px;vertical-align:middle}
+.typing-dots i{
+  width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block;
+  animation:dotWave 1.2s ease-in-out infinite;
+}
+.typing-dots i:nth-child(2){animation-delay:.18s;background:var(--gold)}
+.typing-dots i:nth-child(3){animation-delay:.36s}
+@keyframes dotWave{0%,80%,100%{transform:translateY(0);opacity:.45}40%{transform:translateY(-4px);opacity:1}}
 @keyframes heroBreathe{
   0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.86}
   50%{transform:translate3d(-10px,7px,0) scale(1.14);opacity:1}
@@ -1211,7 +1294,8 @@ nav.bnav{
 :root[data-theme="dark"] .bnav button[aria-selected="true"]{color:var(--acc);background:var(--acc-soft)}
 .bnav-in.has-slider button[aria-selected="true"]{background:transparent}
 .bnav button[aria-selected="true"] .lb{font-weight:700}
-.bnav button[aria-selected="true"] .ic svg{stroke-width:2.2}
+.bnav button[aria-selected="true"] .ic svg{stroke-width:2.2;animation:navIcBounce .36s cubic-bezier(.22,1,.36,1)}
+@keyframes navIcBounce{0%{transform:scale(.86) translateY(2px)}55%{transform:scale(1.14) translateY(-1.5px)}100%{transform:none}}
 /* 行程卡片交錯浮現＋勾選微彈 */
 @keyframes tlReveal{
   from{opacity:0;transform:translateY(10px)}
@@ -1230,7 +1314,10 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 @media (prefers-reduced-motion:reduce){
   .home-hero::after,.hero-motes span,.hero-kicker,.hero-title,.hero-title::after,.hero-sub,.hero-pills,
   .tl-item.tl-enter,.tl-item.just-popped .tl-node,.tl-item.just-popped .done-btn,
-  .scan-card::after,.scan-shimmer::after,input[type="checkbox"]:checked{animation:none !important}
+  .scan-card::after,.scan-shimmer::after,input[type="checkbox"]:checked,
+  .hero-scene .ky-bm,.hero-scene .ky-mist-1,.hero-scene .ky-mist-2,.hero-scene .ky-birds,.hero-scene .ky-train,
+  .wx-sun-rays,.wx-sun-rays-sm,.wx-cloud,.wx-cloud-b,.wx-drop-1,.wx-drop-2,.wx-drop-3,.wx-flake-1,.wx-flake-2,.wx-flake-3,.wx-bolt,
+  .flight-plane,.ai-pulse-btn::after,.crane-svg,.typing-dots i,.bnav button[aria-selected="true"] .ic svg{animation:none !important}
   .bnav-slider{transition:none !important}
 }
 #toast{
@@ -1254,7 +1341,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   <div class="hdr-acts">
     <button class="sync-pill" id="topPullBtn" type="button" title="拉取雲端最新進度">⬇️ 拉取</button>
     <button class="sync-pill ok" id="topSyncBtn" type="button" title="上傳並同步至 Google 雲端">☁️ 同步</button>
-    <button class="icon-btn" id="btnOpenAiChat" type="button" aria-label="隨身關西 AI 助理" title="隨身關西 AI 助理" style="background:var(--gold-soft);border-color:rgba(178,138,79,.36);color:var(--gold)">🤖</button>
+    <button class="icon-btn ai-pulse-btn" id="btnOpenAiChat" type="button" aria-label="隨身關西 AI 助理" title="隨身關西 AI 助理" style="background:var(--gold-soft);border-color:rgba(178,138,79,.36);color:var(--gold)">🤖</button>
     <button class="icon-btn" id="themeBtn" aria-label="切換深淺色" title="切換深淺色">🌙</button>
   </div>
 </header>
@@ -1280,8 +1367,14 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
         </defs>
         <rect width="420" height="220" fill="url(#kySky)"/>
         <rect width="420" height="220" fill="url(#kySun)"/>
+        <g class="ky-birds" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M58 58 Q63 52 68 57 Q73 52 78 58"/>
+          <path d="M84 46 Q88 42 92 46 Q96 42 100 46"/>
+        </g>
         <path class="ky-m1" d="M0 144 Q82 96 168 124 T326 106 T420 124 L420 220 L0 220 Z" opacity=".46"/>
+        <ellipse class="ky-mist-1" cx="150" cy="128" rx="132" ry="18"/>
         <path class="ky-m2" d="M0 164 Q112 118 228 144 T420 126 L420 220 L0 220 Z" opacity=".60"/>
+        <ellipse class="ky-mist-2" cx="290" cy="146" rx="145" ry="20"/>
         <g class="ky-pg" opacity=".76" transform="translate(306,58) scale(.86)">
           <rect x="23" y="2" width="2" height="14"/>
           <path d="M12 18 L36 18 L32 23 L16 23 Z"/>
@@ -1456,7 +1549,23 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
         </defs>
         <rect width="420" height="120" fill="url(#kySkyItin)"/>
         <path class="ky-m1" d="M0 78 Q95 40 198 66 T420 52 L420 120 L0 120 Z" opacity=".52"/>
+        <ellipse class="ky-mist-1" cx="180" cy="76" rx="130" ry="14"/>
         <path class="ky-m2" d="M0 94 Q130 62 256 84 T420 72 L420 120 L0 120 Z" opacity=".68"/>
+        <line x1="0" y1="108" x2="420" y2="108" stroke="rgba(255,254,249,.28)" stroke-width="1"/>
+        <g class="ky-train" transform="translate(0,95)">
+          <rect class="ky-train-body" x="0" y="2" width="26" height="10" rx="3"/>
+          <rect class="ky-train-body" x="28" y="2" width="26" height="10" rx="2.5"/>
+          <rect class="ky-train-body" x="56" y="2" width="28" height="10" rx="4"/>
+          <rect class="ky-train-win" x="4" y="4.5" width="4" height="3.5" rx=".7"/>
+          <rect class="ky-train-win" x="10.5" y="4.5" width="4" height="3.5" rx=".7"/>
+          <rect class="ky-train-win" x="17" y="4.5" width="4" height="3.5" rx=".7"/>
+          <rect class="ky-train-win" x="32" y="4.5" width="4" height="3.5" rx=".7"/>
+          <rect class="ky-train-win" x="38.5" y="4.5" width="4" height="3.5" rx=".7"/>
+          <rect class="ky-train-win" x="45" y="4.5" width="4" height="3.5" rx=".7"/>
+          <rect class="ky-train-win" x="60" y="4.5" width="4.5" height="3.5" rx=".7"/>
+          <rect class="ky-train-win" x="67" y="4.5" width="4.5" height="3.5" rx=".7"/>
+          <rect class="ky-train-win" x="74" y="4.5" width="5.5" height="3.5" rx=".8"/>
+        </g>
       </svg>
       <div class="itin-hero-inner">
         <h2>
@@ -1733,7 +1842,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
         <div class="field-box">2027年1月3日（週日）</div>
         <div class="route-pair">
           <div class="route-node">高雄機場 KHH</div>
-          <span style="color:var(--mute);font-weight:700">→</span>
+          <span class="flight-track" aria-hidden="true"><svg class="flight-plane" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.2c0-.7-.6-1.3-1.4-1.3h-5.1L9.6 4H7.7l2.5 6.9H5.4L3.8 8.8H2.4l1.1 3.4-1.1 3.4h1.4l1.6-2.1h4.8L7.7 20.4h1.9l4.9-6.9h5.1c.8 0 1.4-.6 1.4-1.3z"/></svg></span>
           <div class="route-node dest">關西機場 KIX T1</div>
         </div>
         <div class="time-pair">
@@ -1752,7 +1861,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
         <div class="field-box">2027年1月10日（週日）</div>
         <div class="route-pair">
           <div class="route-node">關西機場 KIX T1</div>
-          <span style="color:var(--mute);font-weight:700">→</span>
+          <span class="flight-track ret" aria-hidden="true"><svg class="flight-plane" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.2c0-.7-.6-1.3-1.4-1.3h-5.1L9.6 4H7.7l2.5 6.9H5.4L3.8 8.8H2.4l1.1 3.4-1.1 3.4h1.4l1.6-2.1h4.8L7.7 20.4h1.9l4.9-6.9h5.1c.8 0 1.4-.6 1.4-1.3z"/></svg></span>
           <div class="route-node dest">高雄機場 KHH</div>
         </div>
         <div class="time-pair">
@@ -6089,12 +6198,12 @@ function renderAiChat(){
     sub.textContent='已讀入 8 天行程・'+WISH.length+' 處想去・'+unb+' 項未買'+(USER_POS?'・已定位':'');
   }
   if(!AI_CHAT.length){
-    log.innerHTML='<div class="chat-msg bot">嗨！👋<br>我已經看過你們 <b>2027/1/3–1/10</b> 的 8 天關西行程、民宿位置、口袋名單跟想買清單了。<br><br>可以直接點上方快捷問題，或是隨時問我：<br>• 「今天下午提前逛完，順路塞哪家口袋名單？」<br>• 「Day 5 勝尾寺回來走不動了怎麼調整？」<br>• 「十日戎晚上去今宮戎神社要注意什麼？」</div>';
+    log.innerHTML='<div class="chat-msg bot"><div class="crane-welcome"><svg class="crane-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 L18 14 L34 8 L23 22 L32 30 L17 24 L9 32 L13 21 Z"/><path d="M18 14 L23 22 M13 21 L23 22"/></svg><div><b>關西隨身 AI 旅伴已就緒</b><div style="font-size:11.5px;color:var(--mute)">隨時問行程、交通、美食或即時改排！</div></div></div>我已經看過你們 <b>2027/1/3–1/10</b> 的 8 天關西行程、民宿位置、口袋名單跟想買清單了。<br><br>可以直接點上方快捷問題，或是隨時問我：<br>• 「今天下午提前逛完，順路塞哪家口袋名單？」<br>• 「Day 5 勝尾寺回來走不動了怎麼調整？」<br>• 「十日戎晚上去今宮戎神社要注意什麼？」</div>';
     return;
   }
   log.innerHTML=AI_CHAT.map(function(m){
     return '<div class="chat-msg '+(m.role==='user'?'user':'bot')+'">'+(m.role==='user'?E(m.text).replace(/\n/g,'<br>'):formatChatMd(m.text))+'</div>';
-  }).join('')+(AI_CHAT_BUSY?'<div class="chat-msg bot" id="aiChatTyping" style="color:var(--acc);font-weight:600">⏳ 正在比對你們的行程與口袋名單思考中…</div>':'');
+  }).join('')+(AI_CHAT_BUSY?'<div class="chat-msg bot" id="aiChatTyping" style="color:var(--acc);font-weight:600"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>正在比對行程與口袋名單思考中…</div>':'');
   log.scrollTop=log.scrollHeight;
 }
 
@@ -6777,6 +6886,21 @@ function wmoMeta(code){
   if(code>=95)return{ic:'⛈️',tx:'雷雨'};
   return{ic:'⛅',tx:'多雲'};
 }
+function wmoAnimSvg(code){
+  var sunFull='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><g class="wx-sun-rays" stroke="#d9a13b" stroke-width="1.8" stroke-linecap="round"><line x1="14" y1="2.5" x2="14" y2="5.2"/><line x1="14" y1="22.8" x2="14" y2="25.5"/><line x1="2.5" y1="14" x2="5.2" y2="14"/><line x1="22.8" y1="14" x2="25.5" y2="14"/><line x1="5.8" y1="5.8" x2="7.7" y2="7.7"/><line x1="20.3" y1="20.3" x2="22.2" y2="22.2"/><line x1="22.2" y1="5.8" x2="20.3" y2="7.7"/><line x1="7.7" y1="20.3" x2="5.8" y2="22.2"/></g><circle cx="14" cy="14" r="5.4" fill="#e5b352"/></svg>';
+  var sunCloud='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><g class="wx-sun-rays-sm" stroke="#d9a13b" stroke-width="1.5" stroke-linecap="round"><line x1="10" y1="2" x2="10" y2="4.2"/><line x1="10" y1="15.8" x2="10" y2="18"/><line x1="2" y1="10" x2="4.2" y2="10"/><line x1="15.8" y1="10" x2="18" y2="10"/><line x1="4.4" y1="4.4" x2="5.9" y2="5.9"/><line x1="14.1" y1="4.4" x2="15.6" y2="5.9"/></g><circle cx="10" cy="10" r="3.8" fill="#e5b352"/><path class="wx-cloud" d="M9.5 21.5h11a4 4 0 0 0 .4-7.98A5.2 5.2 0 0 0 11 12.2a4.3 4.3 0 0 0-1.5 9.3z" fill="#b4c0ab" stroke="#5d7049" stroke-width="1.1"/></svg>';
+  var cloudOnly='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path class="wx-cloud-b" d="M10.5 16.5h9a3.2 3.2 0 0 0 .3-6.38A4.2 4.2 0 0 0 11.7 9a3.5 3.5 0 0 0-1.2 7.5z" fill="#c7cebe" opacity=".75"/><path class="wx-cloud" d="M7.5 22h12a4.2 4.2 0 0 0 .4-8.38A5.4 5.4 0 0 0 9.5 12.3a4.4 4.4 0 0 0-2 9.7z" fill="#a8b59e" stroke="#5d7049" stroke-width="1.1"/></svg>';
+  var rain='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path class="wx-cloud" d="M7.5 17.5h12a3.8 3.8 0 0 0 .4-7.58A5 5 0 0 0 10.2 8.7a4.1 4.1 0 0 0-2.7 8.8z" fill="#9fb0a8" stroke="#56707c" stroke-width="1.1"/><g stroke="#56707c" stroke-width="1.6" stroke-linecap="round"><line class="wx-drop-1" x1="10" y1="19.5" x2="8.8" y2="23"/><line class="wx-drop-2" x1="14.5" y1="19.5" x2="13.3" y2="23"/><line class="wx-drop-3" x1="19" y1="19.5" x2="17.8" y2="23"/></g></svg>';
+  var snow='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path class="wx-cloud" d="M7.5 17.2h12a3.8 3.8 0 0 0 .4-7.58A5 5 0 0 0 10.2 8.4a4.1 4.1 0 0 0-2.7 8.8z" fill="#c6d2c9" stroke="#5d7049" stroke-width="1.1"/><g fill="#7fa2b8"><circle class="wx-flake-1" cx="10" cy="20.5" r="1.5"/><circle class="wx-flake-2" cx="14.5" cy="21" r="1.6"/><circle class="wx-flake-3" cx="19" cy="20.5" r="1.4"/></g></svg>';
+  var storm='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path class="wx-cloud" d="M7.5 17.2h12a3.8 3.8 0 0 0 .4-7.58A5 5 0 0 0 10.2 8.4a4.1 4.1 0 0 0-2.7 8.8z" fill="#89988d" stroke="#475548" stroke-width="1.1"/><polygon class="wx-bolt" points="14.5,16.5 11.2,21.4 13.8,21.4 12.6,25.5 17.2,20 14.6,20" fill="#d9a13b"/></svg>';
+  if(code===0)return sunFull;
+  if(code<=2)return sunCloud;
+  if(code===3||code<=48)return cloudOnly;
+  if(code<=67||(code>=80&&code<=82))return rain;
+  if((code>=71&&code<=77)||code===85||code===86)return snow;
+  if(code>=95)return storm;
+  return sunCloud;
+}
 function fetchKansaiWeather(manual){
   var wl=$('wxList');
   if(!wl)return;
@@ -6792,13 +6916,14 @@ function fetchKansaiWeather(manual){
       var mn=Math.round(c.daily.temperature_2m_min[0]);
       var mx=Math.round(c.daily.temperature_2m_max[0]);
       var pop=c.daily.precipitation_probability_max&&c.daily.precipitation_probability_max[0]!=null?Math.round(c.daily.precipitation_probability_max[0]):null;
-      var m=wmoMeta(c.current.weather_code||0);
-      return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+m.ic+'</span><div><span class="wx-city">'+cities[idx]+'</span><span class="wx-cond">'+m.tx+(pop!==null?' · ☔'+pop+'%':'')+'</span></div></div><div class="wx-info"><b>現在 '+now+'°</b><small>今天 '+mn+'° – '+mx+'°</small></div></div>';
+      var wcode=c.current.weather_code||0;
+      var m=wmoMeta(wcode);
+      return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(wcode)+'</span><div><span class="wx-city">'+cities[idx]+'</span><span class="wx-cond">'+m.tx+(pop!==null?' · ☔'+pop+'%':'')+'</span></div></div><div class="wx-info"><b>現在 '+now+'°</b><small>今天 '+mn+'° – '+mx+'°</small></div></div>';
     }).join('');
     renderWxForecast(WX_FC_CITY);
     if(manual)toast('已更新關西即時天氣與 16 日預報');
   }).catch(function(){
-    wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">🧥</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
+    wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(2)+'</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
     if(manual)toast('無法連線天氣服務');
   }).finally(function(){
     if($('wxRefreshBtn'))$('wxRefreshBtn').textContent='↻ 更新';
