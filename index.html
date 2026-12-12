@@ -1292,7 +1292,8 @@ nav.bnav{
           <option value="景點">景點</option>
           <option value="伴手禮">伴手禮</option>
         </select>
-        <input class="w" id="wm" placeholder="備註（選填：必吃、營業時間）">
+        <input id="wm" placeholder="備註（選填：必吃、必逛亮點）" style="flex:1">
+        <button class="btn-sm sec" type="button" data-ainote="wishAdd" title="依地點名稱請 AI 自動寫必逛亮點與推薦">✨ AI 補推薦</button>
         <button class="w" id="wb" type="button">加入並標記地圖</button>
       </div>
       <div id="wishList"></div>
@@ -2116,7 +2117,8 @@ function renderDay(){
         +'<input class="w" id="en" value="'+E(s.n)+'" placeholder="景點名稱">'
         +'<input class="half" id="etm" value="'+E(s.tm||'')+'" placeholder="時間（選填）">'
         +'<input class="half" id="ehop" value="'+E(s.hop||'')+'" placeholder="往下一站交通（選填）">'
-        +'<input class="w" id="enote" value="'+E(s.note||'')+'" placeholder="備註（選填）">'
+        +'<input id="enote" value="'+E(s.note||'')+'" placeholder="備註（選填：必逛亮點／推薦）" style="flex:1">'
+        +'<button class="btn-sm sec" type="button" data-ainote="itinEdit">✨ AI 補推薦</button>'
         +'<input class="w" id="eq" value="'+E(s.q||s.n)+'" placeholder="Google 地圖搜尋關鍵字">'
         +'<select class="half" id="eday" aria-label="移動到哪一天">'+dayOpts+'</select>'
         +'<select class="half" id="epos" aria-label="調整到第幾站">'+editPosOpts+'</select>'
@@ -2148,7 +2150,8 @@ function renderDay(){
     +'<p class="tk" id="iParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>'
     +'<select class="w" id="ipos" aria-label="選擇插入位置">'+posOpts+'</select>'
     +'<input id="it" placeholder="時間（選填）" style="width:7.2em">'
-    +'<input id="inn" placeholder="備註（選填）" style="flex:1">'
+    +'<input id="inn" placeholder="備註（選填：必逛亮點）" style="flex:1">'
+    +'<button class="btn-sm sec" type="button" data-ainote="itinAdd" title="依景點名稱請 AI 自動寫必逛亮點與推薦">✨ AI 補推薦</button>'
     +'<input class="w" id="ih" placeholder="從上一站過來的交通（選填）">'
     +imgPickerHtml('itin','📷 插入景點圖片')
     +'<button id="ia" type="button">新增景點</button></div></section>';
@@ -2459,7 +2462,7 @@ function geocodeWishPlace(query){
   });
 }
 
-var WISH_PARSE_T=null;
+var WISH_PARSE_T=null,WISH_PARSE_SEQ=0;
 $('wn').addEventListener('input',function(){
   var val=$('wn').value.trim();
   if(!/https?:\/\/[^\s]+/i.test(val)){
@@ -2469,10 +2472,11 @@ $('wn').addEventListener('input',function(){
     return;
   }
   clearTimeout(WISH_PARSE_T);
+  var mySeq=++WISH_PARSE_SEQ;
   setWishParseStatus('🔗 正在解析 Google Maps 地點名稱並生成必逛推薦…');
   WISH_PARSE_T=setTimeout(async function(){
     var p=await resolveMapsInput(val);
-    if(!p)return;
+    if(!p||mySeq!==WISH_PARSE_SEQ)return;
     p.appliedName=p.name||'';
     DRAFT_WISH_GEO=p;
     if(p.name)$('wn').value=p.name;
@@ -2495,7 +2499,7 @@ $('wn').addEventListener('input',function(){
 });
 if($('wm'))$('wm').addEventListener('input',function(){delete $('wm').dataset.autofill;});
 
-var DRAFT_ITIN_GEO=null,ITIN_PARSE_T=null;
+var DRAFT_ITIN_GEO=null,ITIN_PARSE_T=null,ITIN_PARSE_SEQ=0;
 function setItinParseStatus(msg,isErr){
   var el=$('iParseStatus');if(!el)return;
   if(!msg){el.hidden=true;el.textContent='';return;}
@@ -2514,10 +2518,11 @@ document.addEventListener('input',function(ev){
     return;
   }
   clearTimeout(ITIN_PARSE_T);
+  var mySeq=++ITIN_PARSE_SEQ;
   setItinParseStatus('🔗 正在解析 Google Maps 地點名稱並生成必逛推薦…');
   ITIN_PARSE_T=setTimeout(async function(){
     var p=await resolveMapsInput(val);
-    if(!p)return;
+    if(!p||mySeq!==ITIN_PARSE_SEQ)return;
     p.appliedName=p.name||'';
     DRAFT_ITIN_GEO=p;
     if($('in')&&p.name)$('in').value=p.name;
@@ -2571,7 +2576,8 @@ function rw(autoFit){
         +'<input class="w" id="ewn" value="'+E(w.n)+'" placeholder="地點名稱（或貼上 Google Maps 連結）">'
         +'<select class="half" id="ewa">'+WAREAS.slice(1).map(function(ar){return '<option value="'+E(ar)+'"'+(w.a===ar?' selected':'')+'>'+E(ar)+'</option>'}).join('')+'</select>'
         +'<select class="half" id="ewc">'+WCATS.slice(1).map(function(ct){return '<option value="'+E(ct)+'"'+(w.c===ct?' selected':'')+'>'+E(ct)+'</option>'}).join('')+'</select>'
-        +'<input class="w" id="ewm" value="'+E(w.m||'')+'" placeholder="備註（必吃、營業時間、連結…）">'
+        +'<input id="ewm" value="'+E(w.m||'')+'" placeholder="備註（必吃、必逛亮點…）" style="flex:1">'
+        +'<button class="btn-sm sec" type="button" data-ainote="wishEdit">✨ AI 補推薦</button>'
         +'<input class="w" id="ewq" value="'+E(w.q||w.n)+'" placeholder="Google 地圖搜尋關鍵字（更改會自動重新定位）">'
         +imgPickerHtml('wishEdit','📷 新增／管理圖片')
         +'<div class="edit-acts">'
@@ -2595,6 +2601,7 @@ var WB_BUSY=false;
 $('wb').onclick=async function(){
   if(WB_BUSY)return;
   var raw=$('wn').value.trim();if(!raw)return;
+  clearTimeout(WISH_PARSE_T);WISH_PARSE_SEQ++;
   WB_BUSY=true;
   var btn=$('wb'),origTxt=btn.textContent;
   btn.disabled=true;btn.textContent='處理中…';
@@ -3928,6 +3935,7 @@ document.addEventListener('click',function(ev){
     if(IA_BUSY)return;
     (async function(){
       var raw=$('in').value.trim();if(!raw)return;
+      clearTimeout(ITIN_PARSE_T);ITIN_PARSE_SEQ++;
       IA_BUSY=true;
       var origTxt=t.textContent;
       t.disabled=true;t.textContent='處理中…';
@@ -4264,6 +4272,9 @@ document.addEventListener('click',function(ev){
   }
   else if(d.aiq!==undefined){
     sendAiChat(d.aiq);
+  }
+  else if(d.ainote!==undefined){
+    runAiFillPlaceNote(d.ainote,t);
   }
   else if(d.estdec!==undefined){
     var ei=+d.estdec;
@@ -5702,6 +5713,41 @@ if($('sortList'))$('sortList').addEventListener('change',function(ev){
     window.addEventListener('pointercancel',onEnd);
   });
 })();
+
+async function runAiFillPlaceNote(kind,btn){
+  var map={
+    itinAdd:{nameEl:'in',noteEl:'inn'},
+    itinEdit:{nameEl:'en',noteEl:'enote'},
+    wishAdd:{nameEl:'wn',noteEl:'wm',areaEl:'wa',catEl:'wc'},
+    wishEdit:{nameEl:'ewn',noteEl:'ewm',areaEl:'ewa',catEl:'ewc'}
+  }[kind];
+  if(!map)return;
+  var nEl=$(map.nameEl),mEl=$(map.noteEl);
+  var raw=nEl?nEl.value.trim():'';
+  if(!raw){toast('請先輸入景點／店名或貼上 Google Maps 連結');if(nEl)nEl.focus();return;}
+  var origTxt=btn.textContent;
+  btn.disabled=true;btn.textContent='⏳ 產生中…';
+  try{
+    var r=null;
+    if(/https?:\/\/[^\s]+/i.test(raw)){
+      r=await resolveMapsInput(raw);
+      if(r&&r.name&&nEl)nEl.value=r.name;
+    }else if(GAS_URL){
+      r=await gasPost({action:'describePlace',name:raw},25000);
+    }else{
+      throw new Error('尚未設定雲端 AI');
+    }
+    if(!r||!r.memo)throw new Error((r&&r.error)||'AI 暫時無法產生推薦');
+    if(mEl){mEl.value=r.memo;mEl.dataset.autofill='1';}
+    if(map.areaEl&&r.area&&$(map.areaEl))$(map.areaEl).value=r.area;
+    if(map.catEl&&r.category&&$(map.catEl))$(map.catEl).value=r.category;
+    toast('✨ 已自動填入必逛亮點與推薦！');
+  }catch(err){
+    toast('⚠️ '+((err&&err.message)||'無法產生推薦'));
+  }finally{
+    if(document.body.contains(btn)){btn.disabled=false;btn.textContent=origTxt;}
+  }
+}
 
 /* ⏱️ AI 站間交通時間與預計抵達時間預覽（支援動態改出發／停留時間連鎖重算） */
 var EST_CACHE={},CUR_EST=null,EST_BUSY=false;
