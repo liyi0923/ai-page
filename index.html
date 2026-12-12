@@ -1047,11 +1047,12 @@ nav.bnav{
         <button type="button" data-hjpy="10000">¥10,000</button>
         <button type="button" data-hjpy="30000">¥30,000</button>
       </div>
-      <label class="check-line" style="margin:2px 0 4px">
-        <input id="homePlusTax" type="checkbox">
-        <span>標價是「税抜（未稅）」，幫我加 10% 消費稅</span>
-      </label>
-      <div class="panel-foot" id="homeFxFoot" style="margin-top:8px">手動改匯率後會停止自動更新。</div>
+      <div class="pills" id="homeTaxModePills" style="margin:6px 0 4px">
+        <button type="button" class="pill on" data-htax="none">原價換算</button>
+        <button type="button" class="pill" data-htax="plus">＋10% 含稅</button>
+        <button type="button" class="pill" data-htax="refund">🧾 退稅 −10%</button>
+      </div>
+      <div class="panel-foot" id="homeFxFoot" style="margin-top:6px">日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）</div>
     </section>
 
     <section class="todo-panel">
@@ -1102,9 +1103,8 @@ nav.bnav{
         <div><span class="cv" style="display:block;font-size:11.5px">住宿基地</span><b>榮-和inn401</b><br><span class="cv">日本橋東 3-15-3（1/3 – 1/10）</span></div>
       </div>
       <div class="base-acts">
-        <button id="btnDriverTop" type="button">🚕 給司機看</button>
-        <button id="btnHomeNear" type="button">🧭 附近推薦</button>
-        <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">🗺️ 地圖</a>
+        <button id="btnCopyHotelHome" type="button">📋 複製地址</button>
+        <a href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">🧭 導航回民宿</a>
       </div>
     </div>
   </div>
@@ -1172,36 +1172,17 @@ nav.bnav{
   <!-- 費用分頁 -->
   <div id="view-cost" hidden>
     <div class="sec-head">
-      <h2>費用紀錄與分攤</h2>
-      <p>即時日幣匯率、退稅 10% 試算與平均分攤計算</p>
+      <h2>旅費記帳</h2>
+      <p>拍收據自動記帳，即時換算台幣與總花費統計（匯率／退稅計算器在首頁）</p>
     </div>
     <section class="box">
       <h2>旅費明細 <button class="cp-btn" id="fxBtn" type="button">↻ 更新匯率</button></h2>
       <div class="rate">
         <label>匯率 ¥1 = NT$ <input id="rate" type="number" step="0.0001" min="0" inputmode="decimal"></label>
-        <label>人數 <input id="ppl" type="number" min="1" inputmode="numeric" style="width:4.2em"></label>
       </div>
-      <p class="tk" id="fxNote">預設參考匯率 ¥1 = NT$0.205</p>
-      <div class="rate" style="background:var(--panel);padding:10px 12px;border-radius:14px">
-        <label>NT$ <input id="cT" type="number" inputmode="decimal" placeholder="台幣"></label>
-        <span>⇄</span>
-        <label>¥ <input id="cJ" type="number" inputmode="decimal" placeholder="日幣含稅價"></label>
-        <div class="fx-presets" style="margin:4px 0 0">
-          <button type="button" data-jpy="1000">¥1,000</button>
-          <button type="button" data-jpy="3000">¥3,000</button>
-          <button type="button" data-jpy="5000">¥5,000</button>
-          <button type="button" data-jpy="10000">¥10,000</button>
-          <button type="button" data-jpy="30000">¥30,000</button>
-        </div>
-        <div class="tax-bar">
-          <button class="tax-btn" id="btnTaxFree" type="button">🧾 退稅 10% 試算：關</button>
-          <span class="tk" id="taxFreeHint" style="margin:0">日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）</span>
-        </div>
-      </div>
-      <div id="el"></div>
-      <div class="sum" id="sum"></div>
+      <p class="tk" id="fxNote" style="margin-bottom:10px">預設參考匯率 ¥1 = NT$0.205</p>
 
-      <div class="scan-card">
+      <div class="scan-card" style="margin-top:0;margin-bottom:12px">
         <div class="scan-head">
           <div>
             <p class="scan-title">🧾 拍收據 AI 自動記帳</p>
@@ -1215,12 +1196,14 @@ nav.bnav{
         <div class="scan-res" id="receiptScanRes" hidden></div>
       </div>
 
+      <div id="el"></div>
+      <div class="sum" id="sum"></div>
+
       <div class="add">
         <input class="w" id="an" placeholder="新增支出項目（例：燒肉、藥妝、車票）">
         <input class="w" id="anote" placeholder="備註（選填：品項摘要、日期、免稅紀錄）">
-        <input id="aa" type="number" inputmode="decimal" placeholder="金額" style="width:6.5em">
+        <input id="aa" type="number" inputmode="decimal" placeholder="金額" style="flex:1">
         <select id="ac"><option value="TWD">NT$</option><option value="JPY">¥</option></select>
-        <select id="am"><option value="total">總額</option><option value="each">每人</option></select>
         <select id="as"><option value="2">預計</option><option value="1">已訂</option><option value="0">已付</option></select>
         <div class="img-row">
           <label class="img-pick">📷 插入收據圖片<input type="file" accept="image/*" multiple data-imgkey="cost"></label>
@@ -1439,36 +1422,6 @@ nav.bnav{
     </section>
 
     <section class="box">
-      <h2>☁️ Google 雲端即時同步</h2>
-      <p class="tk" style="margin-top:0">已內建三人共用 Google 雲端位置。開啟網頁時會自動讀取最新進度；修改行程、記帳或上傳圖片後會自動同步。</p>
-      <div class="add" style="margin-top:8px">
-        <input class="w" id="gasUrl" type="url" placeholder="Google Apps Script /exec 網址">
-        <button class="btn-sm" id="btnCloudPush" type="button">⬆️ 立即上傳到雲端</button>
-        <button class="btn-sm sec" id="btnCloudPull" type="button">⬇️ 從雲端重新拉取</button>
-        <button class="btn-sm sec" id="btnApplyDefItin" type="button">🔄 套用新版內建行程（含圖片）</button>
-        <button class="btn-sm sec" id="btnSaveGas" type="button">💾 儲存網址</button>
-        <button class="btn-sm sec" id="btnExportJson" type="button">📤 匯出備份</button>
-        <label class="btn-sm sec" style="display:inline-flex;align-items:center;gap:4px">📥 匯入備份<input id="importJsonInput" type="file" accept="application/json,.json" style="display:none"></label>
-      </div>
-      <p class="tk" id="cloudStatus">已內建雲端同步網址，準備連線中…</p>
-    </section>
-
-    <section class="box" id="aiReceiptSettingsBox">
-      <h2>🤖 AI 圖片自動辨識設定（收據＋想買截圖）</h2>
-      <p class="tk" style="margin-top:0">
-        <b>方式一（推薦・三人共用）：</b>將下方 <code>scanReceipt</code> 與 <code>scanBuy</code> 程式碼加入 Google Apps Script，並於「專案設定 → 指令碼屬性」新增 <code>GEMINI_API_KEY</code>，三人皆免設定即可直接拍收據記帳與截圖辨識想買商品。<br>
-        <b>方式二（單機快速啟用）：</b>直接在此貼上免費 Google AI Studio 的 Gemini API Key（僅存於本機瀏覽器，不會上傳雲端）。
-      </p>
-      <div class="add" style="margin-top:8px">
-        <input class="w" id="geminiKey" type="password" autocomplete="off" placeholder="選填：本機 Gemini API Key（AIza...）">
-        <button class="btn-sm" id="btnSaveGeminiKey" type="button">💾 儲存本機 Key</button>
-        <button class="btn-sm sec" id="btnClearGeminiKey" type="button">清除 Key</button>
-        <button class="btn-sm sec" id="btnCopyGasSnippet" type="button">📋 複製 GAS 程式碼</button>
-      </div>
-      <p class="tk" id="aiReceiptStatus">目前模式：優先透過 Google Apps Script 辨識</p>
-    </section>
-
-    <section class="box">
       <h2>🆘 緊急聯絡</h2>
       <div class="row"><span>日本 警察</span><a class="tel" href="tel:110">110</a></div>
       <div class="row"><span>日本 消防／救護車</span><a class="tel" href="tel:119">119</a></div>
@@ -1476,6 +1429,35 @@ nav.bnav{
       <div class="row"><span>駐大阪辦事處 急難救助（24H）</span><a class="tel" href="tel:+819087944568">+81-90-8794-4568</a></div>
       <div class="row"><span>外交部旅外國人緊急服務</span><a class="tel" href="tel:+886800085095">+886-800-085-095</a></div>
       <div class="row"><span>日本旅遊局 24H 中文熱線</span><a class="tel" href="tel:+815038162787">+81-50-3816-2787</a></div>
+    </section>
+
+    <section class="box">
+      <h2>☁️ 三人雲端同步與備份</h2>
+      <p class="tk" id="cloudStatus" style="margin-top:0">已綁定三人共用 Google 雲端，修改內容會自動同步。</p>
+      <div class="add" style="margin-top:8px">
+        <button class="btn-sm" id="btnCloudPush" type="button" style="flex:1">⬆️ 立即上傳</button>
+        <button class="btn-sm sec" id="btnCloudPull" type="button" style="flex:1">⬇️ 重新拉取</button>
+        <button class="btn-sm sec" id="btnExportJson" type="button" style="flex:1">📤 匯出備份</button>
+      </div>
+      <details id="advSettingsBox" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);user-select:none">⚙️ 進階設定與還原（平常不需調整）</summary>
+        <div class="add" style="margin-top:10px">
+          <input class="w" id="gasUrl" type="url" placeholder="Google Apps Script /exec 網址">
+          <button class="btn-sm sec" id="btnSaveGas" type="button">💾 儲存網址</button>
+          <label class="btn-sm sec" style="display:inline-flex;align-items:center;gap:4px">📥 匯入備份檔<input id="importJsonInput" type="file" accept="application/json,.json" style="display:none"></label>
+          <button class="btn-sm sec" id="btnApplyDefItin" type="button">🔄 套用新版內建行程（含圖片）</button>
+        </div>
+        <div id="aiReceiptSettingsBox" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+          <p class="tk" style="margin-top:0"><b>🤖 本機備用 Gemini Key（選填）：</b>已透過三人共用後端啟用全部 AI 功能，一般不用設定。</p>
+          <div class="add" style="margin-top:6px">
+            <input class="w" id="geminiKey" type="password" autocomplete="off" placeholder="選填：本機 Gemini API Key（AIza...）">
+            <button class="btn-sm" id="btnSaveGeminiKey" type="button">💾 儲存 Key</button>
+            <button class="btn-sm sec" id="btnClearGeminiKey" type="button">清除 Key</button>
+            <button class="btn-sm sec" id="btnCopyGasSnippet" type="button">📋 複製 GAS 程式碼</button>
+          </div>
+          <p class="tk" id="aiReceiptStatus">目前模式：優先透過 Google Apps Script 辨識</p>
+        </div>
+      </details>
     </section>
   </div>
 </main>
@@ -1539,17 +1521,10 @@ nav.bnav{
       </div>
       <div id="voiceStatus" class="voice-status" hidden></div>
       <div id="voiceFallbackBox" class="add" style="margin-top:6px" hidden>
-        <input class="w" id="voiceFallbackIn" placeholder="輸入文字或點手機鍵盤麥克風語音輸入">
+        <input class="w" id="voiceFallbackIn" placeholder="輸入文字或點手機鍵盤麥克風語音輸入（翻完自動存本機離線用）">
         <button class="btn-sm" id="btnVoiceFbZh" type="button" style="flex:1">🇹🇼 中翻日＋唸出</button>
         <button class="btn-sm sec" id="btnVoiceFbJa" type="button" style="flex:1">🇯🇵 日翻中</button>
       </div>
-    </div>
-    <div id="jpAiBox" hidden style="margin-bottom:8px">
-      <div class="add" style="margin-top:0">
-        <input class="w" id="jpAiIn" placeholder="輸入你想對日本人說的中文（例：請問這雙鞋有 25 號嗎？）">
-        <button class="w" id="btnJpAiGo" type="button">✨ AI 翻成禮貌日文大字卡</button>
-      </div>
-      <p class="tk" id="jpAiStatus" style="margin-top:5px">翻譯紀錄會存在本機，沒網路也能再次打開給店員看。</p>
     </div>
     <div id="jpMenuBox" hidden style="margin-bottom:8px">
       <div class="scan-head" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
@@ -2895,59 +2870,44 @@ function tw(e){return e.c==='TWD'?e.a:e.a*EX.rate}
 function nt(n){return 'NT$'+Math.round(n).toLocaleString('en-US')}
 function jp(n){return '¥'+Math.round(n).toLocaleString('en-US')}
 
+var HOME_TAX_MODE='none';
 function updateHomeCalc(srcField){
-  var hJ=$('homeJ'),hT=$('homeT'),plusTax=$('homePlusTax')&&$('homePlusTax').checked,foot=$('homeFxFoot');
+  var hJ=$('homeJ'),hT=$('homeT'),foot=$('homeFxFoot');
   if(!hJ||!hT)return;
   sanitizeEx();
-  var mult=plusTax?1.1:1;
+  var mult=HOME_TAX_MODE==='plus'?1.1:(HOME_TAX_MODE==='refund'?(1/1.1):1);
   if(srcField==='J'){
     var jv=+hJ.value;
-    if(!hJ.value||isNaN(jv)){hT.value='';if(foot)foot.textContent='手動改匯率後會停止自動更新。';return;}
-    hT.value=Math.round(jv*mult*EX.rate);
+    if(!hJ.value||isNaN(jv)){hT.value='';if(foot)foot.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';return;}
+    var effJ=jv*mult;
+    hT.value=Math.round(effJ*EX.rate);
     if(foot){
-      foot.textContent=plusTax?('未稅 '+jp(jv)+' ＋10% 稅後約 '+jp(jv*1.1)+'（約 '+nt(jv*1.1*EX.rate)+'）'):'手動改匯率後會停止自動更新。';
+      if(HOME_TAX_MODE==='plus'){
+        foot.textContent='未稅 '+jp(jv)+' ＋10% 含稅約 '+jp(jv*1.1)+'（約 '+nt(jv*1.1*EX.rate)+'）';
+      }else if(HOME_TAX_MODE==='refund'){
+        var netJ=Math.round(jv/1.1),savedJ=Math.max(0,jv-netJ),okTax=jv>=5500;
+        foot.innerHTML='含稅 '+jp(jv)+' → 退稅後 <b>'+jp(netJ)+'</b>（省 '+jp(savedJ)+'）｜'+(okTax?'<span style="color:var(--ok);font-weight:600">✅ 已達免稅門檻</span>':'<span style="color:var(--warn)">⚠️ 還差 '+jp(5500-jv)+' 達門檻</span>');
+      }else{
+        foot.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';
+      }
     }
   }else if(srcField==='T'){
     var tv=+hT.value;
-    if(!hT.value||isNaN(tv)){hJ.value='';if(foot)foot.textContent='手動改匯率後會停止自動更新。';return;}
+    if(!hT.value||isNaN(tv)){hJ.value='';if(foot)foot.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';return;}
     var jOut=Math.round(tv/(EX.rate*mult));
     hJ.value=jOut;
     if(foot){
-      foot.textContent=plusTax?('含稅約 '+jp(jOut*1.1)+'（未稅標價約 '+jp(jOut)+'，約 '+nt(tv)+'）'):'手動改匯率後會停止自動更新。';
+      if(HOME_TAX_MODE==='plus'){
+        foot.textContent='含稅約 '+jp(jOut*1.1)+'（未稅標價約 '+jp(jOut)+'，約 '+nt(tv)+'）';
+      }else if(HOME_TAX_MODE==='refund'){
+        var netJ=Math.round(jOut/1.1),okTax=jOut>=5500;
+        foot.innerHTML='含稅標價約 '+jp(jOut)+' → 退稅後 <b>'+jp(netJ)+'</b>｜'+(okTax?'<span style="color:var(--ok);font-weight:600">✅ 已達免稅門檻</span>':'<span style="color:var(--warn)">⚠️ 還差 '+jp(5500-jOut)+' 達門檻</span>');
+      }else{
+        foot.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';
+      }
     }
   }
 }
-
-function updateTaxCalc(srcField){
-  var cT=$('cT'),cJ=$('cJ'),hint=$('taxFreeHint');
-  if(!cT||!cJ)return;
-  sanitizeEx();
-  if(srcField==='T'){
-    var tv=+cT.value;
-    if(!cT.value||isNaN(tv)){cJ.value='';hint.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';return;}
-    var jv=TAX_FREE?Math.round((tv/EX.rate)*1.1):Math.round(tv/EX.rate);
-    cJ.value=jv;
-  }else if(srcField==='J'){
-    var jv=+cJ.value;
-    if(!cJ.value||isNaN(jv)){cT.value='';hint.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';return;}
-    var effJ=TAX_FREE?(jv/1.1):jv;
-    cT.value=Math.round(effJ*EX.rate);
-  }
-  var curJ=+cJ.value||0;
-  if(TAX_FREE&&curJ>0){
-    var netJ=Math.round(curJ/1.1),savedJ=curJ-netJ;
-    var okTax=curJ>=5500;
-    hint.innerHTML='含稅 '+jp(curJ)+' → 退稅後 <b>'+jp(netJ)+'</b>（省 '+jp(savedJ)+'）｜'+(okTax?'<span style="color:var(--ok);font-weight:600">✅ 已達免稅門檻</span>':'<span style="color:var(--warn)">⚠️ 還差 '+jp(5500-curJ)+' 達門檻</span>');
-  }else{
-    hint.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';
-  }
-}
-$('btnTaxFree').onclick=function(){
-  TAX_FREE=!TAX_FREE;
-  $('btnTaxFree').classList.toggle('on',TAX_FREE);
-  $('btnTaxFree').textContent=TAX_FREE?'🧾 退稅 10% 試算：開 (÷1.1)':'🧾 退稅 10% 試算：關';
-  updateTaxCalc($('cJ').value?'J':($('cT').value?'T':''));
-};
 
 function re(){
   sanitizeEx();
@@ -2987,9 +2947,7 @@ function re(){
   var sm=[0,1,2].map(function(k){return EX.items.filter(function(e){return e.s===k}).reduce(function(a,e){return a+tw(e)},0)});
   var all=sm[0]+sm[1]+sm[2];
   var L=function(n,v,b){return '<div class="row"><span>'+n+'</span><span>'+(b?'<b>':'')+nt(v)+' ≈ '+jp(v/EX.rate)+(b?'</b>':'')+'</span></div>'};
-  $('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('合計',all,1)+L('每人（'+EX.people+' 人）',all/EX.people,1);
-  if($('cJ').value!=='')updateTaxCalc('J');
-  else if($('cT').value!=='')updateTaxCalc('T');
+  $('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('總花費合計',all,1);
   if($('homeJ')&&$('homeJ').value!=='')updateHomeCalc('J');
   else if($('homeT')&&$('homeT').value!=='')updateHomeCalc('T');
   if(typeof rb==='function')rb();
@@ -3034,8 +2992,6 @@ function fetchFX(manual){
 }
 
 $('fxBtn').onclick=function(){AUTO_FX=true;svLocal('auto_fx',true);if($('homeAutoFx'))$('homeAutoFx').checked=true;fetchFX(true)};
-$('cT').addEventListener('input',function(){updateTaxCalc('T')});
-$('cJ').addEventListener('input',function(){updateTaxCalc('J')});
 if($('homeJ'))$('homeJ').addEventListener('input',function(){
   var v=$('homeJ').value;
   document.querySelectorAll('[data-hjpy]').forEach(function(b){b.classList.toggle('on',b.dataset.hjpy===v);});
@@ -3045,7 +3001,6 @@ if($('homeT'))$('homeT').addEventListener('input',function(){
   document.querySelectorAll('[data-hjpy]').forEach(function(b){b.classList.remove('on');});
   updateHomeCalc('T');
 });
-if($('homePlusTax'))$('homePlusTax').addEventListener('change',function(){updateHomeCalc($('homeJ').value?'J':'T')});
 if($('homeAutoFx'))$('homeAutoFx').addEventListener('change',function(e){
   AUTO_FX=e.target.checked;svLocal('auto_fx',AUTO_FX);
   if(AUTO_FX)fetchFX(true);
@@ -3065,12 +3020,8 @@ if($('homeRate'))$('homeRate').addEventListener('change',function(e){
 
 $('ab').onclick=function(){
   var n=$('an').value.trim();if(!n)return;
-  var raw=Math.max(0,+$('aa').value||0);
-  var mode=$('am').value;
-  var amt=mode==='each'?raw*EX.people:raw;
-  var eachNote=mode==='each'?('每人 '+($('ac').value==='TWD'?'NT$':'¥')+raw.toLocaleString('en-US')):'';
-  var extraNote=$('anote')?$('anote').value.trim():'';
-  var note=[eachNote,extraNote].filter(Boolean).join('｜');
+  var amt=Math.max(0,+$('aa').value||0);
+  var note=$('anote')?$('anote').value.trim():'';
   EX.items.push({n:n,a:amt,c:$('ac').value,s:+$('as').value,note:note,imgs:DRAFT_IMGS.cost.slice()});
   DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');
   $('an').value=$('aa').value='';
@@ -4296,7 +4247,7 @@ document.addEventListener('click',function(ev){
       }else{
         $('an').value=label;
         if($('anote'))$('anote').value=noteParts.join('｜');
-        $('ac').value='JPY';$('am').value='total';$('as').value='0';
+        $('ac').value='JPY';$('as').value='0';
         switchView('cost',false);
         setTimeout(function(){if($('aa')){$('aa').scrollIntoView({behavior:'smooth',block:'center'});$('aa').focus();}},120);
         toast('已帶入品名，請輸入實際金額後按「新增支出」');
@@ -4371,10 +4322,6 @@ document.addEventListener('click',function(ev){
   else if(d.wadd!==undefined){
     openPlanModal(+d.wadd);
   }
-  else if(d.jpy!==undefined){
-    $('cJ').value=d.jpy;
-    updateTaxCalc('J');
-  }
   else if(t.id==='btnScanConfirm'){
     $('ab').click();
   }
@@ -4433,7 +4380,15 @@ document.addEventListener('click',function(ev){
   }
   else if(t.id==='btnGoAiSet'){
     switchView('info',false);
-    setTimeout(function(){var box=$('aiReceiptSettingsBox');if(box)box.scrollIntoView({behavior:'smooth',block:'center'});},100);
+    setTimeout(function(){
+      var det=$('advSettingsBox');if(det)det.open=true;
+      var box=$('aiReceiptSettingsBox');if(box)box.scrollIntoView({behavior:'smooth',block:'center'});
+    },100);
+  }
+  else if(d.htax!==undefined){
+    HOME_TAX_MODE=d.htax;
+    document.querySelectorAll('[data-htax]').forEach(function(b){b.classList.toggle('on',b.dataset.htax===HOME_TAX_MODE);});
+    updateHomeCalc($('homeJ')&&$('homeJ').value?'J':'T');
   }
   else if(d.hjpy!==undefined){
     $('homeJ').value=d.hjpy;
@@ -4625,14 +4580,17 @@ document.addEventListener('change',async function(ev){
 /* 司機全螢幕放大卡 */
 function openDriverModal(){if($('driverModal'))$('driverModal').hidden=false}
 function closeDriverModal(){if($('driverModal'))$('driverModal').hidden=true}
-if($('btnDriverTop'))$('btnDriverTop').onclick=openDriverModal;
 if($('btnDriverQuick'))$('btnDriverQuick').onclick=openDriverModal;
 if($('btnDriverInfo'))$('btnDriverInfo').onclick=openDriverModal;
 if($('driverClose'))$('driverClose').onclick=closeDriverModal;
 if($('driverModal'))$('driverModal').addEventListener('click',function(ev){if(ev.target.id==='driverModal')closeDriverModal()});
-if($('btnNearQuick'))$('btnNearQuick').onclick=function(){if($('btnHomeNear'))$('btnHomeNear').click();};
+if($('btnCopyHotelHome'))$('btnCopyHotelHome').onclick=function(){copyText($('hotelAddr').textContent.trim(),'已複製住宿地址')};
+if($('btnNearQuick'))$('btnNearQuick').onclick=function(){
+  switchView('wish',false);
+  setTimeout(function(){var el=$('nearRecBox');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},140);
+};
 
-/* 🗣️ 日語大字溝通卡（雙向語音＋拍菜單＋拍藥妝＋拍告示抽籤＋離線常用句＋AI 翻譯） */
+/* 🗣️ 日語大字溝通卡（雙向語音＋拍菜單＋拍藥妝＋拍告示抽籤＋離線常用句） */
 var JP_CATS=[
   {id:'voice',lb:'🎙️ 雙向語音'},
   {id:'menu',lb:'📸 拍菜單點餐'},
@@ -4640,8 +4598,7 @@ var JP_CATS=[
   {id:'sign',lb:'🪧 拍告示/抽籤'},
   {id:'shop',lb:'🛍️ 購物退稅'},
   {id:'food',lb:'🍜 餐廳點餐'},
-  {id:'move',lb:'🚃 交通問路'},
-  {id:'ai',lb:'✨ 文字翻譯'}
+  {id:'move',lb:'🚃 交通問路'}
 ];
 var JP_PHRASES=[
   {cat:'shop',zh:'請問可以辦免稅嗎？',jp:'すみません、免税（Tax-Free）できますか？',kana:'すみません、めんぜい できますか？',romaji:'Sumimasen, menzei dekimasu ka?'},
@@ -5253,51 +5210,6 @@ if($('jpBigSpeak'))$('jpBigSpeak').onclick=function(){
   if(!CUR_JP_CARD||!CUR_JP_CARD.jp)return;
   speakJpText(CUR_JP_CARD.jp,{isOrder:!!CUR_JP_CARD.isOrder,btn:$('jpBigSpeak')});
 };
-if($('btnJpAiGo'))$('btnJpAiGo').onclick=async function(){
-  if(JP_AI_BUSY)return;
-  var txt=$('jpAiIn')?$('jpAiIn').value.trim():'';
-  if(!txt){toast('請先輸入想翻成日文的中文');if($('jpAiIn'))$('jpAiIn').focus();return;}
-  JP_AI_BUSY=true;
-  var btn=$('btnJpAiGo'),st=$('jpAiStatus');
-  if(btn){btn.disabled=true;btn.textContent='⏳ 翻譯中…';}
-  if(st)st.textContent='⏳ AI 正在翻成禮貌日文…';
-  try{
-    var res=null;
-    if(GEMINI_KEY){
-      var jpPrompt='你是日本旅遊現場溝通助手。請將以下台灣旅客想對日本店員／司機／路人說的中文，翻成自然、有禮貌（丁寧語）、直接給對方看就能懂的日文：「'+txt+'」。只回傳 JSON：jp(日文原文)、kana(平假名讀音)、romaji(羅馬拼音)、note(超簡短補充最多18字，沒有就留空)。';
-      var jpSchema={type:'OBJECT',properties:{jp:{type:'STRING'},kana:{type:'STRING'},romaji:{type:'STRING'},note:{type:'STRING'}},required:['jp','kana','romaji','note']};
-      var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{
-        method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
-        body:JSON.stringify({contents:[{role:'user',parts:[{text:jpPrompt}]}],generationConfig:{responseMimeType:'application/json',responseSchema:jpSchema}})
-      });
-      var gJson=await gResp.json().catch(function(){return null});
-      if(gResp.ok&&gJson&&gJson.candidates&&gJson.candidates[0]){
-        var gp=(gJson.candidates[0].content&&gJson.candidates[0].content.parts)||[];
-        var ga=gp.find(function(p){return p&&!p.thought&&p.text})||gp[gp.length-1];
-        if(ga&&ga.text)res=JSON.parse(ga.text.replace(/^```json\s*|\s*```$/g,'').trim());
-      }
-    }
-    if(!res||!res.jp){
-      if(!GAS_URL)throw new Error('尚未設定雲端後端');
-      res=await gasPost({action:'translateJp',text:txt},30000);
-    }
-    if(!res||!res.jp)throw new Error((res&&res.error)||'翻譯失敗');
-    var card={zh:txt,jp:res.jp,kana:res.kana||'',romaji:res.romaji||'',note:res.note||''};
-    JP_CUSTOM.unshift(card);
-    if(JP_CUSTOM.length>10)JP_CUSTOM=JP_CUSTOM.slice(0,10);
-    svLocal('jp_custom_v1',JP_CUSTOM);
-    if($('jpAiIn'))$('jpAiIn').value='';
-    if(st)st.textContent='✅ 翻譯完成！已存進下方離線紀錄。';
-    renderJpModal();
-    openJpBigModal(card);
-  }catch(err){
-    if(st)st.textContent='⚠️ 翻譯失敗：'+((err&&err.message)||'請稍後再試');
-    toast('翻譯失敗，請確認網路連線');
-  }finally{
-    JP_AI_BUSY=false;
-    if(btn){btn.disabled=false;btn.textContent='✨ AI 翻成禮貌日文大字卡';}
-  }
-};
 
 /* 📸 拍日文菜單翻譯點餐 */
 if($('jpMenuInput'))$('jpMenuInput').addEventListener('change',async function(ev){
@@ -5607,7 +5519,7 @@ function buildTripContextText(){
   var lines=[];
   lines.push('同行旅伴：莞云、奕霆、詠謙（共 3 人）');
   lines.push('日期：2027/01/03 (日) ～ 2027/01/10 (日)，關西八日遊');
-  lines.push('航班：去程 1/3 酷航 TR894（桃園 11:35→關西 15:00）｜回程 1/10 樂桃 MM027（關西 16:05→桃園 18:15）');
+  lines.push('航班：去程 1/3 中華航空 CI176（高雄小港 KHH 15:25→關西機場 KIX T1 19:10）｜回程 1/10 中華航空 CI177（關西機場 KIX T1 20:10→高雄小港 KHH 22:45，最晚 17:00 抵達機場）');
   lines.push('住宿：榮-和inn401（〒556-0006 大阪市浪速區日本橋東 3-15-3，近地鐵惠美須町站／南海難波站）');
   var diff=getTripDayToday();
   if(diff>=0&&diff<D.length)lines.push('目前狀態：旅途進行中，今天是 Day '+(diff+1)+'（'+D[diff].d+'）');
