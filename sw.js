@@ -1,4 +1,4 @@
-const CACHE_NAME = 'osaka-2027-v2';
+const CACHE_NAME = 'osaka-2027-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -50,7 +50,7 @@ self.addEventListener('fetch', function (event) {
   // 主頁與同源資源：網路優先（繞過 10 分鐘 HTTP 快取），離線時自動回退快取
   if (url.origin === self.location.origin || req.mode === 'navigate') {
     event.respondWith(
-      fetch(new Request(req, { cache: 'no-cache' })).then(function (res) {
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (res) {
         if (res && res.status === 200) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); }).catch(function () {});
@@ -58,7 +58,10 @@ self.addEventListener('fetch', function (event) {
         return res;
       }).catch(function () {
         return caches.match(req).then(function (hit) {
-          return hit || caches.match('./index.html') || caches.match('./');
+          if (hit) return hit;
+          return caches.match('./index.html').then(function (h2) {
+            return h2 || caches.match('./');
+          });
         });
       })
     );
