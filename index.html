@@ -566,9 +566,14 @@ a.tel{
   border-radius:24px;padding:18px;border:1px solid var(--line);box-shadow:var(--shadow-lg);
   display:flex;flex-direction:column;overflow:hidden;
 }
+.jp-sheet>*{flex-shrink:0}
 .jp-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .jp-sheet-head h3{font-family:var(--serif);margin:0;font-size:18px}
-.jp-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px;margin-top:4px}
+.jp-sheet .pills{padding:2px 0 6px;align-items:center;min-height:38px}
+.jp-list{
+  flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:8px;padding-right:2px;margin-top:4px;
+}
 .jp-item{
   width:100%;text-align:left;padding:11px 13px;border-radius:15px;border:1px solid var(--line);
   background:var(--card-sub);color:var(--ink);font:inherit;cursor:pointer;
@@ -748,7 +753,7 @@ a.tel{
 .pills::-webkit-scrollbar{display:none}
 .pill{
   flex:none;border:1px solid var(--line);background:var(--card-sub);color:var(--mute);
-  border-radius:999px;padding:5px 13px;font:inherit;font-size:12px;font-weight:500;cursor:pointer;
+  border-radius:999px;padding:6px 13px;font:inherit;font-size:12px;font-weight:500;line-height:1.35;white-space:nowrap;cursor:pointer;
 }
 .pill.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink);font-weight:600}
 .wcard{
