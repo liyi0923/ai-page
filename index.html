@@ -776,6 +776,49 @@ a.tel{
   border-radius:9px;border:1px solid var(--line-strong);background:var(--card);color:var(--acc);cursor:pointer;
 }
 .sort-foot{display:flex;gap:8px;padding-top:10px;margin-top:8px;border-top:1px solid var(--line)}
+/* ⏱️ AI 站間交通與抵達時間預估彈窗 */
+.est-ctrl{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:9px 12px;border-radius:14px;background:var(--card-sub);border:1px solid var(--line);margin-bottom:8px;
+}
+.est-ctrl label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.est-ctrl input[type="time"]{
+  font:inherit;font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--acc);
+  padding:4px 8px;border-radius:9px;border:1px solid var(--line-strong);background:var(--card);
+}
+.est-summary{
+  padding:9px 12px;border-radius:13px;background:var(--acc-tint);color:var(--acc);
+  font-size:12.5px;font-weight:600;line-height:1.45;margin-bottom:8px;
+}
+.est-card{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card-sub);
+}
+.est-time{flex:none;width:54px;text-align:center;font-family:var(--mono);line-height:1.25}
+.est-time b{display:block;font-size:15px;color:var(--acc);font-weight:700}
+.est-time small{display:block;font-size:10.5px;color:var(--mute);margin-top:2px}
+.est-body{flex:1;min-width:0}
+.est-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.est-cmp{display:inline-block;margin-top:3px;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--panel);color:var(--mute)}
+.est-cmp.late{background:var(--warn-soft);color:var(--warn)}
+.est-cmp.ok{background:var(--acc-soft);color:var(--acc)}
+.est-tip{font-size:11.5px;color:var(--mute);margin-top:3px;line-height:1.4}
+.est-step{display:flex;align-items:center;gap:4px;flex:none;margin-top:1px}
+.est-step button{
+  width:24px;height:24px;border-radius:50%;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.est-step span{min-width:3.2em;text-align:center;font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink)}
+.est-hop{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin:2px 0 2px 24px;padding:5px 10px;border-left:2px dashed var(--acc);
+  font-size:12px;color:var(--acc);font-weight:600;
+}
+.est-hop small{font-family:var(--mono);font-weight:500;color:var(--mute);font-size:11px}
+.est-foot{padding-top:10px;margin-top:8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.est-foot label{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);cursor:pointer}
+.est-foot label input{accent-color:var(--acc)}
 .edit-form{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
 .edit-form .w{flex:1 1 100%}.edit-form .half{flex:1 1 45%}
 .edit-acts{display:flex;gap:8px;width:100%;margin-top:2px}.edit-acts button{flex:1}
@@ -1069,7 +1112,13 @@ nav.bnav{
   <!-- 行程分頁 -->
   <div id="view-itin" hidden>
     <div class="sec-head">
-      <h2><span id="itinTitle">Day 1｜出發 · 抵達大阪</span><button class="cp-btn" id="btnOpenSort" type="button" style="flex:none">⇅ 拖曳排序</button></h2>
+      <h2>
+        <span id="itinTitle">Day 1｜出發 · 抵達大阪</span>
+        <span style="display:inline-flex;gap:5px;flex:none">
+          <button class="cp-btn" id="btnEstTimes" type="button">⏱️ AI 估時間</button>
+          <button class="cp-btn" id="btnOpenSort" type="button">⇅ 排序</button>
+        </span>
+      </h2>
       <p id="itinSub">2027/01/03（日）　點地圖標記看路線，點 ✎ 可修改內容</p>
     </div>
     <div class="map-card">
@@ -1582,6 +1631,31 @@ nav.bnav{
     <div class="sort-foot">
       <button class="btn-sm sec" id="btnSortCancel" type="button" style="flex:1">取消</button>
       <button class="btn-sm" id="btnSortSave" type="button" style="flex:2">✓ 套用新順序</button>
+    </div>
+  </div>
+</div>
+
+<div id="estModal" class="modal-bg" hidden aria-label="AI 預估抵達時間與交通" style="z-index:96">
+  <div class="jp-sheet">
+    <div class="jp-sheet-head">
+      <div>
+        <h3 id="estTitle" style="margin:0">⏱️ AI 時間與交通預估</h3>
+        <p class="tk" style="margin:2px 0 0">純預覽不會自動改寫行程；可微調出發或停留時間即時重算</p>
+      </div>
+      <button class="cp-btn" id="estClose" type="button">✕ 關閉</button>
+    </div>
+    <div class="est-ctrl">
+      <label>🚀 第一站時間 <input type="time" id="estStartTime" value="09:00"></label>
+      <button class="cp-btn" id="btnEstRerun" type="button">🔄 重新估算</button>
+    </div>
+    <div class="est-summary" id="estSummary" hidden></div>
+    <div class="jp-list" id="estList"></div>
+    <div class="est-foot" id="estFoot" hidden>
+      <label><input type="checkbox" id="estOverwrite"> 一併覆蓋原本已填寫的時間與站間交通（不勾選則只補空白欄位）</label>
+      <div style="display:flex;gap:8px">
+        <button class="btn-sm sec" id="btnEstJustClose" type="button" style="flex:1">僅預覽關閉</button>
+        <button class="btn-sm" id="btnEstApply" type="button" style="flex:2">✓ 套用到本天行程</button>
+      </div>
     </div>
   </div>
 </div>
@@ -4171,6 +4245,14 @@ document.addEventListener('click',function(ev){
   else if(d.aiq!==undefined){
     sendAiChat(d.aiq);
   }
+  else if(d.estdec!==undefined){
+    var ei=+d.estdec;
+    if(CUR_EST&&CUR_EST.items[ei]){CUR_EST.items[ei].stayMin=Math.max(5,(CUR_EST.items[ei].stayMin||30)-15);renderEstPreview();}
+  }
+  else if(d.estinc!==undefined){
+    var ei=+d.estinc;
+    if(CUR_EST&&CUR_EST.items[ei]){CUR_EST.items[ei].stayMin=Math.min(600,(CUR_EST.items[ei].stayMin||30)+15);renderEstPreview();}
+  }
   else if(d.minc!==undefined){var mi=+d.minc;MENU_QTY[mi]=(MENU_QTY[mi]||0)+1;renderJpModal();}
   else if(d.mdec!==undefined){var mi=+d.mdec;MENU_QTY[mi]=Math.max(0,(MENU_QTY[mi]||0)-1);renderJpModal();}
   else if(t.id==='btnMenuClrQty'){MENU_QTY={};renderJpModal();}
@@ -4245,6 +4327,7 @@ document.addEventListener('click',function(ev){
 document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
     if($('jpBigModal')&&!$('jpBigModal').hidden){closeJpBigModal();return;}
+    if($('estModal')&&!$('estModal').hidden){closeEstModal();return;}
     if($('sortModal')&&!$('sortModal').hidden){closeSortModal();return;}
     if($('aiChatModal')&&!$('aiChatModal').hidden){closeAiChatModal();return;}
     if($('jpModal')&&!$('jpModal').hidden){closeJpModal();return;}
@@ -5599,6 +5682,211 @@ if($('sortList'))$('sortList').addEventListener('change',function(ev){
     window.addEventListener('pointercancel',onEnd);
   });
 })();
+
+/* ⏱️ AI 站間交通時間與預計抵達時間預覽（支援動態改出發／停留時間連鎖重算） */
+var EST_CACHE={},CUR_EST=null,EST_BUSY=false;
+
+function extractFirstClock(str){
+  var m=/(\d{1,2})\s*[:：]\s*(\d{2})/.exec(String(str||''));
+  if(!m)return null;
+  var hh=parseInt(m[1],10),mm=parseInt(m[2],10);
+  if(hh<0||hh>23||mm<0||mm>59)return null;
+  return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+}
+function clockToMin(hhmm){
+  var p=String(hhmm||'09:00').split(':');
+  return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0);
+}
+function minToClock(totalMin){
+  var m=((Math.round(totalMin)%1440)+1440)%1440;
+  var hh=Math.floor(m/60),mm=m%60;
+  return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+}
+function getEstDayKey(dayIdx){
+  var stops=(D[dayIdx]&&D[dayIdx].stops)||[];
+  return dayIdx+'::'+stops.map(function(s){return s.n+'|'+(s.tm||'');}).join('||');
+}
+
+function renderEstPreview(){
+  var list=$('estList'),sum=$('estSummary'),foot=$('estFoot');
+  if(!list||!CUR_EST)return;
+  var stops=(D[CUR_EST.dayIdx]&&D[CUR_EST.dayIdx].stops)||[];
+  var startClock=($('estStartTime')&&$('estStartTime').value)||CUR_EST.startTime||'09:00';
+  CUR_EST.startTime=startClock;
+  var curMin=clockToMin(startClock);
+  var h='',endMin=curMin;
+
+  stops.forEach(function(s,i){
+    var it=CUR_EST.items[i]||{stayMin:60,toNextMin:0,toNextMode:'',tip:'',distKm:-1};
+    var arrMin=curMin;
+    var stay=Math.max(5,Math.round(+it.stayMin||30));
+    var depMin=arrMin+stay;
+    endMin=depMin;
+    it._arrClock=minToClock(arrMin);
+    it._depClock=minToClock(depMin);
+
+    var cmpHtml='';
+    var origClk=extractFirstClock(s.tm);
+    if(origClk&&i>0){
+      var diff=arrMin-clockToMin(origClk);
+      if(diff>=15)cmpHtml='<span class="est-cmp late">⚠️ 比原定 '+origClk+' 晚 '+diff+' 分</span>';
+      else if(diff<=-15)cmpHtml='<span class="est-cmp ok">✅ 比原定 '+origClk+' 早 '+(-diff)+' 分</span>';
+      else cmpHtml='<span class="est-cmp ok">✓ 與原定 '+origClk+' 接近</span>';
+    }else if(s.tm){
+      cmpHtml='<span class="est-cmp">原註記：'+E(s.tm)+'</span>';
+    }
+
+    h+='<div class="est-card">'
+      +'<div class="est-time"><b>'+it._arrClock+'</b><small>→ '+it._depClock+'</small></div>'
+      +'<div class="est-body">'
+      +'<div class="est-name">'+(i+1)+'. '+E(s.n)+'</div>'
+      +cmpHtml
+      +(it.tip?'<div class="est-tip">💡 '+E(it.tip)+'</div>':'')
+      +'</div>'
+      +'<div class="est-step" title="調整停留時間">'
+      +'<button type="button" data-estdec="'+i+'" aria-label="減少15分">−</button>'
+      +'<span>'+stay+'分</span>'
+      +'<button type="button" data-estinc="'+i+'" aria-label="增加15分">＋</button>'
+      +'</div></div>';
+
+    if(i<stops.length-1){
+      var moveMin=Math.max(0,Math.round(+it.toNextMin||0));
+      var distTxt=(typeof it.distKm==='number'&&it.distKm>=0)?(it.distKm<1?(Math.round(it.distKm*1000)+'m'):(it.distKm.toFixed(1)+'km')):'';
+      var modeTxt=it.toNextMode||('移動約 '+moveMin+' 分');
+      h+='<div class="est-hop"><span>'+E(modeTxt)+(modeTxt.indexOf('分')<0?(' · 約 '+moveMin+' 分'):'')+'</span>'
+        +(distTxt?'<small>直線 '+distTxt+'</small>':'')+'</div>';
+      curMin=depMin+moveMin;
+    }
+  });
+
+  list.innerHTML=h;
+  if(sum){
+    sum.hidden=false;
+    var endClock=minToClock(endMin);
+    var nextDayTag=(endMin>=1440)?'（跨午夜）':'';
+    sum.innerHTML='🕒 預估 <b>'+E(startClock)+'</b> 出發 → <b>'+E(endClock)+nextDayTag+'</b> 結束'+(CUR_EST.summary?('<br>✨ '+E(CUR_EST.summary)):'');
+  }
+  if(foot)foot.hidden=false;
+}
+
+async function runEstTimes(forceRefresh){
+  if(EST_BUSY)return;
+  var dayIdx=CUR,day=D[dayIdx];
+  if(!day||!day.stops||!day.stops.length){toast('當天還沒有景點可估算');return;}
+  var key=getEstDayKey(dayIdx);
+  var firstClk=extractFirstClock(day.stops[0].tm)||'09:00';
+  if($('estTitle'))$('estTitle').textContent='⏱️ Day '+(dayIdx+1)+' AI 時間與交通預估';
+  if(!forceRefresh&&EST_CACHE[key]){
+    CUR_EST=EST_CACHE[key];
+    if($('estStartTime'))$('estStartTime').value=CUR_EST.startTime||firstClk;
+    renderEstPreview();
+    return;
+  }
+
+  EST_BUSY=true;
+  var startClock=forceRefresh?(($('estStartTime')&&$('estStartTime').value)||firstClk):firstClk;
+  if($('estStartTime'))$('estStartTime').value=startClock;
+  if($('estSummary'))$('estSummary').hidden=true;
+  if($('estFoot'))$('estFoot').hidden=true;
+  var list=$('estList'),sec=0,tm=null;
+  if(list){
+    list.innerHTML='<p class="tk" id="estWaitTxt" style="text-align:center;padding:24px 10px;color:var(--acc);font-weight:600">⏳ AI 正在依座標距離與關西交通計算整天預估時間…（0 秒）</p>';
+    tm=setInterval(function(){sec++;var el=$('estWaitTxt');if(el)el.textContent='⏳ AI 正在依座標距離與關西交通計算整天預估時間…（'+sec+' 秒）';},1000);
+  }
+  if($('btnEstRerun'))$('btnEstRerun').disabled=true;
+
+  try{
+    var payloadStops=day.stops.map(function(s,i){
+      var distKm=-1;
+      if(i<day.stops.length-1){
+        var c1=resolveStopCoords(s),c2=resolveStopCoords(day.stops[i+1]);
+        if(c1&&c2)distKm=Math.round(distMeters(c1[0],c1[1],c2[0],c2[1])/10)/100;
+      }
+      return{index:i,name:s.n,tm:s.tm||'',note:s.note||'',hop:s.hop||'',distToNextKm:distKm};
+    });
+
+    var res=null;
+    if(GEMINI_KEY){
+      var ep='你是日本關西自由行時間與交通估算師（住宿榮-和inn401 日本橋東）。依各站與 distToNextKm（-1代表未知）估算每站 stayMin(建議停留分鐘)、toNextMin(到下一站交通+步行分鐘，最後一站0)、toNextMode(簡短繁中交通方式與時間如「🚇 御堂筋線＋步行約 22 分」，最後一站空字串)、tip(簡短提醒最多22字，無則空字串)及整體 summary(最多42字)。日期：'+day.d+' '+day.t+'，出發：'+startClock+'。清單：'+JSON.stringify(payloadStops);
+      var es={type:'OBJECT',properties:{summary:{type:'STRING'},items:{type:'ARRAY',items:{type:'OBJECT',properties:{index:{type:'INTEGER'},stayMin:{type:'INTEGER'},toNextMin:{type:'INTEGER'},toNextMode:{type:'STRING'},tip:{type:'STRING'}},required:['index','stayMin','toNextMin','toNextMode','tip']}}},required:['summary','items']};
+      var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
+        method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
+        body:JSON.stringify({contents:[{role:'user',parts:[{text:ep}]}],generationConfig:{responseMimeType:'application/json',responseSchema:es}})
+      });
+      var gJson=await gResp.json().catch(function(){return null});
+      if(gResp.ok&&gJson&&gJson.candidates&&gJson.candidates[0]){
+        var gp=(gJson.candidates[0].content&&gJson.candidates[0].content.parts)||[];
+        var ga=gp.find(function(p){return p&&!p.thought&&p.text})||gp[gp.length-1];
+        if(ga&&ga.text)res=JSON.parse(ga.text.replace(/^```json\s*|\s*```$/g,'').trim());
+      }
+    }
+    if(!res||!Array.isArray(res.items)){
+      if(!GAS_URL)throw new Error('尚未設定雲端後端');
+      res=await gasPost({action:'estimateDayTimes',dayTitle:'Day '+(dayIdx+1)+'｜'+day.t,dayDate:day.d,startTime:startClock,stops:payloadStops},45000);
+    }
+    if(!res||!Array.isArray(res.items)||!res.items.length)throw new Error((res&&res.error)||'AI 無法估算時間');
+
+    var byIdx={};
+    res.items.forEach(function(it,idx){byIdx[typeof it.index==='number'?it.index:idx]=it;});
+    var normItems=payloadStops.map(function(ps,i){
+      var raw=byIdx[i]||{};
+      var isLast=(i===payloadStops.length-1);
+      return{
+        stayMin:Math.max(5,Math.round(+raw.stayMin||60)),
+        toNextMin:isLast?0:Math.max(0,Math.round(+raw.toNextMin||15)),
+        toNextMode:isLast?'':String(raw.toNextMode||'').trim(),
+        tip:String(raw.tip||'').trim(),
+        distKm:ps.distToNextKm
+      };
+    });
+
+    CUR_EST={dayIdx:dayIdx,startTime:startClock,summary:String(res.summary||'').trim(),items:normItems};
+    EST_CACHE[key]=CUR_EST;
+    renderEstPreview();
+  }catch(err){
+    if(list)list.innerHTML='<p class="tk" style="text-align:center;padding:20px 10px;color:var(--warn);font-weight:600">⚠️ 時間估算失敗：'+E((err&&err.message)||'請確認網路後再試')+'</p>';
+    toast('時間估算失敗');
+  }finally{
+    if(tm)clearInterval(tm);
+    EST_BUSY=false;
+    if($('btnEstRerun'))$('btnEstRerun').disabled=false;
+  }
+}
+
+function openEstModal(){
+  if($('estModal'))$('estModal').hidden=false;
+  runEstTimes(false);
+}
+function closeEstModal(){if($('estModal'))$('estModal').hidden=true}
+
+if($('btnEstTimes'))$('btnEstTimes').onclick=openEstModal;
+if($('estClose'))$('estClose').onclick=closeEstModal;
+if($('btnEstJustClose'))$('btnEstJustClose').onclick=closeEstModal;
+if($('estModal'))$('estModal').addEventListener('click',function(ev){if(ev.target.id==='estModal')closeEstModal()});
+if($('btnEstRerun'))$('btnEstRerun').onclick=function(){runEstTimes(true)};
+if($('estStartTime'))$('estStartTime').addEventListener('change',function(){if(CUR_EST)renderEstPreview()});
+if($('btnEstApply'))$('btnEstApply').onclick=function(){
+  if(!CUR_EST)return;
+  var day=D[CUR_EST.dayIdx];if(!day)return;
+  var overwrite=!!($('estOverwrite')&&$('estOverwrite').checked);
+  var changed=0;
+  day.stops.forEach(function(s,i){
+    var it=CUR_EST.items[i];if(!it)return;
+    if(it._arrClock&&(overwrite||!String(s.tm||'').trim())){
+      s.tm='~'+it._arrClock;
+      changed++;
+    }
+    if(i<day.stops.length-1&&it.toNextMode&&(overwrite||!String(s.hop||'').trim())){
+      var hopTxt=it.toNextMode+(it.toNextMode.indexOf('分')<0?('（約 '+it.toNextMin+' 分）'):'');
+      s.hop=hopTxt;
+      changed++;
+    }
+  });
+  sv('itin',D);
+  if(CUR===CUR_EST.dayIdx)renderDay();
+  closeEstModal();
+  toast(changed?('✅ 已將預估抵達時間與交通套用到 Day '+(CUR_EST.dayIdx+1)+'！'):'原本所有欄位都已有內容（勾選「覆蓋」可替換）');
+};
 
 /* 想去清單一鍵排入行程彈窗 */
 var PLAN_WISH_IDX=-1;
