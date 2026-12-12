@@ -2421,22 +2421,25 @@ async function resolveMapsInput(raw){
   var url=urlMatch[0].replace(/[),.;]+$/,'');
   var hintName=raw.replace(urlMatch[0],'').replace(/^[「『"']+|[」』"']+$/g,'').trim();
   var parsed=parseFullMapsUrl(url);
-  var isShort=/maps\.app\.goo\.gl|goo\.gl\/maps|g\.page/i.test(url);
-  if((isShort||(parsed.lat===null&&!parsed.name))&&GAS_URL){
+  parsed.memo='';parsed.category='';
+  if(GAS_URL){
     try{
-      var r=await gasPost({action:'resolveMap',url:url});
+      var r=await gasPost({action:'resolveMap',url:url,hintName:hintName},25000);
       if(r&&r.ok!==false){
         if(typeof r.lat==='number'&&typeof r.lng==='number'){parsed.lat=r.lat;parsed.lng=r.lng;}
         if(r.name)parsed.name=r.name;
         if(r.finalUrl)parsed.mapUrl=r.finalUrl;
+        if(r.memo)parsed.memo=String(r.memo).trim();
+        if(r.category)parsed.category=String(r.category).trim();
+        if(r.area)parsed.aiArea=String(r.area).trim();
       }
     }catch(e){
       parsed.gasErr=e.message||'後端未啟用連結解析';
     }
   }
   if(!parsed.name&&hintName)parsed.name=hintName;
-  if(parsed.name)parsed.name=parsed.name.replace(/\s*-\s*Google\s*(?:地圖|Maps)\s*$/i,'').trim();
-  parsed.area=guessOsakaArea(parsed.lat,parsed.lng,parsed.name);
+  if(parsed.name)parsed.name=parsed.name.replace(/\s*[-–—|]\s*Google\s*(?:地圖|Maps)\s*$/i,'').trim();
+  parsed.area=parsed.aiArea||guessOsakaArea(parsed.lat,parsed.lng,parsed.name);
   return parsed;
 }
 
@@ -2466,7 +2469,7 @@ $('wn').addEventListener('input',function(){
     return;
   }
   clearTimeout(WISH_PARSE_T);
-  setWishParseStatus('🔗 正在解析 Google Maps 連結…');
+  setWishParseStatus('🔗 正在解析 Google Maps 地點名稱並生成必逛推薦…');
   WISH_PARSE_T=setTimeout(async function(){
     var p=await resolveMapsInput(val);
     if(!p)return;
@@ -2474,17 +2477,23 @@ $('wn').addEventListener('input',function(){
     DRAFT_WISH_GEO=p;
     if(p.name)$('wn').value=p.name;
     if(p.area&&$('wa'))$('wa').value=p.area;
-    if(typeof p.lat==='number'&&typeof p.lng==='number'){
-      setWishParseStatus('✅ 已擷取座標並自動歸類為「'+p.area+'」，點下方按鈕即可加入！');
+    if(p.category&&$('wc'))$('wc').value=p.category;
+    if(p.memo&&$('wm')&&(!$('wm').value.trim()||$('wm').dataset.autofill==='1')){
+      $('wm').value=p.memo;
+      $('wm').dataset.autofill='1';
+    }
+    if(p.name&&typeof p.lat==='number'&&typeof p.lng==='number'){
+      setWishParseStatus('✅ 已辨識「'+p.name+'」（'+p.area+(p.category?'／'+p.category:'')+'）'+(p.memo?'並自動填入必逛推薦':'')+'，可直接加入！');
     }else if(p.gasErr){
-      setWishParseStatus('⚠️ 短網址需先更新 Google Apps Script（詳見說明），或直接貼上展開後的完整網址。',true);
+      setWishParseStatus('⚠️ 連結解析失敗：'+p.gasErr,true);
     }else if(p.name){
-      setWishParseStatus('ℹ️ 已擷取名稱「'+p.name+'」，加入時將自動搜尋座標。');
+      setWishParseStatus('✅ 已辨識「'+p.name+'」'+(p.memo?'＋必逛推薦':'')+'，加入時將自動搜尋座標。');
     }else{
-      setWishParseStatus('⚠️ 無法從此連結擷取店名，請手動輸入店名或確認 GAS 已更新。',true);
+      setWishParseStatus('⚠️ 無法從此連結擷取店名，請手動輸入店名。',true);
     }
   },350);
 });
+if($('wm'))$('wm').addEventListener('input',function(){delete $('wm').dataset.autofill;});
 
 var DRAFT_ITIN_GEO=null,ITIN_PARSE_T=null;
 function setItinParseStatus(msg,isErr){
@@ -2495,6 +2504,7 @@ function setItinParseStatus(msg,isErr){
   el.textContent=msg;
 }
 document.addEventListener('input',function(ev){
+  if(ev.target&&ev.target.id==='inn'){delete ev.target.dataset.autofill;return;}
   if(!ev.target||ev.target.id!=='in')return;
   var val=ev.target.value.trim();
   if(!/https?:\/\/[^\s]+/i.test(val)){
@@ -2504,19 +2514,23 @@ document.addEventListener('input',function(ev){
     return;
   }
   clearTimeout(ITIN_PARSE_T);
-  setItinParseStatus('🔗 正在解析 Google Maps 連結…');
+  setItinParseStatus('🔗 正在解析 Google Maps 地點名稱並生成必逛推薦…');
   ITIN_PARSE_T=setTimeout(async function(){
     var p=await resolveMapsInput(val);
     if(!p)return;
     p.appliedName=p.name||'';
     DRAFT_ITIN_GEO=p;
     if($('in')&&p.name)$('in').value=p.name;
-    if(typeof p.lat==='number'&&typeof p.lng==='number'){
-      setItinParseStatus('✅ 已擷取座標，新增後將自動標記並連上當日路線圖！');
+    if(p.memo&&$('inn')&&(!$('inn').value.trim()||$('inn').dataset.autofill==='1')){
+      $('inn').value=p.memo;
+      $('inn').dataset.autofill='1';
+    }
+    if(p.name&&typeof p.lat==='number'&&typeof p.lng==='number'){
+      setItinParseStatus('✅ 已辨識「'+p.name+'」'+(p.memo?'並自動填入必逛推薦與座標':'並擷取座標')+'，點「新增景點」即可加入！');
     }else if(p.gasErr){
-      setItinParseStatus('⚠️ 短網址解析失敗，請確認 Apps Script 已授權並更新版本。',true);
+      setItinParseStatus('⚠️ 連結解析失敗：'+p.gasErr,true);
     }else if(p.name){
-      setItinParseStatus('ℹ️ 已擷取名稱「'+p.name+'」，可直接新增。');
+      setItinParseStatus('✅ 已辨識「'+p.name+'」'+(p.memo?'＋必逛推薦':'')+'，可直接新增。');
     }else{
       setItinParseStatus('⚠️ 無法從此連結擷取店名，請手動輸入景點名稱。',true);
     }
@@ -2596,16 +2610,19 @@ $('wb').onclick=async function(){
         return;
       }
       if(geo&&geo.area&&$('wa'))$('wa').value=geo.area;
+      if(geo&&geo.category&&$('wc'))$('wc').value=geo.category;
+      if(geo&&geo.memo&&$('wm')&&!$('wm').value.trim())$('wm').value=geo.memo;
     }
     var lat=(geo&&typeof geo.lat==='number')?geo.lat:null;
     var lng=(geo&&typeof geo.lng==='number')?geo.lng:null;
     var mapUrl=(geo&&geo.mapUrl)?safeHref(geo.mapUrl,''):'';
     var qHint=/大阪|京都|奈良|神戶|神戸|宇治/i.test(raw)?raw:(raw+' 大阪');
-    var item={n:raw,a:$('wa').value,c:$('wc').value,m:$('wm').value.trim(),q:qHint,mapUrl:mapUrl,lat:lat,lng:lng};
+    var finalMemo=$('wm').value.trim()||((geo&&geo.memo)||'');
+    var item={n:raw,a:$('wa').value,c:$('wc').value,m:finalMemo,q:qHint,mapUrl:mapUrl,lat:lat,lng:lng};
     WISH.unshift(item);
     sv('wish',WISH);
     DRAFT_WISH_GEO=null;setWishParseStatus('');
-    $('wn').value=$('wm').value='';WISH_AREA='全部';WISH_CAT='全部';WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;
+    $('wn').value=$('wm').value='';delete $('wm').dataset.autofill;WISH_AREA='全部';WISH_CAT='全部';WISH_Q='';$('wishSearch').value='';$('wishSearchClr').hidden=true;
     if(lat!==null&&lng!==null){
       rw(false);
       var idx=WISH.indexOf(item);
@@ -3934,7 +3951,8 @@ document.addEventListener('click',function(ev){
         var pos=posEl?parseInt(posEl.value,10):st.length;
         if(isNaN(pos)||pos<0||pos>st.length)pos=st.length;
         if(h&&pos>0&&st[pos-1])st[pos-1].hop=h;
-        var newStop={n:raw,q:raw,mapUrl:mapUrl,lat:lat,lng:lng,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:DRAFT_IMGS.itin.slice()};
+        var noteVal=$('inn').value.trim()||((geo&&geo.memo)||'');
+        var newStop={n:raw,q:raw,mapUrl:mapUrl,lat:lat,lng:lng,tm:$('it').value.trim(),note:noteVal,hop:'',imgs:DRAFT_IMGS.itin.slice()};
         st.splice(pos,0,newStop);
         DRAFT_ITIN_GEO=null;DRAFT_IMGS.itin=[];
         sv('itin',D);renderDay();refreshItinMap();
@@ -3996,6 +4014,8 @@ document.addEventListener('click',function(ev){
           if(typeof geo.lat==='number'&&typeof geo.lng==='number'){lat=geo.lat;lng=geo.lng;}
           if(geo.mapUrl)mapUrl=safeHref(geo.mapUrl,'');
           if(geo.area)newA=geo.area;
+          if(geo.category)newC=geo.category;
+          if(geo.memo&&!newM)newM=geo.memo;
         }
         newQ=finalN;
       }else{
