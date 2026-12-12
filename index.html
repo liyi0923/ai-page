@@ -1006,28 +1006,63 @@ a.tel{
   70%{box-shadow:0 0 0 9px rgba(178,138,79,0)}
   100%{box-shadow:0 0 0 0 rgba(178,138,79,0)}
 }
-/* 🎋 今日關西御神籤卡片與搖籤彈窗 */
+/* 🎋 御神籤 ＋ 🔐 寄物櫃雙卡合一精品列 */
+.concierge-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
 .omikuji-bar{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:11px;
-  padding:11px 14px;margin-bottom:14px;border-radius:20px;text-align:left;cursor:pointer;
+  width:100%;display:flex;align-items:center;gap:9px;
+  padding:11px 11px;border-radius:20px;text-align:left;cursor:pointer;min-width:0;
   background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid rgba(178,138,79,.34);box-shadow:var(--glass-shd);color:var(--ink);font:inherit;
 }
+.omikuji-bar.locker-bar{border-color:rgba(93,112,73,.34)}
 .omikuji-ic{
-  width:38px;height:38px;border-radius:13px;flex:none;
+  width:36px;height:36px;border-radius:12px;flex:none;
   background:var(--gold-soft);border:1px solid rgba(178,138,79,.28);
   display:inline-flex;align-items:center;justify-content:center;
 }
-.omikuji-ic svg{width:26px;height:26px;display:block;overflow:visible}
+.omikuji-bar.locker-bar .omikuji-ic{background:var(--acc-soft);border-color:rgba(93,112,73,.26)}
+.omikuji-ic svg{width:24px;height:24px;display:block;overflow:visible}
 .an-omi-idle{transform-origin:14px 23px;animation:omiIdle 3.2s ease-in-out infinite}
 @keyframes omiIdle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .omikuji-txt{flex:1;min-width:0}
-.omikuji-txt b{display:block;font-family:var(--serif);font-size:14px;font-weight:700;color:var(--ink)}
-.omikuji-txt small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.omikuji-cta{
-  flex:none;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;
-  background:linear-gradient(135deg,#b28a4f,#c79e61);color:#fffef9;
-  box-shadow:0 3px 10px rgba(178,138,79,.28);white-space:nowrap;
+.omikuji-txt b{display:flex;align-items:center;gap:5px;font-family:var(--serif);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.omikuji-txt small{display:block;font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 3px rgba(84,104,64,.22);flex:none}
+/* 🔐 寄物櫃與集合點記憶抽屜 */
+.locker-card{
+  background:var(--card-sub);border:1px solid var(--line-strong);border-radius:16px;
+  padding:12px;margin-bottom:10px;
+}
+.locker-card-top{display:flex;gap:10px;align-items:flex-start}
+.locker-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.locker-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.locker-acts a,.locker-acts button{
+  flex:1;min-width:92px;padding:7px 10px;border-radius:11px;font:inherit;font-size:12px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+}
+.locker-acts a.go{background:var(--btn-bg);color:var(--btn-ink);border-color:transparent}
+.locker-form{
+  margin-top:10px;padding:12px;border-radius:16px;background:var(--card-sub);border:1px dashed var(--line-strong);
+  display:flex;flex-direction:column;gap:8px;
+}
+.locker-form input{
+  width:100%;padding:8px 11px;border-radius:11px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font:inherit;font-size:13px;
+}
+/* 📸 9:16 關西和紙 IG 限動明信片工作室 */
+.pc-preview-wrap{
+  display:flex;justify-content:center;align-items:center;margin:8px 0 10px;
+  background:var(--panel);border-radius:16px;padding:10px;border:1px solid var(--line);
+}
+#pcPreviewImg{
+  width:100%;max-width:225px;aspect-ratio:9/16;border-radius:12px;display:block;
+  box-shadow:0 12px 28px rgba(24,30,18,.22);border:1px solid var(--line-strong);
+  object-fit:contain;
+}
+.pc-ctrl{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.pc-ctrl select,.pc-ctrl input{
+  width:100%;padding:8px 11px;border-radius:11px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font:inherit;font-size:13px;
 }
 .omi-card{
   background:linear-gradient(180deg,#fffdf8 0%,#f7f1e3 100%);color:#2b3021;
@@ -1204,6 +1239,32 @@ a.tel{
 .donut-sw{width:10px;height:10px;border-radius:50%;flex:none}
 .donut-val{font-family:var(--mono);font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
 .donut-val b{color:var(--ink);margin-right:4px}
+/* 🚆 拍車站／月台看板 AI 決策卡 */
+.transit-dest-row{display:flex;gap:6px;margin-top:8px;align-items:center}
+.transit-dest-row input{
+  flex:1;min-width:0;padding:7px 11px;border-radius:11px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;
+}
+.transit-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.transit-chips button{
+  border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;
+  padding:3px 9px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;
+}
+.transit-verdict{
+  padding:11px 13px;border-radius:14px;margin-bottom:10px;
+  background:var(--acc-soft);border:1px solid rgba(93,112,73,.34);
+  font-family:var(--serif);font-size:16px;font-weight:700;color:var(--acc);line-height:1.4;
+}
+.transit-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin-bottom:10px}
+.transit-pill{
+  padding:8px 10px;border-radius:12px;background:var(--card-sub);border:1px solid var(--line);
+  font-size:12px;line-height:1.45;color:var(--ink);
+}
+.transit-pill b{display:block;font-size:10.5px;color:var(--mute);margin-bottom:2px}
+.transit-avoid{
+  padding:9px 11px;border-radius:12px;background:var(--warn-soft);border:1px solid rgba(188,93,60,.34);
+  color:var(--warn);font-size:12.5px;font-weight:600;line-height:1.5;margin-bottom:8px;
+}
 .itin-hero-inner{position:relative;z-index:3;color:#fffef9}
 .itin-hero-head h2{
   font-family:var(--serif);font-size:19.5px;font-weight:700;letter-spacing:.02em;margin:0;
@@ -1881,19 +1942,27 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 
     <div class="quick-tools">
       <button id="btnOpenJpHome" type="button"><span class="qt-ic" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4.5 7.5a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H12l-4.5 3.8V19h0a3 3 0 0 1-3-3V7.5z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><rect class="an-eq1" x="9.5" y="9.5" width="2" height="5.5" rx="1" fill="var(--acc)"/><rect class="an-eq2" x="13" y="8" width="2" height="7" rx="1" fill="var(--gold)"/><rect class="an-eq3" x="16.5" y="10" width="2" height="5" rx="1" fill="var(--acc)"/></svg></span><span class="qt-txt"><b>日語溝通</b><small>雙向語音・大字卡</small></span></button>
-      <button id="btnOpenMenuHome" type="button"><span class="qt-ic" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4.5 10.5a2.5 2.5 0 0 1 2.5-2.5h2.2l1.4-2h6.8l1.4 2H21a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 21 22H7a2.5 2.5 0 0 1-2.5-2.5v-9z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><circle class="an-shutter" cx="14" cy="14.8" r="4.2" fill="none" stroke="var(--gold)" stroke-width="1.7"/><circle cx="14" cy="14.8" r="1.5" fill="var(--acc)"/><circle class="an-star" cx="21" cy="6.2" r="1.6" fill="var(--gold)"/></svg></span><span class="qt-txt"><b>拍照翻譯</b><small>菜單・藥妝・告示</small></span></button>
+      <button id="btnOpenMenuHome" type="button"><span class="qt-ic" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4.5 10.5a2.5 2.5 0 0 1 2.5-2.5h2.2l1.4-2h6.8l1.4 2H21a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 21 22H7a2.5 2.5 0 0 1-2.5-2.5v-9z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><circle class="an-shutter" cx="14" cy="14.8" r="4.2" fill="none" stroke="var(--gold)" stroke-width="1.7"/><circle cx="14" cy="14.8" r="1.5" fill="var(--acc)"/><circle class="an-star" cx="21" cy="6.2" r="1.6" fill="var(--gold)"/></svg></span><span class="qt-txt"><b>拍照翻譯</b><small>菜單・月台・藥妝</small></span></button>
       <button id="btnDriverQuick" type="button"><span class="qt-ic" aria-hidden="true"><svg viewBox="0 0 28 28"><line x1="3" y1="22.5" x2="25" y2="22.5" stroke="var(--line-strong)" stroke-width="1.4" stroke-linecap="round"/><g class="an-taxi-bob"><rect x="11" y="7" width="6" height="2.4" rx="1" fill="var(--gold)"/><path d="M5 14.5l2.2-4.2A2 2 0 0 1 9 9.2h10a2 2 0 0 1 1.8 1.1l2.2 4.2V19a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 5 19v-4.5z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><line x1="7" y1="14.5" x2="21" y2="14.5" stroke="var(--acc)" stroke-width="1.2"/><circle cx="8.5" cy="17.2" r="1.2" fill="var(--gold)"/><circle cx="19.5" cy="17.2" r="1.2" fill="var(--gold)"/><circle cx="9" cy="21" r="1.7" fill="var(--acc)"/><circle cx="19" cy="21" r="1.7" fill="var(--acc)"/></g></svg></span><span class="qt-txt"><b>給司機看</b><small>放大日文地址</small></span></button>
       <button id="btnNearQuick" type="button"><span class="qt-ic" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="9.5" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6"/><g class="an-compass"><polygon points="14,7.2 16.4,14 14,15.6 11.6,14" fill="var(--gold)"/><polygon points="14,20.8 16.4,14 14,15.6 11.6,14" fill="var(--acc)"/></g><circle cx="14" cy="14" r="1.4" fill="var(--card)"/><circle class="an-star" cx="22.5" cy="6" r="1.4" fill="var(--gold)"/></svg></span><span class="qt-txt"><b>附近推薦</b><small>即時找美食景點</small></span></button>
     </div>
 
-    <button class="omikuji-bar" id="omikujiBar" type="button">
-      <span class="omikuji-ic" aria-hidden="true"><svg viewBox="0 0 28 28"><g class="an-omi-idle"><rect x="13" y="3.2" width="2" height="6" rx="1" fill="#bc5d3c"/><path d="M9 8.5h10l1.5 14.5H7.5L9 8.5z" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.5" stroke-linejoin="round"/><line x1="9.2" y1="12.5" x2="18.8" y2="12.5" stroke="#bc5d3c" stroke-width="1.5"/><circle cx="14" cy="17.5" r="2" fill="var(--acc)" opacity=".7"/></g><circle class="an-star" cx="22.5" cy="6.5" r="1.3" fill="var(--gold)"/></svg></span>
-      <span class="omikuji-txt">
-        <b>今日關西御神籤</b>
-        <small id="omikujiSub">點擊搖籤，抽出專屬大阪・京都・奈良旅途好運</small>
-      </span>
-      <span class="omikuji-cta">🎋 搖籤抽運</span>
-    </button>
+    <div class="concierge-row">
+      <button class="omikuji-bar" id="omikujiBar" type="button">
+        <span class="omikuji-ic" aria-hidden="true"><svg viewBox="0 0 28 28"><g class="an-omi-idle"><rect x="13" y="3.2" width="2" height="6" rx="1" fill="#bc5d3c"/><path d="M9 8.5h10l1.5 14.5H7.5L9 8.5z" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.5" stroke-linejoin="round"/><line x1="9.2" y1="12.5" x2="18.8" y2="12.5" stroke="#bc5d3c" stroke-width="1.5"/><circle cx="14" cy="17.5" r="2" fill="var(--acc)" opacity=".7"/></g><circle class="an-star" cx="22.5" cy="6.5" r="1.3" fill="var(--gold)"/></svg></span>
+        <span class="omikuji-txt">
+          <b>今日御神籤</b>
+          <small id="omikujiSub">點擊搖籤抽好運</small>
+        </span>
+      </button>
+      <button class="omikuji-bar locker-bar" id="lockerBar" type="button">
+        <span class="omikuji-ic" aria-hidden="true"><svg viewBox="0 0 28 28"><g class="an-pin"><rect x="6.5" y="12.5" width="15" height="11" rx="3" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6"/><path d="M10 12.5V9.5a4 4 0 0 1 8 0v3" fill="none" stroke="var(--gold)" stroke-width="1.7" stroke-linecap="round"/><circle cx="14" cy="17.5" r="1.6" fill="var(--acc)"/></g><circle class="an-star" cx="22.5" cy="6.5" r="1.3" fill="var(--gold)"/></svg></span>
+        <span class="omikuji-txt">
+          <b>寄物櫃・集合<i class="lk-dot" id="lockerDot" hidden></i></b>
+          <small id="lockerSub">記櫃號・GPS 同步三人</small>
+        </span>
+      </button>
+    </div>
 
     <section class="soft-panel today-card" id="todayNextCard"></section>
 
@@ -2055,7 +2124,8 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
       <div class="itin-hero-inner">
         <h2>
           <span id="itinTitle">Day 1｜出發 · 抵達大阪</span>
-          <span style="display:inline-flex;gap:5px;flex:none">
+          <span style="display:inline-flex;gap:5px;flex:none;flex-wrap:wrap">
+            <button class="cp-btn" id="btnOpenPostcard" type="button">📸 明信片</button>
             <button class="cp-btn" id="btnEstTimes" type="button">⏱️ AI 估時間</button>
             <button class="cp-btn" id="btnOpenSort" type="button">⇅ 排序</button>
           </span>
@@ -2549,6 +2619,29 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
       </div>
       <div id="jpSignStatus" class="tk" style="margin-top:6px" hidden></div>
     </div>
+    <div id="jpTransitBox" hidden style="margin-bottom:8px">
+      <div class="scan-head scan-shimmer" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
+        <div style="flex:1;min-width:160px">
+          <p class="scan-title" style="font-size:14px">🚆 拍車站月台／發車看板救命判讀</p>
+          <p class="scan-sub">自動判斷該搭哪一班、第幾月台、免不免加特急券、關空快速坐前幾節！</p>
+        </div>
+        <label class="scan-btn" id="jpTransitBtn">
+          📸 拍月台看板
+          <input id="jpTransitInput" type="file" accept="image/*">
+        </label>
+      </div>
+      <div class="transit-dest-row">
+        <input id="jpTransitDest" placeholder="目的地（可留空，例：奈良、京都、日本橋、關西機場）">
+      </div>
+      <div class="transit-chips" id="jpTransitChips">
+        <button type="button" data-tdest="__next__">⚡ 自動帶入下一站</button>
+        <button type="button" data-tdest="日本橋（回榮-和inn401民宿）">🏠 回民宿</button>
+        <button type="button" data-tdest="關西機場 KIX">✈️ 關西機場</button>
+        <button type="button" data-tdest="京都／河原町">⛩️ 京都</button>
+        <button type="button" data-tdest="近鐵奈良">🦌 奈良</button>
+      </div>
+      <div id="jpTransitStatus" class="tk" style="margin-top:6px" hidden></div>
+    </div>
     <div class="jp-list" id="jpList"></div>
     <div class="menu-bar" id="jpMenuBar" hidden></div>
   </div>
@@ -2680,9 +2773,10 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 <div id="goshuinModal" class="modal-bg" hidden aria-label="單日完走御朱印" style="z-index:97">
   <div class="goshuin-card">
     <div id="goshuinBody"></div>
-    <div style="display:flex;gap:8px;margin-top:6px">
+    <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+      <button class="btn-sm sec" id="goshuinMakePc" type="button" style="flex:1">📸 限動明信片</button>
       <button class="btn-sm sec" id="goshuinOpenPass" type="button" style="flex:1">📖 八日收集冊</button>
-      <button class="btn-sm" id="goshuinClose" type="button" style="flex:1">✨ 收進回憶</button>
+      <button class="btn-sm" id="goshuinClose" type="button" style="width:100%">✨ 收進回憶</button>
     </div>
   </div>
 </div>
@@ -2697,6 +2791,71 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
       <button class="cp-btn" id="passportClose" type="button">✕ 關閉</button>
     </div>
     <div id="passportBody"></div>
+  </div>
+</div>
+
+<div id="lockerModal" class="modal-bg sheet-bg" hidden aria-label="寄物櫃與集合點定位記憶卡" style="z-index:97">
+  <div class="jp-sheet">
+    <div class="jp-sheet-head">
+      <div>
+        <h3 style="margin:0">🔐 寄物櫃＆集合點記憶卡</h3>
+        <p class="tk" style="margin:2px 0 0">記下 GPS、櫃號與照片自動同步三人，逛完一鍵導航取行李！</p>
+      </div>
+      <button class="cp-btn" id="lockerClose" type="button">✕ 關閉</button>
+    </div>
+    <button class="btn-sm sec" id="btnShareMyLoc" type="button" style="width:100%;margin-bottom:10px">📍 一鍵複製「我現在在這」傳給旅伴會合</button>
+    <div class="jp-list" id="lockerList" style="flex:none;max-height:42vh"></div>
+    <div class="locker-form">
+      <div class="pills" id="lockerTypePills" style="margin:0">
+        <button type="button" class="pill on" data-lktype="locker">🔐 寄放行李櫃</button>
+        <button type="button" class="pill" data-lktype="meetup">📍 逛街集合點</button>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn-sm sec" id="btnLockerGps" type="button" style="flex:none">📡 鎖定目前 GPS</button>
+        <span class="tk" id="lockerGpsBadge" style="margin:0;flex:1">尚未抓座標（選填，鎖定後可一鍵精準導航）</span>
+      </div>
+      <input id="lkTitle" placeholder="地點名稱（例：木津市場／南海難波站寄物櫃）">
+      <input id="lkExit" placeholder="幾號出口／樓層地標（例：2F 中央改札右轉手扶梯旁）">
+      <input id="lkCode" placeholder="櫃號／密碼／集合時間（例：B-12｜密碼 4829 或 17:30集合）">
+      <input id="lkNote" placeholder="補充備註（選填：費用 ¥700、放了 2 咖大行李）">
+      <div class="img-row" style="margin:0">
+        <label class="img-pick">📷 拍櫃號＆周圍招牌<input id="lkImgIn" type="file" accept="image/*"></label>
+        <span id="lkImgPrev"></span>
+      </div>
+      <button class="btn-sm" id="btnLockerSave" type="button" style="width:100%">💾 儲存並同步三人</button>
+    </div>
+  </div>
+</div>
+
+<div id="postcardModal" class="modal-bg sheet-bg" hidden aria-label="關西和紙 IG 限動明信片" style="z-index:97">
+  <div class="jp-sheet">
+    <div class="jp-sheet-head">
+      <div>
+        <h3 style="margin:0">📸 關西和紙 IG 限動明信片</h3>
+        <p class="tk" style="margin:2px 0 0">高畫質 9:16 比例・可直接分享到 IG 限動或長按預覽圖存手機相簿</p>
+      </div>
+      <button class="cp-btn" id="postcardClose" type="button">✕ 關閉</button>
+    </div>
+    <div class="pc-preview-wrap">
+      <img id="pcPreviewImg" alt="關西和紙明信片預覽">
+    </div>
+    <div class="pc-ctrl">
+      <div class="pills" id="pcThemePills" style="margin:0">
+        <button type="button" class="pill on" data-pctheme="moss">🌿 松煙暖苔</button>
+        <button type="button" class="pill" data-pctheme="night">🌙 京都月夜</button>
+        <button type="button" class="pill" data-pctheme="dusk">🌇 鴨川暮霞</button>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <select id="pcDaySel" style="flex:1"></select>
+        <label class="img-pick" style="flex:none">📷 選照片(1-2張)<input id="pcPhotoIn" type="file" accept="image/*" multiple></label>
+        <button class="cp-btn" id="pcClearPhotos" type="button" hidden>↺ 畫報</button>
+      </div>
+      <input id="pcCaption" maxlength="44" placeholder="寫一句今天的心情小語（選填，會印在明信片底部）">
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-sm" id="btnPcShare" type="button" style="flex:1">📤 存相簿 / 發限動</button>
+      <button class="btn-sm sec" id="btnPcDownload" type="button" style="flex:1">💾 下載高畫質 PNG</button>
+    </div>
   </div>
 </div>
 
@@ -2735,7 +2894,7 @@ function ld(k,d){
   }catch(e){}
   return(k in MEM_STORE)?MEM_STORE[k]:d;
 }
-var SYNC_KEYS={itin:1,chk2:1,tix:1,exp:1,wish:1,buy:1,seats:1,cover:1};
+var SYNC_KEYS={itin:1,chk2:1,tix:1,exp:1,wish:1,buy:1,seats:1,cover:1,locker:1};
 var CLOUD_BUSY=false,PENDING_PUSH=false,AUTO_PUSH_TIMER=null,QUOTA_WARNED=false,LOCAL_REV=0;
 function svLocal(k,v){
   MEM_STORE[k]=v;
@@ -4997,6 +5156,7 @@ function collectAllImagesInState(state){
   if(state.EX)scanArr(state.EX.items);
   scanArr(state.WISH);
   scanArr(state.BUY);
+  scanArr(state.LOCKER);
   if(typeof state.COVER==='string'&&state.COVER.indexOf('data:image/')===0){
     refs.push({holder:state,key:'COVER',dataUrl:state.COVER});
   }
@@ -5035,7 +5195,7 @@ async function cloudPush(silent){
   updateCloudUi('正在上傳最新進度到 Google 雲端…',true);
   var origCover=COVER,uploadedAny=false,state=null;
   try{
-    state={v:10,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER};
+    state={v:11,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER};
     var pendingImgs=collectAllImagesInState(state);
     if(pendingImgs.length){
       var uploadedUrlCache={};
@@ -5059,7 +5219,8 @@ async function cloudPush(silent){
         }
       }
       if(typeof state.COVER==='string'&&COVER===origCover&&state.COVER!==origCover){COVER=state.COVER;svLocal('cover',COVER);renderHeroCover();}
-      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);
+      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);svLocal('locker',LOCKER);
+      if(typeof renderLockerUi==='function')renderLockerUi();
       if(EDIT_K<0)renderDay();
       rk();
       if(EDIT_TX<0)rt();
@@ -5077,7 +5238,8 @@ async function cloudPush(silent){
   }catch(e){
     if(uploadedAny&&state){
       if(typeof state.COVER==='string'&&COVER===origCover&&state.COVER!==origCover){COVER=state.COVER;svLocal('cover',COVER);renderHeroCover();}
-      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);
+      svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);svLocal('locker',LOCKER);
+      if(typeof renderLockerUi==='function')renderLockerUi();
     }
     CLOUD_BUSY=false;
     updateCloudUi('上傳失敗：'+e.message,false);
@@ -5123,7 +5285,9 @@ async function cloudPull(silent){
       if(Array.isArray(p.BUY))BUY=p.BUY;
       if(p.SEATS)SEATS=p.SEATS;
       if(typeof p.COVER==='string'){COVER=p.COVER;svLocal('cover',COVER);renderHeroCover();}
+      if(Array.isArray(p.LOCKER)){LOCKER=p.LOCKER;svLocal('locker',LOCKER);}
       svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);svLocal('seats',SEATS);
+      if(typeof renderLockerUi==='function')renderLockerUi();
       $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
       EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
       buildDayTabs();syncDayTabActive();renderDay();
@@ -5179,7 +5343,7 @@ if($('topPullBtn'))$('topPullBtn').onclick=function(){cloudPull(false)};
 
 if($('btnExportJson'))$('btnExportJson').onclick=function(){
   try{
-    var state={v:10,exportedAt:new Date().toISOString(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER};
+    var state={v:11,exportedAt:new Date().toISOString(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER};
     var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
     var a=document.createElement('a');
     var dt=new Date(),ymd=dt.getFullYear()+String(dt.getMonth()+1).padStart(2,'0')+String(dt.getDate()).padStart(2,'0');
@@ -5208,7 +5372,9 @@ if($('importJsonInput'))$('importJsonInput').addEventListener('change',function(
       if(Array.isArray(p.BUY))BUY=p.BUY;
       if(p.SEATS)SEATS=p.SEATS;
       if(typeof p.COVER==='string'){COVER=p.COVER;svLocal('cover',COVER);renderHeroCover();}
+      if(Array.isArray(p.LOCKER)){LOCKER=p.LOCKER;svLocal('locker',LOCKER);}
       svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);sv('seats',SEATS);
+      if(typeof renderLockerUi==='function')renderLockerUi();
       $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
       EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
       buildDayTabs();syncDayTabActive();renderDay();
@@ -5774,6 +5940,8 @@ document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
     if($('imgModal')&&!$('imgModal').hidden){$('imgModal').hidden=true;return;}
     if($('jpBigModal')&&!$('jpBigModal').hidden){closeJpBigModal();return;}
+    if($('postcardModal')&&!$('postcardModal').hidden){closePostcardModal();return;}
+    if($('lockerModal')&&!$('lockerModal').hidden){closeLockerModal();return;}
     if($('passportModal')&&!$('passportModal').hidden){closePassportModal();return;}
     if($('goshuinModal')&&!$('goshuinModal').hidden){closeGoshuinModal();return;}
     if($('omikujiModal')&&!$('omikujiModal').hidden){closeOmikujiModal();return;}
@@ -5872,6 +6040,7 @@ if($('btnNearQuick'))$('btnNearQuick').onclick=function(){
 var JP_CATS=[
   {id:'voice',lb:'🎙️ 雙向語音'},
   {id:'menu',lb:'📸 拍菜單點餐'},
+  {id:'transit',lb:'🚆 拍車站月台'},
   {id:'product',lb:'💊 拍藥妝包裝'},
   {id:'sign',lb:'🪧 拍告示/抽籤'},
   {id:'shop',lb:'🛍️ 購物退稅'},
@@ -5897,8 +6066,8 @@ var JP_PHRASES=[
 var JP_CAT='voice',JP_CUSTOM=ld('jp_custom_v1',null);if(!Array.isArray(JP_CUSTOM))JP_CUSTOM=[];
 var VOICE_LOG=ld('jp_voice_v1',null);if(!Array.isArray(VOICE_LOG))VOICE_LOG=[];
 var VOICE_REC=null,VOICE_MODE='',VOICE_BUSY=false,VOICE_CAPTURED='';
-var CUR_JP_CARD=null,JP_AI_BUSY=false,JP_MENU_BUSY=false,JP_PROD_BUSY=false,JP_SIGN_BUSY=false;
-var MENU_ITEMS=[],MENU_SHOP='',MENU_QTY={},CUR_PROD=null,CUR_PROD_IMG='',CUR_SIGN=null,CUR_SIGN_IMG='';
+var CUR_JP_CARD=null,JP_AI_BUSY=false,JP_MENU_BUSY=false,JP_PROD_BUSY=false,JP_SIGN_BUSY=false,JP_TRANSIT_BUSY=false;
+var MENU_ITEMS=[],MENU_SHOP='',MENU_QTY={},CUR_PROD=null,CUR_PROD_IMG='',CUR_SIGN=null,CUR_SIGN_IMG='',CUR_TRANSIT=null,CUR_TRANSIT_IMG='';
 
 var JP_AUDIO=null,JP_SILENT_WAV='',JP_SPEECH_SEQ=0,JP_SPEECH_TIMER=null,JP_SPEAKING=false,JP_SPEAK_BTN=null,JP_SPEAK_BTN_ORIG='';
 var TTS_CACHE={},TTS_CACHE_KEYS=[];
@@ -6324,6 +6493,7 @@ function renderJpModal(){
   if($('jpMenuBox'))$('jpMenuBox').hidden=(JP_CAT!=='menu');
   if($('jpProdBox'))$('jpProdBox').hidden=(JP_CAT!=='product');
   if($('jpSignBox'))$('jpSignBox').hidden=(JP_CAT!=='sign');
+  if($('jpTransitBox'))$('jpTransitBox').hidden=(JP_CAT!=='transit');
   var listEl=$('jpList');if(!listEl)return;
 
   if(JP_CAT==='voice'){
@@ -6432,6 +6602,31 @@ function renderJpModal(){
       +(sg.action?'<div class="prod-sec"><b>👉 下一步建議／怎麼操作</b>'+E(sg.action).replace(/\n/g,'<br>')+'</div>':'')
       +(sg.translation?'<div class="prod-sec"><b>📖 重點翻譯／白話解說</b>'+E(sg.translation).replace(/\n/g,'<br>')+'</div>':'')
       +(sg.caution?'<div class="prod-sec" style="color:var(--warn)"><b style="color:var(--warn)">⚠️ 特別注意</b>'+E(sg.caution)+'</div>':'')
+      +'</div>';
+    return;
+  }
+
+  if(JP_CAT==='transit'){
+    renderMenuBar();
+    if($('jpTransitDest')&&!$('jpTransitDest').value.trim()){
+      var ns=getNextTripStopName();
+      if(ns)$('jpTransitDest').value=ns;
+    }
+    if(!CUR_TRANSIT){
+      listEl.innerHTML='<p class="tk" style="text-align:center;padding:18px 10px;line-height:1.7">在月台搞不清楚<b>哪班車有停、特急要不要加錢、JR 關空快速要坐前 4 節還是後 4 節</b>？<br>選好上方目的地（會自動帶入行程下一站）再按「📸 拍月台看板」，AI 直接告訴你搭哪班最省錢不坐錯！</p>';
+      return;
+    }
+    var tr=CUR_TRANSIT;
+    listEl.innerHTML='<div class="prod-card">'
+      +'<div class="transit-verdict">'+E(tr.verdict)+'</div>'
+      +(CUR_TRANSIT_IMG?'<div style="margin-bottom:10px;display:flex;gap:10px;align-items:center"><img class="item-img" src="'+E(CUR_TRANSIT_IMG)+'" alt="" style="width:66px;height:66px;object-fit:cover;flex:none"><div style="font-size:13px;font-weight:700;color:var(--ink);line-height:1.45">'+E(tr.trainInfo||'請依月台電子看板為準')+'</div></div>':(tr.trainInfo?'<div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:8px">🕒 '+E(tr.trainInfo)+'</div>':''))
+      +'<div class="transit-pills">'
+      +'<div class="transit-pill"><b>📍 乘車月台</b>'+E(tr.platform||'依現場指標')+'</div>'
+      +'<div class="transit-pill"><b>🚃 車廂位置</b>'+E(tr.carTip||'一般車廂皆可')+'</div>'
+      +'<div class="transit-pill"><b>💳 票價／特急券</b>'+E(tr.fareTip||'刷 ICOCA 可搭')+'</div>'
+      +'</div>'
+      +(tr.avoid?'<div class="transit-avoid">⚠️ 千萬別搭錯：'+E(tr.avoid)+'</div>':'')
+      +(tr.steps?'<div class="prod-sec"><b>📋 看板班次翻譯與搭車步驟</b>'+E(tr.steps).replace(/\n/g,'<br>')+'</div>':'')
       +'</div>';
     return;
   }
@@ -6629,6 +6824,65 @@ if($('jpSignInput'))$('jpSignInput').addEventListener('change',async function(ev
   }finally{
     if(tm)clearInterval(tm);
     JP_SIGN_BUSY=false;
+    if(btn)btn.classList.remove('busy');
+  }
+});
+
+/* 🚆 拍日本車站／月台發車看板救命判讀 */
+function getNextTripStopName(){
+  var diff=getTripDayToday();
+  var dayObj=(diff>=0&&diff<D.length)?D[diff]:D[CUR];
+  if(!dayObj||!Array.isArray(dayObj.stops))return '';
+  for(var i=0;i<dayObj.stops.length;i++){
+    if(!dayObj.stops[i].done)return dayObj.stops[i].n||'';
+  }
+  return dayObj.stops.length?(dayObj.stops[0].n||''):'';
+}
+if($('jpTransitChips'))$('jpTransitChips').addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('button[data-tdest]');if(!b)return;
+  var v=b.getAttribute('data-tdest');
+  if($('jpTransitDest')){
+    $('jpTransitDest').value=(v==='__next__')?(getNextTripStopName()||''):v;
+    toast('已設定目的地：'+($('jpTransitDest').value||'不指定'));
+  }
+});
+if($('jpTransitInput'))$('jpTransitInput').addEventListener('change',async function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  ev.target.value='';
+  if(!file||JP_TRANSIT_BUSY)return;
+  JP_TRANSIT_BUSY=true;
+  var dest=$('jpTransitDest')?$('jpTransitDest').value.trim():'';
+  var btn=$('jpTransitBtn'),st=$('jpTransitStatus'),sec=0,tm=null;
+  if(btn)btn.classList.add('busy');
+  if(st){
+    st.hidden=false;st.style.color='var(--acc)';
+    st.textContent='⏳ AI 正在幫你判讀月台班次與車廂…（0 秒）';
+    tm=setInterval(function(){sec++;st.textContent='⏳ AI 正在幫你判讀月台班次與車廂…（'+sec+' 秒）';},1000);
+  }
+  try{
+    var dataUrl=await compressImageFile(file,1200,0.78);
+    var res=null;
+    if(GEMINI_KEY){
+      var tp='你是日本關西鐵道與地鐵現場導航助手（JR關空快速/Haruka、南海、近鐵、阪急、京阪、大阪地鐵）。'+(dest?('目的地：「'+dest+'」。'):'')+'請用台灣人秒懂繁體中文回傳 JSON：verdict(24字內超大結論)、platform(第幾月台)、trainInfo(時間車種方向)、carTip(車廂提醒，特別注意關空快速前1-4節/後5-8節)、fareTip(是否免加特急券)、avoid(避雷提醒無則空字串)、steps(2-4班次白話翻譯與步驟)。';
+      var ts={type:'OBJECT',properties:{verdict:{type:'STRING'},platform:{type:'STRING'},trainInfo:{type:'STRING'},carTip:{type:'STRING'},fareTip:{type:'STRING'},avoid:{type:'STRING'},steps:{type:'STRING'}},required:['verdict','platform','trainInfo','carTip','fareTip','avoid','steps']};
+      res={transit:await callGeminiDirect(dataUrl,GEMINI_KEY,tp,ts)};
+    }else if(GAS_URL){
+      res=await gasPost({action:'scanTransit',dataUrl:dataUrl,destination:dest},60000);
+    }else throw new Error('尚未設定 AI 後端');
+    var tr=res&&(res.transit||res);
+    if(!tr||!tr.verdict)throw new Error((res&&res.error)||'未辨識出看板班次，請拍清楚一點再試');
+    CUR_TRANSIT=tr;
+    CUR_TRANSIT_IMG=dataUrl;
+    if(st){st.style.color='var(--acc)';st.textContent='✅ 月台判讀完成！請看下方搭車決策卡。';}
+    sfxPop();
+    renderJpModal();
+    toast('🚆 判讀完成：'+tr.verdict);
+  }catch(err){
+    if(st){st.hidden=false;st.style.color='var(--warn)';st.textContent='⚠️ 判讀失敗：'+((err&&err.message)||'請稍後再試');}
+    toast('月台看板辨識失敗');
+  }finally{
+    if(tm)clearInterval(tm);
+    JP_TRANSIT_BUSY=false;
     if(btn)btn.classList.remove('busy');
   }
 });
@@ -7852,9 +8106,11 @@ function updatePassportPill(){
   var n=countStampedDays();
   b.textContent='⛩️ 御朱印 '+n+'/'+D.length;
 }
+var LAST_GOSHUIN_DAY=0;
 function openGoshuinModal(dayIdx){
   var m=$('goshuinModal'),bd=$('goshuinBody'),day=D[dayIdx];
   if(!m||!bd||!day)return;
+  LAST_GOSHUIN_DAY=dayIdx;
   var seal=PASSPORT_SEALS[dayIdx%PASSPORT_SEALS.length];
   bd.innerHTML='<p style="font-size:11px;letter-spacing:.22em;color:#8c6a4a;font-weight:700;margin:0 0 6px">KYOTO · OSAKA · NARA</p>'
     +'<div class="goshuin-stamp"><b>'+E(seal.kanji)+'</b><span>完走御朱印</span></div>'
@@ -7900,6 +8156,7 @@ function closePassportModal(){
   var m=$('passportModal');if(m)m.hidden=true;
 }
 if($('goshuinClose'))$('goshuinClose').onclick=closeGoshuinModal;
+if($('goshuinMakePc'))$('goshuinMakePc').onclick=function(){closeGoshuinModal();openPostcardModal(LAST_GOSHUIN_DAY);};
 if($('goshuinOpenPass'))$('goshuinOpenPass').onclick=function(){closeGoshuinModal();openPassportModal();};
 if($('goshuinModal'))$('goshuinModal').addEventListener('click',function(ev){if(ev.target.id==='goshuinModal')closeGoshuinModal();});
 if($('heroPassportPill'))$('heroPassportPill').onclick=function(ev){ev.stopPropagation();openPassportModal();};
@@ -7926,6 +8183,420 @@ updatePassportPill();
     else if(dx>0&&CUR>0){sfxSky();showDay(CUR-1);toast('Day '+(CUR+1)+'｜'+D[CUR].t);}
   },{passive:true});
 })();
+
+/* 🔐 寄物櫃＆走散集合定位記憶卡（同步三人） */
+var LOCKER=ld('locker',null);if(!Array.isArray(LOCKER))LOCKER=[];
+var LOCKER_DRAFT_TYPE='locker',LOCKER_DRAFT_POS=null,LOCKER_DRAFT_IMG='';
+function renderLockerUi(){
+  var sub=$('lockerSub'),dot=$('lockerDot');
+  if(sub){
+    if(LOCKER.length){
+      var top=LOCKER[0];
+      sub.textContent=(LOCKER.length>1?('已記 '+LOCKER.length+' 處・'):'')+(top.title||top.code||'點此導航');
+    }else sub.textContent='記櫃號・GPS 同步三人';
+  }
+  if(dot)dot.hidden=!LOCKER.length;
+  var list=$('lockerList');if(!list)return;
+  if(!LOCKER.length){
+    list.innerHTML='<p class="tk" style="text-align:center;padding:12px 6px;margin:0">目前尚未紀錄寄物櫃或集合點。<br>寄放行李時按下方「📡 鎖定目前 GPS」＋拍張櫃號照，三人都能直接導航去拿！</p>';
+    return;
+  }
+  list.innerHTML=LOCKER.map(function(it,idx){
+    var hasPin=typeof it.lat==='number'&&typeof it.lng==='number';
+    var navHref=E('https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(hasPin?(it.lat+','+it.lng):([it.title,it.exit,'Osaka'].filter(Boolean).join(' '))));
+    var tTag=it.type==='meetup'?'📍 集合點':'🔐 寄物櫃';
+    var tmStr=it.savedAt?new Date(it.savedAt).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'';
+    return '<div class="locker-card">'
+      +'<div class="locker-card-top">'
+      +(it.img&&safeImgSrc(it.img)?'<img class="item-img" src="'+E(safeImgSrc(it.img))+'" alt="" style="width:66px;height:66px;object-fit:cover;flex:none">':'')
+      +'<div style="flex:1;min-width:0">'
+      +'<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">'
+      +'<span class="tag">'+tTag+'</span>'+(tmStr?'<span class="cv">'+E(tmStr)+'</span>':'')+'</div>'
+      +'<div class="nm" style="margin-top:4px">'+E(it.title||'未命名位置')+'</div>'
+      +(it.exit?'<div class="cv" style="margin-top:2px">🚪 '+E(it.exit)+'</div>':'')
+      +(it.note?'<div class="tk" style="margin-top:2px">'+E(it.note)+'</div>':'')
+      +'</div></div>'
+      +'<div class="locker-meta">'
+      +(it.code?'<button class="code-pill" type="button" data-cp="'+E(it.code)+'" data-cpmsg="已複製櫃號／資訊">🔑 '+E(it.code)+' 📋</button>':'')
+      +(hasPin?'<span class="buy-chip who">📡 已存 GPS 座標</span>':'')
+      +'</div>'
+      +'<div class="locker-acts">'
+      +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">🧭 導航去這裡</a>'
+      +'<button type="button" data-lkdel="'+idx+'">✓ 已取走 / 刪除</button>'
+      +'</div></div>';
+  }).join('');
+  list.querySelectorAll('button[data-lkdel]').forEach(function(btn){
+    btn.onclick=function(){
+      var i=+btn.getAttribute('data-lkdel');
+      if(!LOCKER[i]||!confirm('確定要移除「'+(LOCKER[i].title||'這筆紀錄')+'」嗎？'))return;
+      LOCKER.splice(i,1);sv('locker',LOCKER);renderLockerUi();
+      toast('✓ 已移除紀錄並同步');
+    };
+  });
+}
+function renderLockerImgPrev(){
+  var el=$('lkImgPrev');if(!el)return;
+  if(!LOCKER_DRAFT_IMG){el.innerHTML='';return;}
+  el.innerHTML='<span class="img-thumb"><img src="'+E(LOCKER_DRAFT_IMG)+'" alt=""><button type="button" id="btnLkImgClr" title="移除">×</button></span>';
+  if($('btnLkImgClr'))$('btnLkImgClr').onclick=function(){LOCKER_DRAFT_IMG='';renderLockerImgPrev();};
+}
+function openLockerModal(){
+  renderLockerUi();
+  if($('lockerModal'))$('lockerModal').hidden=false;
+}
+function closeLockerModal(){if($('lockerModal'))$('lockerModal').hidden=true;}
+if($('lockerBar'))$('lockerBar').onclick=openLockerModal;
+if($('lockerClose'))$('lockerClose').onclick=closeLockerModal;
+if($('lockerModal'))$('lockerModal').addEventListener('click',function(ev){if(ev.target.id==='lockerModal')closeLockerModal();});
+if($('lockerTypePills'))$('lockerTypePills').addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('button[data-lktype]');if(!b)return;
+  LOCKER_DRAFT_TYPE=b.getAttribute('data-lktype');
+  $('lockerTypePills').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+});
+if($('btnLockerGps'))$('btnLockerGps').onclick=function(){
+  if(!navigator.geolocation){toast('此瀏覽器不支援 GPS 定位');return;}
+  var bd=$('lockerGpsBadge'),btn=$('btnLockerGps');
+  if(btn)btn.disabled=true;
+  if(bd)bd.textContent='📡 定位中，請稍候…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    if(btn)btn.disabled=false;
+    LOCKER_DRAFT_POS={lat:+pos.coords.latitude.toFixed(6),lng:+pos.coords.longitude.toFixed(6)};
+    if(bd)bd.innerHTML='<span style="color:var(--ok);font-weight:700">✅ 已鎖定座標（'+LOCKER_DRAFT_POS.lat+', '+LOCKER_DRAFT_POS.lng+'）</span>';
+    sfxPop();toast('📡 已鎖定目前 GPS 座標！');
+  },function(){
+    if(btn)btn.disabled=false;
+    if(bd)bd.textContent='⚠️ 無法取得 GPS，可改填出口與拍周圍招牌照';
+    toast('無法取得 GPS 權限');
+  },{enableHighAccuracy:true,timeout:10000,maximumAge:15000});
+};
+if($('lkImgIn'))$('lkImgIn').addEventListener('change',async function(ev){
+  var f=ev.target.files&&ev.target.files[0];ev.target.value='';
+  if(!f)return;
+  try{
+    toast('📷 正在處理照片…');
+    LOCKER_DRAFT_IMG=await compressImageFile(f,1000,0.78);
+    renderLockerImgPrev();
+    toast('✅ 已附上照片');
+  }catch(_){toast('照片載入失敗');}
+});
+if($('btnLockerSave'))$('btnLockerSave').onclick=function(){
+  var title=$('lkTitle')?$('lkTitle').value.trim():'';
+  var exit=$('lkExit')?$('lkExit').value.trim():'';
+  var code=$('lkCode')?$('lkCode').value.trim():'';
+  var note=$('lkNote')?$('lkNote').value.trim():'';
+  if(!title&&!code&&!exit&&!LOCKER_DRAFT_POS&&!LOCKER_DRAFT_IMG){toast('請至少填寫地點、櫃號、抓座標或附一張照片');return;}
+  LOCKER.unshift({
+    id:'lk_'+Date.now(),
+    type:LOCKER_DRAFT_TYPE,
+    title:title||(LOCKER_DRAFT_TYPE==='meetup'?'逛街集合點':'車站寄物櫃'),
+    exit:exit,code:code,note:note,
+    lat:LOCKER_DRAFT_POS?LOCKER_DRAFT_POS.lat:null,
+    lng:LOCKER_DRAFT_POS?LOCKER_DRAFT_POS.lng:null,
+    img:LOCKER_DRAFT_IMG||'',
+    savedAt:Date.now()
+  });
+  sv('locker',LOCKER);
+  if($('lkTitle'))$('lkTitle').value='';
+  if($('lkExit'))$('lkExit').value='';
+  if($('lkCode'))$('lkCode').value='';
+  if($('lkNote'))$('lkNote').value='';
+  LOCKER_DRAFT_POS=null;LOCKER_DRAFT_IMG='';
+  if($('lockerGpsBadge'))$('lockerGpsBadge').textContent='尚未抓座標（選填，鎖定後可一鍵精準導航）';
+  renderLockerImgPrev();
+  renderLockerUi();
+  spawnSparkle($('btnLockerSave'));sfxPop();
+  toast('🔐 已儲存並同步給旅伴！');
+};
+if($('btnShareMyLoc'))$('btnShareMyLoc').onclick=function(){
+  if(!navigator.geolocation){toast('此瀏覽器不支援 GPS 定位');return;}
+  var b=$('btnShareMyLoc');b.disabled=true;b.textContent='📡 正在抓取你目前位置…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    b.disabled=false;b.textContent='📍 一鍵複製「我現在在這」傳給旅伴會合';
+    var la=+pos.coords.latitude.toFixed(6),ln=+pos.coords.longitude.toFixed(6);
+    var distM=Math.round(distMeters(la,ln,HOTEL_POS[0],HOTEL_POS[1]));
+    var dTxt=distM<1000?(distM+' 公尺'):((distM/1000).toFixed(1)+' 公里');
+    var msg='📍 我現在在這裡（點連結導航會合）：\nhttps://www.google.com/maps?q='+la+','+ln+'\n（距離 榮-和inn401 約 '+dTxt+'）';
+    if(navigator.share){
+      navigator.share({title:'我目前的位置',text:msg}).catch(function(){copyText(msg,'已複製目前位置，快貼給旅伴！');});
+    }else{
+      copyText(msg,'已複製目前位置，快貼給旅伴！');
+    }
+    sfxPop();
+  },function(){
+    b.disabled=false;b.textContent='📍 一鍵複製「我現在在這」傳給旅伴會合';
+    toast('請先允許瀏覽器 GPS 定位權限');
+  },{enableHighAccuracy:true,timeout:10000,maximumAge:15000});
+};
+renderLockerUi();
+
+/* 📸 一鍵合成 1080×1920（9:16）關西和紙 IG 限動明信片 */
+var PC_DAY=0,PC_THEME='moss',PC_PHOTOS=[],PC_DATA_URL='',PC_RENDER_TIMER=null;
+var PC_THEMES={
+  moss:{bg1:'#faf6ed',bg2:'#efe6d5',ink:'#262d1c',mute:'#636a55',acc:'#4d613b',gold:'#b28a4f',seal:'#c24b33',sky1:'#dbe5d1',sky2:'#f2ecda',sky3:'#e5d3b2',m1:'#9aae88',m2:'#647952',pg:'#3e4f30',night:false},
+  night:{bg1:'#151d18',bg2:'#202b24',ink:'#f6f3e8',mute:'#aeb79f',acc:'#b4c998',gold:'#e2c082',seal:'#de664c',sky1:'#101815',sky2:'#1e2f28',sky3:'#313628',m1:'#24362c',m2:'#17231c',pg:'#0c130f',night:true},
+  dusk:{bg1:'#fbf3ea',bg2:'#f0decb',ink:'#32241f',mute:'#7b6258',acc:'#9c4d3a',gold:'#c48a47',seal:'#c24b33',sky1:'#695458',sky2:'#d89270',sky3:'#f2cb91',m1:'#73584f',m2:'#483732',pg:'#281e1c',night:false}
+};
+function pcRoundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function pcDrawCoverImg(ctx,img,x,y,w,h,r){
+  ctx.save();
+  pcRoundRect(ctx,x,y,w,h,r);
+  ctx.clip();
+  var ir=img.width/img.height,tr=w/h,sw,sh,sx,sy;
+  if(ir>tr){sh=img.height;sw=sh*tr;sx=(img.width-sw)/2;sy=0;}
+  else{sw=img.width;sh=sw/tr;sx=0;sy=(img.height-sh)/2;}
+  ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+  ctx.restore();
+}
+function pcDrawKyotoScene(ctx,x,y,w,h,th){
+  ctx.save();
+  pcRoundRect(ctx,x,y,w,h,34);
+  ctx.clip();
+  var g=ctx.createLinearGradient(x,y,x+w,y+h);
+  g.addColorStop(0,th.sky1);g.addColorStop(0.55,th.sky2);g.addColorStop(1,th.sky3);
+  ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+  if(th.night){
+    // 彎月＋星點
+    ctx.fillStyle='#fff2bf';
+    ctx.beginPath();ctx.arc(x+w*0.76,y+h*0.24,52,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=th.sky2;
+    ctx.beginPath();ctx.arc(x+w*0.76+22,y+h*0.24-12,48,0,Math.PI*2);ctx.fill();
+    [[.16,.18,4],[.28,.13,5],[.45,.21,3.5],[.60,.14,4.5],[.87,.22,4],[.22,.32,3]].forEach(function(st){
+      ctx.fillStyle='#ffe8a8';ctx.beginPath();ctx.arc(x+w*st[0],y+h*st[1],st[2],0,Math.PI*2);ctx.fill();
+    });
+  }else{
+    var sg=ctx.createRadialGradient(x+w*0.76,y+h*0.26,12,x+w*0.76,y+h*0.26,190);
+    sg.addColorStop(0,'rgba(255,253,245,.95)');sg.addColorStop(0.5,'rgba(226,192,130,.32)');sg.addColorStop(1,'rgba(226,192,130,0)');
+    ctx.fillStyle=sg;ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle='rgba(255,252,240,.55)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(x+w*0.76,y+h*0.26,64,0,Math.PI*2);ctx.stroke();
+  }
+  // 遠山與近山
+  ctx.fillStyle=th.m1;ctx.globalAlpha=0.58;
+  ctx.beginPath();ctx.moveTo(x,y+h*0.66);ctx.quadraticCurveTo(x+w*0.24,y+h*0.44,x+w*0.48,y+h*0.58);
+  ctx.quadraticCurveTo(x+w*0.76,y+h*0.42,x+w,y+h*0.56);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();
+  ctx.fillStyle=th.m2;ctx.globalAlpha=0.82;
+  ctx.beginPath();ctx.moveTo(x,y+h*0.76);ctx.quadraticCurveTo(x+w*0.32,y+h*0.56,x+w*0.62,y+h*0.70);
+  ctx.quadraticCurveTo(x+w*0.84,y+h*0.58,x+w,y+h*0.68);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();
+  // 五重塔剪影＋暖燈
+  ctx.globalAlpha=0.92;ctx.fillStyle=th.pg;
+  var px=x+w*0.68,py=y+h*0.30;
+  ctx.fillRect(px+58,py,6,40);
+  [[30,44,122,56],[22,74,130,88],[14,108,138,124],[6,144,146,162]].forEach(function(tier){
+    ctx.beginPath();ctx.moveTo(px+tier[0],py+tier[1]);ctx.lineTo(px+tier[2],py+tier[1]);
+    ctx.lineTo(px+tier[2]-14,py+tier[3]);ctx.lineTo(px+tier[0]+14,py+tier[3]);ctx.closePath();ctx.fill();
+  });
+  ctx.fillRect(px+32,py+162,58,86);
+  ctx.fillStyle='#ffe5a3';
+  ctx.fillRect(px+54,py+58,14,10);ctx.fillRect(px+52,py+92,18,10);ctx.fillRect(px+50,py+176,22,30);
+  // 左側竹影
+  ctx.strokeStyle=th.pg;ctx.globalAlpha=0.45;ctx.lineWidth=7;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x+58,y+h);ctx.quadraticCurveTo(x+76,y+h*0.56,x+48,y+60);ctx.stroke();
+  ctx.lineWidth=4.5;ctx.beginPath();ctx.moveTo(x+96,y+h);ctx.quadraticCurveTo(x+92,y+h*0.62,x+118,y+110);ctx.stroke();
+  ctx.restore();
+}
+function loadImageObj(src){
+  return new Promise(function(resolve){
+    var im=new Image();
+    im.onload=function(){resolve(im);};
+    im.onerror=function(){resolve(null);};
+    im.src=src;
+  });
+}
+async function renderPostcardCanvas(){
+  var day=D[PC_DAY]||D[0];if(!day)return;
+  var th=PC_THEMES[PC_THEME]||PC_THEMES.moss;
+  var seal=PASSPORT_SEALS[PC_DAY%PASSPORT_SEALS.length];
+  var canvas=document.createElement('canvas');
+  canvas.width=1080;canvas.height=1920;
+  var ctx=canvas.getContext('2d');
+  var serif='"Noto Serif TC","Songti TC","Hiragino Mincho ProN",Georgia,serif';
+  var sans='-apple-system,"Noto Sans TC","PingFang TC",sans-serif';
+
+  // 1. 和紙漸層背景＋極細和紙點紋
+  var bg=ctx.createLinearGradient(0,0,1080,1920);
+  bg.addColorStop(0,th.bg1);bg.addColorStop(1,th.bg2);
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1920);
+  ctx.fillStyle=th.night?'rgba(255,244,214,.035)':'rgba(120,104,74,.035)';
+  for(var gi=0;gi<180;gi++){
+    var gx=(gi*173)%1080,gy=(gi*311)%1920,gr=(gi%3)+1;
+    ctx.beginPath();ctx.arc(gx,gy,gr,0,Math.PI*2);ctx.fill();
+  }
+
+  // 2. 雙線畫廊外框
+  ctx.strokeStyle=th.gold;ctx.globalAlpha=0.52;ctx.lineWidth=2.5;
+  pcRoundRect(ctx,44,44,992,1832,36);ctx.stroke();
+  ctx.globalAlpha=0.22;ctx.lineWidth=1.5;
+  pcRoundRect(ctx,58,58,964,1804,28);ctx.stroke();
+  ctx.globalAlpha=1;
+
+  // 3. 頂部刊頭與日期
+  ctx.fillStyle=th.gold;ctx.font='700 24px ui-monospace,SFMono-Regular,Menlo,monospace';
+  ctx.fillText('2027 · KANSAI TRAVEL LOG',94,132);
+  ctx.textAlign='right';ctx.fillStyle=th.mute;
+  ctx.fillText('2027/'+(day.d||''),986,132);
+  ctx.textAlign='left';
+
+  // 4. Day 主標題
+  ctx.fillStyle=th.acc;ctx.font='700 32px ui-monospace,SFMono-Regular,Menlo,monospace';
+  ctx.fillText('DAY 0'+(PC_DAY+1),94,212);
+  ctx.fillStyle=th.ink;ctx.font='700 58px '+serif;
+  var titleStr=String(day.t||'關西漫遊');
+  if(titleStr.length>13)ctx.font='700 46px '+serif;
+  ctx.fillText(titleStr,94,288,890);
+  ctx.fillStyle=th.gold;ctx.fillRect(94,316,108,4);
+
+  // 5. 中央視覺區（使用者選的 1–2 張相簿照，或內建京都畫報插畫）
+  var fx=94,fy=362,fw=892,fh=660;
+  var loaded=[];
+  for(var pi=0;pi<Math.min(2,PC_PHOTOS.length);pi++){
+    var im=await loadImageObj(PC_PHOTOS[pi]);
+    if(im)loaded.push(im);
+  }
+  if(loaded.length===1){
+    pcDrawCoverImg(ctx,loaded[0],fx,fy,fw,fh,34);
+    ctx.strokeStyle=th.gold;ctx.globalAlpha=0.45;ctx.lineWidth=3;
+    pcRoundRect(ctx,fx,fy,fw,fh,34);ctx.stroke();ctx.globalAlpha=1;
+  }else if(loaded.length>=2){
+    var gap=22,hw=(fw-gap)/2;
+    pcDrawCoverImg(ctx,loaded[0],fx,fy,hw,fh,30);
+    pcDrawCoverImg(ctx,loaded[1],fx+hw+gap,fy,hw,fh,30);
+    ctx.strokeStyle=th.gold;ctx.globalAlpha=0.42;ctx.lineWidth=2.5;
+    pcRoundRect(ctx,fx,fy,hw,fh,30);ctx.stroke();
+    pcRoundRect(ctx,fx+hw+gap,fy,hw,fh,30);ctx.stroke();ctx.globalAlpha=1;
+  }else{
+    pcDrawKyotoScene(ctx,fx,fy,fw,fh,th);
+    ctx.strokeStyle=th.gold;ctx.globalAlpha=0.42;ctx.lineWidth=2.5;
+    pcRoundRect(ctx,fx,fy,fw,fh,34);ctx.stroke();ctx.globalAlpha=1;
+  }
+
+  // 6. 當日足跡時間軸（最多顯示 6 站）
+  var stops=(day.stops||[]).slice(0,6);
+  var ty=1092;
+  ctx.fillStyle=th.mute;ctx.font='700 24px '+sans;
+  var dnCnt=(day.stops||[]).filter(function(s){return!!s.done}).length;
+  ctx.fillText('TODAY\'S ROUTE  ·  '+dnCnt+' / '+(day.stops||[]).length+' STOPS',94,ty);
+  ty+=44;
+  if(stops.length>1){
+    ctx.strokeStyle=th.gold;ctx.globalAlpha=0.36;ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(116,ty+14);ctx.lineTo(116,ty+14+(stops.length-1)*72);ctx.stroke();
+    ctx.globalAlpha=1;
+  }
+  stops.forEach(function(st,si){
+    var cy=ty+14+si*72;
+    ctx.fillStyle=st.done?th.acc:th.gold;
+    ctx.beginPath();ctx.arc(116,cy,14,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fffef9';ctx.font='700 17px '+sans;ctx.textAlign='center';
+    ctx.fillText(st.done?'✓':String(si+1),116,cy+6);
+    ctx.textAlign='left';ctx.fillStyle=th.ink;ctx.font='600 32px '+sans;
+    var nm=String(st.n||'');if(nm.length>19)nm=nm.slice(0,18)+'…';
+    ctx.fillText(nm,154,cy+11,640);
+    if(st.tm){
+      ctx.fillStyle=th.mute;ctx.font='600 22px ui-monospace,SFMono-Regular,Menlo,monospace';
+      ctx.textAlign='right';ctx.fillText(String(st.tm).slice(0,11),982,cy+8);ctx.textAlign='left';
+    }
+  });
+
+  // 7. 底部心情小語＋朱紅御朱印漢章
+  var cap=($('pcCaption')&&$('pcCaption').value.trim())||('在關西慢慢收集每一段冬日風景 · Day '+(PC_DAY+1));
+  ctx.strokeStyle=th.gold;ctx.globalAlpha=0.38;ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(94,1624);ctx.lineTo(760,1624);ctx.stroke();ctx.globalAlpha=1;
+  ctx.fillStyle=th.ink;ctx.font='600 32px '+serif;
+  ctx.fillText('「'+cap+'」',94,1690,680);
+  ctx.fillStyle=th.mute;ctx.font='600 22px ui-monospace,SFMono-Regular,Menlo,monospace';
+  ctx.fillText('OSAKA · KYOTO · NARA · 8 DAYS',94,1796);
+
+  // 朱紅御朱印章
+  ctx.save();
+  ctx.translate(888,1692);ctx.rotate(-0.15);
+  ctx.strokeStyle=th.seal;ctx.lineWidth=5;
+  ctx.beginPath();ctx.arc(0,0,86,0,Math.PI*2);ctx.stroke();
+  ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,75,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle=th.seal;ctx.textAlign='center';
+  ctx.font='700 46px '+serif;ctx.fillText(seal.kanji,0,6);
+  ctx.font='700 20px '+serif;ctx.fillText('關西御朱印',0,42);
+  ctx.restore();
+
+  PC_DATA_URL=canvas.toDataURL('image/png');
+  if($('pcPreviewImg'))$('pcPreviewImg').src=PC_DATA_URL;
+}
+function openPostcardModal(dayIdx){
+  PC_DAY=(typeof dayIdx==='number'&&D[dayIdx])?dayIdx:CUR;
+  if($('pcDaySel')){
+    $('pcDaySel').innerHTML=D.map(function(d,i){return '<option value="'+i+'"'+(i===PC_DAY?' selected':'')+'>Day '+(i+1)+'｜'+E(d.t)+'</option>';}).join('');
+  }
+  if($('postcardModal'))$('postcardModal').hidden=false;
+  renderPostcardCanvas();
+  sfxSky();
+}
+function closePostcardModal(){if($('postcardModal'))$('postcardModal').hidden=true;}
+if($('btnOpenPostcard'))$('btnOpenPostcard').onclick=function(){openPostcardModal(CUR);};
+if($('postcardClose'))$('postcardClose').onclick=closePostcardModal;
+if($('postcardModal'))$('postcardModal').addEventListener('click',function(ev){if(ev.target.id==='postcardModal')closePostcardModal();});
+if($('pcThemePills'))$('pcThemePills').addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('button[data-pctheme]');if(!b)return;
+  PC_THEME=b.getAttribute('data-pctheme');
+  $('pcThemePills').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+  sfxSky();renderPostcardCanvas();
+});
+if($('pcDaySel'))$('pcDaySel').addEventListener('change',function(){
+  PC_DAY=parseInt($('pcDaySel').value,10)||0;
+  renderPostcardCanvas();
+});
+if($('pcCaption'))$('pcCaption').addEventListener('input',function(){
+  clearTimeout(PC_RENDER_TIMER);
+  PC_RENDER_TIMER=setTimeout(renderPostcardCanvas,220);
+});
+if($('pcPhotoIn'))$('pcPhotoIn').addEventListener('change',async function(ev){
+  var files=ev.target.files?Array.prototype.slice.call(ev.target.files).slice(0,2):[];
+  ev.target.value='';
+  if(!files.length)return;
+  try{
+    toast('🖼️ 正在合成明信片…');
+    PC_PHOTOS=[];
+    for(var i=0;i<files.length;i++)PC_PHOTOS.push(await compressImageFile(files[i],1200,0.86));
+    if($('pcClearPhotos'))$('pcClearPhotos').hidden=false;
+    await renderPostcardCanvas();
+    sfxPop();toast('✨ 已套用你的照片！');
+  }catch(_){toast('照片載入失敗');}
+});
+if($('pcClearPhotos'))$('pcClearPhotos').onclick=function(){
+  PC_PHOTOS=[];$('pcClearPhotos').hidden=true;renderPostcardCanvas();toast('已恢復京都畫報插畫');
+};
+function downloadPostcardPng(){
+  if(!PC_DATA_URL)return;
+  var a=document.createElement('a');
+  a.href=PC_DATA_URL;
+  a.download='kansai-2027-day'+(PC_DAY+1)+'-story.png';
+  document.body.appendChild(a);a.click();a.remove();
+  spawnSparkle($('btnPcDownload'));sfxPop();
+  toast('💾 已下載 1080×1920 高畫質明信片！');
+}
+if($('btnPcDownload'))$('btnPcDownload').onclick=downloadPostcardPng;
+if($('btnPcShare'))$('btnPcShare').onclick=async function(){
+  if(!PC_DATA_URL)return;
+  try{
+    var res=await fetch(PC_DATA_URL);
+    var blob=await res.blob();
+    var file=new File([blob],'kansai-2027-day'+(PC_DAY+1)+'-story.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'2027 關西八日行 · Day '+(PC_DAY+1)});
+      spawnSparkle($('btnPcShare'));sfxPop();
+      return;
+    }
+  }catch(err){
+    if(err&&err.name==='AbortError')return;
+  }
+  downloadPostcardPng();
+  toast('💡 iPhone 也可直接長按上方預覽圖 → 加入「照片」');
+};
 
 window.renderDay=renderDay;
 try{updateCountdown();}catch(e){}
