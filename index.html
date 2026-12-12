@@ -833,6 +833,16 @@ a.tel{
 .home-hero .meta-pill.warn{
   background:rgba(188,93,60,.14);color:#9c4427;border-color:rgba(188,93,60,.34);font-weight:600;
 }
+.hero-pill-btn{
+  cursor:pointer;font:inherit;appearance:none;-webkit-appearance:none;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.hero-pill-btn.gold{
+  background:rgba(178,138,79,.16);color:#7a5824;border-color:rgba(178,138,79,.38);font-weight:700;
+}
+:root[data-theme="dark"] .hero-pill-btn.gold{
+  background:rgba(224,190,134,.18);color:#f0d49d;border-color:rgba(224,190,134,.38);
+}
 :root[data-theme="dark"] .home-hero{
   background:linear-gradient(142deg,#1d2419 0%,#272f21 54%,#2d281d 100%);
   border-color:rgba(180,201,152,.26);
@@ -1131,6 +1141,69 @@ a.tel{
 .goshuin-stamp span{font-size:10.5px;margin-top:2px;letter-spacing:.2em}
 .goshuin-title{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.08em;margin:0 0 6px;color:#262d1c}
 .goshuin-meta{font-size:13px;color:#5c644c;margin:0 0 14px;line-height:1.6}
+/* 📖 關西八日御朱印收集冊 */
+.passport-card{
+  background:linear-gradient(180deg,#fffef9 0%,#f5efe1 100%);color:#262d1c;
+  width:100%;max-width:440px;border-radius:26px;padding:20px 18px 18px;text-align:center;
+  border:1.5px solid rgba(178,138,79,.5);box-shadow:0 24px 60px rgba(18,22,14,.42);
+  max-height:90vh;overflow-y:auto;animation:omiUnfurl .36s cubic-bezier(.22,1,.36,1) both;
+}
+.passport-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;text-align:left}
+.passport-head h3{font-family:var(--serif);font-size:18px;margin:0;color:#262d1c;letter-spacing:.05em}
+.passport-head small{display:block;font-size:11.5px;color:#6c705d;margin-top:2px}
+.passport-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 14px}
+@media (max-width:390px){.passport-grid{grid-template-columns:repeat(2,1fr)}}
+.p-slot{
+  border:1px solid rgba(178,138,79,.32);background:#fffdf8;border-radius:15px;
+  padding:10px 6px 8px;cursor:pointer;font:inherit;color:#2b3021;
+  display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;
+}
+.p-slot.stamped{
+  background:linear-gradient(180deg,#fffdf8 0%,#fdf4ec 100%);
+  border-color:rgba(194,75,51,.44);box-shadow:0 4px 12px rgba(194,75,51,.10);
+}
+.p-seal{
+  width:52px;height:52px;border-radius:50%;
+  border:1.6px dashed rgba(178,138,79,.5);color:#9c8f78;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;line-height:1.05;
+}
+.p-seal b{font-size:15px;letter-spacing:.08em}
+.p-seal span{font-size:9px;margin-top:1px;letter-spacing:.08em}
+.p-slot.stamped .p-seal{
+  border:2.2px double #c24b33;color:#c24b33;background:rgba(194,75,51,.07);
+  transform:rotate(-7deg);box-shadow:inset 0 0 0 1px rgba(194,75,51,.22);
+}
+.p-day{font-family:var(--mono);font-size:10px;font-weight:700;color:#6c705d}
+.p-prog{font-size:10.5px;color:#546840;font-weight:600}
+.p-slot.stamped .p-prog{color:#c24b33}
+.passport-master{
+  padding:10px 12px;border-radius:14px;margin-bottom:12px;
+  background:linear-gradient(135deg,rgba(217,161,59,.22),rgba(194,75,51,.14));
+  border:1px solid rgba(178,138,79,.55);font-family:var(--serif);font-size:13.5px;font-weight:700;color:#7a4a18;
+}
+/* 📊 旅費動態和風甜甜圈儀表板 */
+.cost-donut-card{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:14px 15px;margin:0 0 14px;border-radius:18px;
+  background:var(--card-sub);border:1px solid var(--line);
+}
+.donut-box{position:relative;width:116px;height:116px;flex:none;margin:0 auto}
+.donut-svg{width:116px;height:116px;transform:rotate(-90deg);display:block}
+.donut-seg{transition:stroke-dasharray .65s cubic-bezier(.22,1,.36,1),stroke-dashoffset .65s cubic-bezier(.22,1,.36,1)}
+.donut-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;padding:8px;
+}
+.donut-center small{font-size:10px;color:var(--mute);letter-spacing:.08em}
+.donut-center b{font-family:var(--serif);font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.donut-center span{font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:1px}
+.donut-legend{flex:1;min-width:165px;display:flex;flex-direction:column;gap:7px}
+.donut-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.donut-lbl{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:600}
+.donut-sw{width:10px;height:10px;border-radius:50%;flex:none}
+.donut-val{font-family:var(--mono);font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+.donut-val b{color:var(--ink);margin-right:4px}
 .itin-hero-inner{position:relative;z-index:3;color:#fffef9}
 .itin-hero-head h2{
   font-family:var(--serif);font-size:19.5px;font-weight:700;letter-spacing:.02em;margin:0;
@@ -1693,7 +1766,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   .flight-plane,.ai-pulse-btn::after,.crane-svg,.typing-dots i,.bnav button[aria-selected="true"] .ic svg,
   .fx-swap,.prog-fill::after,.an-daruma,.an-ferris,.an-deer,.an-lantern,.an-shrine-ltn,.an-wave,.an-star,.an-star-2,.an-pin,.an-radar,.an-coin,.an-tix,.an-bag,.an-plane-arc,
   .tl-item.is-next .tl-node::after,.an-compass,.an-shutter,.an-taxi-bob,.an-taxi-drive,.an-eq1,.an-eq2,.an-eq3,.an-chk-draw,.an-luggage,.an-sync-spin,.an-bot-bob,.an-bot-eye,.ky-pg-glow,.ky-pg-glow-2,.ky-sun-halo,.hero-petals i,.fab-edit::after,.eq-bars i,.sp-burst i,
-  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.an-omi-idle,.omi-stage.shaking .omi-cyl-wrap,.omi-stage.shaking .omi-stick,.omi-slip,.hanko-seal,.goshuin-card,.goshuin-stamp,.is-speaking{animation:none !important}
+  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.an-omi-idle,.omi-stage.shaking .omi-cyl-wrap,.omi-stage.shaking .omi-stick,.omi-slip,.hanko-seal,.goshuin-card,.goshuin-stamp,.passport-card,.is-speaking{animation:none !important}
   .bnav-slider{transition:none !important}
 }
 #toast{
@@ -1798,6 +1871,8 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
         <p class="hero-sub">2027/01/03（日）– 01/10（日）· 大阪・京都・奈良</p>
         <div class="hero-pills">
           <span class="meta-pill acc" id="tripCountdown">⏳ 計算倒數中…</span>
+          <button class="meta-pill hero-pill-btn gold" id="heroPassportPill" type="button" title="打開關西八日御朱印收集冊">⛩️ 御朱印 0/8</button>
+          <button class="meta-pill hero-pill-btn" id="heroSfxPill" type="button" title="開關和風微音效（風鈴・搖籤・御朱印）">🔔 音效開</button>
           <span class="meta-pill" id="topSyncMeta" style="display:none">🕒 尚無同步紀錄</span>
           <span class="meta-pill warn" id="offlineMeta" style="display:none">📴 離線快取中</span>
         </div>
@@ -2073,6 +2148,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
         <div class="scan-res" id="receiptScanRes" hidden></div>
       </div>
 
+      <div id="costDonut" class="cost-donut-card"></div>
       <div id="el"></div>
       <div class="sum" id="sum"></div>
 
@@ -2604,7 +2680,23 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 <div id="goshuinModal" class="modal-bg" hidden aria-label="單日完走御朱印" style="z-index:97">
   <div class="goshuin-card">
     <div id="goshuinBody"></div>
-    <button class="btn-sm" id="goshuinClose" type="button" style="width:100%;margin-top:4px">✨ 收進關西回憶</button>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="btn-sm sec" id="goshuinOpenPass" type="button" style="flex:1">📖 八日收集冊</button>
+      <button class="btn-sm" id="goshuinClose" type="button" style="flex:1">✨ 收進回憶</button>
+    </div>
+  </div>
+</div>
+
+<div id="passportModal" class="modal-bg" hidden aria-label="關西八日御朱印收集冊" style="z-index:97">
+  <div class="passport-card">
+    <div class="passport-head">
+      <div>
+        <h3>📖 關西八日御朱印帳</h3>
+        <small id="passportSub">每完走一天所有景點，即自動蓋下當日專屬朱印</small>
+      </div>
+      <button class="cp-btn" id="passportClose" type="button">✕ 關閉</button>
+    </div>
+    <div id="passportBody"></div>
   </div>
 </div>
 
@@ -3150,13 +3242,15 @@ function renderDay(opts){
       var dCls='itin-dot'+(x.stops[di].done?' done':(di===firstTodoIdx?' next':''));
       dotsH+='<span class="'+dCls+'" title="'+E(x.stops[di].n)+'"></span>';
     }
-    var gBtn=(tot>0&&doneCnt===tot)?'<button class="goshuin-pill" id="btnViewGoshuin" type="button">⛩️ 看完走御朱印</button>':'<span class="itin-prog-lbl">進度 <b>'+pct+'%</b></span>';
-    $('itinProgWrap').innerHTML='<div class="itin-prog-top"><span class="itin-prog-lbl">🚄 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站</span>'+gBtn+'</div>'
+    var gBtn=(tot>0&&doneCnt===tot)?'<button class="goshuin-pill" id="btnViewGoshuin" type="button">⛩️ 看完走御朱印</button>':'<button class="goshuin-pill" id="btnOpenPassportItin" type="button">📖 御朱印帳 '+countStampedDays()+'/8</button>';
+    $('itinProgWrap').innerHTML='<div class="itin-prog-top"><span class="itin-prog-lbl">🚄 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站（'+pct+'%）</span>'+gBtn+'</div>'
       +'<div class="itin-track"><div class="itin-track-line"><div class="itin-track-fill" style="width:'+pct+'%"></div></div>'
       +'<div class="itin-track-dots">'+dotsH+'</div>'
       +'<svg class="itin-mini-train" style="left:'+trainLeft+'%" viewBox="0 0 28 18" aria-hidden="true"><rect x="2" y="3" width="22" height="10" rx="4" fill="#5d7049" stroke="#fffef9" stroke-width="1.2"/><rect x="5" y="5.5" width="4.5" height="3.8" rx=".8" fill="#ffe9a8"/><rect x="11" y="5.5" width="4.5" height="3.8" rx=".8" fill="#ffe9a8"/><rect x="17" y="5.5" width="4.5" height="3.8" rx="1" fill="#ffe9a8"/><rect x="3" y="10.8" width="20" height="1.3" fill="#d9b677"/><circle cx="8" cy="14.5" r="1.7" fill="#2b3021"/><circle cx="19" cy="14.5" r="1.7" fill="#2b3021"/></svg></div>';
     if($('btnViewGoshuin'))$('btnViewGoshuin').onclick=function(){openGoshuinModal(CUR);};
+    if($('btnOpenPassportItin'))$('btnOpenPassportItin').onclick=openPassportModal;
   }
+  updatePassportPill();
   var h='<div class="timeline">';
   x.stops.forEach(function(s,k){
     var isMain=k===0||(s.tm&&s.tm.length>0);
@@ -4027,6 +4121,33 @@ function re(){
   var all=sm[0]+sm[1]+sm[2];
   var L=function(n,v,b){return '<div class="row"><span>'+n+'</span><span>'+(b?'<b>':'')+nt(v)+' ≈ '+jp(v/EX.rate)+(b?'</b>':'')+'</span></div>'};
   $('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('總花費合計',all,1);
+  if($('costDonut')){
+    var C=2*Math.PI*45;
+    var segs=[
+      {lbl:'已付完成',v:sm[0],col:'var(--acc)'},
+      {lbl:'已訂待付',v:sm[1],col:'var(--gold)'},
+      {lbl:'預計花費',v:sm[2],col:'#c67b5c'}
+    ];
+    var off=0,svgSegs='';
+    if(all>0){
+      segs.forEach(function(sg){
+        var len=(sg.v/all)*C;
+        if(len>0.5){
+          svgSegs+='<circle class="donut-seg" cx="58" cy="58" r="45" fill="none" stroke="'+sg.col+'" stroke-width="11" stroke-linecap="butt" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'"/>';
+          off+=len;
+        }
+      });
+    }
+    var legH=segs.map(function(sg){
+      var pct=all>0?Math.round(sg.v/all*100):0;
+      return '<div class="donut-row"><span class="donut-lbl"><i class="donut-sw" style="background:'+sg.col+'"></i>'+sg.lbl+'</span>'
+        +'<span class="donut-val"><b>'+nt(sg.v)+'</b>('+pct+'%)</span></div>';
+    }).join('');
+    $('costDonut').innerHTML='<div class="donut-box"><svg class="donut-svg" viewBox="0 0 116 116" aria-hidden="true">'
+      +'<circle cx="58" cy="58" r="45" fill="none" stroke="var(--panel)" stroke-width="11"/>'+svgSegs+'</svg>'
+      +'<div class="donut-center"><small>'+(all>0?'旅費總計':'尚無花費')+'</small><b>'+nt(all)+'</b><span>≈ '+jp(all/EX.rate)+'</span></div></div>'
+      +'<div class="donut-legend">'+legH+'</div>';
+  }
   if($('homeJ')&&$('homeJ').value!=='')updateHomeCalc('J');
   else if($('homeT')&&$('homeT').value!=='')updateHomeCalc('T');
   if(typeof rb==='function')rb();
@@ -5143,7 +5264,7 @@ document.addEventListener('click',function(ev){
     if(stObj){
       var wasAll=D[CUR].stops.length>0&&D[CUR].stops.every(function(s){return!!s.done});
       stObj.done=!stObj.done;
-      if(stObj.done)spawnSparkle(t);
+      if(stObj.done){spawnSparkle(t);sfxPop();}
       sv('itin',D);renderDay({popIdx:dk});renderTodayCard();
       var nowAll=D[CUR].stops.length>0&&D[CUR].stops.every(function(s){return!!s.done});
       if(!wasAll&&nowAll){openGoshuinModal(CUR);}
@@ -5632,7 +5753,7 @@ document.addEventListener('click',function(ev){
     var ps=d.tdone.split('_'),di=+ps[0],si=+ps[1];
     if(D[di]&&D[di].stops[si]){
       var wasAllT=D[di].stops.length>0&&D[di].stops.every(function(s){return!!s.done});
-      spawnSparkle(t);
+      spawnSparkle(t);sfxPop();
       D[di].stops[si].done=true;
       sv('itin',D);renderTodayCard();
       if(CUR===di)renderDay();
@@ -5653,6 +5774,7 @@ document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
     if($('imgModal')&&!$('imgModal').hidden){$('imgModal').hidden=true;return;}
     if($('jpBigModal')&&!$('jpBigModal').hidden){closeJpBigModal();return;}
+    if($('passportModal')&&!$('passportModal').hidden){closePassportModal();return;}
     if($('goshuinModal')&&!$('goshuinModal').hidden){closeGoshuinModal();return;}
     if($('omikujiModal')&&!$('omikujiModal').hidden){closeOmikujiModal();return;}
     if($('estModal')&&!$('estModal').hidden){closeEstModal();return;}
@@ -5692,9 +5814,9 @@ document.addEventListener('change',async function(ev){
     }catch(e){toast('圖片載入失敗')}
     t.value='';return;
   }
-  if(d.k!==undefined){if(t.checked)spawnSparkle(t);CK[+d.k].d=t.checked;sv('chk2',CK);rk()}
-  else if(d.pk!==undefined){var pi=+d.pk;if(PACK[pi]){if(t.checked)spawnSparkle(t);PACK[pi].d=t.checked;svLocal('pack_v1',PACK);rpack();}}
-  else if(d.bchk!==undefined){var bi=+d.bchk;if(BUY[bi]){if(t.checked)spawnSparkle(t);BUY[bi].d=t.checked;sv('buy',BUY);rb();}}
+  if(d.k!==undefined){if(t.checked){spawnSparkle(t);sfxPop();}CK[+d.k].d=t.checked;sv('chk2',CK);rk()}
+  else if(d.pk!==undefined){var pi=+d.pk;if(PACK[pi]){if(t.checked){spawnSparkle(t);sfxPop();}PACK[pi].d=t.checked;svLocal('pack_v1',PACK);rpack();}}
+  else if(d.bchk!==undefined){var bi=+d.bchk;if(BUY[bi]){if(t.checked){spawnSparkle(t);sfxPop();}BUY[bi].d=t.checked;sv('buy',BUY);rb();}}
   else if(d.bscanidx!==undefined){
     var bBtn=$('btnBuyScanBatch');
     if(bBtn){var cnt=document.querySelectorAll('input[data-bscanidx]:checked').length;bBtn.textContent='✓ 一次加入勾選的 '+cnt+' 項';}
@@ -6935,6 +7057,7 @@ function renderTodayCard(){
       +'</div>';
   }
   card.innerHTML=h;
+  if(typeof updatePassportPill==='function')updatePassportPill();
 }
 
 /* ⇅ 拖曳調整當日景點順序彈窗（支援手機觸控與電腦滑鼠直覺拖曳＋一秒指定順位） */
@@ -7507,6 +7630,86 @@ function route(){
   switchView('home',true);
 }
 
+/* 🔔 零檔案 Web Audio 和風微音景（風鈴・木琴・搖籤・御朱印） */
+var SFX_ON=true,SFX_CTX=null,CHIME_STEP=0;
+try{if(localStorage.getItem('osaka_sfx_v1')==='0')SFX_ON=false;}catch(_){}
+function syncSfxPill(){
+  var b=$('heroSfxPill');if(!b)return;
+  b.textContent=SFX_ON?'🔔 音效開':'🔇 靜音';
+}
+function getSfxCtx(){
+  if(!SFX_ON)return null;
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return null;
+    if(!SFX_CTX)SFX_CTX=new AC();
+    if(SFX_CTX.state==='suspended')SFX_CTX.resume().catch(function(){});
+    return SFX_CTX;
+  }catch(_){return null;}
+}
+function playTone(ctx,freq,t0,dur,vol,type){
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(freq,t0);
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.linearRampToValueAtTime(vol,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g);g.connect(ctx.destination);
+  o.start(t0);o.stop(t0+dur+0.02);
+}
+function sfxChime(){
+  var ctx=getSfxCtx();if(!ctx)return;
+  var scale=[587.33,659.25,739.99,880,987.77,1174.66];
+  var f=scale[(CHIME_STEP++)%scale.length],t=ctx.currentTime;
+  playTone(ctx,f,t,0.72,0.055,'sine');
+  playTone(ctx,f*2.756,t,0.28,0.018,'sine');
+}
+function sfxPop(){
+  var ctx=getSfxCtx();if(!ctx)return;
+  var t=ctx.currentTime;
+  playTone(ctx,739.99,t,0.16,0.045,'triangle');
+  playTone(ctx,987.77,t+0.055,0.24,0.05,'sine');
+}
+function sfxSky(){
+  var ctx=getSfxCtx();if(!ctx)return;
+  var t=ctx.currentTime;
+  playTone(ctx,440,t,0.42,0.04,'sine');
+  playTone(ctx,659.25,t+0.04,0.48,0.032,'sine');
+}
+function sfxOmikujiShake(){
+  var ctx=getSfxCtx();if(!ctx)return;
+  var t=ctx.currentTime;
+  [0,0.14,0.27,0.42,0.56,0.72].forEach(function(dt,idx){
+    playTone(ctx,460+(idx%2?95:-40),t+dt,0.055,0.036,'triangle');
+    playTone(ctx,1180+(idx%3)*120,t+dt+0.01,0.04,0.018,'sine');
+  });
+}
+function sfxOmikujiReveal(){
+  var ctx=getSfxCtx();if(!ctx)return;
+  var t=ctx.currentTime;
+  [587.33,739.99,880,1174.66].forEach(function(f,i){
+    playTone(ctx,f,t+i*0.085,0.68,0.048,'sine');
+    playTone(ctx,f*2,t+i*0.085,0.22,0.014,'triangle');
+  });
+}
+function sfxGoshuin(){
+  var ctx=getSfxCtx();if(!ctx)return;
+  var t=ctx.currentTime;
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(52,t+0.13);
+  g.gain.setValueAtTime(0.11,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.15);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.16);
+  [587.33,739.99,880,1174.66].forEach(function(f,i){playTone(ctx,f,t+0.1+i*0.05,0.85,0.045,'sine');});
+}
+if($('heroSfxPill'))$('heroSfxPill').onclick=function(ev){
+  ev.stopPropagation();
+  SFX_ON=!SFX_ON;
+  try{localStorage.setItem('osaka_sfx_v1',SFX_ON?'1':'0');}catch(_){}
+  syncSfxPill();
+  if(SFX_ON){sfxChime();toast('🔔 已開啟和風微音效');}
+  else toast('🔇 已切換為靜音模式');
+};
+syncSfxPill();
+
 /* 🌅☀️🌇🌙 京都四季時辰光影引擎 ＋ 點擊畫報灑冬櫻互動 */
 var HERO_SKIES=[
   {id:'dawn',lbl:'🌅 朝霧'},
@@ -7539,10 +7742,12 @@ function applyHeroSky(id,persist){
     var idx=HERO_SKIES.findIndex(function(x){return x.id===cur});
     var next=HERO_SKIES[(idx+1)%HERO_SKIES.length];
     applyHeroSky(next.id,true);
+    sfxSky();
     toast('京都畫報已切換：'+next.lbl);
   };
   if($('homeHero'))$('homeHero').addEventListener('click',function(ev){
     if(ev.target&&ev.target.closest('button,label,input,a'))return;
+    sfxChime();
     try{
       if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
       var hero=$('homeHero'),r=hero.getBoundingClientRect();
@@ -7597,6 +7802,7 @@ function runOmikujiDraw(){
   void stage.offsetWidth;
   stage.classList.add('shaking');
   if(again)again.disabled=true;
+  sfxOmikujiShake();
   var pick=OMIKUJI_POOL[Math.floor(Math.random()*OMIKUJI_POOL.length)];
   OMIKUJI_TIMER=setTimeout(function(){
     OMIKUJI_TIMER=null;
@@ -7612,6 +7818,7 @@ function runOmikujiDraw(){
       +'</div></div>';
     slip.hidden=false;
     if(again)again.disabled=false;
+    sfxOmikujiReveal();
     spawnSparkle(slip);
     try{localStorage.setItem('osaka_omikuji_v1',JSON.stringify(pick));}catch(_){}
     syncOmikujiSub();
@@ -7632,22 +7839,93 @@ if($('omikujiClose'))$('omikujiClose').onclick=closeOmikujiModal;
 if($('omikujiModal'))$('omikujiModal').addEventListener('click',function(ev){if(ev.target.id==='omikujiModal')closeOmikujiModal();});
 syncOmikujiSub();
 
-/* ⛩️ 單日全破關・京都完走御朱印慶祝彈窗 */
+/* ⛩️ 單日全破關・京都完走御朱印 ＋ 📖 八日御朱印收集冊 */
+var PASSPORT_SEALS=[
+  {kanji:'初抵',sub:'大阪'},{kanji:'古韻',sub:'京都'},{kanji:'鹿鳴',sub:'奈良'},{kanji:'奇幻',sub:'環球'},
+  {kanji:'百味',sub:'浪速'},{kanji:'勝運',sub:'達摩'},{kanji:'星夜',sub:'梅田'},{kanji:'圓滿',sub:'歸途'}
+];
+function countStampedDays(){
+  return D.filter(function(day){return day&&day.stops&&day.stops.length>0&&day.stops.every(function(s){return!!s.done});}).length;
+}
+function updatePassportPill(){
+  var b=$('heroPassportPill');if(!b)return;
+  var n=countStampedDays();
+  b.textContent='⛩️ 御朱印 '+n+'/'+D.length;
+}
 function openGoshuinModal(dayIdx){
   var m=$('goshuinModal'),bd=$('goshuinBody'),day=D[dayIdx];
   if(!m||!bd||!day)return;
+  var seal=PASSPORT_SEALS[dayIdx%PASSPORT_SEALS.length];
   bd.innerHTML='<p style="font-size:11px;letter-spacing:.22em;color:#8c6a4a;font-weight:700;margin:0 0 6px">KYOTO · OSAKA · NARA</p>'
-    +'<div class="goshuin-stamp"><b>完走</b><span>御朱印</span></div>'
+    +'<div class="goshuin-stamp"><b>'+E(seal.kanji)+'</b><span>完走御朱印</span></div>'
     +'<h3 class="goshuin-title">奉拜 · Day '+(dayIdx+1)+' 圓滿達成</h3>'
     +'<p class="goshuin-meta"><b>'+E(day.t)+'</b><br>2027/'+E(day.d)+'｜全 '+day.stops.length+' 站完走制霸 🎊<br>辛苦啦～今天也在關西收集了超棒的回憶！</p>';
   m.hidden=false;
+  sfxGoshuin();
   setTimeout(function(){spawnSparkle(bd);},160);
 }
 function closeGoshuinModal(){
   var m=$('goshuinModal');if(m)m.hidden=true;
 }
+function openPassportModal(){
+  var m=$('passportModal'),bd=$('passportBody'),sub=$('passportSub');
+  if(!m||!bd)return;
+  var stamped=countStampedDays();
+  if(sub)sub.textContent='已收集 '+stamped+' / '+D.length+' 枚朱印（點任一天即可前往行程或重溫印章）';
+  var masterH=(stamped===D.length&&D.length>0)?'<div class="passport-master">🏆 關西八日全制霸 · 極上金印已解鎖！</div>':'';
+  var slots=D.map(function(day,i){
+    var tot=(day&&day.stops)?day.stops.length:0;
+    var dn=tot?day.stops.filter(function(s){return!!s.done}).length:0;
+    var ok=tot>0&&dn===tot;
+    var seal=PASSPORT_SEALS[i%PASSPORT_SEALS.length];
+    return '<button class="p-slot'+(ok?' stamped':'')+'" type="button" data-pidx="'+i+'" data-pok="'+(ok?'1':'0')+'">'
+      +'<span class="p-day">DAY '+(i+1)+'</span>'
+      +'<span class="p-seal"><b>'+E(seal.kanji)+'</b><span>'+E(seal.sub)+'</span></span>'
+      +'<span class="p-prog">'+(ok?'✓ 完走':(dn+'/'+tot+' 站'))+'</span>'
+      +'</button>';
+  }).join('');
+  bd.innerHTML=masterH+'<div class="passport-grid">'+slots+'</div>';
+  bd.querySelectorAll('.p-slot').forEach(function(btn){
+    btn.onclick=function(){
+      var i=+btn.getAttribute('data-pidx'),ok=btn.getAttribute('data-pok')==='1';
+      closePassportModal();
+      if(ok){openGoshuinModal(i);}
+      else{showDay(i);toast('前往 Day '+(i+1)+'，完走全部站點即可集印！');}
+    };
+  });
+  m.hidden=false;
+  sfxSky();
+}
+function closePassportModal(){
+  var m=$('passportModal');if(m)m.hidden=true;
+}
 if($('goshuinClose'))$('goshuinClose').onclick=closeGoshuinModal;
+if($('goshuinOpenPass'))$('goshuinOpenPass').onclick=function(){closeGoshuinModal();openPassportModal();};
 if($('goshuinModal'))$('goshuinModal').addEventListener('click',function(ev){if(ev.target.id==='goshuinModal')closeGoshuinModal();});
+if($('heroPassportPill'))$('heroPassportPill').onclick=function(ev){ev.stopPropagation();openPassportModal();};
+if($('passportClose'))$('passportClose').onclick=closePassportModal;
+if($('passportModal'))$('passportModal').addEventListener('click',function(ev){if(ev.target.id==='passportModal')closePassportModal();});
+updatePassportPill();
+
+/* 👆 行程頁手機左右滑動快速切換 Day 1–Day 8（自動避開地圖與輸入欄） */
+(function initItinSwipe(){
+  var vi=$('view-itin');if(!vi)return;
+  var sx=0,sy=0,st=0,ok=false;
+  vi.addEventListener('touchstart',function(ev){
+    if(!ev.touches||ev.touches.length!==1){ok=false;return;}
+    var tg=ev.target;
+    if(tg&&tg.closest&&tg.closest('#itinMap,.map-card,.tabs,.edit-form,input,textarea,select,button,a')){ok=false;return;}
+    sx=ev.touches[0].clientX;sy=ev.touches[0].clientY;st=Date.now();ok=true;
+  },{passive:true});
+  vi.addEventListener('touchend',function(ev){
+    if(!ok||!ev.changedTouches||!ev.changedTouches.length)return;
+    ok=false;
+    var dx=ev.changedTouches[0].clientX-sx,dy=ev.changedTouches[0].clientY-sy,dt=Date.now()-st;
+    if(dt>650||Math.abs(dx)<68||Math.abs(dx)<Math.abs(dy)*1.65)return;
+    if(dx<0&&CUR<D.length-1){sfxSky();showDay(CUR+1);toast('Day '+(CUR+1)+'｜'+D[CUR].t);}
+    else if(dx>0&&CUR>0){sfxSky();showDay(CUR-1);toast('Day '+(CUR+1)+'｜'+D[CUR].t);}
+  },{passive:true});
+})();
 
 window.renderDay=renderDay;
 try{updateCountdown();}catch(e){}
