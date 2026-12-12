@@ -268,7 +268,9 @@ main{padding:16px 16px 26px}
   width:32px;height:32px;border-radius:50%;background:var(--panel);
   color:var(--mute);font-size:14px;font-weight:600;
   display:inline-flex;align-items:center;justify-content:center;
+  animation:fxSwapNudge 3.2s ease-in-out infinite;
 }
+@keyframes fxSwapNudge{0%,100%{transform:translateX(0)}45%{transform:translateX(2px)}55%{transform:translateX(-2px)}}
 .fx-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .fx-presets button{
   border:1px solid transparent;background:var(--panel);color:var(--mute);
@@ -288,7 +290,16 @@ main{padding:16px 16px 26px}
   width:100%;height:6px;border-radius:999px;background:var(--panel);
   overflow:hidden;margin:12px 0 10px;
 }
-.prog-fill{height:100%;border-radius:999px;background:var(--acc);transition:width .3s cubic-bezier(.22,1,.36,1)}
+.prog-fill{
+  position:relative;overflow:hidden;
+  height:100%;border-radius:999px;background:var(--acc);transition:width .3s cubic-bezier(.22,1,.36,1);
+}
+.prog-fill::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,252,240,.55) 50%,transparent 100%);
+  transform:translateX(-100%);animation:progShine 2.8s ease-in-out infinite;
+}
+@keyframes progShine{0%{transform:translateX(-100%)}60%,100%{transform:translateX(120%)}}
 
 /* 住宿基地快捷條（和紙毛玻璃質感卡） */
 .base-card{
@@ -770,12 +781,52 @@ a.tel{
 .itin-rail-svg{
   position:absolute;left:0;right:0;bottom:0;width:100%;height:26px;z-index:2;pointer-events:none;display:block;
 }
-.itin-hero-inner{position:relative;z-index:2;color:#fffef9}
+/* 每日專屬動態地標徽章（Day 1–8 各不同動圖） */
+.itin-day-emblem{
+  position:absolute;right:12px;bottom:22px;width:54px;height:54px;z-index:2;pointer-events:none;opacity:.92;
+  filter:drop-shadow(0 3px 8px rgba(20,26,16,.28));
+}
+.itin-day-emblem svg{width:100%;height:100%;display:block;overflow:visible}
+/* 各分頁標題專屬小動圖 */
+.sec-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sec-anim-ic{
+  width:42px;height:42px;border-radius:15px;flex:none;
+  background:var(--glass);border:1px solid var(--glass-bdr);box-shadow:var(--glass-shd);
+  display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.sec-anim-ic svg{width:30px;height:30px;display:block;overflow:visible}
+@keyframes darumaRock{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes ferrisSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes deerNod{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-7deg)}65%{transform:rotate(3deg)}}
+@keyframes lanternSwing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes waveSlide{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes starTwinkle{0%,100%{transform:scale(.75);opacity:.45}50%{transform:scale(1.18);opacity:1}}
+@keyframes pinBounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-4px)}}
+@keyframes radarPing{0%{transform:scale(.5);opacity:.75}100%{transform:scale(1.65);opacity:0}}
+@keyframes coinFloat{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(-3px) scaleX(.86)}}
+@keyframes tixFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes bagSwing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes planeArc{0%,100%{transform:translate(-3px,2px) rotate(-6deg)}50%{transform:translate(3px,-3px) rotate(4deg)}}
+.an-daruma{transform-origin:24px 40px;animation:darumaRock 2.6s ease-in-out infinite}
+.an-ferris{transform-origin:24px 22px;animation:ferrisSpin 16s linear infinite}
+.an-deer{transform-origin:24px 36px;animation:deerNod 3.4s ease-in-out infinite}
+.an-lantern{transform-origin:15px 4px;animation:lanternSwing 3.4s ease-in-out infinite}
+.an-shrine-ltn{transform-origin:24px 21px;animation:lanternSwing 2.8s ease-in-out infinite}
+.an-wave{animation:waveSlide 3.2s ease-in-out infinite}
+.an-star{transform-box:fill-box;transform-origin:center;animation:starTwinkle 2.1s ease-in-out infinite}
+.an-star-2{transform-box:fill-box;transform-origin:center;animation:starTwinkle 2.5s ease-in-out .7s infinite}
+.an-pin{animation:pinBounce 2.2s ease-in-out infinite}
+.an-radar{transform-box:fill-box;transform-origin:center;animation:radarPing 2.2s cubic-bezier(.22,1,.36,1) infinite}
+.an-coin{transform-box:fill-box;transform-origin:center;animation:coinFloat 2.8s ease-in-out infinite}
+.an-tix{transform-box:fill-box;transform-origin:center;animation:tixFloat 3.2s ease-in-out infinite}
+.an-bag{transform-origin:16px 7px;animation:bagSwing 3.0s ease-in-out infinite}
+.an-plane-arc{transform-box:fill-box;transform-origin:center;animation:planeArc 3.2s ease-in-out infinite}
+.itin-hero-inner{position:relative;z-index:3;color:#fffef9}
 .itin-hero-head h2{
   font-family:var(--serif);font-size:19.5px;font-weight:700;letter-spacing:.02em;margin:0;
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#fffef9;
 }
-.itin-hero-head p{margin:5px 0 0;color:rgba(255,254,249,.86);font-size:12px;font-variant-numeric:tabular-nums}
+.itin-hero-head p{margin:5px 0 0;padding-right:58px;color:rgba(255,254,249,.86);font-size:12px;font-variant-numeric:tabular-nums}
 .itin-hero-head .cp-btn{
   background:rgba(255,254,249,.20);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-color:rgba(255,255,255,.34);color:#fffef9;
@@ -1323,7 +1374,8 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   .scan-card::after,.scan-shimmer::after,input[type="checkbox"]:checked,
   .hero-scene .ky-bm,.hero-scene .ky-mist-1,.hero-scene .ky-mist-2,.hero-scene .ky-birds,.ky-train,
   .wx-sun-rays,.wx-sun-rays-sm,.wx-cloud,.wx-cloud-b,.wx-drop-1,.wx-drop-2,.wx-drop-3,.wx-flake-1,.wx-flake-2,.wx-flake-3,.wx-bolt,
-  .flight-plane,.ai-pulse-btn::after,.crane-svg,.typing-dots i,.bnav button[aria-selected="true"] .ic svg{animation:none !important}
+  .flight-plane,.ai-pulse-btn::after,.crane-svg,.typing-dots i,.bnav button[aria-selected="true"] .ic svg,
+  .fx-swap,.prog-fill::after,.an-daruma,.an-ferris,.an-deer,.an-lantern,.an-shrine-ltn,.an-wave,.an-star,.an-star-2,.an-pin,.an-radar,.an-coin,.an-tix,.an-bag,.an-plane-arc{animation:none !important}
   .bnav-slider{transition:none !important}
 }
 #toast{
@@ -1532,7 +1584,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 
     <div class="base-card">
       <div class="base-info">
-        <span class="ic-badge">🏨</span>
+        <span class="ic-badge" aria-hidden="true"><svg style="width:24px;height:24px;display:block" viewBox="0 0 30 30"><g class="an-lantern"><line x1="15" y1="2" x2="15" y2="6" stroke="#b28a4f" stroke-width="1.6"/><rect x="11" y="5.5" width="8" height="2.2" rx="1" fill="#485938"/><rect x="9" y="7.5" width="12" height="14" rx="5.5" fill="#e6b96d" stroke="#b28a4f" stroke-width="1.2"/><line x1="9.5" y1="12" x2="20.5" y2="12" stroke="rgba(140,86,36,.35)" stroke-width="1"/><line x1="9.5" y1="16.5" x2="20.5" y2="16.5" stroke="rgba(140,86,36,.35)" stroke-width="1"/><rect x="11" y="21.2" width="8" height="2" rx="1" fill="#485938"/><line x1="15" y1="23.2" x2="15" y2="27" stroke="#bc5d3c" stroke-width="1.5" stroke-linecap="round"/></g></svg></span>
         <div><span class="cv" style="display:block;font-size:11.5px">住宿基地</span><b>榮-和inn401</b><br><span class="cv">日本橋東 3-15-3（1/3 – 1/10）</span></div>
       </div>
       <div class="base-acts">
@@ -1579,6 +1631,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
           <rect class="ky-train-win" x="74.5" y="11.5" width="6" height="3.8" rx="1"/>
         </g>
       </svg>
+      <div class="itin-day-emblem" id="itinDayEmblem" aria-hidden="true"></div>
       <div class="itin-hero-inner">
         <h2>
           <span id="itinTitle">Day 1｜出發 · 抵達大阪</span>
@@ -1605,9 +1658,12 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 
   <!-- 票券分頁 -->
   <div id="view-tix" hidden>
-    <div class="sec-head">
-      <h2>票券與交通憑證</h2>
-      <p>點擊下方編號膠囊可一鍵複製查詢代碼</p>
+    <div class="sec-head sec-head-row">
+      <div>
+        <h2>票券與交通憑證</h2>
+        <p>點擊下方編號膠囊可一鍵複製查詢代碼</p>
+      </div>
+      <span class="sec-anim-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><g class="an-tix"><path d="M5 10.5a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v3a2.2 2.2 0 0 0 0 4.4v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3a2.2 2.2 0 0 0 0-4.4v-3z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6"/><line x1="19" y1="9" x2="19" y2="22.5" stroke="var(--gold)" stroke-width="1.3" stroke-dasharray="2.2 2.2"/><line x1="9" y1="14" x2="15.5" y2="14" stroke="var(--acc)" stroke-width="1.6" stroke-linecap="round"/><line x1="9" y1="18" x2="14" y2="18" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round"/></g><circle class="an-star" cx="25" cy="7" r="1.8" fill="var(--gold)"/></svg></span>
     </div>
     <section class="box tcard">
       <h2>已彙整憑證</h2>
@@ -1643,9 +1699,12 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 
   <!-- 費用分頁 -->
   <div id="view-cost" hidden>
-    <div class="sec-head">
-      <h2>旅費記帳</h2>
-      <p>拍收據自動記帳，即時換算台幣與總花費統計（匯率／退稅計算器在首頁）</p>
+    <div class="sec-head sec-head-row">
+      <div>
+        <h2>旅費記帳</h2>
+        <p>拍收據自動記帳，即時換算台幣與總花費統計（匯率／退稅計算器在首頁）</p>
+      </div>
+      <span class="sec-anim-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><g class="an-coin"><circle cx="16" cy="16.5" r="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.7"/><path d="M12.5 11.5 L16 16 L19.5 11.5 M16 16 L16 22 M12.5 17.5 L19.5 17.5 M12.5 20 L19.5 20" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><circle class="an-star" cx="25.5" cy="7.5" r="1.6" fill="var(--gold)"/><circle class="an-star-2" cx="6.5" cy="24.5" r="1.3" fill="var(--acc)"/></svg></span>
     </div>
     <section class="box">
       <h2>旅費明細 <button class="cp-btn" id="fxBtn" type="button">↻ 更新匯率</button></h2>
@@ -1691,9 +1750,12 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 
   <!-- 想去分頁 -->
   <div id="view-wish" hidden>
-    <div class="sec-head">
-      <h2>想去地點與地圖</h2>
-      <p>即時定位追蹤距離、關鍵字搜尋與地區篩選</p>
+    <div class="sec-head sec-head-row">
+      <div>
+        <h2>想去地點與地圖</h2>
+        <p>即時定位追蹤距離、關鍵字搜尋與地區篩選</p>
+      </div>
+      <span class="sec-anim-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><ellipse class="an-radar" cx="16" cy="24.5" rx="7" ry="2.6" fill="none" stroke="var(--gold)" stroke-width="1.4"/><g class="an-pin"><path d="M16 24s-6.5-5.8-6.5-10.8a6.5 6.5 0 1 1 13 0C22.5 18.2 16 24 16 24z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.7"/><circle cx="16" cy="13.2" r="2.3" fill="var(--gold)"/></g></svg></span>
     </div>
     <div class="map-card">
       <div id="wishMap" style="width:100%;height:250px;background:var(--chip);z-index:1"></div>
@@ -1773,9 +1835,12 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 
   <!-- 想買分頁 -->
   <div id="view-buy" hidden>
-    <div class="sec-head">
-      <h2>想買購物清單</h2>
-      <p>直接丟截圖讓 AI 自動辨識品名、日文與價格，附圖給店員看超方便</p>
+    <div class="sec-head sec-head-row">
+      <div>
+        <h2>想買購物清單</h2>
+        <p>直接丟截圖讓 AI 自動辨識品名、日文與價格，附圖給店員看超方便</p>
+      </div>
+      <span class="sec-anim-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><g class="an-bag"><path d="M8.5 11.5h15l-1.3 14.5H9.8L8.5 11.5z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.2 11.5V9.2a3.8 3.8 0 0 1 7.6 0v2.3" fill="none" stroke="var(--gold)" stroke-width="1.7" stroke-linecap="round"/></g><path class="an-star" d="M25 6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="var(--gold)"/><circle class="an-star-2" cx="6.5" cy="9" r="1.4" fill="var(--gold)"/></svg></span>
     </div>
     <section class="box">
       <h2>購物清單 <span style="display:inline-flex;align-items:center;gap:6px"><button class="cp-btn" id="btnBuyAskJp" type="button">🗣️ 問店員有貨嗎</button><span class="prog" id="buyProg">已買 0 / 0</span></span></h2>
@@ -1839,9 +1904,12 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 
   <!-- 航班資訊與同步分頁 -->
   <div id="view-info" hidden>
-    <div class="sec-head">
-      <h2>航班資訊與同步</h2>
-      <p>去程／回程航班時刻、住宿基地與三人雲端同步</p>
+    <div class="sec-head sec-head-row">
+      <div>
+        <h2>航班資訊與同步</h2>
+        <p>去程／回程航班時刻、住宿基地與三人雲端同步</p>
+      </div>
+      <span class="sec-anim-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="an-wave" d="M5 24.5h11a3 3 0 0 0 .3-5.9A3.8 3.8 0 0 0 9.4 17.5a3.2 3.2 0 0 0-4.4 7z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.2"/><g class="an-plane-arc"><path d="M26.5 9l-7.2 2.4-5.2-2.7-1.5.9 3.7 3.4-3.7 1.4-2.3-1-1.3.7 2.5 2.1.6 2.5 1.3-.7-.1-2.5 3.6-1.5 1.6 4.8 1.5-.8-.7-5.8 6.4-2.3c.7-.3.5-1.5-1.4-1.2z" fill="var(--gold)"/></g><circle class="an-star" cx="9" cy="8.5" r="1.4" fill="var(--gold)"/></svg></span>
     </div>
 
     <section class="box" style="padding:14px">
@@ -2617,11 +2685,34 @@ function showDay(i,keepScroll){
   if(!keepScroll)try{window.scrollTo(0,0)}catch(e){}
 }
 
+function dayEmblemSvg(idx){
+  var arr=[
+    // Day 1: 飛向大阪小飛機＋星點
+    '<svg viewBox="0 0 48 48"><circle class="an-star" cx="11" cy="13" r="1.8" fill="#ffe6a3"/><circle class="an-star-2" cx="37" cy="11" r="1.4" fill="#fffef9"/><path d="M6 34 Q22 28 40 20" stroke="rgba(255,254,249,.45)" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/><g class="an-plane-arc"><path d="M36 16l-10 3.5-7.5-4-2.2 1.2 5.3 5-5.4 2-3.4-1.6-1.8.9 3.6 3.1.9 3.6 1.8-.9-.2-3.7 5.2-2.2 2.4 7 2.2-1.2-1-8.5L38 17.8c.9-.4.7-2.2-2-1.8z" fill="#fff5d6"/></g></svg>',
+    // Day 2: 京都朱紅鳥居＋搖擺神社提燈＋微星
+    '<svg viewBox="0 0 48 48"><circle class="an-star" cx="10" cy="11" r="1.6" fill="#ffe6a3"/><circle class="an-star-2" cx="38" cy="13" r="1.5" fill="#ffe6a3"/><path d="M8 14 Q24 9 40 14 L39 18 Q24 14 9 18z" fill="#d9674c"/><rect x="11" y="21" width="26" height="3.2" rx="1" fill="#d9674c"/><rect x="15" y="16" width="3.8" height="24" rx="1" fill="#e5866b"/><rect x="29.2" y="16" width="3.8" height="24" rx="1" fill="#e5866b"/><g class="an-shrine-ltn"><line x1="24" y1="22" x2="24" y2="25.5" stroke="#ffe6a3" stroke-width="1.3"/><rect x="21" y="25.5" width="6" height="8" rx="3" fill="#ffe099" stroke="#d9674c" stroke-width="1.1"/><line x1="24" y1="33.5" x2="24" y2="36.2" stroke="#d9674c" stroke-width="1.3" stroke-linecap="round"/></g></svg>',
+    // Day 3: 奈良點頭小鹿
+    '<svg viewBox="0 0 48 48"><g class="an-deer"><path d="M21 15l-3-6m3 6l1-5m6 5l3-6m-3 6l-1-5" stroke="#ffe6a3" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="24" cy="23" rx="7.5" ry="6.5" fill="#e7be85"/><ellipse cx="16.5" cy="19.5" rx="3.2" ry="1.8" transform="rotate(-24 16.5 19.5)" fill="#d6a568"/><ellipse cx="31.5" cy="19.5" rx="3.2" ry="1.8" transform="rotate(24 31.5 19.5)" fill="#d6a568"/><circle cx="21.2" cy="22.5" r="1.2" fill="#2b3021"/><circle cx="26.8" cy="22.5" r="1.2" fill="#2b3021"/><ellipse cx="24" cy="26.2" rx="2" ry="1.3" fill="#483628"/><path d="M19 29h10l1.5 10h-13z" fill="#d6a568"/></g><circle class="an-star" cx="10" cy="15" r="1.5" fill="#fff3c4"/></svg>',
+    // Day 4: USJ 旋轉星光地球儀
+    '<svg viewBox="0 0 48 48"><circle class="an-star" cx="9" cy="12" r="2" fill="#ffe6a3"/><circle class="an-star-2" cx="39" cy="34" r="1.8" fill="#ffe6a3"/><g class="an-ferris"><circle cx="24" cy="22" r="12" fill="rgba(255,245,214,.22)" stroke="#ffe6a3" stroke-width="1.6"/><ellipse cx="24" cy="22" rx="5.5" ry="12" fill="none" stroke="rgba(255,245,214,.65)" stroke-width="1.2"/><line x1="12" y1="22" x2="36" y2="22" stroke="rgba(255,245,214,.65)" stroke-width="1.2"/><circle cx="24" cy="10" r="2.2" fill="#fff5d6"/></g><ellipse cx="24" cy="22" rx="18" ry="4.5" transform="rotate(-18 24 22)" fill="none" stroke="#f2cf7e" stroke-width="1.5"/></svg>',
+    // Day 5: 大阪城＋道頓堀水波
+    '<svg viewBox="0 0 48 48"><g fill="#fff4d6"><rect x="23" y="7" width="2" height="4"/><path d="M16 14h16l-2.5 4h-11z"/><path d="M13 21h22l-3 5H16z"/><rect x="17" y="26" width="14" height="7" fill="#e6cfa0"/></g><g class="an-wave" fill="none" stroke="#ffe6a3" stroke-width="1.6" stroke-linecap="round"><path d="M8 37 Q14 34 20 37 T32 37 T42 37"/><path d="M11 41 Q17 38 23 41 T35 41" opacity=".65"/></g></svg>',
+    // Day 6: 勝尾寺左右搖擺祈福達摩
+    '<svg viewBox="0 0 48 48"><g class="an-daruma"><ellipse cx="24" cy="27" rx="13" ry="14" fill="#d95c43" stroke="#fff2d6" stroke-width="1.4"/><ellipse cx="24" cy="21" rx="8.5" ry="5.5" fill="#fff6e3"/><path d="M18 19.5 Q20.5 17.5 22.8 19.5 M25.2 19.5 Q27.5 17.5 30 19.5" stroke="#2b3021" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="20.5" cy="22" r="1.5" fill="#2b3021"/><circle cx="27.5" cy="22" r="1.5" fill="#2b3021"/><path d="M18 33 Q24 36 30 33" stroke="#ffe099" stroke-width="1.6" stroke-linecap="round" fill="none"/></g><circle class="an-star" cx="39" cy="13" r="1.6" fill="#ffe6a3"/></svg>',
+    // Day 7: 梅田 HEP FIVE 旋轉紅摩天輪
+    '<svg viewBox="0 0 48 48"><path d="M16 41 L24 23 L32 41" stroke="rgba(255,244,214,.75)" stroke-width="1.8" stroke-linecap="round" fill="none"/><g class="an-ferris"><circle cx="24" cy="22" r="12" fill="none" stroke="#e66b52" stroke-width="2"/><line x1="24" y1="10" x2="24" y2="34" stroke="rgba(255,240,210,.65)" stroke-width="1.1"/><line x1="12" y1="22" x2="36" y2="22" stroke="rgba(255,240,210,.65)" stroke-width="1.1"/><line x1="15.5" y1="13.5" x2="32.5" y2="30.5" stroke="rgba(255,240,210,.65)" stroke-width="1.1"/><line x1="32.5" y1="13.5" x2="15.5" y2="30.5" stroke="rgba(255,240,210,.65)" stroke-width="1.1"/><circle cx="24" cy="10" r="2.2" fill="#ffe6a3"/><circle cx="36" cy="22" r="2.2" fill="#ffe6a3"/><circle cx="24" cy="34" r="2.2" fill="#ffe6a3"/><circle cx="12" cy="22" r="2.2" fill="#ffe6a3"/></g><circle cx="24" cy="22" r="2.6" fill="#fff5d6"/></svg>',
+    // Day 8: 滿載回憶起飛回家
+    '<svg viewBox="0 0 48 48"><path class="an-wave" d="M8 35h16a4 4 0 0 0 .4-7.9A5.2 5.2 0 0 0 14 25.8a4.2 4.2 0 0 0-6 9.2z" fill="rgba(255,254,249,.45)"/><g class="an-plane-arc"><path d="M38 14l-10 3.5-7.5-4-2.2 1.2 5.3 5-5.4 2-3.4-1.6-1.8.9 3.6 3.1.9 3.6 1.8-.9-.2-3.7 5.2-2.2 2.4 7 2.2-1.2-1-8.5L40 15.8c.9-.4.7-2.2-2-1.8z" fill="#ffe6a3"/></g><circle class="an-star" cx="12" cy="13" r="1.7" fill="#fff5d6"/></svg>'
+  ];
+  return arr[idx%arr.length];
+}
+
 function renderDay(opts){
   var x=D[CUR];
   var doAnim=!!(opts&&opts.animate);
   var popIdx=(opts&&typeof opts.popIdx==='number')?opts.popIdx:-1;
   if($('itinTitle'))$('itinTitle').textContent='Day '+(CUR+1)+'｜'+x.t;
+  if($('itinDayEmblem'))$('itinDayEmblem').innerHTML=dayEmblemSvg(CUR);
   var doneCnt=x.stops.filter(function(s){return!!s.done}).length;
   if($('itinSub'))$('itinSub').textContent='2027/'+x.d+'｜已完成 '+doneCnt+'/'+x.stops.length+' 站　點「已訪」可打勾記錄';
   var h='<div class="timeline">';
