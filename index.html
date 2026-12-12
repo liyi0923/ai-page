@@ -617,6 +617,90 @@ a.tel{
 }
 .prod-sec{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:13px;line-height:1.55}
 .prod-sec b{display:block;font-size:11.5px;color:var(--acc);margin-bottom:2px}
+/* 雙向語音即時翻譯 */
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.voice-btn{
+  border:1.5px solid var(--line-strong);background:var(--card-sub);color:var(--ink);
+  border-radius:16px;padding:12px 10px;text-align:center;cursor:pointer;font:inherit;
+  display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .12s,border-color .15s,background .15s;
+}
+.voice-btn:active{transform:scale(.98)}
+.voice-btn .v-ic{font-size:21px;line-height:1.1}
+.voice-btn b{font-size:13px;line-height:1.25}
+.voice-btn small{font-size:11px;color:var(--mute);line-height:1.25}
+.voice-btn.zh{border-color:rgba(39,78,59,.35);background:var(--acc-tint)}
+.voice-btn.zh b{color:var(--acc)}
+.voice-btn.ja{border-color:rgba(176,101,56,.35)}
+.voice-btn.listening{
+  background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink);
+  animation:vpulse 1.2s ease-in-out infinite;
+}
+.voice-btn.listening b,.voice-btn.listening small{color:var(--btn-ink)}
+@keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(39,78,59,.4)}50%{box-shadow:0 0 0 9px rgba(39,78,59,0)}}
+.voice-ctrl{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-size:12px;color:var(--mute);margin-bottom:4px;
+}
+.voice-ctrl label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.voice-ctrl input{accent-color:var(--acc)}
+.voice-status{
+  padding:8px 11px;border-radius:12px;background:var(--acc-tint);color:var(--acc);
+  font-size:12.5px;font-weight:600;line-height:1.45;margin-top:6px;
+}
+.voice-status.err{background:var(--warn-soft);color:var(--warn)}
+.v-bub{
+  padding:11px 13px;border-radius:16px;border:1px solid var(--line);background:var(--card-sub);
+}
+.v-bub.zh2ja{border-color:rgba(39,78,59,.28);background:var(--acc-tint)}
+.v-bub-tag{font-size:11px;font-weight:700;color:var(--mute);display:flex;justify-content:space-between;gap:6px}
+.v-bub.zh2ja .v-bub-tag{color:var(--acc)}
+.v-bub-src{font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.4}
+.v-bub-main{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);margin-top:5px;line-height:1.42;word-break:break-word}
+.v-bub-kana{font-size:12px;color:var(--acc);margin-top:2px;line-height:1.4}
+.v-bub-note{font-size:12px;color:var(--warn);margin-top:4px;font-weight:600}
+.v-bub-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.v-bub-acts button{
+  border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+  border-radius:10px;padding:5px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.v-bub-acts button.go{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+/* 隨身關西 AI 助理 */
+.chat-sheet{height:min(84vh,640px);max-height:88vh}
+.chat-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none;flex:none}
+.chat-chips::-webkit-scrollbar{display:none}
+.chat-chips button{
+  flex:none;border:1px solid var(--line-strong);background:var(--card-sub);color:var(--ink);
+  border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.chat-chips button:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-tint)}
+.chat-log{
+  flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;
+  padding:4px 2px 10px;min-height:120px;
+}
+.chat-msg{
+  max-width:88%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.58;word-break:break-word;
+}
+.chat-msg.user{
+  align-self:flex-end;background:var(--btn-bg);color:var(--btn-ink);border-bottom-right-radius:5px;
+}
+.chat-msg.bot{
+  align-self:flex-start;background:var(--card-sub);color:var(--ink);
+  border:1px solid var(--line);border-bottom-left-radius:5px;
+}
+.chat-msg.bot b{color:var(--acc)}
+.chat-bar{
+  display:flex;gap:7px;padding-top:9px;border-top:1px solid var(--line);flex:none;align-items:center;
+}
+.chat-bar input{
+  flex:1;min-width:0;font:inherit;font-size:14px;padding:10px 14px;
+  border:1px solid var(--line-strong);border-radius:999px;background:var(--card-sub);color:var(--ink);
+}
+.chat-bar input:focus{outline:none;border-color:var(--acc);background:var(--card)}
+.chat-bar button{
+  flex:none;border:0;border-radius:999px;padding:10px 16px;
+  background:var(--btn-bg);color:var(--btn-ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+}
+.chat-bar button:disabled{opacity:.55;pointer-events:none}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add .w{flex:1 1 100%}
 .add button,.btn-sm{
@@ -805,6 +889,7 @@ nav.bnav{
   <div class="hdr-acts">
     <button class="sync-pill" id="topPullBtn" type="button" title="拉取雲端最新進度">⬇️ 拉取</button>
     <button class="sync-pill ok" id="topSyncBtn" type="button" title="上傳並同步至 Google 雲端">☁️ 同步</button>
+    <button class="icon-btn" id="btnOpenAiChat" type="button" aria-label="隨身關西 AI 助理" title="隨身關西 AI 助理" style="background:var(--acc-tint);border-color:transparent;color:var(--acc)">🤖</button>
     <button class="icon-btn" id="themeBtn" aria-label="切換深淺色" title="切換深淺色">🌙</button>
   </div>
 </header>
@@ -1087,6 +1172,19 @@ nav.bnav{
 
     <section class="box">
       <h2>口袋名單 <span class="prog" id="wishCount"></span></h2>
+      <div class="scan-card" style="margin-top:0;margin-bottom:14px">
+        <div class="scan-head">
+          <div>
+            <p class="scan-title">✨ 美食／景點截圖 AI 一鍵匯入</p>
+            <p class="scan-sub">選 IG／Threads／小紅書／攻略截圖（支援多張或一家以上合集），自動抽店名、分區並標上地圖</p>
+          </div>
+          <label class="scan-btn" id="wishScanBtn">
+            📸 選截圖匯入
+            <input id="wishScanInput" type="file" accept="image/*" multiple>
+          </label>
+        </div>
+        <div class="scan-res" id="wishScanRes" hidden></div>
+      </div>
       <div class="search-bar">
         <input id="wishSearch" type="search" placeholder="🔍 搜尋店名、地區、備註（例：燒肉、牛舌、心齋橋）">
         <button id="wishSearchClr" type="button" hidden>清除</button>
@@ -1317,10 +1415,37 @@ nav.bnav{
 <div id="jpModal" class="modal-bg" hidden aria-label="日語溝通卡">
   <div class="jp-sheet">
     <div class="jp-sheet-head">
-      <h3>🗣️ 日語指指看溝通卡</h3>
+      <h3>🗣️ 日語溝通・雙向語音</h3>
       <button class="cp-btn" id="jpClose" type="button">✕ 關閉</button>
     </div>
     <div class="pills" id="jpCatPills" style="margin-bottom:8px"></div>
+    <div id="jpVoiceBox" hidden style="margin-bottom:8px">
+      <div class="voice-grid">
+        <button class="voice-btn zh" id="btnVoiceZh" type="button">
+          <span class="v-ic">🇹🇼🎙️</span>
+          <b>我說中文 → 翻日文</b>
+          <small>說完自動唸給對方聽</small>
+        </button>
+        <button class="voice-btn ja" id="btnVoiceJa" type="button">
+          <span class="v-ic">🇯🇵🎙️</span>
+          <b>對方說日文 → 翻中文</b>
+          <small>聽完立即出繁中翻譯</small>
+        </button>
+      </div>
+      <div class="voice-ctrl">
+        <label><input type="checkbox" id="voiceAutoSpeak" checked> 翻成日文後自動唸出</label>
+        <div style="display:flex;gap:5px">
+          <button class="cp-btn" id="btnVoiceToggleFb" type="button">⌨️ 文字/鍵盤語音</button>
+          <button class="cp-btn" id="btnVoiceClr" type="button">清空紀錄</button>
+        </div>
+      </div>
+      <div id="voiceStatus" class="voice-status" hidden></div>
+      <div id="voiceFallbackBox" class="add" style="margin-top:6px" hidden>
+        <input class="w" id="voiceFallbackIn" placeholder="輸入文字或點手機鍵盤麥克風語音輸入">
+        <button class="btn-sm" id="btnVoiceFbZh" type="button" style="flex:1">🇹🇼 中翻日＋唸出</button>
+        <button class="btn-sm sec" id="btnVoiceFbJa" type="button" style="flex:1">🇯🇵 日翻中</button>
+      </div>
+    </div>
     <div id="jpAiBox" hidden style="margin-bottom:8px">
       <div class="add" style="margin-top:0">
         <input class="w" id="jpAiIn" placeholder="輸入你想對日本人說的中文（例：請問這雙鞋有 25 號嗎？）">
@@ -1370,6 +1495,32 @@ nav.bnav{
       <button type="button" id="jpBigSpeak">🔊 唸出來</button>
       <button type="button" id="jpBigCopy">📋 複製</button>
       <button type="button" class="go" id="jpBigClose">✕ 關閉</button>
+    </div>
+  </div>
+</div>
+
+<div id="aiChatModal" class="modal-bg" hidden aria-label="隨身關西 AI 助理" style="z-index:96">
+  <div class="jp-sheet chat-sheet">
+    <div class="jp-sheet-head">
+      <div>
+        <h3 style="margin:0">🤖 隨身關西 AI 助理</h3>
+        <p class="tk" id="aiChatSub" style="margin:2px 0 0">即時讀懂你們的 8 天行程、口袋名單、想買與票券</p>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="cp-btn" id="aiChatClr" type="button">清空</button>
+        <button class="cp-btn" id="aiChatClose" type="button">✕ 關閉</button>
+      </div>
+    </div>
+    <div class="chat-chips" id="aiChatChips">
+      <button type="button" data-aiq="根據我們目前的 8 天行程，哪一天走起來最累？動線或順序可以怎麼微調更順？">🧭 健檢行程動線</button>
+      <button type="button" data-aiq="如果旅途中遇到下雨天，請從我們的行程和口袋名單幫忙排一份不淋雨的室內備案！">☔ 關西雨備方案</button>
+      <button type="button" data-aiq="幫我整理目前「想買」清單裡還沒買的商品，分別適合安排在行程哪幾天順路一次買齊？">🛍️ 順路採購攻略</button>
+      <button type="button" data-aiq="我們住榮-和inn401（日本橋東），晚上回民宿前在周邊有什麼推薦宵夜、超市或交通小提醒？">🌙 民宿周邊宵夜</button>
+    </div>
+    <div class="chat-log" id="aiChatLog"></div>
+    <div class="chat-bar">
+      <input id="aiChatIn" placeholder="問行程、動線、口袋名單怎麼排、現在去哪吃…" autocomplete="off">
+      <button id="btnAiChatSend" type="button">送出</button>
     </div>
   </div>
 </div>
@@ -3907,6 +4058,13 @@ document.addEventListener('click',function(ev){
     PENDING_BUY_SCAN=[];
     if($('buyScanRes')){$('buyScanRes').hidden=true;$('buyScanRes').innerHTML='';}
   }
+  else if(t.id==='btnWishScanBatch'){
+    batchImportWishScan();
+  }
+  else if(t.id==='btnWishScanClear'){
+    PENDING_WISH_SCAN=[];
+    if($('wishScanRes')){$('wishScanRes').hidden=true;$('wishScanRes').innerHTML='';}
+  }
   else if(t.id==='btnGoAiSet'){
     switchView('info',false);
     setTimeout(function(){var box=$('aiReceiptSettingsBox');if(box)box.scrollIntoView({behavior:'smooth',block:'center'});},100);
@@ -3917,7 +4075,22 @@ document.addEventListener('click',function(ev){
     updateHomeCalc('J');
   }
   else if(d.wxcity!==undefined){renderWxForecast(+d.wxcity);}
-  else if(d.jpcat!==undefined){JP_CAT=d.jpcat;renderJpModal();}
+  else if(d.jpcat!==undefined){if(JP_CAT==='voice'&&d.jpcat!=='voice')stopVoiceRec();JP_CAT=d.jpcat;renderJpModal();}
+  else if(d.vspeak!==undefined){
+    var vItem=VOICE_LOG[+d.vspeak];
+    if(vItem)speakJpText(vItem.dir==='zh2ja'?vItem.jp:vItem.src);
+  }
+  else if(d.vbig!==undefined){
+    var vItem=VOICE_LOG[+d.vbig];
+    if(vItem&&vItem.dir==='zh2ja')openJpBigModal({zh:vItem.src,jp:vItem.jp,kana:vItem.kana||'',romaji:vItem.romaji||'',note:vItem.note||''});
+  }
+  else if(d.vcp!==undefined){
+    var vItem=VOICE_LOG[+d.vcp];
+    if(vItem)copyText(vItem.dir==='zh2ja'?vItem.jp:vItem.zh,'已複製翻譯內容');
+  }
+  else if(d.aiq!==undefined){
+    sendAiChat(d.aiq);
+  }
   else if(d.minc!==undefined){var mi=+d.minc;MENU_QTY[mi]=(MENU_QTY[mi]||0)+1;renderJpModal();}
   else if(d.mdec!==undefined){var mi=+d.mdec;MENU_QTY[mi]=Math.max(0,(MENU_QTY[mi]||0)-1);renderJpModal();}
   else if(t.id==='btnMenuClrQty'){MENU_QTY={};renderJpModal();}
@@ -3992,6 +4165,7 @@ document.addEventListener('click',function(ev){
 document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
     if($('jpBigModal')&&!$('jpBigModal').hidden){closeJpBigModal();return;}
+    if($('aiChatModal')&&!$('aiChatModal').hidden){closeAiChatModal();return;}
     if($('jpModal')&&!$('jpModal').hidden){closeJpModal();return;}
     if($('imgModal')&&!$('imgModal').hidden)$('imgModal').hidden=true;
     if($('driverModal')&&!$('driverModal').hidden)closeDriverModal();
@@ -4003,6 +4177,8 @@ document.addEventListener('keydown',function(ev){
     if(id==='kn'){$('kb').click();}
     else if(id==='pkIn'){if($('pkAdd'))$('pkAdd').click();}
     else if(id==='jpAiIn'){if($('btnJpAiGo'))$('btnJpAiGo').click();}
+    else if(id==='aiChatIn'){if($('btnAiChatSend'))$('btnAiChatSend').click();}
+    else if(id==='voiceFallbackIn'){if($('btnVoiceFbZh'))$('btnVoiceFbZh').click();}
     else if(id==='wn'||id==='wm'){$('wb').click();}
     else if(id==='an'||id==='anote'||id==='aa'){$('ab').click();}
     else if(id==='bn'||id==='bp'||id==='bs'||id==='bm'){if($('bb'))$('bb').click();}
@@ -4033,6 +4209,10 @@ document.addEventListener('change',async function(ev){
     var bBtn=$('btnBuyScanBatch');
     if(bBtn){var cnt=document.querySelectorAll('input[data-bscanidx]:checked').length;bBtn.textContent='✓ 一次加入勾選的 '+cnt+' 項';}
   }
+  else if(d.wscanidx!==undefined){
+    var wBtn=$('btnWishScanBatch');
+    if(wBtn){var wcnt=document.querySelectorAll('input[data-wscanidx]:checked').length;wBtn.textContent='✓ 一次加入勾選的 '+wcnt+' 處並標記地圖';}
+  }
   else if(d.a!==undefined){EX.items[+d.a].a=Math.max(0,+t.value||0);sv('exp',EX);re()}
   else if(d.c!==undefined){EX.items[+d.c].c=t.value;sv('exp',EX);re()}
   else if(t.id==='rate'){
@@ -4059,14 +4239,15 @@ if($('driverClose'))$('driverClose').onclick=closeDriverModal;
 if($('driverModal'))$('driverModal').addEventListener('click',function(ev){if(ev.target.id==='driverModal')closeDriverModal()});
 if($('btnNearQuick'))$('btnNearQuick').onclick=function(){if($('btnHomeNear'))$('btnHomeNear').click();};
 
-/* 🗣️ 日語大字溝通卡（離線常用句＋AI 即時翻譯＋拍菜單點餐＋拍藥妝包裝） */
+/* 🗣️ 日語大字溝通卡（雙向語音＋離線常用句＋AI 即時翻譯＋拍菜單點餐＋拍藥妝包裝） */
 var JP_CATS=[
+  {id:'voice',lb:'🎙️ 雙向語音'},
   {id:'menu',lb:'📸 拍菜單點餐'},
   {id:'product',lb:'💊 拍藥妝包裝'},
   {id:'shop',lb:'🛍️ 購物退稅'},
   {id:'food',lb:'🍜 餐廳點餐'},
   {id:'move',lb:'🚃 交通問路'},
-  {id:'ai',lb:'✨ AI 翻譯'}
+  {id:'ai',lb:'✨ 文字翻譯'}
 ];
 var JP_PHRASES=[
   {cat:'shop',zh:'請問可以辦免稅嗎？',jp:'すみません、免税（Tax-Free）できますか？',kana:'すみません、めんぜい できますか？',romaji:'Sumimasen, menzei dekimasu ka?'},
@@ -4084,9 +4265,196 @@ var JP_PHRASES=[
   {cat:'move',zh:'不好意思，可以幫我們拍張合照嗎？',jp:'すみません、写真を撮っていただけますか？',kana:'すみません、しゃしん を とって いただけますか？',romaji:'Sumimasen, shashin o totte itadakemasu ka?'},
   {cat:'move',zh:'請問這班車有停這站嗎？',jp:'すみません、この電車はこの駅に停まりますか？',kana:'すみません、この でんしゃ は この えき に とまりますか？',romaji:'Sumimasen, kono densha wa kono eki ni tomarimasu ka?'}
 ];
-var JP_CAT='shop',JP_CUSTOM=ld('jp_custom_v1',null);if(!Array.isArray(JP_CUSTOM))JP_CUSTOM=[];
+var JP_CAT='voice',JP_CUSTOM=ld('jp_custom_v1',null);if(!Array.isArray(JP_CUSTOM))JP_CUSTOM=[];
+var VOICE_LOG=ld('jp_voice_v1',null);if(!Array.isArray(VOICE_LOG))VOICE_LOG=[];
+var VOICE_REC=null,VOICE_MODE='',VOICE_BUSY=false,VOICE_CAPTURED='';
 var CUR_JP_CARD=null,JP_AI_BUSY=false,JP_MENU_BUSY=false,JP_PROD_BUSY=false;
 var MENU_ITEMS=[],MENU_SHOP='',MENU_QTY={},CUR_PROD=null,CUR_PROD_IMG='';
+
+function speakJpText(text){
+  var txt=String(text||'').trim();
+  if(!txt)return;
+  if(!window.speechSynthesis){toast('此瀏覽器不支援語音朗讀');return;}
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(txt);
+    u.lang='ja-JP';u.rate=0.92;
+    var voices=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];
+    var jaV=voices.find(function(v){return v&&/^ja/i.test(v.lang);});
+    if(jaV)u.voice=jaV;
+    window.speechSynthesis.speak(u);
+    toast('🔊 正在唸出日文…');
+  }catch(e){toast('語音播放失敗');}
+}
+
+function setVoiceStatus(msg,isErr){
+  var st=$('voiceStatus');if(!st)return;
+  if(!msg){st.hidden=true;st.textContent='';st.classList.remove('err');return;}
+  st.hidden=false;
+  st.classList.toggle('err',!!isErr);
+  st.textContent=msg;
+}
+
+function syncVoiceBtns(){
+  var bZh=$('btnVoiceZh'),bJa=$('btnVoiceJa');
+  if(bZh){
+    bZh.classList.toggle('listening',VOICE_MODE==='zh');
+    var sZh=bZh.querySelector('small');
+    if(sZh)sZh.textContent=VOICE_MODE==='zh'?'🔴 收音中…再按一下結束':'說完自動唸給對方聽';
+  }
+  if(bJa){
+    bJa.classList.toggle('listening',VOICE_MODE==='ja');
+    var sJa=bJa.querySelector('small');
+    if(sJa)sJa.textContent=VOICE_MODE==='ja'?'🔴 收音中…再按一下結束':'聽完立即出繁中翻譯';
+  }
+}
+
+function stopVoiceRec(){
+  VOICE_MODE='';
+  syncVoiceBtns();
+  if(VOICE_REC){
+    var r=VOICE_REC;VOICE_REC=null;
+    try{r.onend=null;r.onerror=null;r.onresult=null;r.abort();}catch(e){}
+  }
+}
+
+async function runVoiceTranslate(mode,rawText){
+  var txt=String(rawText||'').trim();
+  if(!txt||VOICE_BUSY)return;
+  VOICE_BUSY=true;
+  setVoiceStatus(mode==='zh'?('⏳ 正在把「'+txt+'」翻成禮貌日文…'):('⏳ 正在翻譯日文「'+txt+'」…'),false);
+  try{
+    if(mode==='zh'){
+      var res=null;
+      if(GEMINI_KEY){
+        var jpPrompt='你是日本旅遊現場溝通助手。請將以下台灣旅客想對日本店員／司機／路人說的中文，翻成自然、有禮貌（丁寧語）、直接給對方看就能懂的日文：「'+txt+'」。只回傳 JSON：jp(日文原文)、kana(平假名讀音)、romaji(羅馬拼音)、note(超簡短補充最多18字，沒有就留空)。';
+        var jpSchema={type:'OBJECT',properties:{jp:{type:'STRING'},kana:{type:'STRING'},romaji:{type:'STRING'},note:{type:'STRING'}},required:['jp','kana','romaji','note']};
+        var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{
+          method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
+          body:JSON.stringify({contents:[{role:'user',parts:[{text:jpPrompt}]}],generationConfig:{responseMimeType:'application/json',responseSchema:jpSchema}})
+        });
+        var gJson=await gResp.json().catch(function(){return null});
+        if(gResp.ok&&gJson&&gJson.candidates&&gJson.candidates[0]){
+          var gp=(gJson.candidates[0].content&&gJson.candidates[0].content.parts)||[];
+          var ga=gp.find(function(p){return p&&!p.thought&&p.text})||gp[gp.length-1];
+          if(ga&&ga.text)res=JSON.parse(ga.text.replace(/^```json\s*|\s*```$/g,'').trim());
+        }
+      }
+      if(!res||!res.jp){
+        if(!GAS_URL)throw new Error('尚未設定雲端後端');
+        res=await gasPost({action:'translateJp',text:txt},30000);
+      }
+      if(!res||!res.jp)throw new Error((res&&res.error)||'翻譯失敗');
+      VOICE_LOG.unshift({dir:'zh2ja',src:txt,jp:res.jp,kana:res.kana||'',romaji:res.romaji||'',note:res.note||'',ts:Date.now()});
+      if(VOICE_LOG.length>20)VOICE_LOG=VOICE_LOG.slice(0,20);
+      svLocal('jp_voice_v1',VOICE_LOG);
+      setVoiceStatus('✅ 已翻成日文！可點「放大給店員看」或再次播放。',false);
+      renderJpModal();
+      if($('voiceAutoSpeak')&&$('voiceAutoSpeak').checked)speakJpText(res.jp);
+    }else{
+      var resZ=null;
+      if(GEMINI_KEY){
+        var zhPrompt='你是日本旅遊現場即時口譯員。請將以下日本店員、司機或路人說的日文翻成自然口語的繁體中文：「'+txt+'」。只回傳 JSON：zh(繁體中文翻譯)、note(超簡短補充最多22字，不需要留空)。';
+        var zhSchema={type:'OBJECT',properties:{zh:{type:'STRING'},note:{type:'STRING'}},required:['zh','note']};
+        var zResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{
+          method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
+          body:JSON.stringify({contents:[{role:'user',parts:[{text:zhPrompt}]}],generationConfig:{responseMimeType:'application/json',responseSchema:zhSchema}})
+        });
+        var zJson=await zResp.json().catch(function(){return null});
+        if(zResp.ok&&zJson&&zJson.candidates&&zJson.candidates[0]){
+          var zp=(zJson.candidates[0].content&&zJson.candidates[0].content.parts)||[];
+          var za=zp.find(function(p){return p&&!p.thought&&p.text})||zp[zp.length-1];
+          if(za&&za.text)resZ=JSON.parse(za.text.replace(/^```json\s*|\s*```$/g,'').trim());
+        }
+      }
+      if(!resZ||!resZ.zh){
+        if(!GAS_URL)throw new Error('尚未設定雲端後端');
+        resZ=await gasPost({action:'translateZh',text:txt},30000);
+      }
+      if(!resZ||!resZ.zh)throw new Error((resZ&&resZ.error)||'翻譯失敗');
+      VOICE_LOG.unshift({dir:'ja2zh',src:txt,zh:resZ.zh,note:resZ.note||'',ts:Date.now()});
+      if(VOICE_LOG.length>20)VOICE_LOG=VOICE_LOG.slice(0,20);
+      svLocal('jp_voice_v1',VOICE_LOG);
+      setVoiceStatus('✅ 已翻成繁體中文！',false);
+      renderJpModal();
+    }
+  }catch(err){
+    setVoiceStatus('⚠️ 語音翻譯失敗：'+((err&&err.message)||'請確認網路連線後再試'),true);
+    toast('翻譯失敗');
+  }finally{
+    VOICE_BUSY=false;
+  }
+}
+
+function startVoiceRec(mode){
+  if(VOICE_BUSY)return;
+  if(VOICE_REC&&VOICE_MODE===mode){
+    try{VOICE_REC.stop();}catch(e){stopVoiceRec();}
+    return;
+  }
+  if(VOICE_REC)stopVoiceRec();
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    if($('voiceFallbackBox'))$('voiceFallbackBox').hidden=false;
+    setVoiceStatus('⚠️ 此瀏覽器不支援網頁麥克風（LINE 內建瀏覽器常見），請改用 Safari／Chrome 開啟，或直接點下方輸入框用手機鍵盤麥克風！',true);
+    if($('voiceFallbackIn'))$('voiceFallbackIn').focus();
+    return;
+  }
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+  try{
+    var rec=new SR();
+    rec.lang=(mode==='zh')?'zh-TW':'ja-JP';
+    rec.interimResults=true;
+    rec.continuous=false;
+    rec.maxAlternatives=1;
+    VOICE_REC=rec;
+    VOICE_MODE=mode;
+    VOICE_CAPTURED='';
+    syncVoiceBtns();
+    setVoiceStatus(mode==='zh'?'🎙️ 請說中文…（說完停頓 1 秒或再按一下按鈕）':'🎙️ 請讓對方對手機說日文…（說完自動翻譯）',false);
+    rec.onresult=function(ev){
+      var fin='',inter='';
+      for(var i=0;i<ev.results.length;i++){
+        var tr=ev.results[i][0]&&ev.results[i][0].transcript||'';
+        if(ev.results[i].isFinal)fin+=tr;
+        else inter+=tr;
+      }
+      var cur=(fin+inter).trim();
+      if(cur){
+        VOICE_CAPTURED=cur;
+        setVoiceStatus((mode==='zh'?'🎙️ 聽到中文：':'🎙️ 聽到日文：')+'「'+cur+'」',false);
+      }
+    };
+    rec.onerror=function(ev){
+      var errCode=ev&&ev.error||'';
+      VOICE_REC=null;VOICE_MODE='';syncVoiceBtns();
+      if(errCode==='aborted')return;
+      if(errCode==='no-speech'){
+        setVoiceStatus('沒有聽到聲音，請靠近手機再按一次試試。',true);
+      }else if(errCode==='not-allowed'||errCode==='service-not-allowed'){
+        if($('voiceFallbackBox'))$('voiceFallbackBox').hidden=false;
+        setVoiceStatus('⚠️ 麥克風權限未開啟，請在瀏覽器允許麥克風，或改用下方輸入框＋鍵盤語音。',true);
+      }else{
+        if($('voiceFallbackBox'))$('voiceFallbackBox').hidden=false;
+        setVoiceStatus('⚠️ 語音辨識中斷（'+errCode+'），可再試一次或改用下方文字/鍵盤語音。',true);
+      }
+    };
+    rec.onend=function(){
+      var captured=VOICE_CAPTURED.trim();
+      var finishedMode=VOICE_MODE;
+      VOICE_REC=null;VOICE_MODE='';VOICE_CAPTURED='';
+      syncVoiceBtns();
+      if(captured&&finishedMode){
+        runVoiceTranslate(finishedMode,captured);
+      }
+    };
+    rec.start();
+  }catch(e){
+    stopVoiceRec();
+    if($('voiceFallbackBox'))$('voiceFallbackBox').hidden=false;
+    setVoiceStatus('⚠️ 無法啟動麥克風，請改用下方輸入框或手機鍵盤語音。',true);
+  }
+}
 
 function renderMenuBar(){
   var bar=$('jpMenuBar');if(!bar)return;
@@ -4110,10 +4478,44 @@ function renderJpModal(){
       return '<button class="pill'+(JP_CAT===c.id?' on':'')+'" data-jpcat="'+c.id+'" type="button">'+c.lb+'</button>';
     }).join('');
   }
+  if($('jpVoiceBox'))$('jpVoiceBox').hidden=(JP_CAT!=='voice');
   if($('jpAiBox'))$('jpAiBox').hidden=(JP_CAT!=='ai');
   if($('jpMenuBox'))$('jpMenuBox').hidden=(JP_CAT!=='menu');
   if($('jpProdBox'))$('jpProdBox').hidden=(JP_CAT!=='product');
   var listEl=$('jpList');if(!listEl)return;
+
+  if(JP_CAT==='voice'){
+    renderMenuBar();
+    if(!VOICE_LOG.length){
+      listEl.innerHTML='<p class="tk" style="text-align:center;padding:18px 10px;line-height:1.65">點左上「🇹🇼 我說中文 → 翻日文」，說完立即自動唸日文給店員或司機聽；<br>點右上「🇯🇵 對方說日文 → 翻中文」，聽完立刻顯示繁中意思！<br><span style="color:var(--mute-soft)">💡 若在 LINE 內建瀏覽器無法收音，點「⌨️ 文字/鍵盤語音」或改用 Safari／Chrome 開啟。</span></p>';
+      return;
+    }
+    listEl.innerHTML=VOICE_LOG.map(function(v,idx){
+      if(v.dir==='zh2ja'){
+        return '<div class="v-bub zh2ja">'
+          +'<div class="v-bub-tag"><span>🇹🇼 我說 → 🇯🇵 日文</span></div>'
+          +'<div class="v-bub-src">「'+E(v.src)+'」</div>'
+          +'<div class="v-bub-main">'+E(v.jp)+'</div>'
+          +(v.kana?'<div class="v-bub-kana">'+E(v.kana)+'</div>':'')
+          +(v.note?'<div class="v-bub-note">💡 '+E(v.note)+'</div>':'')
+          +'<div class="v-bub-acts">'
+          +'<button type="button" class="go" data-vspeak="'+idx+'">🔊 唸給對方聽</button>'
+          +'<button type="button" data-vbig="'+idx+'">🔎 放大給店員看</button>'
+          +'<button type="button" data-vcp="'+idx+'">📋 複製</button>'
+          +'</div></div>';
+      }
+      return '<div class="v-bub ja2zh">'
+        +'<div class="v-bub-tag"><span>🇯🇵 對方說 → 🇹🇼 繁中</span></div>'
+        +'<div class="v-bub-src">「'+E(v.src)+'」</div>'
+        +'<div class="v-bub-main">'+E(v.zh)+'</div>'
+        +(v.note?'<div class="v-bub-note">💡 '+E(v.note)+'</div>':'')
+        +'<div class="v-bub-acts">'
+        +'<button type="button" data-vspeak="'+idx+'">🔊 重聽日文原句</button>'
+        +'<button type="button" data-vcp="'+idx+'">📋 複製中文</button>'
+        +'</div></div>';
+    }).join('');
+    return;
+  }
 
   if(JP_CAT==='menu'){
     if(!MENU_ITEMS.length){
@@ -4190,7 +4592,7 @@ function openJpModal(catOpt){
   renderJpModal();
   if($('jpModal'))$('jpModal').hidden=false;
 }
-function closeJpModal(){if($('jpModal'))$('jpModal').hidden=true}
+function closeJpModal(){stopVoiceRec();if($('jpModal'))$('jpModal').hidden=true}
 function openJpBigModal(item){
   if(!item)return;
   CUR_JP_CARD=item;
@@ -4208,9 +4610,32 @@ function closeJpBigModal(){
   if($('jpBigModal'))$('jpBigModal').hidden=true;
   try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
 }
-if($('btnOpenJpHome'))$('btnOpenJpHome').onclick=function(){openJpModal('shop')};
+if($('btnOpenJpHome'))$('btnOpenJpHome').onclick=function(){openJpModal(navigator.onLine?'voice':'shop')};
 if($('btnOpenMenuHome'))$('btnOpenMenuHome').onclick=function(){openJpModal('menu')};
 if($('btnBuyAskJp'))$('btnBuyAskJp').onclick=function(){openJpBigModal(JP_PHRASES[1])};
+if($('btnVoiceZh'))$('btnVoiceZh').onclick=function(){startVoiceRec('zh')};
+if($('btnVoiceJa'))$('btnVoiceJa').onclick=function(){startVoiceRec('ja')};
+if($('btnVoiceToggleFb'))$('btnVoiceToggleFb').onclick=function(){
+  var fb=$('voiceFallbackBox');if(!fb)return;
+  fb.hidden=!fb.hidden;
+  if(!fb.hidden&&$('voiceFallbackIn'))$('voiceFallbackIn').focus();
+};
+if($('btnVoiceClr'))$('btnVoiceClr').onclick=function(){
+  if(!VOICE_LOG.length)return;
+  VOICE_LOG=[];svLocal('jp_voice_v1',VOICE_LOG);setVoiceStatus('');renderJpModal();toast('已清空語音翻譯紀錄');
+};
+if($('btnVoiceFbZh'))$('btnVoiceFbZh').onclick=function(){
+  var v=$('voiceFallbackIn')?$('voiceFallbackIn').value.trim():'';
+  if(!v){toast('請先輸入中文');return;}
+  $('voiceFallbackIn').value='';
+  runVoiceTranslate('zh',v);
+};
+if($('btnVoiceFbJa'))$('btnVoiceFbJa').onclick=function(){
+  var v=$('voiceFallbackIn')?$('voiceFallbackIn').value.trim():'';
+  if(!v){toast('請先輸入或聽寫日文');return;}
+  $('voiceFallbackIn').value='';
+  runVoiceTranslate('ja',v);
+};
 if($('jpClose'))$('jpClose').onclick=closeJpModal;
 if($('jpBigClose'))$('jpBigClose').onclick=closeJpBigModal;
 if($('jpModal'))$('jpModal').addEventListener('click',function(ev){if(ev.target.id==='jpModal')closeJpModal()});
@@ -4218,14 +4643,7 @@ if($('jpBigModal'))$('jpBigModal').addEventListener('click',function(ev){if(ev.t
 if($('jpBigCopy'))$('jpBigCopy').onclick=function(){if(CUR_JP_CARD)copyText(CUR_JP_CARD.jp,'已複製日文')};
 if($('jpBigSpeak'))$('jpBigSpeak').onclick=function(){
   if(!CUR_JP_CARD||!CUR_JP_CARD.jp)return;
-  if(!window.speechSynthesis){toast('此瀏覽器不支援語音朗讀');return;}
-  try{
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(CUR_JP_CARD.jp);
-    u.lang='ja-JP';u.rate=0.92;
-    window.speechSynthesis.speak(u);
-    toast('🔊 正在唸出日文…');
-  }catch(e){toast('語音播放失敗');}
+  speakJpText(CUR_JP_CARD.jp);
 };
 if($('btnJpAiGo'))$('btnJpAiGo').onclick=async function(){
   if(JP_AI_BUSY)return;
@@ -4353,6 +4771,324 @@ if($('jpProdInput'))$('jpProdInput').addEventListener('change',async function(ev
     if(btn)btn.classList.remove('busy');
   }
 });
+
+/* 📸 美食／景點截圖 AI 一鍵匯入「想去」並標記地圖 */
+var WISH_VALID_AREAS=['心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','奈良・其他地區'];
+var WISH_VALID_CATS=['美食','購物','景點','伴手禮'];
+var WISH_SCAN_PROMPT=
+  '你是日本關西旅遊美食與景點截圖辨識助手。使用者會上傳 IG、Threads、小紅書、部落格或攻略截圖（可能含 1 間店，或是多店合集）。請辨識圖中推薦的餐廳、咖啡廳、商店或景點（最多 8 筆），忽略手機狀態列與社群按鈕，只回傳 JSON：places 陣列每筆包含 name(繁體中文店名或景點名)、localName(日文或英文原名，無則空字串)、area(從 ["心齋橋・美國村・堀江","難波・道頓堀・千日前","日本橋・黑門市場","通天閣・新世界・天王寺","梅田・北新地・本町","奈良・其他地區"] 擇一)、category(從 ["美食","購物","景點","伴手禮"] 擇一)、memo(特色或營業資訊最多40字)、mapsQuery(含城市與店名的 Google 地圖精準搜尋字)、lat(大約緯度，不確定填0)、lng(大約經度，不確定填0)。';
+var WISH_SCAN_SCHEMA={
+  type:'OBJECT',
+  properties:{
+    places:{
+      type:'ARRAY',
+      items:{
+        type:'OBJECT',
+        properties:{
+          name:{type:'STRING'},
+          localName:{type:'STRING'},
+          area:{type:'STRING',enum:WISH_VALID_AREAS},
+          category:{type:'STRING',enum:WISH_VALID_CATS},
+          memo:{type:'STRING'},
+          mapsQuery:{type:'STRING'},
+          lat:{type:'NUMBER'},
+          lng:{type:'NUMBER'}
+        },
+        required:['name','localName','area','category','memo','mapsQuery','lat','lng']
+      }
+    }
+  },
+  required:['places']
+};
+var WISH_SCAN_BUSY=false,PENDING_WISH_SCAN=[];
+
+function normalizeWishScanPlaces(raw,imgDataUrl){
+  var arr=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.places)?raw.places:(raw&&raw.name?[raw]:[]));
+  return arr.map(function(x){
+    var name=String((x&&x.name)||'').trim();
+    if(!name)return null;
+    var localName=String((x&&x.localName)||'').trim();
+    var lat=Number(x&&x.lat),lng=Number(x&&x.lng);
+    var hasCoord=isFinite(lat)&&isFinite(lng)&&lat>=24&&lat<=46&&lng>=122&&lng<=146;
+    var q=String((x&&x.mapsQuery)||'').trim()||(localName?(name+' '+localName):name);
+    var area=String((x&&x.area)||'').trim();
+    if(WISH_VALID_AREAS.indexOf(area)<0)area=guessOsakaArea(hasCoord?lat:null,hasCoord?lng:null,q+' '+name);
+    var cat=String((x&&x.category)||'').trim();
+    if(WISH_VALID_CATS.indexOf(cat)<0)cat='美食';
+    var memo=String((x&&x.memo)||'').trim();
+    if(localName&&name.toLowerCase().indexOf(localName.toLowerCase())<0&&memo.indexOf(localName)<0){
+      memo=[localName,memo].filter(Boolean).join('｜');
+    }
+    return{n:name,localName:localName,a:area,c:cat,m:memo,q:q,lat:hasCoord?lat:null,lng:hasCoord?lng:null,img:imgDataUrl||''};
+  }).filter(Boolean);
+}
+
+async function scanWishImage(dataUrl){
+  if(GEMINI_KEY){
+    var direct=await callGeminiDirect(dataUrl,GEMINI_KEY,WISH_SCAN_PROMPT,WISH_SCAN_SCHEMA);
+    return normalizeWishScanPlaces(direct,dataUrl);
+  }
+  if(GAS_URL){
+    var r=await gasPost({action:'scanWish',dataUrl:dataUrl},60000);
+    if(!r||!Array.isArray(r.places))throw new Error((r&&r.error)||'截圖辨識失敗');
+    return normalizeWishScanPlaces(r.places,dataUrl);
+  }
+  throw new Error('尚未設定 AI 辨識');
+}
+
+if($('wishScanInput'))$('wishScanInput').addEventListener('change',async function(ev){
+  var rawFiles=ev.target.files?Array.prototype.slice.call(ev.target.files):[];
+  ev.target.value='';
+  if(!rawFiles.length||WISH_SCAN_BUSY)return;
+  if(rawFiles.length>8){rawFiles=rawFiles.slice(0,8);toast('一次最多辨識 8 張截圖，已取前 8 張');}
+  WISH_SCAN_BUSY=true;
+  PENDING_WISH_SCAN=[];
+  var btn=$('wishScanBtn'),resBox=$('wishScanRes'),sec=0,secTimer=null,curFileIdx=1;
+  if(btn)btn.classList.add('busy');
+  if(resBox){
+    resBox.hidden=false;
+    resBox.innerHTML='<div class="cv" id="wishScanWaitTxt" style="font-weight:600;color:var(--acc)">⏳ 正在透過 AI 辨識截圖中的店家與景點'+(rawFiles.length>1?('（1 / '+rawFiles.length+'）'):'')+'…（0 秒）</div>';
+    secTimer=setInterval(function(){
+      sec++;
+      var el=$('wishScanWaitTxt');
+      if(el)el.textContent='⏳ AI 正在辨識截圖店家與分區'+(rawFiles.length>1?('（'+curFileIdx+' / '+rawFiles.length+'）'):'')+'…（'+sec+' 秒）';
+    },1000);
+  }
+  var allFound=[],lastErr=null;
+  try{
+    for(var f=0;f<rawFiles.length;f++){
+      curFileIdx=f+1;
+      var dataUrl=await compressImageFile(rawFiles[f],960,0.72);
+      try{
+        var found=await scanWishImage(dataUrl);
+        if(found.length)allFound=allFound.concat(found);
+      }catch(oneErr){
+        lastErr=oneErr;
+        if(f===0&&rawFiles.length===1)throw oneErr;
+      }
+    }
+    var seenNames={},dedup=[];
+    allFound.forEach(function(p){
+      var key=p.n.toLowerCase();
+      if(!seenNames[key]){seenNames[key]=true;dedup.push(p);}
+    });
+    if(!dedup.length)throw (lastErr||new Error('未從截圖中辨識出明確的店家或景點名稱'));
+    PENDING_WISH_SCAN=dedup;
+    if(resBox){
+      resBox.innerHTML='<div class="scan-res-top"><span class="nm">✨ 共辨識出 '+dedup.length+' 處想去地點</span><span class="cv">取消勾選可排除</span></div>'
+        +'<div class="scan-list">'+dedup.map(function(p,idx){
+          var dup=WISH.some(function(w){return (w.n||'').toLowerCase()===p.n.toLowerCase();});
+          var sub=[p.c,p.a,p.m].filter(Boolean).join(' · ');
+          return '<label class="scan-item"><input type="checkbox" data-wscanidx="'+idx+'"'+(dup?'':' checked')+'>'
+            +(p.img?'<img src="'+E(p.img)+'" alt="">':'')
+            +'<div class="scan-item-body"><div class="scan-item-name">'+E(p.n)+(dup?' <span class="tag">已在名單</span>':'')+'</div>'
+            +'<div class="scan-item-sub">'+E(sub)+'</div></div></label>';
+        }).join('')+'</div>'
+        +'<label class="tk" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;cursor:pointer"><input type="checkbox" id="wishScanKeepImg"'+(dedup.length<=3?' checked':'')+' style="accent-color:var(--acc)"> 一併附上截圖方便回顧</label>'
+        +'<div class="scan-acts">'
+        +'<button class="btn-sm" id="btnWishScanBatch" type="button">✓ 一次加入勾選的 '+dedup.filter(function(p){return !WISH.some(function(w){return (w.n||'').toLowerCase()===p.n.toLowerCase();});}).length+' 處並標記地圖</button>'
+        +'<button class="btn-sm sec" id="btnWishScanClear" type="button">✕ 清除</button>'
+        +'</div>';
+    }
+    toast('✨ 已從截圖辨識出 '+dedup.length+' 處地點！');
+  }catch(err){
+    if(resBox){
+      resBox.innerHTML='<div class="cv" style="color:var(--warn);font-weight:600">⚠️ 截圖辨識失敗：'+E((err&&err.message)||'請再試一次')+'</div>'
+        +'<div class="scan-acts"><button class="btn-sm sec" id="btnWishScanClear" type="button">關閉提示</button></div>';
+    }
+    toast('截圖辨識失敗');
+  }finally{
+    if(secTimer)clearInterval(secTimer);
+    WISH_SCAN_BUSY=false;
+    if(btn)btn.classList.remove('busy');
+  }
+});
+
+function batchImportWishScan(){
+  var checks=document.querySelectorAll('input[data-wscanidx]:checked');
+  if(!checks.length){toast('請至少勾選一處地點');return;}
+  var keepImg=!$('wishScanKeepImg')||$('wishScanKeepImg').checked;
+  var addedObjs=[],needGeo=[],skipped=0;
+  checks.forEach(function(cb){
+    var p=PENDING_WISH_SCAN[+cb.dataset.wscanidx];
+    if(!p)return;
+    if(WISH.some(function(w){return (w.n||'').toLowerCase()===p.n.toLowerCase();})){skipped++;return;}
+    var item={
+      n:p.n,a:p.a,c:p.c,m:p.m,q:p.q||p.n,mapUrl:'',
+      lat:typeof p.lat==='number'?p.lat:null,
+      lng:typeof p.lng==='number'?p.lng:null,
+      imgs:(keepImg&&p.img)?[p.img]:[]
+    };
+    WISH.unshift(item);
+    addedObjs.push(item);
+    if(item.lat===null)needGeo.push(item);
+  });
+  PENDING_WISH_SCAN=[];
+  if($('wishScanRes')){$('wishScanRes').hidden=true;$('wishScanRes').innerHTML='';}
+  if(!addedObjs.length){
+    toast(skipped?'勾選的地點都已經在口袋名單裡了':'沒有新增任何地點');
+    return;
+  }
+  sv('wish',WISH);
+  rw(true);
+  toast('📍 已匯入 '+addedObjs.length+' 處想去地點'+(needGeo.length?'，正在自動標記地圖座標…':'並標上地圖！'));
+  if(needGeo.length){
+    (async function(){
+      var pinned=0;
+      for(var i=0;i<needGeo.length;i++){
+        var obj=needGeo[i];
+        try{
+          var coords=await geocodeWishPlace(obj.q||obj.n);
+          if(coords&&WISH.indexOf(obj)>=0){
+            obj.lat=coords.lat;obj.lng=coords.lng;
+            pinned++;
+          }
+        }catch(e){}
+        if(i<needGeo.length-1)await new Promise(function(r){setTimeout(r,900);});
+      }
+      if(pinned){sv('wish',WISH);rw(false);toast('🗺️ 已完成 '+pinned+' 處地圖自動標記！');}
+    })();
+  }
+}
+
+/* 🤖 隨身關西 AI 助理（即時讀懂行程、口袋名單、想買、票券與目前定位） */
+var AI_CHAT=ld('ai_chat_v1',null);if(!Array.isArray(AI_CHAT))AI_CHAT=[];
+var AI_CHAT_BUSY=false;
+
+function buildTripContextText(){
+  var lines=[];
+  lines.push('同行旅伴：莞云、奕霆、詠謙（共 3 人）');
+  lines.push('日期：2027/01/03 (日) ～ 2027/01/10 (日)，關西八日遊');
+  lines.push('航班：去程 1/3 酷航 TR894（桃園 11:35→關西 15:00）｜回程 1/10 樂桃 MM027（關西 16:05→桃園 18:15）');
+  lines.push('住宿：榮-和inn401（〒556-0006 大阪市浪速區日本橋東 3-15-3，近地鐵惠美須町站／南海難波站）');
+  var diff=getTripDayToday();
+  if(diff>=0&&diff<D.length)lines.push('目前狀態：旅途進行中，今天是 Day '+(diff+1)+'（'+D[diff].d+'）');
+  else if(diff<0)lines.push('目前狀態：出發前（距離 2027/01/03 還有 '+(-diff)+' 天），使用者目前停在 Day '+(CUR+1));
+  else lines.push('目前狀態：旅途已結束');
+  if(USER_POS)lines.push('使用者目前 GPS 座標：'+USER_POS[0].toFixed(4)+', '+USER_POS[1].toFixed(4));
+
+  lines.push('\n【8 天行程明細（✓=已造訪，○=未去）】');
+  D.forEach(function(day,di){
+    lines.push('Day '+(di+1)+' ('+day.d+') '+day.t+'：');
+    (day.stops||[]).forEach(function(s,si){
+      var seg=(s.done?'✓':'○')+' '+(si+1)+'.'+(s.tm?(s.tm+' '):'')+s.n;
+      if(s.note)seg+='（'+String(s.note).slice(0,42)+'）';
+      if(s.hop)seg+=' → '+String(s.hop).slice(0,32);
+      lines.push('  '+seg);
+    });
+  });
+
+  if(WISH.length){
+    lines.push('\n【想去口袋名單（共 '+WISH.length+' 處）】');
+    WISH.slice(0,35).forEach(function(w){
+      lines.push('- '+w.n+' ['+w.a+'/'+w.c+']'+(w.m?('：'+String(w.m).slice(0,35)):''));
+    });
+  }
+  var unbought=BUY.filter(function(b){return!b.d;});
+  if(unbought.length){
+    lines.push('\n【想買清單（尚有 '+unbought.length+' 項未買）】');
+    unbought.slice(0,25).forEach(function(b){
+      lines.push('- '+b.n+(b.q>1?(' ×'+b.q):'')+(b.c?(' ['+b.c+']'):'')+(b.shop?(' @'+b.shop):'')+(b.who?('（'+b.who+'）'):''));
+    });
+  }
+  if(TX.length){
+    lines.push('\n【票券與預約】');
+    TX.forEach(function(x){lines.push('- '+x.t+' ['+x.g+']'+(x.d?('：'+String(x.d).slice(0,36)):''));});
+  }
+  var todoLeft=CK.filter(function(c){return!c.d;});
+  if(todoLeft.length){
+    lines.push('\n【尚未完成的行前待辦】');
+    todoLeft.slice(0,15).forEach(function(c){lines.push('- '+c.t);});
+  }
+  return lines.join('\n');
+}
+
+function formatChatMd(raw){
+  var s=E(String(raw||'').trim());
+  s=s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  return s.replace(/\n/g,'<br>');
+}
+
+function renderAiChat(){
+  var log=$('aiChatLog');if(!log)return;
+  var sub=$('aiChatSub');
+  if(sub){
+    var unb=BUY.filter(function(b){return!b.d;}).length;
+    sub.textContent='已讀入 8 天行程・'+WISH.length+' 處想去・'+unb+' 項未買'+(USER_POS?'・已定位':'');
+  }
+  if(!AI_CHAT.length){
+    log.innerHTML='<div class="chat-msg bot">嗨 莞云、奕霆、詠謙！👋<br>我已經看過你們 <b>2027/1/3–1/10</b> 的 8 天關西行程、民宿位置、口袋名單跟想買清單了。<br><br>可以直接點上方快捷問題，或是隨時問我：<br>• 「今天下午提前逛完，順路塞哪家口袋名單？」<br>• 「Day 5 勝尾寺回來走不動了怎麼調整？」<br>• 「十日戎晚上去今宮戎神社要注意什麼？」</div>';
+    return;
+  }
+  log.innerHTML=AI_CHAT.map(function(m){
+    return '<div class="chat-msg '+(m.role==='user'?'user':'bot')+'">'+(m.role==='user'?E(m.text).replace(/\n/g,'<br>'):formatChatMd(m.text))+'</div>';
+  }).join('')+(AI_CHAT_BUSY?'<div class="chat-msg bot" id="aiChatTyping" style="color:var(--acc);font-weight:600">⏳ 正在比對你們的行程與口袋名單思考中…</div>':'');
+  log.scrollTop=log.scrollHeight;
+}
+
+function openAiChatModal(){
+  renderAiChat();
+  if($('aiChatModal'))$('aiChatModal').hidden=false;
+  setTimeout(function(){var log=$('aiChatLog');if(log)log.scrollTop=log.scrollHeight;},50);
+}
+function closeAiChatModal(){if($('aiChatModal'))$('aiChatModal').hidden=true}
+
+async function sendAiChat(presetText){
+  if(AI_CHAT_BUSY)return;
+  var inp=$('aiChatIn');
+  var q=String(presetText!==undefined?presetText:(inp?inp.value:'')).trim();
+  if(!q)return;
+  if(inp&&presetText===undefined)inp.value='';
+  var prevHist=AI_CHAT.slice(-6).map(function(m){return{role:m.role==='user'?'user':'model',text:m.text};});
+  AI_CHAT.push({role:'user',text:q});
+  if(AI_CHAT.length>16)AI_CHAT=AI_CHAT.slice(-16);
+  AI_CHAT_BUSY=true;
+  if($('btnAiChatSend'))$('btnAiChatSend').disabled=true;
+  renderAiChat();
+  try{
+    var ctx=buildTripContextText();
+    var reply='';
+    if(GEMINI_KEY){
+      var sysText='你是「2027 關西大阪八日行（莞云、奕霆、詠謙 3 人）」的專屬隨身旅遊 AI 助理。請使用親切、精簡、條列式的繁體中文回答（手機螢幕好讀為主，重點加粗）。請優先根據下方真實行程、住宿、口袋名單與想買資料回答，不要憑空編造。\n\n【目前旅遊資料】\n'+ctx;
+      var contents=prevHist.map(function(m){return{role:m.role,parts:[{text:m.text}]};});
+      contents.push({role:'user',parts:[{text:q}]});
+      var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
+        method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
+        body:JSON.stringify({systemInstruction:{parts:[{text:sysText}]},contents:contents})
+      });
+      var gJson=await gResp.json().catch(function(){return null});
+      if(gResp.ok&&gJson&&gJson.candidates&&gJson.candidates[0]){
+        var gp=(gJson.candidates[0].content&&gJson.candidates[0].content.parts)||[];
+        var ga=gp.find(function(p){return p&&!p.thought&&p.text})||gp[gp.length-1];
+        if(ga&&ga.text)reply=String(ga.text).trim();
+      }
+    }
+    if(!reply){
+      if(!GAS_URL)throw new Error('尚未設定雲端後端');
+      var res=await gasPost({action:'askTrip',question:q,context:ctx,history:prevHist},45000);
+      if(!res||!res.reply)throw new Error((res&&res.error)||'AI 助理暫時無法回應');
+      reply=String(res.reply).trim();
+    }
+    AI_CHAT.push({role:'model',text:reply});
+    if(AI_CHAT.length>16)AI_CHAT=AI_CHAT.slice(-16);
+    svLocal('ai_chat_v1',AI_CHAT);
+  }catch(err){
+    AI_CHAT.push({role:'model',text:'⚠️ 暫時無法連線 AI 助理：'+((err&&err.message)||'請稍後再試')});
+  }finally{
+    AI_CHAT_BUSY=false;
+    if($('btnAiChatSend'))$('btnAiChatSend').disabled=false;
+    renderAiChat();
+  }
+}
+
+if($('btnOpenAiChat'))$('btnOpenAiChat').onclick=openAiChatModal;
+if($('aiChatClose'))$('aiChatClose').onclick=closeAiChatModal;
+if($('aiChatModal'))$('aiChatModal').addEventListener('click',function(ev){if(ev.target.id==='aiChatModal')closeAiChatModal()});
+if($('aiChatClr'))$('aiChatClr').onclick=function(){
+  AI_CHAT=[];svLocal('ai_chat_v1',AI_CHAT);renderAiChat();toast('已清空助理對話');
+};
+if($('btnAiChatSend'))$('btnAiChatSend').onclick=function(){sendAiChat();};
 
 /* 🧳 個人冬季行李打包清單（純本機儲存，不覆蓋別人） */
 function DEF_PACK(){return[
