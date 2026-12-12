@@ -746,6 +746,36 @@ a.tel{
 .tcard a{color:var(--acc)}
 .mv-btns{display:inline-flex;gap:3px;margin-right:3px}
 .mv-btn{border:1px solid var(--line);background:var(--card-sub);color:var(--mute);border-radius:7px;font-size:11px;padding:3px 7px;cursor:pointer}
+.sort-row{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card-sub);
+  transition:border-color .14s,background .14s,box-shadow .14s;
+}
+.sort-row.focus{border-color:var(--acc);background:var(--acc-tint)}
+.sort-row.dragging{
+  position:relative;z-index:20;border-color:var(--acc);background:var(--card);
+  box-shadow:0 12px 28px rgba(27,28,26,.22);opacity:.97;transition:none;
+}
+.sort-handle{
+  touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+  width:32px;height:34px;margin:-4px 0 -4px -4px;border-radius:10px;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  font-size:19px;line-height:1;color:var(--mute);letter-spacing:-1px;
+}
+.sort-row.dragging .sort-handle{cursor:grabbing;color:var(--acc)}
+.sort-num{
+  width:22px;height:22px;border-radius:50%;background:var(--btn-bg);color:var(--btn-ink);
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+.sort-info{flex:1;min-width:0}
+.sort-name{font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sort-tm{font-size:11px;color:var(--mute);margin-top:1px}
+.sort-pos{
+  flex:none;font:inherit;font-size:11.5px;font-weight:600;padding:5px 7px;
+  border-radius:9px;border:1px solid var(--line-strong);background:var(--card);color:var(--acc);cursor:pointer;
+}
+.sort-foot{display:flex;gap:8px;padding-top:10px;margin-top:8px;border-top:1px solid var(--line)}
 .edit-form{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
 .edit-form .w{flex:1 1 100%}.edit-form .half{flex:1 1 45%}
 .edit-acts{display:flex;gap:8px;width:100%;margin-top:2px}.edit-acts button{flex:1}
@@ -1039,7 +1069,7 @@ nav.bnav{
   <!-- 行程分頁 -->
   <div id="view-itin" hidden>
     <div class="sec-head">
-      <h2 id="itinTitle">Day 1｜出發 · 抵達大阪</h2>
+      <h2><span id="itinTitle">Day 1｜出發 · 抵達大阪</span><button class="cp-btn" id="btnOpenSort" type="button" style="flex:none">⇅ 拖曳排序</button></h2>
       <p id="itinSub">2027/01/03（日）　點地圖標記看路線，點 ✎ 可修改內容</p>
     </div>
     <div class="map-card">
@@ -1538,6 +1568,23 @@ nav.bnav{
     <button class="btn-sm sec" id="planClose" type="button" style="width:100%">取消</button>
   </div>
 </div>
+
+<div id="sortModal" class="modal-bg" hidden aria-label="拖曳調整順序" style="z-index:96">
+  <div class="jp-sheet">
+    <div class="jp-sheet-head">
+      <div>
+        <h3 id="sortTitle" style="margin:0">⇅ 調整行程順序</h3>
+        <p class="tk" style="margin:2px 0 0">按住左側 ⠿ 上下拖曳，或點右側選單 1 秒跳到指定站</p>
+      </div>
+      <button class="cp-btn" id="sortClose" type="button">✕ 關閉</button>
+    </div>
+    <div class="jp-list" id="sortList"></div>
+    <div class="sort-foot">
+      <button class="btn-sm sec" id="btnSortCancel" type="button" style="flex:1">取消</button>
+      <button class="btn-sm" id="btnSortSave" type="button" style="flex:2">✓ 套用新順序</button>
+    </div>
+  </div>
+</div>
 <div id="toast" role="status"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -1974,10 +2021,7 @@ function renderDay(){
       +'<div class="stop-acts">'
       +'<button class="done-btn'+(isDone?' on':'')+'" data-done="'+k+'" type="button" title="標記已造訪">'+(isDone?'✓ 已訪':'○ 未去')+'</button>'
       +(s.tm?'<span class="pill-badge">'+E(s.tm)+'</span>':'')
-      +'<span class="mv-btns">'
-      +(k>0?'<button class="mv-btn" data-mvup="'+k+'" type="button" title="上移">↑</button>':'')
-      +(k<x.stops.length-1?'<button class="mv-btn" data-mvdn="'+k+'" type="button" title="下移">↓</button>':'')
-      +'</span>'
+      +(x.stops.length>1?'<button class="mv-btn" data-sortopen="'+k+'" type="button" title="拖曳調整順序">⇅</button>':'')
       +'<button class="ed-btn" data-ed="'+k+'" type="button" title="編輯">✎</button>'
       +'<button class="x" data-ds="'+k+'" type="button" title="刪除">×</button>'
       +'</div></div>';
@@ -1992,12 +2036,16 @@ function renderDay(){
       +'<a class="go" href="'+stopNavHref+'" target="_blank" rel="noopener">大眾運輸導航</a>'
       +'</div>';
     if(EDIT_K===k){
+      var dayOpts=D.map(function(dd,di){return '<option value="'+di+'"'+(di===CUR?' selected':'')+'>Day '+(di+1)+'（'+E(dd.d)+'）</option>';}).join('');
+      var editPosOpts=x.stops.map(function(stItem,si){return '<option value="'+si+'"'+(si===k?' selected':'')+'>排在第 '+(si+1)+' 站</option>';}).join('');
       h+='<div class="edit-form">'
         +'<input class="w" id="en" value="'+E(s.n)+'" placeholder="景點名稱">'
         +'<input class="half" id="etm" value="'+E(s.tm||'')+'" placeholder="時間（選填）">'
         +'<input class="half" id="ehop" value="'+E(s.hop||'')+'" placeholder="往下一站交通（選填）">'
         +'<input class="w" id="enote" value="'+E(s.note||'')+'" placeholder="備註（選填）">'
         +'<input class="w" id="eq" value="'+E(s.q||s.n)+'" placeholder="Google 地圖搜尋關鍵字">'
+        +'<select class="half" id="eday" aria-label="移動到哪一天">'+dayOpts+'</select>'
+        +'<select class="half" id="epos" aria-label="調整到第幾站">'+editPosOpts+'</select>'
         +imgPickerHtml('edit','📷 新增／管理圖片')
         +'<div class="edit-acts">'
         +'<button class="btn-sm" data-save="'+k+'" type="button">儲存修改</button>'
@@ -2010,10 +2058,21 @@ function renderDay(){
     h+='</div>';
   });
   h+='</div>';
+  var posOpts='<option value="'+x.stops.length+'">📍 放在最後（第 '+(x.stops.length+1)+' 站）</option>';
+  if(x.stops.length){
+    posOpts+='<option value="0">⬆️ 插在最前面（第 1 站）</option>';
+    x.stops.forEach(function(stItem,idx){
+      if(idx<x.stops.length-1){
+        var sn=stItem.n.length>16?(stItem.n.slice(0,16)+'…'):stItem.n;
+        posOpts+='<option value="'+(idx+1)+'">↳ 插在「'+(idx+1)+'. '+E(sn)+'」之後（第 '+(idx+2)+' 站）</option>';
+      }
+    });
+  }
   h+='<section class="box" style="margin-top:14px;padding:13px"><div class="nm">＋ 新增景點到 Day '+(CUR+1)+'</div>'
     +'<div class="add">'
     +'<input class="w" id="in" placeholder="貼上 Google Maps 連結，或輸入景點名稱">'
     +'<p class="tk" id="iParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>'
+    +'<select class="w" id="ipos" aria-label="選擇插入位置">'+posOpts+'</select>'
     +'<input id="it" placeholder="時間（選填）" style="width:7.2em">'
     +'<input id="inn" placeholder="備註（選填）" style="flex:1">'
     +'<input class="w" id="ih" placeholder="從上一站過來的交通（選填）">'
@@ -3728,6 +3787,9 @@ document.addEventListener('click',function(ev){
     syncStaticImgPrev(k);
     toast('已移除圖片');
   }
+  else if(d.sortopen!==undefined){
+    openSortModal(+d.sortopen);
+  }
   else if(d.mvup!==undefined){
     var idx=+d.mvup,st=D[CUR].stops;
     if(idx>0){var tmp=st[idx-1];st[idx-1]=st[idx];st[idx]=tmp;EDIT_K=-1;sv('itin',D);renderDay();refreshItinMap()}
@@ -3754,8 +3816,18 @@ document.addEventListener('click',function(ev){
     var nextLat=(!qChanged&&typeof prevStop.lat==='number')?prevStop.lat:null;
     var nextLng=(!qChanged&&typeof prevStop.lng==='number')?prevStop.lng:null;
     var nextMapUrl=(!qChanged&&prevStop.mapUrl)?prevStop.mapUrl:'';
-    D[CUR].stops[k]={n:n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:newQ,mapUrl:nextMapUrl,lat:nextLat,lng:nextLng,done:!!prevStop.done,imgs:DRAFT_IMGS.edit.slice()};
-    DRAFT_IMGS.edit=[];sv('itin',D);EDIT_K=-1;renderDay();refreshItinMap();toast('已更新景點');
+    var updatedStop={n:n,tm:$('etm').value.trim(),hop:$('ehop').value.trim(),note:$('enote').value.trim(),q:newQ,mapUrl:nextMapUrl,lat:nextLat,lng:nextLng,done:!!prevStop.done,imgs:DRAFT_IMGS.edit.slice()};
+    var tgtDay=$('eday')?parseInt($('eday').value,10):CUR;
+    if(isNaN(tgtDay)||!D[tgtDay])tgtDay=CUR;
+    var tgtPos=$('epos')?parseInt($('epos').value,10):k;
+    D[CUR].stops.splice(k,1);
+    var destArr=D[tgtDay].stops;
+    if(isNaN(tgtPos)||tgtPos<0||tgtPos>destArr.length)tgtPos=destArr.length;
+    destArr.splice(tgtPos,0,updatedStop);
+    DRAFT_IMGS.edit=[];sv('itin',D);EDIT_K=-1;renderDay();refreshItinMap();
+    if(tgtDay!==CUR)toast('✅ 已將「'+n+'」移至 Day '+(tgtDay+1)+' 第 '+(tgtPos+1)+' 站');
+    else if(tgtPos!==k)toast('✅ 已更新並移至第 '+(tgtPos+1)+' 站');
+    else toast('已更新景點');
   }
   else if(d.ds!==undefined){
     var s=D[CUR].stops[+d.ds];
@@ -3784,15 +3856,18 @@ document.addEventListener('click',function(ev){
         var lng=(geo&&typeof geo.lng==='number')?geo.lng:null;
         var mapUrl=(geo&&geo.mapUrl)?safeHref(geo.mapUrl,''):'';
         var dayIdx=CUR,st=D[dayIdx].stops,h=$('ih').value.trim();
-        if(h&&st.length)st[st.length-1].hop=h;
+        var posEl=$('ipos');
+        var pos=posEl?parseInt(posEl.value,10):st.length;
+        if(isNaN(pos)||pos<0||pos>st.length)pos=st.length;
+        if(h&&pos>0&&st[pos-1])st[pos-1].hop=h;
         var newStop={n:raw,q:raw,mapUrl:mapUrl,lat:lat,lng:lng,tm:$('it').value.trim(),note:$('inn').value.trim(),hop:'',imgs:DRAFT_IMGS.itin.slice()};
-        st.push(newStop);
+        st.splice(pos,0,newStop);
         DRAFT_ITIN_GEO=null;DRAFT_IMGS.itin=[];
         sv('itin',D);renderDay();refreshItinMap();
         if(lat!==null){
-          toast('✅ 已從連結新增景點並標記到路線圖！');
+          toast('✅ 已插入到第 '+(pos+1)+' 站並標記到路線圖！');
         }else if(!resolveStopCoords(newStop)){
-          toast('已新增景點，正在搜尋座標…');
+          toast('已插入到第 '+(pos+1)+' 站，正在搜尋座標…');
           geocodeWishPlace(raw).then(function(coords){
             if(coords&&D[dayIdx]&&D[dayIdx].stops.indexOf(newStop)>=0){
               newStop.lat=coords.lat;newStop.lng=coords.lng;
@@ -3802,7 +3877,7 @@ document.addEventListener('click',function(ev){
             }
           });
         }else{
-          toast('已新增景點');
+          toast('✅ 已插入到第 '+(pos+1)+' 站！');
         }
       }finally{
         IA_BUSY=false;
@@ -4170,6 +4245,7 @@ document.addEventListener('click',function(ev){
 document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
     if($('jpBigModal')&&!$('jpBigModal').hidden){closeJpBigModal();return;}
+    if($('sortModal')&&!$('sortModal').hidden){closeSortModal();return;}
     if($('aiChatModal')&&!$('aiChatModal').hidden){closeAiChatModal();return;}
     if($('jpModal')&&!$('jpModal').hidden){closeJpModal();return;}
     if($('imgModal')&&!$('imgModal').hidden)$('imgModal').hidden=true;
@@ -4217,6 +4293,16 @@ document.addEventListener('change',async function(ev){
   else if(d.wscanidx!==undefined){
     var wBtn=$('btnWishScanBatch');
     if(wBtn){var wcnt=document.querySelectorAll('input[data-wscanidx]:checked').length;wBtn.textContent='✓ 一次加入勾選的 '+wcnt+' 處並標記地圖';}
+  }
+  else if(t.id==='eday'){
+    var ep=$('epos'),di=parseInt(t.value,10);
+    if(ep&&D[di]){
+      var cnt=(di===CUR)?D[di].stops.length:(D[di].stops.length+1);
+      var defPos=(di===CUR)?Math.max(0,EDIT_K):(cnt-1);
+      var opts='';
+      for(var si=0;si<cnt;si++)opts+='<option value="'+si+'"'+(si===defPos?' selected':'')+'>排在第 '+(si+1)+' 站</option>';
+      ep.innerHTML=opts;
+    }
   }
   else if(d.a!==undefined){EX.items[+d.a].a=Math.max(0,+t.value||0);sv('exp',EX);re()}
   else if(d.c!==undefined){EX.items[+d.c].c=t.value;sv('exp',EX);re()}
@@ -5372,6 +5458,147 @@ function renderTodayCard(){
   }
   card.innerHTML=h;
 }
+
+/* ⇅ 拖曳調整當日景點順序彈窗（支援手機觸控與電腦滑鼠直覺拖曳＋一秒指定順位） */
+var SORT_ORIG=[];
+function refreshSortBadges(){
+  var list=$('sortList');if(!list)return;
+  var rows=list.querySelectorAll('.sort-row');
+  rows.forEach(function(row,i){
+    var num=row.querySelector('.sort-num');
+    if(num)num.textContent=String(i+1);
+    var sel=row.querySelector('.sort-pos');
+    if(sel&&parseInt(sel.value,10)!==i)sel.value=String(i);
+  });
+}
+function openSortModal(focusIdx){
+  var stops=(D[CUR]&&D[CUR].stops)||[];
+  if(stops.length<2){toast('至少需要 2 個景點才能調整順序');return;}
+  SORT_ORIG=stops.slice();
+  if($('sortTitle'))$('sortTitle').textContent='⇅ 調整 Day '+(CUR+1)+' 順序（'+stops.length+' 站）';
+  var list=$('sortList');if(!list)return;
+  var n=SORT_ORIG.length;
+  var posOptsHtml='';
+  for(var p=0;p<n;p++)posOptsHtml+='<option value="'+p+'">第 '+(p+1)+' 站</option>';
+  list.innerHTML=SORT_ORIG.map(function(s,idx){
+    return '<div class="sort-row'+(focusIdx===idx?' focus':'')+'" data-origidx="'+idx+'">'
+      +'<span class="sort-handle" aria-label="拖曳排序" title="按住上下拖曳">⠿</span>'
+      +'<span class="sort-num">'+(idx+1)+'</span>'
+      +'<div class="sort-info"><div class="sort-name">'+E(s.n)+'</div>'+(s.tm?'<div class="sort-tm">'+E(s.tm)+'</div>':'')+'</div>'
+      +'<select class="sort-pos" aria-label="直接跳到第幾站">'+posOptsHtml+'</select>'
+      +'</div>';
+  }).join('');
+  refreshSortBadges();
+  if($('sortModal'))$('sortModal').hidden=false;
+  if(typeof focusIdx==='number'&&focusIdx>=0){
+    var targetRow=list.children[focusIdx];
+    if(targetRow&&targetRow.scrollIntoView)setTimeout(function(){targetRow.scrollIntoView({block:'center',behavior:'smooth'});},40);
+  }
+}
+function closeSortModal(){if($('sortModal'))$('sortModal').hidden=true;SORT_ORIG=[];}
+
+if($('btnOpenSort'))$('btnOpenSort').onclick=function(){openSortModal(-1)};
+if($('sortClose'))$('sortClose').onclick=closeSortModal;
+if($('btnSortCancel'))$('btnSortCancel').onclick=closeSortModal;
+if($('sortModal'))$('sortModal').addEventListener('click',function(ev){if(ev.target.id==='sortModal')closeSortModal()});
+if($('btnSortSave'))$('btnSortSave').onclick=function(){
+  var list=$('sortList');if(!list||!SORT_ORIG.length){closeSortModal();return;}
+  var rows=Array.prototype.slice.call(list.querySelectorAll('.sort-row'));
+  var nextStops=rows.map(function(r){return SORT_ORIG[+r.dataset.origidx];}).filter(Boolean);
+  if(nextStops.length===SORT_ORIG.length){
+    D[CUR].stops=nextStops;
+    EDIT_K=-1;DRAFT_IMGS.edit=[];
+    sv('itin',D);renderDay();refreshItinMap();
+    toast('✅ 已更新 Day '+(CUR+1)+' 行程順序與路線圖！');
+  }
+  closeSortModal();
+};
+
+/* 右側下拉選單：1 秒直接跳到目標順位 */
+if($('sortList'))$('sortList').addEventListener('change',function(ev){
+  var sel=ev.target;
+  if(!sel||!sel.classList.contains('sort-pos'))return;
+  var row=sel.closest('.sort-row'),list=$('sortList');
+  if(!row||!list)return;
+  var targetIdx=parseInt(sel.value,10);
+  var rows=Array.prototype.slice.call(list.querySelectorAll('.sort-row'));
+  var curIdx=rows.indexOf(row);
+  if(curIdx<0||isNaN(targetIdx)||targetIdx===curIdx)return;
+  rows.forEach(function(r){r.classList.remove('focus');});
+  if(targetIdx>=rows.length-1)list.appendChild(row);
+  else if(targetIdx<curIdx)list.insertBefore(row,rows[targetIdx]);
+  else list.insertBefore(row,rows[targetIdx+1]||null);
+  row.classList.add('focus');
+  refreshSortBadges();
+});
+
+/* 手指／滑鼠按住 ⠿ 即時拖曳排序（防 iOS 捲動衝突＋無跳動跟手定位） */
+(function(){
+  var list=$('sortList');if(!list)return;
+  var dragRow=null,startY=0,curDy=0,pid=null;
+
+  function onMove(ev){
+    if(!dragRow||(pid!==null&&ev.pointerId!==pid))return;
+    ev.preventDefault();
+    curDy=ev.clientY-startY;
+    dragRow.style.transform='translateY('+curDy+'px)';
+
+    var listRect=list.getBoundingClientRect();
+    if(ev.clientY<listRect.top+36)list.scrollTop-=10;
+    else if(ev.clientY>listRect.bottom-36)list.scrollTop+=10;
+
+    var dragRect=dragRow.getBoundingClientRect();
+    var centerY=dragRect.top+dragRect.height/2;
+    var rows=Array.prototype.slice.call(list.querySelectorAll('.sort-row'));
+    for(var i=0;i<rows.length;i++){
+      var sib=rows[i];
+      if(sib===dragRow)continue;
+      var sr=sib.getBoundingClientRect();
+      var sibMid=sr.top+sr.height/2;
+      var myIdx=rows.indexOf(dragRow);
+      if((i<myIdx&&centerY<sibMid)||(i>myIdx&&centerY>sibMid)){
+        var oldLayoutTop=dragRect.top-curDy;
+        if(i<myIdx)list.insertBefore(dragRow,sib);
+        else list.insertBefore(dragRow,sib.nextSibling);
+        var newLayoutTop=dragRow.getBoundingClientRect().top-curDy;
+        startY+=(newLayoutTop-oldLayoutTop);
+        curDy=ev.clientY-startY;
+        dragRow.style.transform='translateY('+curDy+'px)';
+        refreshSortBadges();
+        try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}
+        break;
+      }
+    }
+  }
+
+  function onEnd(ev){
+    if(!dragRow||(pid!==null&&ev.pointerId!==undefined&&ev.pointerId!==pid))return;
+    dragRow.classList.remove('dragging');
+    dragRow.style.transform='';
+    dragRow=null;pid=null;curDy=0;
+    window.removeEventListener('pointermove',onMove);
+    window.removeEventListener('pointerup',onEnd);
+    window.removeEventListener('pointercancel',onEnd);
+  }
+
+  list.addEventListener('pointerdown',function(ev){
+    var handle=ev.target.closest&&ev.target.closest('.sort-handle');
+    if(!handle)return;
+    var row=handle.closest('.sort-row');
+    if(!row)return;
+    ev.preventDefault();
+    Array.prototype.slice.call(list.querySelectorAll('.sort-row')).forEach(function(r){r.classList.remove('focus');});
+    dragRow=row;
+    pid=ev.pointerId;
+    startY=ev.clientY;
+    curDy=0;
+    dragRow.classList.add('dragging','focus');
+    try{handle.setPointerCapture(pid);}catch(e){}
+    window.addEventListener('pointermove',onMove,{passive:false});
+    window.addEventListener('pointerup',onEnd);
+    window.addEventListener('pointercancel',onEnd);
+  });
+})();
 
 /* 想去清單一鍵排入行程彈窗 */
 var PLAN_WISH_IDX=-1;
