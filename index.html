@@ -465,8 +465,9 @@ a.tel{
 .tag-btn.tg-spot{background:var(--acc-tint);border-color:transparent;color:var(--acc)}
 .sum{background:var(--card-sub);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14px}
 .sum .row{border:0;padding:4px 0}
-/* AI 智慧辨識松煙暖苔精品卡 */
+/* AI 智慧辨識松煙暖苔精品卡（含香檳金流光掃描） */
 .scan-card{
+  position:relative;overflow:hidden;
   margin-top:14px;padding:14px 15px;border-radius:20px;
   background:linear-gradient(135deg,var(--surface) 0%,var(--panel) 100%);
   border:1px solid rgba(93,112,73,.28);
@@ -475,6 +476,23 @@ a.tel{
 :root[data-theme="dark"] .scan-card{
   border-color:rgba(180,201,152,.26);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.scan-shimmer{position:relative;overflow:hidden}
+.scan-card::after,.scan-shimmer::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(110deg,transparent 22%,rgba(255,252,240,.72) 48%,rgba(196,158,98,.28) 56%,transparent 78%);
+  transform:translateX(-115%);
+}
+:root[data-theme="dark"] .scan-card::after,:root[data-theme="dark"] .scan-shimmer::after{
+  background:linear-gradient(110deg,transparent 22%,rgba(224,190,134,.22) 48%,rgba(180,201,152,.16) 56%,transparent 78%);
+}
+.scan-card:has(.busy)::after,.scan-shimmer:has(.busy)::after,
+.scan-card.scanning::after,.scan-shimmer.scanning::after{
+  animation:goldSweep 1.35s cubic-bezier(.4,0,.2,1) infinite;
+}
+@keyframes goldSweep{
+  0%{transform:translateX(-115%);opacity:1}
+  100%{transform:translateX(115%);opacity:1}
 }
 /* 手動新增表單清爽摺疊條 */
 .manual-fold{margin-top:12px}
@@ -500,25 +518,64 @@ a.tel{
 .home-hero::after{
   content:"";position:absolute;right:-32px;top:-32px;width:185px;height:185px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,253,246,.74) 0%,rgba(178,138,79,.18) 52%,transparent 74%);pointer-events:none;
+  will-change:transform,opacity;animation:heroBreathe 7.5s ease-in-out infinite;
+}
+@keyframes heroBreathe{
+  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.86}
+  50%{transform:translate3d(-10px,7px,0) scale(1.14);opacity:1}
+}
+@keyframes goldRuleIn{
+  from{transform:scaleX(0);opacity:0}
+  to{transform:scaleX(1);opacity:1}
+}
+@keyframes heroRise{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
+.hero-motes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero-motes span{
+  position:absolute;top:-8px;border-radius:999px;pointer-events:none;will-change:transform,opacity;
+  animation:moteDrift var(--dur,9.5s) linear infinite;animation-delay:var(--del,0s);
+}
+.hero-motes span:nth-child(1){left:14%;width:4px;height:4px;--dur:9.2s;--del:-1.6s;--dx:14px;--op:.62;background:rgba(255,254,249,.9);box-shadow:0 0 6px rgba(255,255,255,.75)}
+.hero-motes span:nth-child(2){left:32%;width:3px;height:3px;--dur:11.2s;--del:-4.8s;--dx:-11px;--op:.52;background:rgba(178,138,79,.74);box-shadow:0 0 6px rgba(178,138,79,.45)}
+.hero-motes span:nth-child(3){left:54%;width:4.5px;height:4.5px;--dur:9.8s;--del:-7.2s;--dx:16px;--op:.55;background:rgba(255,254,249,.88);box-shadow:0 0 6px rgba(255,255,255,.7)}
+.hero-motes span:nth-child(4){left:71%;width:3px;height:3px;--dur:12.0s;--del:-2.9s;--dx:-9px;--op:.58;background:rgba(178,138,79,.74);box-shadow:0 0 6px rgba(178,138,79,.45)}
+.hero-motes span:nth-child(5){left:86%;width:3.5px;height:3.5px;--dur:8.8s;--del:-5.4s;--dx:-14px;--op:.50;background:rgba(255,254,249,.86);box-shadow:0 0 6px rgba(255,255,255,.65)}
+.hero-motes span:nth-child(6){left:44%;width:2.5px;height:2.5px;--dur:12.6s;--del:-8.5s;--dx:11px;--op:.46;background:rgba(178,138,79,.68);box-shadow:0 0 5px rgba(178,138,79,.4)}
+:root[data-theme="dark"] .hero-motes span:nth-child(odd){background:rgba(247,248,240,.65);box-shadow:0 0 6px rgba(247,248,240,.35)}
+:root[data-theme="dark"] .hero-motes span:nth-child(even){background:rgba(224,190,134,.72);box-shadow:0 0 6px rgba(224,190,134,.4)}
+@keyframes moteDrift{
+  0%{transform:translate3d(0,-6px,0);opacity:0}
+  18%{opacity:var(--op,.55)}
+  82%{opacity:var(--op,.55)}
+  100%{transform:translate3d(var(--dx,12px),158px,0);opacity:0}
 }
 .hero-wm{
   position:absolute;right:14px;bottom:10px;width:78px;height:78px;opacity:.12;color:#7d8c63;pointer-events:none;
 }
 .hero-kicker{
+  position:relative;z-index:1;
   font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.24em;
   color:#546840;text-transform:uppercase;margin:0 0 6px;
+  animation:heroRise .42s cubic-bezier(.22,1,.36,1) both;
 }
 .hero-title{
+  position:relative;z-index:1;
   font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.10em;
   margin:0;color:#262d1c;line-height:1.25;
+  animation:heroRise .48s cubic-bezier(.22,1,.36,1) .05s both;
 }
 .hero-title::after{
   content:"";display:block;width:34px;height:1.5px;background:linear-gradient(90deg,#b28a4f,rgba(178,138,79,.22));margin:9px 0 7px;
+  transform-origin:left center;animation:goldRuleIn .78s cubic-bezier(.22,1,.36,1) .14s both;
 }
 .hero-sub{
+  position:relative;z-index:1;
   font-size:12px;color:#5c644c;margin:0;letter-spacing:.05em;
+  animation:heroRise .48s cubic-bezier(.22,1,.36,1) .10s both;
 }
-.hero-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+.hero-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1;animation:heroRise .52s cubic-bezier(.22,1,.36,1) .15s both}
 .home-hero .meta-pill{
   background:rgba(255,254,249,.80);color:#434c35;border:1px solid rgba(93,112,73,.24);
   padding:5px 11px;font-size:11.5px;backdrop-filter:blur(6px);
@@ -1040,8 +1097,16 @@ nav.bnav{
   border-top:1px solid var(--line);
   padding:7px 4px calc(7px + env(safe-area-inset-bottom,0px));
 }
-.bnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.bnav-in{position:relative;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.bnav-slider{
+  position:absolute;top:0;bottom:0;left:0;border-radius:999px;
+  background:var(--acc-soft);pointer-events:none;z-index:0;opacity:0;
+  will-change:transform,width;
+  transition:transform .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1),opacity .2s ease;
+}
+.bnav-slider.no-anim{transition:none}
 .bnav button{
+  position:relative;z-index:1;
   border:0;background:none;color:var(--mute);font:inherit;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:2px;padding:6px 1px;cursor:pointer;border-radius:999px;
@@ -1051,8 +1116,30 @@ nav.bnav{
 .bnav button .lb{font-size:10.5px;font-weight:500;line-height:1.15;white-space:nowrap}
 .bnav button[aria-selected="true"]{color:var(--acc);background:var(--acc-soft)}
 :root[data-theme="dark"] .bnav button[aria-selected="true"]{color:var(--acc);background:var(--acc-soft)}
+.bnav-in.has-slider button[aria-selected="true"]{background:transparent}
 .bnav button[aria-selected="true"] .lb{font-weight:700}
 .bnav button[aria-selected="true"] .ic svg{stroke-width:2.2}
+/* 行程卡片交錯浮現＋勾選微彈 */
+@keyframes tlReveal{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+.tl-item.tl-enter{animation:tlReveal .36s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 38ms) both}
+@keyframes checkPop{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.24)}
+  72%{transform:scale(.92)}
+  100%{transform:scale(1)}
+}
+.tl-item.just-popped .tl-node,
+.tl-item.just-popped .done-btn{animation:checkPop .34s cubic-bezier(.22,1,.36,1)}
+input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){
+  .home-hero::after,.hero-motes span,.hero-kicker,.hero-title,.hero-title::after,.hero-sub,.hero-pills,
+  .tl-item.tl-enter,.tl-item.just-popped .tl-node,.tl-item.just-popped .done-btn,
+  .scan-card::after,.scan-shimmer::after,input[type="checkbox"]:checked{animation:none !important}
+  .bnav-slider{transition:none !important}
+}
 #toast{
   position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%) translateY(16px);
@@ -1085,6 +1172,7 @@ nav.bnav{
   <!-- 首頁總覽分頁（京都暖金和紙旅宿風） -->
   <div id="view-home">
     <section class="home-hero" id="homeHero">
+      <div class="hero-motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <svg class="hero-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5c6-1.4 13-1.4 19 0M4.5 10.5h15M7.5 6.5v14M16.5 6.5v14M12 6.5v4"/></svg>
       <p class="hero-kicker">2027 · OSAKA · KYOTO · NARA</p>
       <h1 class="hero-title">關西八日行</h1>
@@ -1588,6 +1676,7 @@ nav.bnav{
 
 <nav class="bnav" aria-label="主導覽">
   <div class="bnav-in" id="bnav" role="tablist">
+    <span class="bnav-slider" id="bnavSlider" aria-hidden="true"></span>
     <button id="nav-home" type="button" role="tab" data-v="home" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg></span><span class="lb">首頁</span></button>
     <button id="nav-itin" type="button" role="tab" data-v="itin" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span class="lb">行程</span></button>
     <button id="nav-tix" type="button" role="tab" data-v="tix" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg></span><span class="lb">票券</span></button>
@@ -1649,7 +1738,7 @@ nav.bnav{
       </div>
     </div>
     <div id="jpMenuBox" hidden style="margin-bottom:8px">
-      <div class="scan-head" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
+      <div class="scan-head scan-shimmer" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
         <div>
           <p class="scan-title" style="font-size:14px">🍜 拍日文菜單翻譯點餐</p>
           <p class="scan-sub">自動翻菜名＋台幣換算，勾選想吃的菜直接變點餐大字卡</p>
@@ -1662,7 +1751,7 @@ nav.bnav{
       <div id="jpMenuStatus" class="tk" style="margin-top:6px" hidden></div>
     </div>
     <div id="jpProdBox" hidden style="margin-bottom:8px">
-      <div class="scan-head" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
+      <div class="scan-head scan-shimmer" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
         <div>
           <p class="scan-title" style="font-size:14px">💊 拍藥妝／零食包裝解說</p>
           <p class="scan-sub">拍正面或背面說明，立刻看功效、吃法、禁忌與免稅規定</p>
@@ -1675,7 +1764,7 @@ nav.bnav{
       <div id="jpProdStatus" class="tk" style="margin-top:6px" hidden></div>
     </div>
     <div id="jpSignBox" hidden style="margin-bottom:8px">
-      <div class="scan-head" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
+      <div class="scan-head scan-shimmer" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
         <div>
           <p class="scan-title" style="font-size:14px">🪧 拍告示／售票機／候位牌／抽籤</p>
           <p class="scan-sub">拍售票機按鈕、餐廳排隊規則、公休看板或神社籤詩，秒翻重點＋操作建議</p>
@@ -2128,6 +2217,21 @@ function buildDayTabs(){
 }
 buildDayTabs();
 
+var BNAV_READY=false;
+function moveBnavSlider(v,instant){
+  var nav=$('bnav'),sl=$('bnavSlider'),btn=$('nav-'+v);
+  if(!nav||!sl||!btn||!btn.offsetWidth)return;
+  if(instant)sl.classList.add('no-anim');
+  sl.style.width=btn.offsetWidth+'px';
+  sl.style.transform='translate3d('+btn.offsetLeft+'px,0,0)';
+  sl.style.opacity='1';
+  nav.classList.add('has-slider');
+  if(instant){void sl.offsetWidth;sl.classList.remove('no-anim');}
+  BNAV_READY=true;
+}
+window.addEventListener('resize',function(){moveBnavSlider(CUR_VIEW,true);});
+window.addEventListener('orientationchange',function(){setTimeout(function(){moveBnavSlider(CUR_VIEW,true);},120);});
+
 function switchView(v,keepHash){
   if(VIEWS.indexOf(v)<0)v='home';
   CUR_VIEW=v;
@@ -2142,6 +2246,7 @@ function switchView(v,keepHash){
     var btn=$('nav-'+k);
     if(btn)btn.setAttribute('aria-selected',k===v?'true':'false');
   }
+  moveBnavSlider(v,!BNAV_READY);
   if(dayTabs){
     dayTabs.hidden=(v!=='itin');
     dayTabs.style.display=(v==='itin')?'flex':'none';
@@ -2151,7 +2256,7 @@ function switchView(v,keepHash){
   if(v==='home'&&typeof renderTodayCard==='function')renderTodayCard();
   if(v==='itin'){
     syncDayTabActive();
-    renderDay();
+    renderDay({animate:true});
     setTimeout(function(){refreshItinMap();},60);
     setTimeout(function(){if(ITIN_MAP)ITIN_MAP.invalidateSize();},220);
   }
@@ -2197,15 +2302,17 @@ function showDay(i,keepScroll){
   if(CUR_VIEW!=='itin')switchView('itin',true);
   else{
     syncDayTabActive();
-    renderDay();
+    renderDay({animate:true});
     refreshItinMap();
   }
   try{if(location.hash!=='#day'+(i+1))history.replaceState(null,'','#day'+(i+1))}catch(e){}
   if(!keepScroll)try{window.scrollTo(0,0)}catch(e){}
 }
 
-function renderDay(){
+function renderDay(opts){
   var x=D[CUR];
+  var doAnim=!!(opts&&opts.animate);
+  var popIdx=(opts&&typeof opts.popIdx==='number')?opts.popIdx:-1;
   if($('itinTitle'))$('itinTitle').textContent='Day '+(CUR+1)+'｜'+x.t;
   var doneCnt=x.stops.filter(function(s){return!!s.done}).length;
   if($('itinSub'))$('itinSub').textContent='2027/'+x.d+'｜已完成 '+doneCnt+'/'+x.stops.length+' 站　點「已訪」可打勾記錄';
@@ -2213,7 +2320,9 @@ function renderDay(){
   x.stops.forEach(function(s,k){
     var isMain=k===0||(s.tm&&s.tm.length>0);
     var isDone=!!s.done;
-    h+='<div class="tl-item'+(isDone?' visited':'')+'"><span class="tl-node">'+(isDone?'✓':(k+1))+'</span><article class="stop-card'+(isMain?' main-spot':'')+(isDone?' visited':'')+'">';
+    var tlCls='tl-item'+(isDone?' visited':'')+(doAnim?' tl-enter':'')+(popIdx===k?' just-popped':'');
+    var tlSty=doAnim?(' style="--i:'+Math.min(k,7)+'"'):'';
+    h+='<div class="'+tlCls+'"'+tlSty+'><span class="tl-node">'+(isDone?'✓':(k+1))+'</span><article class="stop-card'+(isMain?' main-spot':'')+(isDone?' visited':'')+'">';
     h+='<div class="stop-top">'
       +'<h3 class="stop-title"><span class="stop-name-txt">'+E(s.n)+'</span></h3>'
       +'<div class="stop-acts">'
@@ -4142,7 +4251,7 @@ document.addEventListener('click',function(ev){
   else if(d.cancel!==undefined){EDIT_K=-1;DRAFT_IMGS.edit=[];renderDay()}
   else if(d.done!==undefined){
     var dk=+d.done,stObj=D[CUR].stops[dk];
-    if(stObj){stObj.done=!stObj.done;sv('itin',D);renderDay();toast(stObj.done?'✓ 已標記造訪：'+stObj.n:'已取消造訪標記');}
+    if(stObj){stObj.done=!stObj.done;sv('itin',D);renderDay({popIdx:dk});toast(stObj.done?'✓ 已標記造訪：'+stObj.n:'已取消造訪標記');}
   }
   else if(d.save!==undefined){
     var k=+d.save,n=$('en').value.trim();if(!n)return;
@@ -6386,6 +6495,7 @@ try{rk();}catch(e){}
 try{rt();}catch(e){}
 try{re();}catch(e){}
 try{route();}catch(e){try{switchView('home',true);}catch(_){}}
+try{requestAnimationFrame(function(){moveBnavSlider(CUR_VIEW,true);});}catch(e){}
 if(GAS_URL)try{cloudPull(true);}catch(e){}
 window.addEventListener('hashchange',function(){try{route();}catch(e){}});
 try{fetchFX(false);}catch(e){}
