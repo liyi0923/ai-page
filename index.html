@@ -594,9 +594,11 @@ a.tel{
 .hero-scene .ky-mist-1{fill:#fffdf8;opacity:.42;animation:mistDrift 16s ease-in-out infinite}
 .hero-scene .ky-mist-2{fill:#f6efe0;opacity:.34;animation:mistDrift2 22s ease-in-out -6s infinite}
 .hero-scene .ky-birds{stroke:#546840;fill:none;opacity:.55;animation:birdGlide 19s linear infinite}
-.hero-scene .ky-train{animation:trainCruise 14s linear infinite}
-.hero-scene .ky-train-body{fill:#3b4a2e}
-.hero-scene .ky-train-win{fill:#f7e2a8}
+.ky-train{animation:trainCruise 11s linear -3.2s infinite;will-change:transform}
+.ky-train-body{fill:#26331c}
+.ky-train-stripe{fill:#d9b677}
+.ky-train-win{fill:#fff1ba}
+.ky-train-beam{fill:#ffe8a6;opacity:.34}
 :root[data-theme="dark"] .hero-scene .ky-sky1{stop-color:#1d2419}
 :root[data-theme="dark"] .hero-scene .ky-sky2{stop-color:#272f21}
 :root[data-theme="dark"] .hero-scene .ky-sky3{stop-color:#2d281d}
@@ -607,8 +609,8 @@ a.tel{
 :root[data-theme="dark"] .hero-scene .ky-mist-1{fill:#9fb389;opacity:.16}
 :root[data-theme="dark"] .hero-scene .ky-mist-2{fill:#dfbe86;opacity:.12}
 :root[data-theme="dark"] .hero-scene .ky-birds{stroke:#e0be86;opacity:.46}
-:root[data-theme="dark"] .hero-scene .ky-train-body{fill:#161d12}
-:root[data-theme="dark"] .hero-scene .ky-train-win{fill:#ffd98a}
+:root[data-theme="dark"] .ky-train-body{fill:#161d12}
+:root[data-theme="dark"] .ky-train-win{fill:#ffd98a}
 @keyframes bambooSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.2deg)}}
 @keyframes mistDrift{0%,100%{transform:translateX(-16px)}50%{transform:translateX(18px)}}
 @keyframes mistDrift2{0%,100%{transform:translateX(16px)}50%{transform:translateX(-18px)}}
@@ -620,8 +622,8 @@ a.tel{
   100%{transform:translate(330px,-20px) scale(.8);opacity:0}
 }
 @keyframes trainCruise{
-  0%{transform:translateX(-110px)}
-  100%{transform:translateX(470px)}
+  0%{transform:translateX(-96px)}
+  100%{transform:translateX(440px)}
 }
 /* 頂部 AI 助理呼吸光環 & 紙鶴歡迎動圖 & 思考波浪點 */
 .ai-pulse-btn{position:relative}
@@ -754,15 +756,19 @@ a.tel{
 :root[data-theme="dark"] .home-hero .meta-pill.warn{
   background:rgba(234,152,119,.24);color:#ffd9c9;border-color:rgba(234,152,119,.42);
 }
-/* 行程頁京都畫報頂欄 */
+/* 行程頁京都畫報頂欄（底部留出專屬軌道高度，確保 Day 1–8 電車動圖皆完整顯示） */
 .itin-hero-head{
-  position:relative;overflow:hidden;border-radius:22px;padding:15px 16px 14px;margin:2px 0 14px;
+  position:relative;overflow:hidden;border-radius:22px;padding:15px 16px 30px;margin:2px 0 14px;
+  min-height:112px;
   border:1px solid var(--glass-bdr);box-shadow:var(--glass-shd);
   background:linear-gradient(142deg,#dfe7d5 0%,#ece7d4 56%,#dfd0b3 100%);
 }
 .itin-hero-head::after{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(26,33,21,.28) 0%,rgba(26,33,21,.64) 100%);
+  background:linear-gradient(180deg,rgba(26,33,21,.52) 0%,rgba(26,33,21,.44) 68%,rgba(26,33,21,.16) 100%);
+}
+.itin-rail-svg{
+  position:absolute;left:0;right:0;bottom:0;width:100%;height:26px;z-index:2;pointer-events:none;display:block;
 }
 .itin-hero-inner{position:relative;z-index:2;color:#fffef9}
 .itin-hero-head h2{
@@ -1315,7 +1321,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   .home-hero::after,.hero-motes span,.hero-kicker,.hero-title,.hero-title::after,.hero-sub,.hero-pills,
   .tl-item.tl-enter,.tl-item.just-popped .tl-node,.tl-item.just-popped .done-btn,
   .scan-card::after,.scan-shimmer::after,input[type="checkbox"]:checked,
-  .hero-scene .ky-bm,.hero-scene .ky-mist-1,.hero-scene .ky-mist-2,.hero-scene .ky-birds,.hero-scene .ky-train,
+  .hero-scene .ky-bm,.hero-scene .ky-mist-1,.hero-scene .ky-mist-2,.hero-scene .ky-birds,.ky-train,
   .wx-sun-rays,.wx-sun-rays-sm,.wx-cloud,.wx-cloud-b,.wx-drop-1,.wx-drop-2,.wx-drop-3,.wx-flake-1,.wx-flake-2,.wx-flake-3,.wx-bolt,
   .flight-plane,.ai-pulse-btn::after,.crane-svg,.typing-dots i,.bnav button[aria-selected="true"] .ic svg{animation:none !important}
   .bnav-slider{transition:none !important}
@@ -1539,7 +1545,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   <!-- 行程分頁 -->
   <div id="view-itin" hidden>
     <div class="itin-hero-head">
-      <svg class="hero-scene" viewBox="0 0 420 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <svg class="hero-scene" viewBox="0 0 420 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <linearGradient id="kySkyItin" x1="0" y1="0" x2="1" y2="1">
             <stop class="ky-sky1" offset="0%" stop-color="#dfe7d5"/>
@@ -1549,22 +1555,28 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
         </defs>
         <rect width="420" height="120" fill="url(#kySkyItin)"/>
         <path class="ky-m1" d="M0 78 Q95 40 198 66 T420 52 L420 120 L0 120 Z" opacity=".52"/>
-        <ellipse class="ky-mist-1" cx="180" cy="76" rx="130" ry="14"/>
+        <ellipse class="ky-mist-1" cx="180" cy="72" rx="135" ry="14"/>
         <path class="ky-m2" d="M0 94 Q130 62 256 84 T420 72 L420 120 L0 120 Z" opacity=".68"/>
-        <line x1="0" y1="108" x2="420" y2="108" stroke="rgba(255,254,249,.28)" stroke-width="1"/>
-        <g class="ky-train" transform="translate(0,95)">
-          <rect class="ky-train-body" x="0" y="2" width="26" height="10" rx="3"/>
-          <rect class="ky-train-body" x="28" y="2" width="26" height="10" rx="2.5"/>
-          <rect class="ky-train-body" x="56" y="2" width="28" height="10" rx="4"/>
-          <rect class="ky-train-win" x="4" y="4.5" width="4" height="3.5" rx=".7"/>
-          <rect class="ky-train-win" x="10.5" y="4.5" width="4" height="3.5" rx=".7"/>
-          <rect class="ky-train-win" x="17" y="4.5" width="4" height="3.5" rx=".7"/>
-          <rect class="ky-train-win" x="32" y="4.5" width="4" height="3.5" rx=".7"/>
-          <rect class="ky-train-win" x="38.5" y="4.5" width="4" height="3.5" rx=".7"/>
-          <rect class="ky-train-win" x="45" y="4.5" width="4" height="3.5" rx=".7"/>
-          <rect class="ky-train-win" x="60" y="4.5" width="4.5" height="3.5" rx=".7"/>
-          <rect class="ky-train-win" x="67" y="4.5" width="4.5" height="3.5" rx=".7"/>
-          <rect class="ky-train-win" x="74" y="4.5" width="5.5" height="3.5" rx=".8"/>
+      </svg>
+      <svg class="itin-rail-svg" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="21" x2="420" y2="21" stroke="rgba(255,254,249,.42)" stroke-width="1.2"/>
+        <g class="ky-train">
+          <polygon class="ky-train-beam" points="86,15 114,11 114,20 86,19"/>
+          <rect class="ky-train-body" x="0" y="9" width="26" height="11" rx="3"/>
+          <rect class="ky-train-body" x="28" y="9" width="26" height="11" rx="2.5"/>
+          <rect class="ky-train-body" x="56" y="9" width="30" height="11" rx="4"/>
+          <rect class="ky-train-stripe" x="1" y="17.5" width="24" height="1.2" rx=".6"/>
+          <rect class="ky-train-stripe" x="29" y="17.5" width="24" height="1.2" rx=".6"/>
+          <rect class="ky-train-stripe" x="57" y="17.5" width="27" height="1.2" rx=".6"/>
+          <rect class="ky-train-win" x="4" y="11.5" width="4.2" height="3.8" rx=".8"/>
+          <rect class="ky-train-win" x="10.5" y="11.5" width="4.2" height="3.8" rx=".8"/>
+          <rect class="ky-train-win" x="17" y="11.5" width="4.2" height="3.8" rx=".8"/>
+          <rect class="ky-train-win" x="32" y="11.5" width="4.2" height="3.8" rx=".8"/>
+          <rect class="ky-train-win" x="38.5" y="11.5" width="4.2" height="3.8" rx=".8"/>
+          <rect class="ky-train-win" x="45" y="11.5" width="4.2" height="3.8" rx=".8"/>
+          <rect class="ky-train-win" x="60" y="11.5" width="4.8" height="3.8" rx=".8"/>
+          <rect class="ky-train-win" x="67" y="11.5" width="4.8" height="3.8" rx=".8"/>
+          <rect class="ky-train-win" x="74.5" y="11.5" width="6" height="3.8" rx="1"/>
         </g>
       </svg>
       <div class="itin-hero-inner">
