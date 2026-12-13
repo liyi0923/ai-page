@@ -1025,7 +1025,7 @@ a.tel{
 }
 .sheet-scroll{
   flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding-right:2px;
+  overscroll-behavior:contain;padding-right:2px;
 }
 @keyframes speakPulse{
   0%{box-shadow:0 0 0 0 rgba(178,138,79,.46)}
@@ -1438,7 +1438,7 @@ a.tel{
 .jp-sheet .pills{padding:2px 0 6px;align-items:center;min-height:38px}
 .jp-list{
   flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  display:flex;flex-direction:column;gap:8px;padding-right:2px;margin-top:4px;
+  overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding-right:2px;margin-top:4px;
 }
 .jp-item{
   width:100%;text-align:left;padding:11px 13px;border-radius:15px;border:1px solid var(--line);
@@ -1731,6 +1731,7 @@ a.tel{
   position:fixed;inset:0;z-index:95;background:rgba(34,40,26,.56);
   display:flex;align-items:center;justify-content:center;padding:18px;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  overscroll-behavior:contain;
 }
 .modal-bg[hidden]{display:none}
 .driver-card{
@@ -2897,7 +2898,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 
 <div id="toast" role="status"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script id="leafletScript" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" async></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 var G=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
@@ -3562,7 +3563,11 @@ function makeTileLayer(map){
 }
 function refreshItinMap(){
   var el=$('itinMap');
-  if(typeof L==='undefined'||!el||el.offsetParent===null)return;
+  if(!el||el.offsetParent===null)return;
+  if(typeof L==='undefined'){
+    if($('mapHint'))$('mapHint').textContent=navigator.onLine?'🗺️ 地圖引擎載入中…':'📴 離線模式：仍可點下方 Google 地圖／導航';
+    return;
+  }
   if(!ITIN_MAP){
     ITIN_MAP=L.map('itinMap',{zoomControl:true}).setView(HOTEL_POS,13);
     makeTileLayer(ITIN_MAP);
@@ -4158,6 +4163,7 @@ if($('tixScanInput'))$('tixScanInput').addEventListener('change',async function(
   var rawFiles=ev.target.files?Array.prototype.slice.call(ev.target.files):[];
   ev.target.value='';
   if(!rawFiles.length||TIX_SCAN_BUSY)return;
+  if(!navigator.onLine){toast('📴 目前離線，AI 辨識票券需要網路連線');return;}
   if(rawFiles.length>6){rawFiles=rawFiles.slice(0,6);toast('一次最多辨識 6 張票券截圖，已取前 6 張');}
   TIX_SCAN_BUSY=true;
   PENDING_TIX_SCAN=[];
@@ -4570,6 +4576,7 @@ if($('receiptScanInput'))$('receiptScanInput').addEventListener('change',async f
   var file=ev.target.files&&ev.target.files[0];
   ev.target.value='';
   if(!file||SCAN_BUSY)return;
+  if(!navigator.onLine){toast('📴 目前離線，AI 拍收據需要網路連線');return;}
   SCAN_BUSY=true;
   var btn=$('receiptScanBtn'),resBox=$('receiptScanRes'),sec=0,secTimer=null;
   if(btn)btn.classList.add('busy');
@@ -4929,6 +4936,7 @@ if($('buyScanInput'))$('buyScanInput').addEventListener('change',async function(
   var rawFiles=ev.target.files?Array.prototype.slice.call(ev.target.files):[];
   ev.target.value='';
   if(!rawFiles.length||BUY_SCAN_BUSY)return;
+  if(!navigator.onLine){toast('📴 目前離線，AI 截圖辨識需要網路連線');return;}
   if(rawFiles.length>8){rawFiles=rawFiles.slice(0,8);toast('一次最多辨識 8 張截圖，已取前 8 張');}
   BUY_SCAN_BUSY=true;
   PENDING_BUY_SCAN=[];
@@ -6834,6 +6842,7 @@ if($('jpMenuInput'))$('jpMenuInput').addEventListener('change',async function(ev
   var file=ev.target.files&&ev.target.files[0];
   ev.target.value='';
   if(!file||JP_MENU_BUSY)return;
+  if(!navigator.onLine){toast('📴 目前離線，AI 翻譯菜單需要網路連線');return;}
   JP_MENU_BUSY=true;
   var btn=$('jpMenuBtn'),st=$('jpMenuStatus'),sec=0,tm=null;
   if(btn)btn.classList.add('busy');
@@ -6875,6 +6884,7 @@ if($('jpProdInput'))$('jpProdInput').addEventListener('change',async function(ev
   var file=ev.target.files&&ev.target.files[0];
   ev.target.value='';
   if(!file||JP_PROD_BUSY)return;
+  if(!navigator.onLine){toast('📴 目前離線，AI 翻譯包裝需要網路連線');return;}
   JP_PROD_BUSY=true;
   var btn=$('jpProdBtn'),st=$('jpProdStatus'),sec=0,tm=null;
   if(btn)btn.classList.add('busy');
@@ -6915,6 +6925,7 @@ if($('jpSignInput'))$('jpSignInput').addEventListener('change',async function(ev
   var file=ev.target.files&&ev.target.files[0];
   ev.target.value='';
   if(!file||JP_SIGN_BUSY)return;
+  if(!navigator.onLine){toast('📴 目前離線，AI 畫面解讀需要網路連線');return;}
   JP_SIGN_BUSY=true;
   var btn=$('jpSignBtn'),st=$('jpSignStatus'),sec=0,tm=null;
   if(btn)btn.classList.add('busy');
@@ -7089,6 +7100,7 @@ if($('wishScanInput'))$('wishScanInput').addEventListener('change',async functio
   var rawFiles=ev.target.files?Array.prototype.slice.call(ev.target.files):[];
   ev.target.value='';
   if(!rawFiles.length||WISH_SCAN_BUSY)return;
+  if(!navigator.onLine){toast('📴 目前離線，AI 匯入想去需要網路連線');return;}
   if(rawFiles.length>8){rawFiles=rawFiles.slice(0,8);toast('一次最多辨識 8 張截圖，已取前 8 張');}
   WISH_SCAN_BUSY=true;
   PENDING_WISH_SCAN=[];
@@ -7973,31 +7985,54 @@ function wmoAnimSvg(code){
   if(code>=95)return storm;
   return sunCloud;
 }
+function renderWxList(list,cacheStamp){
+  var wl=$('wxList'),cities=['大阪','京都','奈良'];
+  if(!wl||!Array.isArray(list)||!list.length)return;
+  WX_CACHE=list.slice(0,3);
+  wl.innerHTML=WX_CACHE.map(function(c,idx){
+    var now=Math.round(c.current.temperature_2m);
+    var mn=Math.round(c.daily.temperature_2m_min[0]);
+    var mx=Math.round(c.daily.temperature_2m_max[0]);
+    var pop=c.daily.precipitation_probability_max&&c.daily.precipitation_probability_max[0]!=null?Math.round(c.daily.precipitation_probability_max[0]):null;
+    var wcode=c.current.weather_code||0;
+    var m=wmoMeta(wcode);
+    return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(wcode)+'</span><div><span class="wx-city">'+cities[idx]+'</span><span class="wx-cond">'+m.tx+(pop!==null?' · ☔'+pop+'%':'')+(cacheStamp&&idx===0?' · 快取':'')+'</span></div></div><div class="wx-info"><b>現在 '+now+'°</b><small>今天 '+mn+'° – '+mx+'°</small></div></div>';
+  }).join('');
+  renderWxForecast(WX_FC_CITY);
+}
 function fetchKansaiWeather(manual){
   var wl=$('wxList');
   if(!wl)return;
+  var cities=['大阪','京都','奈良'];
+  var cachedWx=null;
+  try{cachedWx=JSON.parse(localStorage.getItem('osaka_wx_v1')||'null');}catch(_){}
+  if(!manual&&cachedWx&&Array.isArray(cachedWx.list)&&cachedWx.list[0]&&cachedWx.list[0].current){
+    renderWxList(cachedWx.list,cachedWx.savedAt||1);
+  }
+  if(!navigator.onLine){
+    if(!WX_CACHE.length){
+      wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(2)+'</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
+    }
+    if(manual)toast('📴 目前離線，已顯示最近快取天氣');
+    return;
+  }
   if(manual&&$('wxRefreshBtn'))$('wxRefreshBtn').textContent='更新中…';
   var url='https://api.open-meteo.com/v1/forecast?latitude=34.6937,35.0116,34.6851&longitude=135.5023,135.7681,135.8048&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Asia%2FTokyo&forecast_days=16';
-  var cities=['大阪','京都','奈良'];
-  fetch(url).then(function(r){return r.json()}).then(function(arr){
+  var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  var tm=ctrl?setTimeout(function(){ctrl.abort()},10000):null;
+  fetch(url,{signal:ctrl?ctrl.signal:undefined}).then(function(r){return r.json()}).then(function(arr){
     var list=Array.isArray(arr)?arr:[arr];
     if(!list[0]||!list[0].current)throw new Error('no weather');
-    WX_CACHE=list.slice(0,3);
-    wl.innerHTML=WX_CACHE.map(function(c,idx){
-      var now=Math.round(c.current.temperature_2m);
-      var mn=Math.round(c.daily.temperature_2m_min[0]);
-      var mx=Math.round(c.daily.temperature_2m_max[0]);
-      var pop=c.daily.precipitation_probability_max&&c.daily.precipitation_probability_max[0]!=null?Math.round(c.daily.precipitation_probability_max[0]):null;
-      var wcode=c.current.weather_code||0;
-      var m=wmoMeta(wcode);
-      return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(wcode)+'</span><div><span class="wx-city">'+cities[idx]+'</span><span class="wx-cond">'+m.tx+(pop!==null?' · ☔'+pop+'%':'')+'</span></div></div><div class="wx-info"><b>現在 '+now+'°</b><small>今天 '+mn+'° – '+mx+'°</small></div></div>';
-    }).join('');
-    renderWxForecast(WX_FC_CITY);
+    try{localStorage.setItem('osaka_wx_v1',JSON.stringify({list:list.slice(0,3),savedAt:Date.now()}));}catch(_){}
+    renderWxList(list.slice(0,3),0);
     if(manual)toast('已更新關西即時天氣與 16 日預報');
   }).catch(function(){
-    wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(2)+'</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
-    if(manual)toast('無法連線天氣服務');
+    if(!WX_CACHE.length){
+      wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(2)+'</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
+    }
+    if(manual)toast('無法連線天氣服務，維持快取資料');
   }).finally(function(){
+    if(tm)clearTimeout(tm);
     if($('wxRefreshBtn'))$('wxRefreshBtn').textContent='↻ 更新';
   });
 }
@@ -8865,6 +8900,16 @@ if(GAS_URL)try{cloudPull(true).finally(function(){try{fetchFX(false);}catch(e){}
 else try{fetchFX(false);}catch(e){}
 window.addEventListener('hashchange',function(){try{route();}catch(e){}});
 try{fetchKansaiWeather(false);}catch(e){}
+(function bindAsyncLeaflet(){
+  var s=$('leafletScript');
+  if(!s)return;
+  s.addEventListener('load',function(){
+    try{
+      if(CUR_VIEW==='itin')refreshItinMap();
+      if(CUR_VIEW==='wish')refreshWishMap(true);
+    }catch(_){}
+  });
+})();
 
 /* 離線狀態提示與 PWA Service Worker 註冊 */
 function syncOnlineMeta(){
