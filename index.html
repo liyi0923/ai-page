@@ -516,12 +516,6 @@ a.tel{
 }
 .rate input{width:6.4em;font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
 .seat-in{width:100%;margin-top:6px;font-size:13.5px;padding:8px 11px;background:var(--card)}
-.tax-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;margin-top:6px;padding-top:9px;border-top:1px solid var(--line)}
-.tax-btn{
-  border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
-}
-.tax-btn.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
 
 .ex{padding:12px 0;border-bottom:1px solid var(--line)}
 .ex:last-child{border:0}
@@ -848,9 +842,6 @@ a.tel{
 .hero-pill-btn.gold{
   background:rgba(178,138,79,.16);color:#7a5824;border-color:rgba(178,138,79,.38);font-weight:700;
 }
-:root[data-theme="dark"] .hero-pill-btn.gold{
-  background:rgba(224,190,134,.18);color:#f0d49d;border-color:rgba(224,190,134,.38);
-}
 :root[data-theme="dark"] .home-hero{
   background:linear-gradient(142deg,#1d2419 0%,#272f21 54%,#2d281d 100%);
   border-color:rgba(180,201,152,.26);
@@ -876,6 +867,9 @@ a.tel{
 }
 :root[data-theme="dark"] .home-hero .meta-pill.warn{
   background:rgba(234,152,119,.24);color:#ffd9c9;border-color:rgba(234,152,119,.42);
+}
+:root[data-theme="dark"] .home-hero .hero-pill-btn.gold{
+  background:rgba(224,190,134,.18);color:#f0d49d;border-color:rgba(224,190,134,.42);
 }
 /* 行程頁京都畫報頂欄（底部留出專屬軌道高度，確保 Day 1–8 電車動圖皆完整顯示） */
 .itin-hero-head{
@@ -1322,7 +1316,6 @@ a.tel{
   background:var(--card);border:1px solid var(--line-strong);
   animation:viewFade .2s ease;
 }
-.scan-res[hidden]{display:none}
 .scan-res-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .scan-amt{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
 .scan-acts{display:flex;gap:7px;margin-top:10px}
@@ -1333,7 +1326,7 @@ a.tel{
   background:var(--card-sub);border:1px solid var(--line);cursor:pointer;
 }
 .scan-item input{width:18px;height:18px;margin-top:3px;accent-color:var(--acc);flex:none}
-.scan-item img{width:46px;height:46px;border-radius:9px;object-fit:cover;border:1px solid var(--line);flex:none;background:#fff}
+.scan-item img{width:46px;height:46px;border-radius:9px;object-fit:cover;border:1px solid var(--line);flex:none;background:var(--card-sub)}
 .scan-item-body{min-width:0;flex:1}
 .scan-item-name{font-size:13.5px;font-weight:700;line-height:1.3;word-break:break-word}
 .scan-item-sub{font-size:11.5px;color:var(--mute);margin-top:3px;line-height:1.4;word-break:break-word}
@@ -1499,7 +1492,7 @@ a.tel{
 .voice-btn .v-ic{font-size:21px;line-height:1.1}
 .voice-btn b{font-size:13px;line-height:1.25}
 .voice-btn small{font-size:11px;color:var(--mute);line-height:1.25}
-.voice-btn.zh{border-color:rgba(93,112,73,.38);background:var(--acc-tint)}
+.voice-btn.zh{border-color:var(--line-strong);background:var(--acc-tint)}
 .voice-btn.zh b{color:var(--acc)}
 .voice-btn.ja{border-color:rgba(178,138,79,.38)}
 .voice-btn.listening{
@@ -1522,7 +1515,7 @@ a.tel{
 .v-bub{
   padding:11px 13px;border-radius:16px;border:1px solid var(--line);background:var(--card-sub);
 }
-.v-bub.zh2ja{border-color:rgba(93,112,73,.32);background:var(--acc-tint)}
+.v-bub.zh2ja{border-color:var(--line-strong);background:var(--acc-tint)}
 .v-bub-tag{font-size:11px;font-weight:700;color:var(--mute);display:flex;justify-content:space-between;gap:6px}
 .v-bub.zh2ja .v-bub-tag{color:var(--acc)}
 .v-bub-src{font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.4}
@@ -1595,13 +1588,12 @@ a.tel{
   border-radius:50%;border:0;background:var(--btn-bg);color:var(--btn-ink);font-size:12px;padding:0;cursor:pointer;
 }
 .img-gal{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
-.item-img{flex:none;width:auto;height:auto;max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);object-fit:contain;background:#fff;cursor:zoom-in}
+.item-img{flex:none;width:auto;height:auto;max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);object-fit:contain;background:var(--card-sub);cursor:zoom-in}
 .img-gal.multi .item-img{width:130px;height:130px;object-fit:cover}
 #imgModal{
   position:fixed;inset:0;z-index:100;background:rgba(22,26,18,.84);
   display:flex;align-items:center;justify-content:center;padding:16px;
 }
-#imgModal[hidden]{display:none}
 #imgModal img{max-width:100%;max-height:88vh;border-radius:14px}
 .img-modal-close{
   position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:101;
@@ -1610,7 +1602,6 @@ a.tel{
   display:flex;align-items:center;justify-content:center;cursor:pointer;
 }
 .tcard a{color:var(--acc)}
-.mv-btns{display:inline-flex;gap:3px;margin-right:3px}
 .mv-btn{border:1px solid var(--line);background:var(--card-sub);color:var(--mute);border-radius:7px;font-size:11px;padding:3px 7px;cursor:pointer}
 .sort-row{
   display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:14px;
@@ -1830,7 +1821,6 @@ nav.bnav{
 .bnav button .ic svg{width:19px;height:19px;stroke-width:1.85}
 .bnav button .lb{font-size:10.5px;font-weight:500;line-height:1.15;white-space:nowrap}
 .bnav button[aria-selected="true"]{color:var(--acc);background:var(--acc-soft)}
-:root[data-theme="dark"] .bnav button[aria-selected="true"]{color:var(--acc);background:var(--acc-soft)}
 .bnav-in.has-slider button[aria-selected="true"]{background:transparent}
 .bnav button[aria-selected="true"] .lb{font-weight:700}
 .bnav button[aria-selected="true"] .ic svg{stroke-width:2.2;animation:navIcBounce .36s cubic-bezier(.22,1,.36,1)}
@@ -1859,7 +1849,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   .flight-plane,.ai-pulse-btn::after,.crane-svg,.typing-dots i,.bnav button[aria-selected="true"] .ic svg,
   .fx-swap,.prog-fill::after,.an-daruma,.an-ferris,.an-deer,.an-lantern,.an-shrine-ltn,.an-wave,.an-star,.an-star-2,.an-pin,.an-radar,.an-coin,.an-tix,.an-bag,.an-plane-arc,
   .tl-item.is-next .tl-node::after,.an-compass,.an-shutter,.an-taxi-bob,.an-taxi-drive,.an-eq1,.an-eq2,.an-eq3,.an-chk-draw,.an-luggage,.an-sync-spin,.an-bot-bob,.an-bot-eye,.ky-pg-glow,.ky-pg-glow-2,.ky-sun-halo,.hero-petals i,.fab-edit::after,.eq-bars i,.sp-burst i,
-  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.an-omi-idle,.omi-stage.shaking .omi-cyl-wrap,.omi-stage.shaking .omi-stick,.omi-slip,.hanko-seal,.goshuin-card,.goshuin-stamp,.passport-card,.is-speaking{animation:none !important}
+  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.an-omi-idle,.omi-stage.shaking .omi-cyl-wrap,.omi-stage.shaking .omi-stick,.omi-slip,.hanko-seal,.goshuin-card,.goshuin-stamp,.passport-card,.is-speaking,.view,.sheet,.scan-res,.voice-btn.listening{animation:none !important}
   .bnav-slider{transition:none !important}
 }
 #toast{
@@ -2517,6 +2507,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
         <div class="add" style="margin-top:10px">
           <input class="w" id="gasUrl" type="url" placeholder="Google Apps Script /exec 網址">
           <button class="btn-sm sec" id="btnSaveGas" type="button">💾 儲存網址</button>
+          <button class="btn-sm sec" id="btnResetGas" type="button">↺ 恢復預設</button>
           <label class="btn-sm sec" style="display:inline-flex;align-items:center;gap:4px">📥 匯入備份檔<input id="importJsonInput" type="file" accept="application/json,.json" style="display:none"></label>
           <button class="btn-sm sec" id="btnApplyDefItin" type="button">🔄 套用新版內建行程（含圖片）</button>
         </div>
@@ -2932,10 +2923,15 @@ function ld(k,d){
   return(k in MEM_STORE)?MEM_STORE[k]:d;
 }
 var SYNC_KEYS={itin:1,chk2:1,tix:1,exp:1,wish:1,buy:1,seats:1,cover:1,locker:1};
-var CLOUD_BUSY=false,PENDING_PUSH=false,AUTO_PUSH_TIMER=null,QUOTA_WARNED=false,LOCAL_REV=0;
+var CLOUD_BUSY=false,PENDING_PUSH=false,AUTO_PUSH_TIMER=null,QUOTA_WARNED=false,LOCAL_REV=0,LAST_VIS_PULL_TS=0;
 function markCloudDirty(){try{localStorage.setItem('cloud_dirty_at',String(Date.now()));}catch(_){}}
 function clearCloudDirty(){try{localStorage.removeItem('cloud_dirty_at');}catch(_){}}
 function isCloudDirty(){try{return!!localStorage.getItem('cloud_dirty_at');}catch(_){return false;}}
+function getCloudBaseRev(){try{var v=Number(localStorage.getItem('cloud_base_rev'));return(isFinite(v)&&v>=0)?v:0;}catch(_){return 0;}}
+function setCloudBaseRev(r){try{if(typeof r==='number'&&isFinite(r)&&r>=0)localStorage.setItem('cloud_base_rev',String(Math.floor(r)));}catch(_){}}
+function clearEditDraftImgs(){
+  ['edit','costEdit','tixEdit','wishEdit','buyEdit'].forEach(function(k){DRAFT_IMGS[k]=[];});
+}
 function svLocal(k,v){
   MEM_STORE[k]=v;
   try{
@@ -3050,6 +3046,7 @@ applyTheme(THEME);
 $('themeBtn').onclick=function(){
   THEME=(THEME==='dark')?'light':'dark';
   svLocal('theme_v2',THEME);
+  try{localStorage.removeItem('osaka_hero_sky');}catch(_){}
   applyTheme(THEME);
   if(typeof applyHeroSky==='function'){
     applyHeroSky(THEME==='dark'?'night':getAutoSkyId(),false);
@@ -3243,19 +3240,101 @@ function DEF_WISH(){return[
 {n:'永旺夢樂城大和郡山',a:'奈良・其他地區',c:'購物',m:'奈良大型購物中心',q:'イオンモール大和郡山',lat:34.6422,lng:135.7989}
 ]}
 
-var D=ld('itin',null);if(!Array.isArray(D)||D.length!==8)D=DEF_D();
+var D=ld('itin',null);if(!Array.isArray(D)||D.length!==8||!D.every(function(d){return d&&Array.isArray(d.stops);}))D=DEF_D();
 var CK=ld('chk2',null);if(!Array.isArray(CK))CK=DEF_CK();
 var TX=ld('tix',null);if(!Array.isArray(TX))TX=DEF_TX();
 var EX=ld('exp',null);if(!EX||!Array.isArray(EX.items))EX=DEF_EX();
 function sanitizeEx(){
+  if(!EX||typeof EX!=='object')EX=DEF_EX();
   if(!(EX.rate>0&&isFinite(EX.rate)))EX.rate=0.205;
   EX.people=Math.max(1,Math.round(EX.people)||3);
+  if('members' in EX)delete EX.members;
+  if(!Array.isArray(EX.items))EX.items=[];
+  EX.items=EX.items.filter(function(it){return it&&typeof it==='object';}).map(function(it){
+    var amt=Number(it.a);if(!isFinite(amt)||amt<0)amt=0;
+    var cur=(it.c==='JPY'||it.c==='TWD')?it.c:'JPY';
+    var st=parseInt(it.s,10);if(st!==0&&st!==1&&st!==2)st=0;
+    var out={n:String(it.n||'未命名支出'),a:amt,c:cur,s:st,note:String(it.note||'')};
+    if(Array.isArray(it.imgs)&&it.imgs.length)out.imgs=it.imgs.filter(function(u){return typeof u==='string'&&u;});
+    else if(typeof it.img==='string'&&it.img)out.imgs=[it.img];
+    return out;
+  });
 }
-sanitizeEx();
-var SEATS=ld('seats',null)||{out:'',back:''};
+var SEATS=ld('seats',null);
 var WISH=ld('wish',null);if(!Array.isArray(WISH))WISH=DEF_WISH();
 var BUY=ld('buy',null);if(!Array.isArray(BUY))BUY=[];
 var COVER=ld('cover','');if(typeof COVER!=='string')COVER='';
+var LOCKER=ld('locker',null);if(!Array.isArray(LOCKER))LOCKER=[];
+
+var VALID_WAREAS=['心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','奈良・其他地區'];
+var VALID_WCATS=['美食','購物','景點','伴手禮'];
+var VALID_BUY_CATS=['藥妝','零食伴手禮','服飾鞋包','動漫雜貨','電器','代購'];
+function fixLegacyName(str){return String(str||'').replace(/永謙/g,'詠謙');}
+function normalizeAllState(){
+  if(!Array.isArray(D)||D.length!==8||!D.every(function(d){return d&&Array.isArray(d.stops);}))D=DEF_D();
+  else{
+    var defDays=DEF_D();
+    D=D.map(function(day,di){
+      var fb=defDays[di]||{d:'',t:'',stops:[]};
+      var stops=day.stops.filter(function(st){return st&&typeof st==='object';}).map(function(st){
+        var la=(typeof st.lat==='number'&&isFinite(st.lat))?st.lat:null;
+        var ln=(typeof st.lng==='number'&&isFinite(st.lng))?st.lng:null;
+        var nm=String(st.n||'未命名景點');
+        var o={n:nm,q:String(st.q||nm),tm:String(st.tm||''),note:String(st.note||''),hop:String(st.hop||''),mapUrl:String(st.mapUrl||''),lat:la,lng:ln,done:!!st.done};
+        if(Array.isArray(st.imgs)&&st.imgs.length)o.imgs=st.imgs.filter(function(u){return typeof u==='string'&&u;});
+        else if(typeof st.img==='string'&&st.img)o.imgs=[st.img];
+        return o;
+      });
+      return{d:String(day.d||fb.d),t:String(day.t||fb.t),stops:stops};
+    });
+  }
+  if(!Array.isArray(CK))CK=DEF_CK();
+  else CK=CK.filter(function(c){return c!==null&&c!==undefined;}).map(function(c){
+    if(typeof c==='string')return{t:c,d:false};
+    var o={t:String(c.t||''),d:!!c.d};
+    if(Array.isArray(c.imgs)&&c.imgs.length)o.imgs=c.imgs.filter(function(u){return typeof u==='string'&&u;});
+    else if(typeof c.img==='string'&&c.img)o.imgs=[c.img];
+    return o;
+  }).filter(function(c){return c.t;});
+  if(!Array.isArray(TX))TX=DEF_TX();
+  else TX=TX.filter(function(t){return t&&typeof t==='object';}).map(function(t){
+    var o={t:fixLegacyName(t.t||'未命名票券'),g:String(t.g||'待訂'),d:fixLegacyName(t.d||'')};
+    if(Array.isArray(t.imgs)&&t.imgs.length)o.imgs=t.imgs.filter(function(u){return typeof u==='string'&&u;});
+    else if(typeof t.img==='string'&&t.img)o.imgs=[t.img];
+    return o;
+  });
+  sanitizeEx();
+  if(!SEATS||typeof SEATS!=='object'||Array.isArray(SEATS))SEATS={out:'',back:''};
+  else SEATS={out:String(SEATS.out||''),back:String(SEATS.back||'')};
+  if(!Array.isArray(WISH))WISH=DEF_WISH();
+  else WISH=WISH.filter(function(w){return w&&typeof w==='object';}).map(function(w){
+    var nm=String(w.n||'未命名地點');
+    var ar=VALID_WAREAS.indexOf(w.a)>=0?w.a:'奈良・其他地區';
+    var ct=VALID_WCATS.indexOf(w.c)>=0?w.c:'景點';
+    var la=(typeof w.lat==='number'&&isFinite(w.lat))?w.lat:null;
+    var ln=(typeof w.lng==='number'&&isFinite(w.lng))?w.lng:null;
+    var o={n:nm,a:ar,c:ct,m:String(w.m||''),q:String(w.q||nm),mapUrl:String(w.mapUrl||''),lat:la,lng:ln};
+    if(Array.isArray(w.imgs)&&w.imgs.length)o.imgs=w.imgs.filter(function(u){return typeof u==='string'&&u;});
+    else if(typeof w.img==='string'&&w.img)o.imgs=[w.img];
+    return o;
+  });
+  if(!Array.isArray(BUY))BUY=[];
+  else BUY=BUY.filter(function(b){return b&&typeof b==='object';}).map(function(b){
+    var ct=VALID_BUY_CATS.indexOf(b.c)>=0?b.c:'藥妝';
+    var o={n:String(b.n||'未命名商品'),c:ct,who:fixLegacyName(b.who||''),q:Math.max(1,Math.round(Number(b.q)||1)),p:Math.max(0,Number(b.p)||0),shop:String(b.shop||''),m:String(b.m||''),d:!!b.d};
+    if(Array.isArray(b.imgs)&&b.imgs.length)o.imgs=b.imgs.filter(function(u){return typeof u==='string'&&u;});
+    else if(typeof b.img==='string'&&b.img)o.imgs=[b.img];
+    return o;
+  });
+  if(typeof COVER!=='string')COVER='';
+  if(!Array.isArray(LOCKER))LOCKER=[];
+  else LOCKER=LOCKER.filter(function(it){return it&&typeof it==='object';}).map(function(it){
+    var la=(typeof it.lat==='number'&&isFinite(it.lat))?it.lat:null;
+    var ln=(typeof it.lng==='number'&&isFinite(it.lng))?it.lng:null;
+    return{id:String(it.id||('lk_'+Date.now())),type:it.type==='meetup'?'meetup':'locker',title:String(it.title||''),code:String(it.code||''),exit:String(it.exit||''),note:String(it.note||''),lat:la,lng:ln,acc:(typeof it.acc==='number'&&isFinite(it.acc))?it.acc:null,img:typeof it.img==='string'?it.img:'',savedAt:Number(it.savedAt)||Date.now()};
+  });
+}
+normalizeAllState();
 
 function renderHeroCover(){
   var hero=$('homeHero'),img=$('heroCoverImg'),rst=$('btnResetHeroCover');
@@ -3358,7 +3437,10 @@ function switchView(v,keepHash){
   if(v==='home'&&typeof renderTodayCard==='function')renderTodayCard();
   if(v==='itin'){
     syncDayTabActive();
-    renderDay({animate:true});
+    if(!(EDIT_K>=0&&$('en'))){
+      resetItinEditParse();
+      renderDay({animate:true});
+    }
     setTimeout(function(){if(CUR_VIEW==='itin')refreshItinMap();},60);
     setTimeout(function(){if(CUR_VIEW==='itin'&&ITIN_MAP)ITIN_MAP.invalidateSize();},220);
   }
@@ -3402,6 +3484,7 @@ function showDay(i,keepScroll){
   if(i<0||i>=D.length)i=0;
   CUR=i;window.CUR=i;EDIT_K=-1;
   clearTimeout(ITIN_PARSE_T);ITIN_PARSE_SEQ++;DRAFT_ITIN_GEO=null;
+  DRAFT_IMGS.itin=[];DRAFT_IMGS.edit=[];
   resetItinEditParse();
   if(CUR_VIEW!=='itin')switchView('itin',true);
   else{
@@ -3606,6 +3689,7 @@ function refreshItinMap(){
     if($('mapHint'))$('mapHint').textContent=navigator.onLine?'🗺️ 地圖引擎載入中…':'📴 離線模式：仍可點下方 Google 地圖／導航';
     return;
   }
+  if($('mapHint'))$('mapHint').textContent='📍 顯示當日路線與住宿基地';
   if(!ITIN_MAP){
     ITIN_MAP=L.map('itinMap',{zoomControl:true}).setView(HOTEL_POS,13);
     makeTileLayer(ITIN_MAP);
@@ -3650,7 +3734,23 @@ $('btnMapFit').onclick=function(){refreshItinMap();toast('已縮放至當日路�
 $('btnMapHotel').onclick=function(){if(ITIN_MAP){ITIN_MAP.setView(HOTEL_POS,16);toast('已聚焦住宿：榮-和inn401')}};
 
 /* 想去清單＋即時定位＋搜尋 */
-var WISH_MARKERS={},NEAR_MARKERS={},NEAR_PLACES=[],NEAR_TYPE='all',NEAR_BUSY=false,USER_POS=null,LAST_USER_POS=null,LAST_GEO_UI_TS=0,USER_MARKER=null,USER_CIRCLE=null,WISH_WATCH_ID=null;
+var WISH_MARKERS={},NEAR_MARKERS={},NEAR_PLACES=[],NEAR_TYPE='all',NEAR_BUSY=false,USER_POS=null,USER_ACC=50,LAST_USER_POS=null,LAST_GEO_UI_TS=0,USER_MARKER=null,USER_CIRCLE=null,WISH_WATCH_ID=null;
+function syncWishUserMarker(accOpt){
+  if(typeof accOpt==='number'&&isFinite(accOpt))USER_ACC=accOpt;
+  if(!WISH_MAP||!USER_POS)return;
+  var acc=USER_ACC||50;
+  if(!USER_MARKER){
+    USER_MARKER=L.marker(USER_POS,{icon:L.divIcon({className:'',html:'<div class="me-pulse"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000})
+      .bindPopup('<b>📍 你目前的位置</b><br>精確度約 ±'+acc+' 公尺').addTo(WISH_MAP);
+  }else{
+    USER_MARKER.setLatLng(USER_POS).setPopupContent('<b>📍 你目前的位置</b><br>精確度約 ±'+acc+' 公尺');
+  }
+  if(!USER_CIRCLE){
+    USER_CIRCLE=L.circle(USER_POS,{radius:acc,color:'#56707c',fillColor:'#56707c',fillOpacity:0.12,weight:1}).addTo(WISH_MAP);
+  }else{
+    USER_CIRCLE.setLatLng(USER_POS).setRadius(acc);
+  }
+}
 var WCATS=['全部','美食','購物','景點','伴手禮'];
 
 function distMeters(lat1,lng1,lat2,lng2){
@@ -3688,7 +3788,7 @@ function refreshWishMap(autoFit){
   var bounds=[HOTEL_POS];
   var hDist=wishDistText(HOTEL_POS[0],HOTEL_POS[1]);
   L.marker(HOTEL_POS,{icon:L.divIcon({className:'',html:'<div class="pin-hotel">🏨</div>',iconSize:[26,26],iconAnchor:[13,13]})})
-    .bindPopup('<b>🏨 住宿：榮-和inn401</b><br>日本橋東 3-15-3'+(hDist?'<br><span style="color:#2563eb">'+hDist+'</span>':'')).addTo(WISH_LAYER);
+    .bindPopup('<b>🏨 住宿：榮-和inn401</b><br>日本橋東 3-15-3'+(hDist?'<br><span style="color:#56707c">'+hDist+'</span>':'')).addTo(WISH_LAYER);
   WISH.forEach(function(w,idx){
     if(!matchWish(w))return;
     if(typeof w.lat==='number'&&typeof w.lng==='number'){
@@ -3696,7 +3796,7 @@ function refreshWishMap(autoFit){
       var dStr=wishDistText(w.lat,w.lng);
       var navU=N(w.lat+','+w.lng);
       var mk=L.marker([w.lat,w.lng],{icon:L.divIcon({className:'',html:'<div class="pin-num" style="background:'+bg+'">•</div>',iconSize:[20,20],iconAnchor:[10,10]})})
-        .bindPopup('<b>'+E(w.n)+'</b><br>'+E(w.m||'')+(dStr?'<br><span style="color:#2563eb">'+dStr+'</span>':'')+'<br><a href="'+E(navU)+'" target="_blank" rel="noopener">導航前往</a>')
+        .bindPopup('<b>'+E(w.n)+'</b><br>'+E(w.m||'')+(dStr?'<br><span style="color:#56707c">'+dStr+'</span>':'')+'<br><a href="'+E(navU)+'" target="_blank" rel="noopener">導航前往</a>')
         .addTo(WISH_LAYER);
       WISH_MARKERS[idx]=mk;
       bounds.push([w.lat,w.lng]);
@@ -3714,7 +3814,7 @@ function refreshWishMap(autoFit){
       bounds.push([p.lat,p.lng]);
     }
   });
-  if(USER_POS)bounds.push(USER_POS);
+  if(USER_POS){syncWishUserMarker();bounds.push(USER_POS);}
   if(autoFit!==false&&bounds.length>1)WISH_MAP.fitBounds(bounds,{padding:[28,28],maxZoom:16});
 }
 window.refreshWishMap=refreshWishMap;
@@ -3749,20 +3849,8 @@ function toggleWishLiveLocation(){
   WISH_WATCH_ID=navigator.geolocation.watchPosition(function(pos){
     var lat=pos.coords.latitude,lng=pos.coords.longitude,acc=Math.round(pos.coords.accuracy);
     USER_POS=[lat,lng];
-    if(WISH_MAP){
-      if(!USER_MARKER){
-        USER_MARKER=L.marker(USER_POS,{icon:L.divIcon({className:'',html:'<div class="me-pulse"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000})
-          .bindPopup('<b>📍 你目前的位置</b><br>精確度約 ±'+acc+' 公尺').addTo(WISH_MAP);
-      }else{
-        USER_MARKER.setLatLng(USER_POS).setPopupContent('<b>📍 你目前的位置</b><br>精確度約 ±'+acc+' 公尺');
-      }
-      if(!USER_CIRCLE){
-        USER_CIRCLE=L.circle(USER_POS,{radius:acc,color:'#2563eb',fillColor:'#2563eb',fillOpacity:0.1,weight:1}).addTo(WISH_MAP);
-      }else{
-        USER_CIRCLE.setLatLng(USER_POS).setRadius(acc);
-      }
-      if(firstFix)WISH_MAP.setView(USER_POS,15);
-    }
+    syncWishUserMarker(acc);
+    if(WISH_MAP&&firstFix)WISH_MAP.setView(USER_POS,15);
     var now=Date.now();
     var moved=!LAST_USER_POS||distMeters(LAST_USER_POS[0],LAST_USER_POS[1],lat,lng)>=15;
     if(firstFix||moved||(now-LAST_GEO_UI_TS>=5000)){
@@ -4493,7 +4581,6 @@ if($('tixScanInput'))$('tixScanInput').addEventListener('change',async function(
 
 /* 費用與雙向匯率換算（首頁＋費用頁連動） */
 var ST=['已付','已訂','預計'];
-var TAX_FREE=false;
 var AUTO_FX=ld('auto_fx',true);
 var FX_DATE=ld('fx_date','');
 if($('homeAutoFx'))$('homeAutoFx').checked=!!AUTO_FX;
@@ -4588,7 +4675,7 @@ function re(){
     var segs=[
       {lbl:'已付完成',v:sm[0],col:'var(--acc)'},
       {lbl:'已訂待付',v:sm[1],col:'var(--gold)'},
-      {lbl:'預計花費',v:sm[2],col:'#c67b5c'}
+      {lbl:'預計花費',v:sm[2],col:'var(--warn)'}
     ];
     if(!cd.querySelector('.donut-svg')){
       cd.innerHTML='<div class="donut-box"><svg class="donut-svg" viewBox="0 0 124 124" aria-hidden="true">'
@@ -4734,8 +4821,8 @@ var RECEIPT_SCHEMA={
 
 function updateAiReceiptStatus(){
   var st=$('aiReceiptStatus');if(!st)return;
-  if(GEMINI_KEY)st.textContent='目前模式：使用本機 Gemini API Key 直連辨識（收據＋想買截圖皆已啟用）';
-  else if(GAS_URL)st.textContent='目前模式：透過 Google Apps Script 辨識（需於 GAS 加入 scanReceipt／scanBuy 與 GEMINI_API_KEY）';
+  if(GEMINI_KEY)st.textContent='目前模式：已啟用本機 Gemini API Key 直連（全站 AI 皆可用）';
+  else if(GAS_URL)st.textContent='目前模式：透過三人共用 Google Apps Script 後端啟用全部 AI 功能';
   else st.textContent='尚未設定 Google Apps Script 或本機 Gemini API Key';
 }
 if($('geminiKey'))$('geminiKey').value=GEMINI_KEY;
@@ -4758,9 +4845,8 @@ async function callGeminiDirect(dataUrl,apiKey,promptText,schemaObj){
   var sc=schemaObj||RECEIPT_SCHEMA;
   var tries=[
     {id:'gemini-flash-lite-latest',cfg:{responseMimeType:'application/json',responseSchema:sc}},
-    {id:'gemini-3.5-flash-lite',cfg:{responseMimeType:'application/json',responseSchema:sc}},
     {id:'gemini-3.1-flash-lite',cfg:{responseMimeType:'application/json',responseSchema:sc}},
-    {id:'gemini-3.8-flash',cfg:{responseMimeType:'application/json',responseSchema:sc,thinkingConfig:{thinkingLevel:'LOW'}}}
+    {id:'gemini-3.6-flash',cfg:{responseMimeType:'application/json',responseSchema:sc}}
   ];
   var lastErr=null;
   for(var i=0;i<tries.length;i++){
@@ -4887,7 +4973,7 @@ var GAS_RECEIPT_SNIPPET=[
   '  if (!apiKey) return { ok: false, error: "GAS 尚未設定指令碼屬性 GEMINI_API_KEY" };',
   '  var m = /^data:(image\\/[a-z0-9.+-]+);base64,(.+)$/i.exec(String(dataUrl || ""));',
   '  if (!m) return { ok: false, error: "圖片格式無效" };',
-  '  var models = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite"];',
+  '  var models = ["gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-3.6-flash"];',
   '  var payload = {',
   '    contents: [{ role: "user", parts: [{ text: prompt }, { inline_data: { mime_type: m[1], data: m[2] } }] }],',
   '    generationConfig: { responseMimeType: "application/json", responseSchema: schema }',
@@ -5403,14 +5489,7 @@ if($('btnNearGps'))$('btnNearGps').onclick=function(){
     NEAR_GPS_BUSY=false;if(b1)b1.disabled=false;
     var lat=pos.coords.latitude,lng=pos.coords.longitude,acc=Math.round(pos.coords.accuracy||50);
     USER_POS=[lat,lng];
-    if(WISH_MAP){
-      if(!USER_MARKER){
-        USER_MARKER=L.marker(USER_POS,{icon:L.divIcon({className:'',html:'<div class="me-pulse"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000}).bindPopup('<b>💠 我目前的位置</b>').addTo(WISH_MAP);
-      }else USER_MARKER.setLatLng(USER_POS);
-      if(!USER_CIRCLE){
-        USER_CIRCLE=L.circle(USER_POS,{radius:acc,color:'#2563eb',fillColor:'#2563eb',fillOpacity:0.1,weight:1}).addTo(WISH_MAP);
-      }else USER_CIRCLE.setLatLng(USER_POS).setRadius(acc);
-    }
+    syncWishUserMarker(acc);
     runNearbyRecommend(lat,lng,'目前位置');
   },function(err){
     NEAR_GPS_BUSY=false;if(b1)b1.disabled=false;
@@ -5490,7 +5569,16 @@ function parseGasResponse(res){
     var json;
     try{json=JSON.parse(text);}
     catch(e){throw new Error('雲端回應格式異常（HTTP '+res.status+'），請確認 Apps Script 已部署權限');}
-    if(!res.ok||!json||json.ok===false)throw new Error((json&&json.error)||('雲端連線失敗（HTTP '+res.status+'）'));
+    if(!res.ok||!json||json.ok===false){
+      var gErr=new Error((json&&json.error)||('雲端連線失敗（HTTP '+res.status+'）'));
+      if(json&&json.conflict){
+        gErr.conflict=true;
+        gErr.serverRev=json.serverRev;
+        gErr.savedAt=json.savedAt;
+        gErr.serverPayload=json.serverPayload;
+      }
+      throw gErr;
+    }
     return json;
   });
 }
@@ -5528,7 +5616,7 @@ function refreshAfterImgUpload(){
   if(EDIT_WISH<0)rw(false);
 }
 
-async function cloudPush(silent){
+async function cloudPush(silent,force){
   if(!GAS_URL)return false;
   if(CLOUD_BUSY){
     PENDING_PUSH=true;
@@ -5540,12 +5628,11 @@ async function cloudPush(silent){
   CLOUD_BUSY=true;
   var startRev=LOCAL_REV;
   updateCloudUi('正在上傳最新進度到 Google 雲端…',true);
-  var origCover=COVER,uploadedAny=false,state=null;
+  var origCover=COVER,uploadedAny=false,state=null,uploadedUrlCache={};
   try{
     state={v:11,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER};
     var pendingImgs=collectAllImagesInState(state);
     if(pendingImgs.length){
-      var uploadedUrlCache={};
       var uniqCnt=0;
       pendingImgs.forEach(function(r){if(!uploadedUrlCache[r.dataUrl]){uploadedUrlCache[r.dataUrl]='';uniqCnt++;}});
       var doneUniq=0;
@@ -5570,11 +5657,24 @@ async function cloudPush(silent){
       refreshAfterImgUpload();
     }
     var savePayload={v:11,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER};
-    if(collectAllImagesInState(savePayload).length){
-      PENDING_PUSH=true;
-      throw new Error('偵測到剛新增的圖片尚未上傳，即將自動補傳');
+    var remImgs=collectAllImagesInState(savePayload);
+    if(remImgs.length){
+      var patchedMidEdit=false;
+      remImgs.forEach(function(r){
+        if(uploadedUrlCache[r.dataUrl]){replaceImgRefSafe(r,uploadedUrlCache[r.dataUrl]);patchedMidEdit=true;}
+      });
+      if(patchedMidEdit){
+        if(typeof savePayload.COVER==='string'&&savePayload.COVER!==COVER){COVER=savePayload.COVER;svLocal('cover',COVER);renderHeroCover();}
+        refreshAfterImgUpload();
+        remImgs=collectAllImagesInState(savePayload);
+      }
+      if(remImgs.length){
+        PENDING_PUSH=true;
+        throw new Error('偵測到剛新增的圖片尚未上傳，即將自動補傳');
+      }
     }
-    await gasPost({action:'save',payload:savePayload},45000);
+    var saveRes=await gasPost({action:'save',payload:savePayload,baseRev:getCloudBaseRev(),force:!!force},45000);
+    if(saveRes&&typeof saveRes.serverRev==='number')setCloudBaseRev(saveRes.serverRev);
     if(LOCAL_REV===startRev)clearCloudDirty();
     else PENDING_PUSH=true;
     var tStr=new Date().toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -5589,6 +5689,20 @@ async function cloudPush(silent){
       refreshAfterImgUpload();
     }
     CLOUD_BUSY=false;
+    if(e&&e.conflict){
+      PENDING_PUSH=false;
+      var svTime=e.savedAt?new Date(e.savedAt).toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'}):'剛剛';
+      updateCloudUi('⚠️ 雲端有旅伴更新的新資料（'+svTime+'），尚未覆蓋！請先「⬇️ 重新拉取」或「⬆️ 立即上傳」決定',false);
+      if(!silent){
+        if(confirm('⚠️ 雲端偵測到旅伴剛更新的新資料（'+svTime+'）。\n\n按「確定」→ 用這支手機目前的資料覆蓋雲端\n按「取消」→ 暫不上傳（建議改按「⬇️ 重新拉取」先看最新版）')){
+          return cloudPush(false,true);
+        }
+        toast('已取消覆蓋，建議先點「⬇️ 重新拉取」');
+      }else{
+        toast('⚠️ 雲端有旅伴剛更新的新資料，已暫停自動覆蓋！請點「⬇️」拉取或「☁️」決定');
+      }
+      return false;
+    }
     updateCloudUi('上傳失敗：'+e.message,false);
     if(!silent)toast('上傳失敗：'+e.message);
     if(PENDING_PUSH){PENDING_PUSH=false;scheduleAutoPush();}
@@ -5602,11 +5716,16 @@ async function cloudPull(silent){
     if(!silent)toast('⏳ 雲端同步進行中，請稍候…');
     return false;
   }
-  if(AUTO_PUSH_TIMER){clearTimeout(AUTO_PUSH_TIMER);AUTO_PUSH_TIMER=null;PENDING_PUSH=true;}
-  if(silent&&(PENDING_PUSH||isCloudDirty())){
+  if(!silent&&(isCloudDirty()||AUTO_PUSH_TIMER)){
+    if(!confirm('本機有尚未上傳的修改，重新拉取雲端資料將會覆蓋本機修改，確定要繼續嗎？'))return false;
+  }
+  var hadPendingTimer=!!AUTO_PUSH_TIMER;
+  if(AUTO_PUSH_TIMER){clearTimeout(AUTO_PUSH_TIMER);AUTO_PUSH_TIMER=null;}
+  if(silent&&(PENDING_PUSH||hadPendingTimer||isCloudDirty())){
     PENDING_PUSH=false;
     return cloudPush(true);
   }
+  PENDING_PUSH=false;
   CLOUD_BUSY=true;
   var pullRev=LOCAL_REV;
   updateCloudUi('正在從 Google 雲端讀取最新資料…',true);
@@ -5618,6 +5737,7 @@ async function cloudPull(silent){
     var json=await parseGasResponse(res);
     var tStr=new Date().toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
     if(json.empty||!json.payload){
+      setCloudBaseRev(0);
       CLOUD_BUSY=false;
       updateCloudUi('雲端尚無資料（'+tStr+'），可按「立即上傳到雲端」建立首份資料。',true);
       if(!silent)toast('雲端尚無資料');
@@ -5640,14 +5760,22 @@ async function cloudPull(silent){
     D=p.D;
     if(Array.isArray(p.CK))CK=p.CK;
     if(Array.isArray(p.TX))TX=p.TX;
-    if(p.EX&&Array.isArray(p.EX.items)){EX=p.EX;if(keepFreshFx)EX.rate=keepFreshFx;sanitizeEx();}
+    if(p.EX&&Array.isArray(p.EX.items)){EX=p.EX;if(keepFreshFx)EX.rate=keepFreshFx;}
     if(Array.isArray(p.WISH))WISH=p.WISH;
     if(Array.isArray(p.BUY))BUY=p.BUY;
     if(p.SEATS)SEATS=p.SEATS;
-    if(typeof p.COVER==='string'){COVER=p.COVER;svLocal('cover',COVER);renderHeroCover();}
-    if(Array.isArray(p.LOCKER)){LOCKER=p.LOCKER;svLocal('locker',LOCKER);}
+    if(typeof p.COVER==='string')COVER=p.COVER;
+    if(Array.isArray(p.LOCKER))LOCKER=p.LOCKER;
+    normalizeAllState();
+    svLocal('cover',COVER);renderHeroCover();
+    svLocal('locker',LOCKER);
     svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);svLocal('seats',SEATS);
+    var srvRev=(typeof json.serverRev==='number')?json.serverRev:(typeof p.serverRev==='number'?p.serverRev:0);
+    setCloudBaseRev(srvRev);
     clearCloudDirty();
+    PENDING_PUSH=false;
+    clearEditDraftImgs();
+    if(typeof EST_CACHE==='object'&&EST_CACHE)EST_CACHE={};
     if(typeof renderLockerUi==='function')renderLockerUi();
     $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
     EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
@@ -5659,7 +5787,6 @@ async function cloudPull(silent){
     CLOUD_BUSY=false;
     updateCloudUi('已從 Google 雲端載入最新進度（'+tStr+'）',true);
     if(!silent)toast('☁️ 已同步雲端最新資料！');
-    if(PENDING_PUSH){PENDING_PUSH=false;scheduleAutoPush();}
     return true;
   }catch(e){
     CLOUD_BUSY=false;
@@ -5685,14 +5812,30 @@ $('btnSaveGas').onclick=function(){
   var u=$('gasUrl').value.trim();
   if(!u){toast('請輸入雲端網址');return}
   if(!/^https:\/\//i.test(u)){toast('網址格式需以 https:// 開頭');return}
-  GAS_URL=u;svLocal('gas_url',GAS_URL);updateAiReceiptStatus();toast('已儲存雲端網址');cloudPull(false);
+  GAS_URL=u;
+  if(u===DEF_GAS_URL){try{localStorage.removeItem('gas_url');}catch(_){}}
+  else svLocal('gas_url',GAS_URL);
+  updateAiReceiptStatus();toast('已儲存雲端網址');cloudPull(false);
+};
+if($('btnResetGas'))$('btnResetGas').onclick=function(){
+  try{localStorage.removeItem('gas_url');}catch(_){}
+  GAS_URL=DEF_GAS_URL;
+  if($('gasUrl'))$('gasUrl').value=GAS_URL;
+  updateAiReceiptStatus();
+  toast('已恢復預設三人雲端網址');
+  cloudPull(false);
 };
 $('btnCloudPush').onclick=function(){cloudPush(false)};
 $('btnCloudPull').onclick=function(){cloudPull(false)};
-if($('btnApplyDefItin'))$('btnApplyDefItin').onclick=function(){
-  if(!confirm('確定要套用最新 8 天行程與 11 張攻略／交通圖片並同步到雲端嗎？\n（只會更新「行程」分頁，原本的費用紀錄、待辦、票券與口袋名單都會保留）'))return;
+if($('btnApplyDefItin'))$('btnApplyDefItin').onclick=async function(){
+  if(!confirm('確定要套用最新 8 天行程與 11 張攻略／交通圖片並同步到雲端嗎？\n（只會更新「行程」分頁，費用、待辦、票券、口袋名單與置物櫃都會先同步保留）'))return;
+  if(GAS_URL&&navigator.onLine&&!CLOUD_BUSY&&!isCloudDirty()){
+    try{await cloudPull(true);}catch(_){}
+  }
   D=DEF_D();
-  EDIT_K=-1;resetItinEditParse();
+  normalizeAllState();
+  EDIT_K=-1;DRAFT_IMGS.itin=[];DRAFT_IMGS.edit=[];resetItinEditParse();
+  if(typeof EST_CACHE==='object'&&EST_CACHE)EST_CACHE={};
   sv('itin',D);
   buildDayTabs();syncDayTabActive();renderDay();
   if(typeof renderTodayCard==='function')renderTodayCard();
@@ -5725,18 +5868,29 @@ if($('importJsonInput'))$('importJsonInput').addEventListener('change',function(
     try{
       var p=JSON.parse(e.target.result);
       if(!p||!Array.isArray(p.D)||p.D.length!==8||!p.D.every(function(d){return d&&Array.isArray(d.stops);}))throw new Error('格式不符');
-      if(!confirm('確定要從備份檔還原行程、票券、費用與口袋名單嗎？目前資料將被覆蓋。'))return;
+      var missingNew=[];
+      if(!Array.isArray(p.BUY))missingNew.push('想買清單');
+      if(typeof p.COVER!=='string')missingNew.push('自訂封面');
+      if(!Array.isArray(p.LOCKER))missingNew.push('寄物櫃記憶卡');
+      var warnTxt='確定要從備份檔還原資料嗎？\n• 本機與三人共用雲端資料都將同步更新'
+        +(missingNew.length?('\n• 此為舊版備份（不含：'+missingNew.join('、')+'），這些新功能資料會保留目前裝置內容'):'');
+      if(!confirm(warnTxt))return;
       D=p.D;
       if(Array.isArray(p.CK))CK=p.CK;
       if(Array.isArray(p.TX))TX=p.TX;
-      if(p.EX&&Array.isArray(p.EX.items)){EX=p.EX;sanitizeEx();}
+      if(p.EX&&Array.isArray(p.EX.items))EX=p.EX;
       if(Array.isArray(p.WISH))WISH=p.WISH;
       if(Array.isArray(p.BUY))BUY=p.BUY;
       if(p.SEATS)SEATS=p.SEATS;
-      if(typeof p.COVER==='string'){COVER=p.COVER;svLocal('cover',COVER);renderHeroCover();}
-      if(Array.isArray(p.LOCKER)){LOCKER=p.LOCKER;svLocal('locker',LOCKER);}
+      if(typeof p.COVER==='string')COVER=p.COVER;
+      if(Array.isArray(p.LOCKER))LOCKER=p.LOCKER;
+      normalizeAllState();
+      svLocal('cover',COVER);renderHeroCover();
+      svLocal('locker',LOCKER);
       EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
-    resetItinEditParse();resetWishEditParse();
+      clearEditDraftImgs();DRAFT_IMGS.itin=[];
+      resetItinEditParse();resetWishEditParse();
+      if(typeof EST_CACHE==='object'&&EST_CACHE)EST_CACHE={};
       $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
       buildDayTabs();syncDayTabActive();renderDay();
       if(typeof renderTodayCard==='function')renderTodayCard();
@@ -5744,7 +5898,7 @@ if($('importJsonInput'))$('importJsonInput').addEventListener('change',function(
       if(CUR_VIEW==='itin')refreshItinMap();
       rw(false);rk();rt();re();rb();
       svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);sv('seats',SEATS);
-      toast('✅ 已成功匯入備份檔');
+      toast('✅ 已匯入備份檔並準備同步雲端');
     }catch(err){toast('備份檔格式錯誤，無法匯入')}
   };
   reader.readAsText(file);
@@ -5773,14 +5927,6 @@ document.addEventListener('click',function(ev){
   }
   else if(d.sortopen!==undefined){
     openSortModal(+d.sortopen);
-  }
-  else if(d.mvup!==undefined){
-    var idx=+d.mvup,st=D[CUR].stops;
-    if(idx>0){var tmp=st[idx-1];st[idx-1]=st[idx];st[idx]=tmp;EDIT_K=-1;resetItinEditParse();sv('itin',D);renderDay();refreshItinMap()}
-  }
-  else if(d.mvdn!==undefined){
-    var idx=+d.mvdn,st=D[CUR].stops;
-    if(idx<st.length-1){var tmp=st[idx+1];st[idx+1]=st[idx];st[idx]=tmp;EDIT_K=-1;resetItinEditParse();sv('itin',D);renderDay();refreshItinMap()}
   }
   else if(d.ed!==undefined){
     EDIT_K=(EDIT_K===+d.ed)?-1:+d.ed;
@@ -6378,8 +6524,8 @@ document.addEventListener('click',function(ev){
     toast('🛍️ 已加入想買清單：'+CUR_PROD.name);
   }
   else if(d.jpopen!==undefined){
-    var parts=d.jpopen.split('_'),kind=parts[0],idx=+parts[1];
-    var arr=(kind==='c')?JP_CUSTOM:JP_PHRASES.filter(function(p){return p.cat===JP_CAT});
+    var parts=d.jpopen.split('_'),idx=+parts[1];
+    var arr=JP_PHRASES.filter(function(p){return p.cat===JP_CAT});
     if(arr[idx])openJpBigModal(arr[idx]);
   }
   else if(d.pkx!==undefined){
@@ -6494,7 +6640,6 @@ document.addEventListener('change',async function(ev){
     }
     re();
   }
-  else if(t.id==='ppl'){EX.people=Math.max(1,Math.round(+t.value)||1);sv('exp',EX);re()}
 });
 
 /* 司機全螢幕放大卡 */
@@ -6537,10 +6682,10 @@ var JP_PHRASES=[
   {cat:'move',zh:'不好意思，可以幫我們拍張合照嗎？',jp:'すみません、写真を撮っていただけますか？',kana:'すみません、しゃしん を とって いただけますか？',romaji:'Sumimasen, shashin o totte itadakemasu ka?'},
   {cat:'move',zh:'請問這班車有停這站嗎？',jp:'すみません、この電車はこの駅に停まりますか？',kana:'すみません、この でんしゃ は この えき に とまりますか？',romaji:'Sumimasen, kono densha wa kono eki ni tomarimasu ka?'}
 ];
-var JP_CAT='voice',JP_CUSTOM=ld('jp_custom_v1',null);if(!Array.isArray(JP_CUSTOM))JP_CUSTOM=[];
+var JP_CAT='voice';
 var VOICE_LOG=ld('jp_voice_v1',null);if(!Array.isArray(VOICE_LOG))VOICE_LOG=[];
 var VOICE_REC=null,VOICE_MODE='',VOICE_BUSY=false,VOICE_CAPTURED='';
-var CUR_JP_CARD=null,JP_AI_BUSY=false,JP_MENU_BUSY=false,JP_PROD_BUSY=false,JP_SIGN_BUSY=false,JP_TRANSIT_BUSY=false;
+var CUR_JP_CARD=null,JP_MENU_BUSY=false,JP_PROD_BUSY=false,JP_SIGN_BUSY=false,JP_TRANSIT_BUSY=false;
 var MENU_ITEMS=[],MENU_SHOP='',MENU_QTY={},CUR_PROD=null,CUR_PROD_IMG='',CUR_SIGN=null,CUR_SIGN_IMG='',CUR_TRANSIT=null,CUR_TRANSIT_IMG='';
 
 var JP_AUDIO=null,JP_SILENT_WAV='',JP_SPEECH_SEQ=0,JP_SPEECH_TIMER=null,JP_SPEAKING=false,JP_SPEAK_BTN=null,JP_SPEAK_BTN_ORIG='';
@@ -7115,13 +7260,13 @@ function renderJpModal(){
   }
 
   renderMenuBar();
-  var items=(JP_CAT==='ai')?JP_CUSTOM:JP_PHRASES.filter(function(p){return p.cat===JP_CAT});
+  var items=JP_PHRASES.filter(function(p){return p.cat===JP_CAT});
   if(!items.length){
-    listEl.innerHTML='<p class="tk" style="text-align:center;padding:16px 8px">在上方輸入任何你想說的中文，按一下立即翻成禮貌日文大字卡，並自動存在本機供離線重複使用！</p>';
+    listEl.innerHTML='<p class="tk" style="text-align:center;padding:16px 8px">目前此分類暫無常用句。</p>';
     return;
   }
   listEl.innerHTML=items.map(function(p,idx){
-    return '<button class="jp-item" type="button" data-jpopen="'+(JP_CAT==='ai'?'c':'p')+'_'+idx+'">'
+    return '<button class="jp-item" type="button" data-jpopen="p_'+idx+'">'
       +'<span class="zh">'+E(p.zh)+'</span>'
       +'<span class="jp">'+E(p.jp)+'</span>'
       +(p.note?'<span class="tk" style="display:block;margin-top:2px">'+E(p.note)+'</span>':'')
@@ -7682,7 +7827,7 @@ async function sendAiChat(presetText){
         });
         if(contents.length&&contents[contents.length-1].role==='user')contents[contents.length-1].parts[0].text+='\n'+q;
         else contents.push({role:'user',parts:[{text:q}]});
-        var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
+        var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{
           method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
           body:JSON.stringify({systemInstruction:{parts:[{text:sysText}]},contents:contents}),
           signal:cCtrl?cCtrl.signal:undefined
@@ -7743,7 +7888,7 @@ function DEF_PACK(){return[
   '⚖️ 輕便行李秤／衣物壓縮袋',
   '📱 手機掛繩（環球影城／逛街拍照防掉）'
 ].map(function(t){return{t:t,d:false}})}
-var PACK=ld('pack_v1',null);if(!Array.isArray(PACK)||!PACK.length)PACK=DEF_PACK();
+var PACK=ld('pack_v1',null);if(!Array.isArray(PACK))PACK=DEF_PACK();
 function rpack(){
   var el=$('packList'),pg=$('packProg'),bar=$('packBar');
   if(!el)return;
@@ -8021,7 +8166,7 @@ async function runAiFillPlaceNote(kind,btn){
 }
 
 /* ⏱️ AI 站間交通時間與預計抵達時間預覽（支援動態改出發／停留時間連鎖重算） */
-var EST_CACHE={},CUR_EST=null,EST_BUSY=false;
+var EST_CACHE={},CUR_EST=null,EST_BUSY=false,EST_SEQ=0,EST_REQ_DAY=-1;
 
 function extractFirstClock(str){
   var m=/(\d{1,2})\s*[:：]\s*(\d{2})/.exec(String(str||''));
@@ -8041,7 +8186,11 @@ function minToClock(totalMin){
 }
 function getEstDayKey(dayIdx){
   var stops=(D[dayIdx]&&D[dayIdx].stops)||[];
-  return dayIdx+'::'+stops.map(function(s){return s.n+'|'+(s.tm||'');}).join('||');
+  return dayIdx+'::'+stops.map(function(s){
+    var c=resolveStopCoords(s);
+    var cs=c?(c[0].toFixed(4)+','+c[1].toFixed(4)):'';
+    return s.n+'|'+(s.q||'')+'|'+(s.tm||'')+'|'+(s.hop||'')+'|'+cs;
+  }).join('||');
 }
 
 function renderEstPreview(){
@@ -8107,20 +8256,22 @@ function renderEstPreview(){
 }
 
 async function runEstTimes(forceRefresh){
-  if(EST_BUSY)return;
   var dayIdx=CUR,day=D[dayIdx];
+  if(EST_BUSY&&EST_REQ_DAY===dayIdx&&!forceRefresh)return;
   if(!day||!day.stops||!day.stops.length){toast('當天還沒有景點可估算');return;}
   var key=getEstDayKey(dayIdx);
   var firstClk=extractFirstClock(day.stops[0].tm)||'09:00';
   if($('estTitle'))$('estTitle').textContent='⏱️ Day '+(dayIdx+1)+' AI 時間與交通預估';
   if(!forceRefresh&&EST_CACHE[key]){
+    EST_SEQ++;EST_BUSY=false;EST_REQ_DAY=-1;
     CUR_EST=EST_CACHE[key];
     if($('estStartTime'))$('estStartTime').value=CUR_EST.startTime||firstClk;
     renderEstPreview();
     return;
   }
 
-  EST_BUSY=true;
+  var myEstSeq=++EST_SEQ;
+  EST_BUSY=true;EST_REQ_DAY=dayIdx;
   CUR_EST=null;
   var startClock=forceRefresh?(($('estStartTime')&&$('estStartTime').value)||firstClk):firstClk;
   if($('estStartTime'))$('estStartTime').value=startClock;
@@ -8150,7 +8301,7 @@ async function runEstTimes(forceRefresh){
       try{
         var ep='你是日本關西自由行時間與交通估算師（住宿榮-和inn401 日本橋東）。依各站與 distToNextKm（-1代表未知）估算每站 stayMin(建議停留分鐘)、toNextMin(到下一站交通+步行分鐘，最後一站0)、toNextMode(簡短繁中交通方式與時間如「🚇 御堂筋線＋步行約 22 分」，最後一站空字串)、tip(簡短提醒最多22字，無則空字串)及整體 summary(最多42字)。日期：'+day.d+' '+day.t+'，出發：'+startClock+'。清單：'+JSON.stringify(payloadStops);
         var es={type:'OBJECT',properties:{summary:{type:'STRING'},items:{type:'ARRAY',items:{type:'OBJECT',properties:{index:{type:'INTEGER'},stayMin:{type:'INTEGER'},toNextMin:{type:'INTEGER'},toNextMode:{type:'STRING'},tip:{type:'STRING'}},required:['index','stayMin','toNextMin','toNextMode','tip']}}},required:['summary','items']};
-        var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
+        var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{
           method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
           body:JSON.stringify({contents:[{role:'user',parts:[{text:ep}]}],generationConfig:{responseMimeType:'application/json',responseSchema:es}}),
           signal:eCtrl?eCtrl.signal:undefined
@@ -8185,16 +8336,20 @@ async function runEstTimes(forceRefresh){
       };
     });
 
+    if(myEstSeq!==EST_SEQ)return;
     CUR_EST={dayIdx:dayIdx,startTime:startClock,summary:String(res.summary||'').trim(),items:normItems};
     EST_CACHE[key]=CUR_EST;
     renderEstPreview();
   }catch(err){
+    if(myEstSeq!==EST_SEQ)return;
     if(list)list.innerHTML='<p class="tk" style="text-align:center;padding:20px 10px;color:var(--warn);font-weight:600">⚠️ 時間估算失敗：'+E((err&&err.message)||'請確認網路後再試')+'</p>';
     toast('時間估算失敗');
   }finally{
     if(tm)clearInterval(tm);
-    EST_BUSY=false;
-    if($('btnEstRerun'))$('btnEstRerun').disabled=false;
+    if(myEstSeq===EST_SEQ){
+      EST_BUSY=false;EST_REQ_DAY=-1;
+      if($('btnEstRerun'))$('btnEstRerun').disabled=false;
+    }
   }
 }
 
@@ -8204,7 +8359,7 @@ function openEstModal(){
   if($('estModal'))$('estModal').hidden=false;
   runEstTimes(false);
 }
-function closeEstModal(){if($('estModal'))$('estModal').hidden=true}
+function closeEstModal(){EST_SEQ++;EST_BUSY=false;EST_REQ_DAY=-1;if($('estModal'))$('estModal').hidden=true}
 
 if($('btnEstTimes'))$('btnEstTimes').onclick=openEstModal;
 if($('estClose'))$('estClose').onclick=closeEstModal;
@@ -8285,7 +8440,7 @@ function updateCountdown(){
 }
 
 /* 關西三城即時天氣＋未來 16 日預報（大阪・京都・奈良｜Open-Meteo） */
-var WX_CACHE=null,WX_FC_CITY=0;
+var WX_CACHE=[],WX_FC_CITY=0;
 var TRIP_DATES={'2027-01-03':'Day 1','2027-01-04':'Day 2','2027-01-05':'Day 3','2027-01-06':'Day 4','2027-01-07':'Day 5','2027-01-08':'Day 6','2027-01-09':'Day 7','2027-01-10':'Day 8'};
 var WEEK_ZH=['日','一','二','三','四','五','六'];
 function renderWxForecast(cityIdx){
@@ -8343,7 +8498,14 @@ function wmoAnimSvg(code){
 function renderWxList(list,cacheStamp){
   var wl=$('wxList'),cities=['大阪','京都','奈良'];
   if(!wl||!Array.isArray(list)||!list.length)return;
-  WX_CACHE=list.slice(0,3);
+  var valid=list.slice(0,3).filter(function(c){return c&&c.current&&c.daily&&Array.isArray(c.daily.temperature_2m_min)&&Array.isArray(c.daily.temperature_2m_max);});
+  if(!valid.length)return;
+  WX_CACHE=valid;
+  var stampTxt='';
+  if(cacheStamp){
+    var dt=new Date(cacheStamp);
+    stampTxt=isFinite(dt.getTime())?(' · 快取 '+(dt.getMonth()+1)+'/'+dt.getDate()+' '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0')):' · 快取';
+  }
   wl.innerHTML=WX_CACHE.map(function(c,idx){
     var now=Math.round(c.current.temperature_2m);
     var mn=Math.round(c.daily.temperature_2m_min[0]);
@@ -8351,7 +8513,7 @@ function renderWxList(list,cacheStamp){
     var pop=c.daily.precipitation_probability_max&&c.daily.precipitation_probability_max[0]!=null?Math.round(c.daily.precipitation_probability_max[0]):null;
     var wcode=c.current.weather_code||0;
     var m=wmoMeta(wcode);
-    return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(wcode)+'</span><div><span class="wx-city">'+cities[idx]+'</span><span class="wx-cond">'+m.tx+(pop!==null?' · ☔'+pop+'%':'')+(cacheStamp&&idx===0?' · 快取':'')+'</span></div></div><div class="wx-info"><b>現在 '+now+'°</b><small>今天 '+mn+'° – '+mx+'°</small></div></div>';
+    return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(wcode)+'</span><div><span class="wx-city">'+(cities[idx]||'關西')+'</span><span class="wx-cond">'+m.tx+(pop!==null?' · ☔'+pop+'%':'')+(stampTxt&&idx===0?stampTxt:'')+'</span></div></div><div class="wx-info"><b>現在 '+now+'°</b><small>今天 '+mn+'° – '+mx+'°</small></div></div>';
   }).join('');
   renderWxForecast(WX_FC_CITY);
 }
@@ -8361,11 +8523,13 @@ function fetchKansaiWeather(manual){
   var cities=['大阪','京都','奈良'];
   var cachedWx=null;
   try{cachedWx=JSON.parse(localStorage.getItem('osaka_wx_v1')||'null');}catch(_){}
-  if(!manual&&cachedWx&&Array.isArray(cachedWx.list)&&cachedWx.list[0]&&cachedWx.list[0].current){
+  var wxFresh=cachedWx&&Array.isArray(cachedWx.list)&&cachedWx.list[0]&&cachedWx.list[0].current;
+  var wxAge=(cachedWx&&cachedWx.savedAt)?(Date.now()-Number(cachedWx.savedAt)):Infinity;
+  if(!manual&&wxFresh&&(!navigator.onLine||wxAge<86400000)){
     renderWxList(cachedWx.list,cachedWx.savedAt||1);
   }
   if(!navigator.onLine){
-    if(!WX_CACHE.length){
+    if(!Array.isArray(WX_CACHE)||!WX_CACHE.length){
       wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(2)+'</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
     }
     if(manual)toast('📴 目前離線，已顯示最近快取天氣');
@@ -8382,8 +8546,9 @@ function fetchKansaiWeather(manual){
     renderWxList(list.slice(0,3),0);
     if(manual)toast('已更新關西即時天氣與 16 日預報');
   }).catch(function(){
-    if(!WX_CACHE.length){
-      wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(2)+'</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
+    if(!Array.isArray(WX_CACHE)||!WX_CACHE.length){
+      if(wxFresh)renderWxList(cachedWx.list,cachedWx.savedAt||1);
+      else wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(2)+'</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
     }
     if(manual)toast('無法連線天氣服務，維持快取資料');
   }).finally(function(){
@@ -8590,7 +8755,7 @@ var OMIKUJI_TIMER=null,LAST_OMI_NO='';
 function getSavedOmikuji(){
   try{
     var last=JSON.parse(localStorage.getItem('osaka_omikuji_v1')||'null');
-    if(last&&last.rank&&last.no)return last;
+    if(last&&last.rank&&last.no&&last.date===todayStamp())return last;
   }catch(_){}
   return null;
 }
@@ -8633,7 +8798,7 @@ function runOmikujiDraw(){
     if(again)again.disabled=false;
     sfxOmikujiReveal();
     spawnSparkle(slip);
-    try{localStorage.setItem('osaka_omikuji_v1',JSON.stringify(pick));}catch(_){}
+    try{localStorage.setItem('osaka_omikuji_v1',JSON.stringify(Object.assign({date:todayStamp()},pick)));}catch(_){}
     syncOmikujiSub();
   },reduce?200:1060);
 }
@@ -8762,8 +8927,7 @@ updatePassportPill();
   },{passive:true});
 })();
 
-/* 🔐 寄物櫃＆走散集合定位記憶卡（同步三人） */
-var LOCKER=ld('locker',null);if(!Array.isArray(LOCKER))LOCKER=[];
+/* 🔐 寄物櫃＆走散集合定位記憶卡（同步三人；LOCKER 已於檔案上方初始化） */
 var LOCKER_DRAFT_TYPE='locker',LOCKER_DRAFT_POS=null,LOCKER_DRAFT_IMG='',LOCKER_GPS_BUSY=false,LOCKER_IMG_BUSY=false,LOCKER_SAVE_GEN=0;
 function renderLockerUi(){
   var sub=$('lockerSub'),dot=$('lockerDot');
@@ -9033,8 +9197,16 @@ function canvasToPngBlob(canvas){
     }
   });
 }
+var PC_RENDERING=false;
+function setPcBusy(b){
+  PC_RENDERING=!!b;
+  if($('btnPcDownload'))$('btnPcDownload').disabled=PC_RENDERING;
+  if($('btnPcShare'))$('btnPcShare').disabled=PC_RENDERING;
+}
 async function renderPostcardCanvas(){
   var seq=++PC_RENDER_SEQ;
+  setPcBusy(true);
+  try{
   var day=D[PC_DAY]||D[0];if(!day)return;
   var th=PC_THEMES[PC_THEME]||PC_THEMES.moss;
   var seal=PASSPORT_SEALS[PC_DAY%PASSPORT_SEALS.length];
@@ -9164,6 +9336,9 @@ async function renderPostcardCanvas(){
   PC_OBJ_URL=URL.createObjectURL(blob);
   if($('pcPreviewImg'))$('pcPreviewImg').src=PC_OBJ_URL;
   if(prevUrl)setTimeout(function(){try{URL.revokeObjectURL(prevUrl);}catch(_){}},2000);
+  }finally{
+    if(seq===PC_RENDER_SEQ)setPcBusy(false);
+  }
 }
 function openPostcardModal(dayIdx){
   PC_DAY=(typeof dayIdx==='number'&&D[dayIdx])?dayIdx:CUR;
@@ -9189,6 +9364,7 @@ if($('pcDaySel'))$('pcDaySel').addEventListener('change',function(){
   renderPostcardCanvas();
 });
 if($('pcCaption'))$('pcCaption').addEventListener('input',function(){
+  setPcBusy(true);
   clearTimeout(PC_RENDER_TIMER);
   PC_RENDER_TIMER=setTimeout(renderPostcardCanvas,220);
 });
@@ -9216,7 +9392,7 @@ if($('pcClearPhotos'))$('pcClearPhotos').onclick=function(){
   PC_PHOTOS=[];$('pcClearPhotos').hidden=true;renderPostcardCanvas();toast('已恢復京都畫報插畫');
 };
 function downloadPostcardPng(customMsg){
-  if(!PC_OBJ_URL)return;
+  if(PC_RENDERING||!PC_OBJ_URL){toast('⏳ 明信片正在生成中，請稍候 1 秒');return;}
   var a=document.createElement('a');
   a.href=PC_OBJ_URL;
   a.download='kansai-2027-day'+(PC_DAY+1)+'-story.png';
@@ -9226,7 +9402,7 @@ function downloadPostcardPng(customMsg){
 }
 if($('btnPcDownload'))$('btnPcDownload').onclick=function(){downloadPostcardPng();};
 if($('btnPcShare'))$('btnPcShare').onclick=async function(){
-  if(!PC_BLOB)return;
+  if(PC_RENDERING||!PC_BLOB){toast('⏳ 明信片正在生成中，請稍候 1 秒');return;}
   try{
     var file=new File([PC_BLOB],'kansai-2027-day'+(PC_DAY+1)+'-story.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
@@ -9264,9 +9440,23 @@ try{fetchKansaiWeather(false);}catch(e){}
       if(CUR_VIEW==='wish')refreshWishMap(true);
     }catch(_){}
   });
+  s.addEventListener('error',function(){
+    if($('mapHint'))$('mapHint').textContent='⚠️ 地圖引擎載入失敗，仍可點下方 Google 地圖／導航';
+  });
 })();
 
-/* 離線狀態提示與 PWA Service Worker 註冊 */
+/* 切回前景自動拉取旅伴更新（節流 45 秒，且不打擾編輯中狀態） */
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState!=='visible')return;
+  if(!GAS_URL||!navigator.onLine||CLOUD_BUSY||isCloudDirty())return;
+  if(EDIT_K>=0||EDIT_WISH>=0||EDIT_TX>=0||EDIT_EX>=0||EDIT_BUY>=0)return;
+  var now=Date.now();
+  if(now-LAST_VIS_PULL_TS<45000)return;
+  LAST_VIS_PULL_TS=now;
+  try{cloudPull(true);}catch(_){}
+});
+
+/* 離線狀態提示與 PWA Service Worker 註冊＋自動偵測新版更新 */
 function syncOnlineMeta(){
   var el=$('offlineMeta');if(!el)return;
   el.style.display=navigator.onLine?'none':'inline-flex';
@@ -9279,8 +9469,27 @@ window.addEventListener('online',function(){
 window.addEventListener('offline',function(){syncOnlineMeta();toast('📴 目前離線，已切換為快取模式');});
 syncOnlineMeta();
 if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
+  var swHadCtrl=!!navigator.serviceWorker.controller,swReloaded=false,lastSwChk=0;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!swHadCtrl||swReloaded)return;
+    if(CLOUD_BUSY||isCloudDirty()||EDIT_K>=0||EDIT_WISH>=0||EDIT_TX>=0||EDIT_EX>=0||EDIT_BUY>=0){
+      toast('✨ 已下載新版 App，儲存後重新整理即可套用！');
+      return;
+    }
+    swReloaded=true;
+    toast('✨ 已更新至最新版本，正在重新載入…');
+    setTimeout(function(){location.reload();},650);
+  });
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('./sw.js').catch(function(){});
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){
+      document.addEventListener('visibilitychange',function(){
+        if(document.visibilityState!=='visible'||!navigator.onLine)return;
+        var now=Date.now();
+        if(now-lastSwChk<300000)return;
+        lastSwChk=now;
+        try{reg.update().catch(function(){});}catch(_){}
+      });
+    }).catch(function(){});
   });
 }
 </script>
