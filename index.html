@@ -1346,40 +1346,62 @@ a.tel{
 .scan-item-body{min-width:0;flex:1}
 .scan-item-name{font-size:13.5px;font-weight:700;line-height:1.3;word-break:break-word}
 .scan-item-sub{font-size:11.5px;color:var(--mute);margin-top:3px;line-height:1.4;word-break:break-word}
-/* GPS 附近熱門推薦卡片 */
+/* GPS 附近熱門推薦卡片 & 口袋名單統一精品排版 */
 .near-card{
-  background:var(--card-sub);border:1px solid var(--line);border-radius:16px;
-  padding:12px 13px;margin-top:9px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:13px 14px;margin-top:10px;box-shadow:0 2px 10px rgba(43,48,33,.035);
 }
 .near-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.near-name{font-weight:700;font-size:14.5px;line-height:1.35;color:var(--ink)}
-.near-jp{display:block;font-size:11.5px;color:var(--mute-soft);font-weight:500;margin-top:1px}
-.near-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
-.near-star{
-  display:inline-flex;align-items:center;gap:2px;font-family:var(--mono);font-size:11.5px;font-weight:700;
-  padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);
+.near-name{font-weight:700;font-size:15px;line-height:1.35;color:var(--ink);letter-spacing:.01em}
+.near-jp{display:block;font-size:11.5px;color:var(--mute-soft);font-weight:500;margin-top:2px}
+.place-ratings{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+.rate-pill{
+  display:inline-flex;align-items:center;gap:4px;height:23px;padding:0 9px;border-radius:999px;
+  font-family:var(--mono);font-size:11.3px;font-weight:600;line-height:1;text-decoration:none;
+  border:1px solid transparent;white-space:nowrap;
 }
-.near-tb{
-  display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:11.5px;font-weight:700;
-  padding:2px 8px;border-radius:999px;text-decoration:none;
-  background:rgba(235,152,62,.14);color:#9c4a12;border:1px solid rgba(196,109,32,.3);
+.rate-pill.g{background:var(--warn-soft);color:var(--warn);border-color:rgba(184,114,42,.18)}
+.rate-pill.tb{background:rgba(218,132,48,.12);color:#9c4a12;border-color:rgba(196,109,32,.24)}
+:root[data-theme="dark"] .rate-pill.g{border-color:rgba(229,154,94,.22)}
+:root[data-theme="dark"] .rate-pill.tb{background:rgba(240,178,114,.14);color:#f2b97e;border-color:rgba(240,178,114,.28)}
+.rate-pill .rp-sub{opacity:.76;font-weight:500}
+.place-meta-line{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;
+  margin-top:6px;font-size:11.8px;color:var(--mute);line-height:1.45;
 }
-:root[data-theme="dark"] .near-tb{
-  background:rgba(240,178,114,.16);color:#f2b97e;border-color:rgba(240,178,114,.32);
+.place-meta-line .pm-open{color:var(--ok);font-weight:600}
+.place-meta-line .pm-closed{color:var(--warn);font-weight:600}
+.place-meta-line .pm-dist{color:var(--acc);font-weight:500}
+.near-desc{font-size:12.6px;color:var(--mute);margin:7px 0 0;line-height:1.55}
+.card-acts{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  margin-top:11px;padding-top:9px;border-top:1px solid var(--line);
 }
-.near-dist{
-  display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:11.5px;font-weight:600;
-  padding:2px 8px;border-radius:999px;background:var(--acc-tint);color:var(--acc);
+.card-acts a,.card-acts button{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  padding:6px 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card-sub);color:var(--ink);font:inherit;font-size:11.8px;font-weight:600;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
 }
-.near-desc{font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.5}
-.near-btns{display:flex;gap:6px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
-.near-btns a,.near-btns button{
-  flex:1;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);
-  color:var(--ink);font:inherit;font-size:11.5px;font-weight:600;text-align:center;text-decoration:none;
-  cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;
+.card-acts a.tb-lite{
+  color:#9c4a12;background:rgba(218,132,48,.08);border-color:rgba(196,109,32,.26);
 }
-.near-btns a.go,.near-btns button.go{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
-.near-btns button.saved{background:var(--acc-tint);border-color:transparent;color:var(--acc)}
+:root[data-theme="dark"] .card-acts a.tb-lite{
+  color:#f0b272;background:rgba(240,178,114,.10);border-color:rgba(240,178,114,.28);
+}
+.card-acts .act-primary{
+  margin-left:auto;background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink);
+  padding:6px 12px;
+}
+.card-acts button.act-primary.saved{
+  background:var(--acc-tint);border-color:transparent;color:var(--acc);
+}
+.wcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.wcard-title-wrap{min-width:0;flex:1}
+.wcard-title{font-weight:700;font-size:15px;line-height:1.35;color:var(--ink);word-break:break-word}
+.wcard-tools{display:inline-flex;align-items:center;gap:4px;flex:none}
+.wcard-memo{font-size:12.6px;color:var(--mute);margin-top:6px;line-height:1.55;word-break:break-word}
 .pin-near{
   width:24px;height:24px;border-radius:50%;background:#b28a4f;color:#fffef9;
   font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;
@@ -1765,16 +1787,9 @@ a.tel{
 }
 .pill.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink);font-weight:600}
 .wcard{
-  background:var(--card-sub);border:1px solid var(--line);border-radius:18px;
-  padding:13px 14px;margin-bottom:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:13px 14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(43,48,33,.035);
 }
-.wcard .btns{gap:6px;margin-top:10px;padding-top:9px}
-.wcard .btns a,.wcard .btns button{
-  font-size:12px;padding:7px 4px;border-radius:10px;white-space:nowrap;
-  display:inline-flex;align-items:center;justify-content:center;
-  background:var(--card);
-}
-.wcard .btns a.go{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
 .search-bar{display:flex;gap:7px;align-items:center;margin-bottom:10px}
 .search-bar input{flex:1;font:inherit;font-size:13.5px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--card-sub);color:var(--ink);min-width:0}
 .search-bar input:focus{outline:none;border-color:var(--acc);background:var(--card)}
@@ -2400,7 +2415,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
     </section>
 
     <section class="box">
-      <h2>口袋名單 <span class="prog" id="wishCount"></span></h2>
+      <h2>口袋名單 <span style="display:inline-flex;align-items:center;gap:6px"><button class="cp-btn" id="btnWishAiRates" type="button" title="用 AI 批次補上口袋名單的 Google 與 Tabelog 參考評分">✨ AI 補評分</button><span class="prog" id="wishCount"></span></span></h2>
       <div class="scan-card" style="margin-top:0;margin-bottom:14px">
         <div class="scan-head">
           <div>
@@ -3473,6 +3488,9 @@ function normalizeAllState(){
     var la=(typeof w.lat==='number'&&isFinite(w.lat))?w.lat:null;
     var ln=(typeof w.lng==='number'&&isFinite(w.lng))?w.lng:null;
     var o={n:nm,a:ar,c:ct,m:String(w.m||''),q:String(w.q||nm),mapUrl:String(w.mapUrl||''),lat:la,lng:ln};
+    if(w.rating)o.rating=String(w.rating).slice(0,8);
+    if(w.reviewCount)o.reviewCount=String(w.reviewCount).slice(0,16);
+    if(w.tabelogRating)o.tabelogRating=String(w.tabelogRating).slice(0,8);
     if(Array.isArray(w.imgs)&&w.imgs.length)o.imgs=w.imgs.filter(function(u){return typeof u==='string'&&u;});
     else if(typeof w.img==='string'&&w.img)o.imgs=[w.img];
     return o;
@@ -4430,7 +4448,7 @@ function rw(autoFit){
   $('wishCatPills').innerHTML=WCATS.map(function(c){
     return '<button class="pill'+(WISH_CAT===c?' on':'')+'" data-wc="'+E(c)+'" type="button">'+(c==='全部'?'全部分類':E(c))+'</button>';
   }).join('');
-  var filtered=WISH.map(function(w,i){return{n:w.n,a:w.a||'奈良・其他地區',c:w.c||'景點',m:w.m||'',q:w.q||w.n,mapUrl:w.mapUrl||'',lat:w.lat,lng:w.lng,imgs:getImgs(w),i:i}})
+  var filtered=WISH.map(function(w,i){return{n:w.n,a:w.a||'奈良・其他地區',c:w.c||'景點',m:w.m||'',q:w.q||w.n,mapUrl:w.mapUrl||'',lat:w.lat,lng:w.lng,rating:w.rating||'',reviewCount:w.reviewCount||'',tabelogRating:w.tabelogRating||'',imgs:getImgs(w),i:i}})
     .filter(matchWish);
   var isFiltering=WISH_AREA!=='全部'||WISH_CAT!=='全部'||!!WISH_Q;
   $('wishCount').textContent=isFiltering?('符合 '+filtered.length+' / 共 '+WISH.length+' 處'):('共 '+filtered.length+' 處');
@@ -4443,14 +4461,21 @@ function rw(autoFit){
     var hasPin=typeof w.lat==='number'&&typeof w.lng==='number';
     var dStr=hasPin?wishDistText(w.lat,w.lng):'';
     var mapHref=E(safeHref(w.mapUrl,G(q)));
-    var navHref=E(hasPin?N(w.lat+','+w.lng):N(q));
+    var isFoodW=w.c==='美食'||!!w.tabelogRating;
+    var tbHref=isFoodW?E(TB(w.q||w.n,w.a)):'';
+    var gPill=w.rating?('<span class="rate-pill g" title="Google 參考評分">Google ★ '+E(w.rating)+(w.reviewCount?' <span class="rp-sub">('+E(w.reviewCount)+')</span>':'')+'</span>'):'';
+    var tbPill=(isFoodW&&w.tabelogRating)?('<a class="rate-pill tb" href="'+tbHref+'" target="_blank" rel="noopener" title="Tabelog 參考評分，點此查看即時分數">🍜 Tabelog '+E(w.tabelogRating)+'</a>'):'';
+    var rateRow=(gPill||tbPill)?('<div class="place-ratings">'+gPill+tbPill+'</div>'):'';
+    var metaParts=['<span>📍 '+E(w.a)+'</span>'];
+    if(dStr)metaParts.push('<span class="pm-dist">'+E(dStr)+'</span>');
     var h='<div class="wcard">'
-      +'<div style="display:flex;align-items:flex-start;gap:4px">'
-      +'<span class="nm" style="flex:1">'+E(w.n)+' <span class="tag">'+E(w.c)+'</span> <span class="tag">'+E(w.a)+'</span></span>'
-      +'<button class="ed-btn" data-wed="'+w.i+'" type="button" title="編輯">✎</button>'
-      +'<button class="x" data-wx="'+w.i+'" type="button" title="刪除">×</button></div>'
-      +(w.m?'<div class="cv" style="margin-top:4px">'+lk(w.m)+'</div>':'')
-      +(dStr?'<div class="cv" style="margin-top:4px;color:var(--info);font-weight:500">📍 '+E(dStr)+'</div>':'')
+      +'<div class="wcard-top">'
+      +'<div class="wcard-title-wrap"><span class="wcard-title">'+E(w.n)+'</span><span class="tag">'+E(w.c)+'</span></div>'
+      +'<div class="wcard-tools"><button class="ed-btn" data-wed="'+w.i+'" type="button" title="編輯">✎</button>'
+      +'<button class="x" data-wx="'+w.i+'" type="button" title="刪除">×</button></div></div>'
+      +rateRow
+      +'<div class="place-meta-line">'+metaParts.join('<span>·</span>')+'</div>'
+      +(w.m?'<div class="wcard-memo">'+lk(w.m)+'</div>':'')
       +renderItemImgs(w,w.n);
     if(EDIT_WISH===w.i){
       h+='<div class="edit-form">'
@@ -4472,12 +4497,11 @@ function rw(autoFit){
         +'<button class="btn-sm sec" data-wcancel="1" type="button">取消</button>'
         +'</div></div>';
     }else{
-      h+='<div class="btns">'
-        +'<button type="button" data-wadd="'+w.i+'" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button>'
-        +(hasPin?'<button type="button" data-wpin="'+w.i+'">定位</button>':'')
-        +'<a href="'+mapHref+'" target="_blank" rel="noopener">地圖</a>'
-        +(w.c==='美食'?'<a class="tb-btn" href="'+E(TB(w.q||w.n,w.a))+'" target="_blank" rel="noopener" title="前往 Tabelog 查在地評分（3.5+ 高水準）">🍜 Tabelog</a>':'')
-        +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">導航</a></div>';
+      h+='<div class="card-acts">'
+        +(hasPin?'<button type="button" data-wpin="'+w.i+'">📍 定位</button>':'')
+        +'<a href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
+        +(isFoodW?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener" title="前往 Tabelog 查即時評分">🍜 Tabelog</a>':'')
+        +'<button class="act-primary" type="button" data-wadd="'+w.i+'">＋ 排入行程</button></div>';
     }
     h+='</div>';
     return h;
@@ -5578,33 +5602,32 @@ function renderNearResults(meta){
     var saved=isNearSaved(p);
     var isFoodNear=/美食|咖啡|餐廳|拉麵|燒肉|甜點|小吃|居酒屋|市場|cafe|coffee/i.test(String(p.c||''))||!!p.tabelogRating;
     var tbHref=isFoodNear?E(TB(p.localName||p.n,p.area||p.address||areaTxt||'')):'';
-    var starTxt='';
+    var gPill='';
     if(p.rating){
-      var rc=p.reviewCount?((p.ratingSource==='google'?'':'約 ')+p.reviewCount+' 則'):'';
-      starTxt='Google ⭐ '+p.rating+(rc?('（'+rc+'）'):'');
+      gPill='<span class="rate-pill g" title="'+(p.ratingSource==='google'?'Google 即時評價':'Google 參考評分')+'">Google ★ '+E(p.rating)+(p.reviewCount?' <span class="rp-sub">('+E(p.reviewCount)+')</span>':'')+'</span>';
     }else if(p.reviewCount){
-      starTxt='Google 💬 '+(p.ratingSource==='google'?'':'約 ')+p.reviewCount+' 則評價';
+      gPill='<span class="rate-pill g">Google 💬 '+E(p.reviewCount)+'</span>';
     }
-    var tbBadge=(isFoodNear&&p.tabelogRating)?('<a class="near-tb" href="'+tbHref+'" target="_blank" rel="noopener" title="AI 參考評分，點此查看 Tabelog 即時分數">🍜 Tabelog 約 '+E(p.tabelogRating)+'</a>'):'';
-    var openBadge=p.openNow===true?'<span class="buy-chip who">🟢 營業中</span>':(p.openNow===false?'<span class="buy-chip" style="color:var(--warn)">🔴 已打烊</span>':'');
+    var tbPill=(isFoodNear&&p.tabelogRating)?('<a class="rate-pill tb" href="'+tbHref+'" target="_blank" rel="noopener" title="Tabelog 參考評分，點此查看即時分數">🍜 Tabelog '+E(p.tabelogRating)+'</a>'):'';
+    var rateRow=(gPill||tbPill)?('<div class="place-ratings">'+gPill+tbPill+'</div>'):'';
+    var metaParts=[];
+    if(p.openNow===true)metaParts.push('<span class="pm-open">🟢 營業中</span>');
+    else if(p.openNow===false)metaParts.push('<span class="pm-closed">🔴 已打烊</span>');
+    if(distTxt)metaParts.push('<span class="pm-dist">🚶 '+E(distTxt)+'</span>');
+    if(p.hours)metaParts.push('<span>🕒 '+E(p.hours)+'</span>');
     return '<article class="near-card">'
       +'<div class="near-top"><div class="near-name">'+(idx+1)+'. '+E(p.n)
       +(p.localName&&p.localName!==p.n?'<span class="near-jp">'+E(p.localName)+'</span>':'')
       +'</div><span class="tag">'+E(p.c||'推薦')+'</span></div>'
-      +'<div class="near-badges">'
-      +(starTxt?'<span class="near-star">'+E(starTxt)+'</span>':'')
-      +tbBadge
-      +openBadge
-      +(distTxt?'<span class="near-dist">🚶 '+E(distTxt)+'</span>':'')
-      +(p.hours?'<span class="buy-chip">🕒 '+E(p.hours)+'</span>':'')
-      +'</div>'
+      +rateRow
+      +(metaParts.length?'<div class="place-meta-line">'+metaParts.join('<span>·</span>')+'</div>':'')
       +(p.reason?'<p class="near-desc">'+E(p.reason)+'</p>':'')
-      +(p.mustTry?'<p class="tk" style="margin-top:4px;color:var(--acc);font-weight:600">🔥 必看／必點：'+E(p.mustTry)+'</p>':'')
-      +'<div class="near-btns">'
+      +(p.mustTry?'<p class="tk" style="margin-top:5px;color:var(--acc);font-weight:600">🔥 必看／必點：'+E(p.mustTry)+'</p>':'')
+      +'<div class="card-acts">'
       +(hasPin?'<button type="button" data-npin="'+idx+'">📍 標記</button>':'')
-      +'<a class="go" href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
-      +(isFoodNear?'<a class="tb-btn" href="'+tbHref+'" target="_blank" rel="noopener" title="前往 Tabelog 查在地評分">🍜 Tabelog</a>':'')
-      +'<button type="button" class="'+(saved?'saved':'')+'" data-nsave="'+idx+'">'+(saved?'✓ 已存口袋':'＋ 存口袋')+'</button>'
+      +'<a href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
+      +(isFoodNear?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener" title="前往 Tabelog 查即時評分">🍜 Tabelog</a>':'')
+      +'<button type="button" class="act-primary'+(saved?' saved':'')+'" data-nsave="'+idx+'">'+(saved?'✓ 已存口袋':'＋ 存口袋')+'</button>'
       +'</div></article>';
   }).join('');
   box.innerHTML=h;
@@ -6379,7 +6402,13 @@ document.addEventListener('click',function(ev){
         }
         var curIdx=WISH.indexOf(prevW);
         if(curIdx<0)curIdx=wi;
+        var samePlace=finalN===prevW.n&&newQ===prevQ;
         var updated={n:finalN,a:newA,c:newC,m:newM,q:newQ,mapUrl:mapUrl,lat:lat,lng:lng,imgs:snapImgs};
+        if(samePlace){
+          if(prevW.rating)updated.rating=prevW.rating;
+          if(prevW.reviewCount)updated.reviewCount=prevW.reviewCount;
+          if(prevW.tabelogRating)updated.tabelogRating=prevW.tabelogRating;
+        }
         if(curIdx>=0&&curIdx<WISH.length)WISH[curIdx]=updated;
         EDIT_WISH=-1;DRAFT_IMGS.wishEdit=[];
         sv('wish',WISH);rw(false);toast('已更新想去地點');
@@ -6419,9 +6448,12 @@ document.addEventListener('click',function(ev){
     if(np){
       if(isNearSaved(np)){toast('此地點已經在口袋名單裡了');return;}
       var area=guessOsakaArea(np.lat,np.lng,np.q||np.n);
-      var rateMemo=np.rating?('⭐'+np.rating+(np.reviewCount?('('+np.reviewCount+'則)'):'')):'';
-      var memo=[rateMemo,np.reason,np.mustTry?('必看/必點：'+np.mustTry):'',np.hours?('營業：'+np.hours):''].filter(Boolean).join('｜');
-      WISH.unshift({n:np.n,a:area,c:np.c||'美食',m:memo,q:np.q||np.n,mapUrl:np.mapUrl||'',lat:(typeof np.lat==='number'&&isFinite(np.lat))?np.lat:null,lng:(typeof np.lng==='number'&&isFinite(np.lng))?np.lng:null,imgs:[]});
+      var memo=[np.reason,np.mustTry?('必看/必點：'+np.mustTry):'',np.hours?('營業：'+np.hours):''].filter(Boolean).join('｜');
+      var newWish={n:np.n,a:area,c:np.c||'美食',m:memo,q:np.q||np.n,mapUrl:np.mapUrl||'',lat:(typeof np.lat==='number'&&isFinite(np.lat))?np.lat:null,lng:(typeof np.lng==='number'&&isFinite(np.lng))?np.lng:null,imgs:[]};
+      if(np.rating)newWish.rating=np.rating;
+      if(np.reviewCount)newWish.reviewCount=np.reviewCount;
+      if(np.tabelogRating)newWish.tabelogRating=np.tabelogRating;
+      WISH.unshift(newWish);
       if(EDIT_WISH>=0)EDIT_WISH++;
       sv('wish',WISH);rw(false);
       t.classList.add('saved');t.textContent='✓ 已存口袋';
@@ -9173,6 +9205,58 @@ updatePassportPill();
     else if(dx>0&&CUR>0){sfxSky();showDay(CUR-1);toast('Day '+(CUR+1)+'｜'+D[CUR].t);}
   },{passive:true});
 })();
+
+/* ✨ 口袋名單批次 AI 補 Google＋Tabelog 參考評分 */
+var WISH_RATE_BUSY=false;
+if($('btnWishAiRates'))$('btnWishAiRates').onclick=async function(){
+  if(WISH_RATE_BUSY)return;
+  if(!GAS_URL){toast('尚未設定雲端後端網址');return;}
+  if(!WISH.length){toast('口袋名單目前是空的');return;}
+  var targets=[];
+  WISH.forEach(function(w,i){
+    var needTb=(w.c==='美食'||w.c==='伴手禮')&&!w.tabelogRating;
+    if(!w.rating||needTb)targets.push({idx:i,name:w.n,q:w.q||w.n,category:w.c||'景點',area:w.a||''});
+  });
+  if(!targets.length){
+    if(!confirm('口袋名單目前都已有評分，要重新用 AI 更新全部評分嗎？'))return;
+    targets=WISH.map(function(w,i){return{idx:i,name:w.n,q:w.q||w.n,category:w.c||'景點',area:w.a||''};});
+  }
+  WISH_RATE_BUSY=true;
+  var btn=$('btnWishAiRates'),origTxt=btn.textContent;
+  btn.disabled=true;
+  var updatedCnt=0;
+  try{
+    var batchSize=25;
+    for(var off=0;off<targets.length;off+=batchSize){
+      var chunk=targets.slice(off,off+batchSize);
+      btn.textContent='⏳ 補評分中'+(targets.length>batchSize?(' ('+Math.min(off+batchSize,targets.length)+'/'+targets.length+')'):'…');
+      var res=await gasPost({action:'ratePlaces',places:chunk},60000);
+      if(!res||!Array.isArray(res.rates))throw new Error((res&&res.error)||'AI 評分回應異常');
+      res.rates.forEach(function(r){
+        var w=WISH[r.idx];
+        if(!w)return;
+        var changed=false;
+        if(r.rating){w.rating=r.rating;changed=true;}
+        if(r.reviewCount){w.reviewCount=r.reviewCount;changed=true;}
+        if(r.tabelogRating&&(w.c==='美食'||w.c==='伴手禮')){w.tabelogRating=r.tabelogRating;changed=true;}
+        if(changed)updatedCnt++;
+      });
+    }
+    if(updatedCnt){
+      sv('wish',WISH);
+      rw(false);
+      toast('✨ 已補齊 '+updatedCnt+' 處地點的 Google／Tabelog 評分並同步三人！');
+    }else{
+      toast('暫無可補充的評分資料');
+    }
+  }catch(err){
+    toast('⚠️ 補評分失敗：'+((err&&err.message)||'請稍後再試'));
+  }finally{
+    WISH_RATE_BUSY=false;
+    btn.disabled=false;
+    btn.textContent=origTxt;
+  }
+};
 
 /* 🎟️ 藥妝／電器優惠券離線秒開夾（同步三人；COUPONS 已於檔案上方初始化） */
 var CPN_DRAFT_IMG='',CPN_IMG_BUSY=false;
