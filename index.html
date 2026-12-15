@@ -1608,9 +1608,63 @@ a.tel{
 .img-gal.multi .item-img{width:130px;height:130px;object-fit:cover}
 #imgModal{
   position:fixed;inset:0;z-index:100;background:rgba(22,26,18,.84);
-  display:flex;align-items:center;justify-content:center;padding:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;
 }
-#imgModal img{max-width:100%;max-height:88vh;border-radius:14px}
+#imgModal img{max-width:100%;max-height:84vh;border-radius:14px}
+#imgModal.barcode-mode{background:rgba(16,18,14,.94)}
+#imgModal.barcode-mode img{background:#fff;padding:10px;border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+#imgModalCap{
+  max-width:92vw;padding:7px 14px;border-radius:999px;
+  background:rgba(255,254,249,.94);color:#2b3021;font-size:12.3px;font-weight:600;text-align:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.28);
+}
+/* 天氣穿搭提示條 */
+.wx-outfit{
+  margin-top:9px;padding:8px 11px;border-radius:12px;
+  background:var(--card-sub);border:1px dashed var(--line-strong);
+  font-size:12.2px;line-height:1.5;color:var(--ink);
+  display:flex;align-items:flex-start;gap:7px;
+}
+.wx-outfit b{color:var(--acc)}
+.wx-fc-day{cursor:pointer}
+.wx-fc-day.sel{border-color:var(--acc) !important;box-shadow:0 0 0 1.5px var(--acc-soft)}
+/* Tabelog 美食快捷按鈕 */
+.btns a.tb-btn,.near-btns a.tb-btn{
+  color:#9c4a12;border-color:rgba(196,109,32,.34);background:rgba(235,152,62,.1);
+}
+:root[data-theme="dark"] .btns a.tb-btn,:root[data-theme="dark"] .near-btns a.tb-btn{
+  color:#f0b272;border-color:rgba(240,178,114,.32);background:rgba(240,178,114,.12);
+}
+/* 藥妝／電器優惠券離線秒開夾 */
+.cpn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cpn-head h2{margin:0;display:flex;align-items:center;gap:6px;font-size:15px}
+.cpn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cpn-card{
+  position:relative;border:1px solid var(--line-strong);border-radius:14px;
+  background:var(--card);overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 3px 10px rgba(43,48,33,.04);cursor:pointer;
+}
+.cpn-img{
+  width:100% !important;height:108px !important;max-height:108px !important;
+  object-fit:cover !important;border:0 !important;border-radius:0 !important;
+  background:#fff !important;display:block;
+}
+.cpn-meta{padding:7px 9px 8px;display:flex;flex-direction:column;gap:2px}
+.cpn-store{font-size:13px;font-weight:700;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpn-note{font-size:11.2px;color:var(--mute);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpn-tap{font-size:10.5px;color:var(--acc);font-weight:600;margin-top:2px}
+.cpn-del{
+  position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;
+  border:1px solid rgba(255,254,249,.65);background:rgba(34,38,28,.72);color:#fffef9;
+  font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.cpn-presets{display:flex;flex-wrap:wrap;gap:5px;width:100%}
+.cpn-presets button{
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--card-sub);color:var(--ink);font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;
+}
+.cpn-presets button.on{background:var(--acc);border-color:var(--acc);color:#fffef9}
+.cpn-prev-img{width:54px;height:54px;border-radius:9px;object-fit:cover;border:1px solid var(--line);background:#fff;vertical-align:middle}
 .img-modal-close{
   position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:101;
   width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,254,249,.38);
@@ -2026,6 +2080,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
         </div>
         <div class="wx-fc-strip" id="wxFcStrip"></div>
       </div>
+      <div class="wx-outfit" id="wxOutfit" hidden></div>
       <div class="panel-foot">
         <span>1/3 – 1/10 行程日將自動綠框標註</span>
         <span>Open-Meteo</span>
@@ -2391,6 +2446,34 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
       </div>
       <span class="sec-anim-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><g class="an-bag"><path d="M8.5 11.5h15l-1.3 14.5H9.8L8.5 11.5z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.2 11.5V9.2a3.8 3.8 0 0 1 7.6 0v2.3" fill="none" stroke="var(--gold)" stroke-width="1.7" stroke-linecap="round"/></g><path class="an-star" d="M25 6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="var(--gold)"/><circle class="an-star-2" cx="6.5" cy="9" r="1.4" fill="var(--gold)"/></svg></span>
     </div>
+    <section class="box" id="couponBox" style="margin-bottom:14px;padding:13px 14px">
+      <div class="cpn-head">
+        <h2>🎟️ 優惠券秒開夾 <span class="prog" id="cpnCount">0 張</span></h2>
+        <button class="cp-btn" id="btnCpnToggleAdd" type="button">＋ 存優惠券</button>
+      </div>
+      <p class="tk" id="cpnEmpty" style="margin:0">把唐吉訶德、松本清、Bic Camera 等官方優惠券截圖存進來，自動同步三人並離線快取，結帳點一下全螢幕白底刷條碼。</p>
+      <div class="cpn-grid" id="cpnGrid" hidden></div>
+      <div class="add" id="cpnAddForm" hidden style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+        <div class="cpn-presets" id="cpnPresets">
+          <button type="button" data-cpnp="唐吉訶德">唐吉訶德</button>
+          <button type="button" data-cpnp="松本清">松本清</button>
+          <button type="button" data-cpnp="大國藥妝">大國藥妝</button>
+          <button type="button" data-cpnp="SUGI 藥局">SUGI 藥局</button>
+          <button type="button" data-cpnp="Bic Camera">Bic Camera</button>
+          <button type="button" data-cpnp="愛電王">愛電王</button>
+          <button type="button" data-cpnp="大丸百貨">大丸百貨</button>
+          <button type="button" data-cpnp="其他">其他</button>
+        </div>
+        <input class="w" id="cpnStore" placeholder="店家名稱（點上方快捷或自填）">
+        <input class="w" id="cpnNote" placeholder="備註／門檻（選填，例：滿 ¥10,000 折 5%）">
+        <div class="img-row">
+          <label class="img-pick">📸 選擇優惠券截圖<input id="cpnFileInput" type="file" accept="image/*"></label>
+          <span id="cpnDraftPrev" class="tk" style="margin:0"></span>
+        </div>
+        <button class="w" id="btnCpnSave" type="button">💾 存入優惠券夾（同步三人）</button>
+      </div>
+    </section>
+
     <section class="box">
       <h2>購物清單 <span style="display:inline-flex;align-items:center;gap:6px"><button class="cp-btn" id="btnBuyAskJp" type="button">🗣️ 問店員有貨嗎</button><span class="prog" id="buyProg">已買 0 / 0</span></span></h2>
       <div class="prog-track" style="margin-top:0;margin-bottom:12px"><div class="prog-fill" id="buyBar" style="width:0%"></div></div>
@@ -2594,6 +2677,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 <div id="imgModal" hidden>
   <button class="img-modal-close" id="imgModalClose" type="button" aria-label="關閉圖片">✕</button>
   <img id="imgModalPic" alt="放大圖片">
+  <div id="imgModalCap" hidden></div>
 </div>
 
 <div id="driverModal" class="modal-bg" hidden aria-label="給司機看地址">
@@ -2944,6 +3028,22 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
 var $=function(id){return document.getElementById(id)};
 var G=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
 var N=function(q){return 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q)};
+var TB=function(q,areaHint){
+  var raw=String(q||'').replace(/（[^）]*）|\([^)]*\)/g,' ').trim();
+  var hint=String(areaHint||'')+' '+raw;
+  var pref='';
+  if(/京都|清水|嵐山|祇園|宇治|伏見|河原町|錦市場/.test(hint))pref='kyoto/';
+  else if(/奈良|春日|東大寺|近鐵奈良/.test(hint))pref='nara/';
+  else if(/神戶|神戸|三宮|兵庫/.test(hint))pref='hyogo/';
+  else if(/大阪|難波|心齋橋|道頓堀|梅田|通天閣|日本橋|黑門|天王寺|堀江|中崎町|木津|勝尾寺|箕面|新世界|千日前/.test(hint))pref='osaka/';
+  var kw=raw.replace(/\s*(大阪|京都|奈良|神戶|神戸|日本|osaka|kyoto|nara)\s*$/ig,'').trim()||raw;
+  return 'https://tabelog.com/tw/'+pref+'rstLst/?sw='+encodeURIComponent(kw)+'&SrtT=rt';
+};
+function isFoodStop(s){
+  var nm=String((s&&s.n)||''),txt=nm+' '+String((s&&s.note)||'');
+  if(/出發|拿行李|機場|神社|寺$|天守閣|通天閣|城$|唐吉訶德|臨空城|購物|Outlet|環球影城|USJ|觀光船|公園|大樓|摩天輪/i.test(nm))return false;
+  return /拉麵|ラーメン|燒肉|焼肉|壽司|寿司|すし|牛排|ステーキ|牛舌|牛かつ|炸牛|豬排|とんかつ|大阪燒|お好み|章魚燒|たこ焼|串炸|串かつ|居酒屋|烏龍|うどん|蕎麥|そば|咖哩|カレー|蛋包飯|丼|食堂|市場|咖啡|coffee|cafe|カフェ|抹茶|甜點|蛋糕|鬆餅|パンケーキ|布丁|麵包|ベーカリー|壽喜燒|すき焼|鍋|蟹|かに|海鮮|鰻|うなぎ|漢堡|午餐|晚餐|早餐|宵夜|餐廳|燒鳥|焼鳥|喫茶|冰|ジェラート|起司塔/i.test(txt);
+}
 var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])})};
 function safeHref(u,fallback){
   var s=String(u||'').trim();
@@ -3315,6 +3415,7 @@ var WISH=ld('wish',null);if(!Array.isArray(WISH))WISH=DEF_WISH();
 var BUY=ld('buy',null);if(!Array.isArray(BUY))BUY=[];
 var COVER=ld('cover','');if(typeof COVER!=='string')COVER='';
 var LOCKER=ld('locker',null);if(!Array.isArray(LOCKER))LOCKER=[];
+var COUPONS=ld('coupons',null);if(!Array.isArray(COUPONS))COUPONS=[];
 
 var VALID_WAREAS=['心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','奈良・其他地區'];
 var VALID_WCATS=['美食','購物','景點','伴手禮'];
@@ -3382,6 +3483,10 @@ function normalizeAllState(){
     var la=(typeof it.lat==='number'&&isFinite(it.lat))?it.lat:null;
     var ln=(typeof it.lng==='number'&&isFinite(it.lng))?it.lng:null;
     return{id:String(it.id||('lk_'+Date.now())),type:it.type==='meetup'?'meetup':'locker',title:String(it.title||''),code:String(it.code||''),exit:String(it.exit||''),note:String(it.note||''),lat:la,lng:ln,acc:(typeof it.acc==='number'&&isFinite(it.acc))?it.acc:null,img:typeof it.img==='string'?it.img:'',savedAt:Number(it.savedAt)||Date.now()};
+  });
+  if(!Array.isArray(COUPONS))COUPONS=[];
+  else COUPONS=COUPONS.filter(function(c){return c&&typeof c==='object'&&typeof c.img==='string'&&c.img;}).map(function(c,idx){
+    return{id:String(c.id||('cpn_'+Date.now()+'_'+idx)),store:String(c.store||'優惠券'),note:String(c.note||''),img:c.img};
   });
 }
 normalizeAllState();
@@ -3658,6 +3763,7 @@ function renderDay(opts){
     h+='<div class="btns">'
       +'<button type="button" data-pin="'+k+'">📍 定位</button>'
       +'<a href="'+stopMapHref+'" target="_blank" rel="noopener">Google 地圖</a>'
+      +(isFoodStop(s)?'<a class="tb-btn" href="'+E(TB(s.q||s.n,x.t))+'" target="_blank" rel="noopener" title="前往 Tabelog 查在地評分（3.5+ 高水準）">🍜 Tabelog</a>':'')
       +'<a class="go" href="'+stopNavHref+'" target="_blank" rel="noopener">大眾運輸導航</a>'
       +'</div>';
     if(EDIT_K===k){
@@ -4362,6 +4468,7 @@ function rw(autoFit){
         +'<button type="button" data-wadd="'+w.i+'" style="color:var(--acc);border-color:var(--line-strong)">＋排入</button>'
         +(hasPin?'<button type="button" data-wpin="'+w.i+'">定位</button>':'')
         +'<a href="'+mapHref+'" target="_blank" rel="noopener">地圖</a>'
+        +(w.c==='美食'?'<a class="tb-btn" href="'+E(TB(w.q||w.n,w.a))+'" target="_blank" rel="noopener" title="前往 Tabelog 查在地評分（3.5+ 高水準）">🍜 Tabelog</a>':'')
         +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">導航</a></div>';
     }
     h+='</div>';
@@ -5485,6 +5592,7 @@ function renderNearResults(meta){
       +'<div class="near-btns">'
       +(hasPin?'<button type="button" data-npin="'+idx+'">📍 標記</button>':'')
       +'<a href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
+      +(/美食|咖啡|餐廳|拉麵|燒肉|甜點|小吃|居酒屋|市場|cafe|coffee/i.test(String(p.c||''))?'<a class="tb-btn" href="'+E(TB(p.localName||p.n,p.area||p.address||''))+'" target="_blank" rel="noopener" title="前往 Tabelog 查在地評分">🍜 Tabelog</a>':'')
       +'<a class="go" href="'+walkHref+'" target="_blank" rel="noopener">🚶 導航</a>'
       +'<button type="button" class="'+(saved?'saved':'')+'" data-nsave="'+idx+'">'+(saved?'✓ 已存口袋':'＋ 存口袋')+'</button>'
       +'</div></article>';
@@ -5618,6 +5726,7 @@ function collectAllImagesInState(state){
   scanArr(state.WISH);
   scanArr(state.BUY);
   scanArr(state.LOCKER);
+  scanArr(state.COUPONS);
   if(typeof state.COVER==='string'&&state.COVER.indexOf('data:image/')===0){
     refs.push({holder:state,key:'COVER',dataUrl:state.COVER});
   }
@@ -5666,8 +5775,9 @@ function replaceImgRefSafe(ref,url){
   }
 }
 function refreshAfterImgUpload(){
-  svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);svLocal('locker',LOCKER);
+  svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);svLocal('locker',LOCKER);svLocal('coupons',COUPONS);
   if(typeof renderLockerUi==='function')renderLockerUi();
+  if(typeof renderCoupons==='function')renderCoupons();
   if(EDIT_K<0)renderDay();
   rk();
   if(EDIT_TX<0)rt();
@@ -5690,7 +5800,7 @@ async function cloudPush(silent,force){
   updateCloudUi('正在上傳最新進度到 Google 雲端…',true);
   var origCover=COVER,uploadedAny=false,state=null,uploadedUrlCache={};
   try{
-    state={v:11,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER};
+    state={v:11,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER,COUPONS:COUPONS};
     var pendingImgs=collectAllImagesInState(state);
     if(pendingImgs.length){
       var uniqCnt=0;
@@ -5716,7 +5826,7 @@ async function cloudPush(silent,force){
       if(typeof state.COVER==='string'&&COVER===origCover&&state.COVER!==origCover){COVER=state.COVER;svLocal('cover',COVER);renderHeroCover();}
       refreshAfterImgUpload();
     }
-    var savePayload={v:11,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER};
+    var savePayload={v:11,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER,COUPONS:COUPONS};
     var remImgs=collectAllImagesInState(savePayload);
     if(remImgs.length){
       var patchedMidEdit=false;
@@ -5826,9 +5936,10 @@ async function cloudPull(silent){
     if(p.SEATS)SEATS=p.SEATS;
     if(typeof p.COVER==='string')COVER=p.COVER;
     if(Array.isArray(p.LOCKER))LOCKER=p.LOCKER;
+    if(Array.isArray(p.COUPONS))COUPONS=p.COUPONS;
     normalizeAllState();
     svLocal('cover',COVER);renderHeroCover();
-    svLocal('locker',LOCKER);
+    svLocal('locker',LOCKER);svLocal('coupons',COUPONS);
     svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);svLocal('seats',SEATS);
     var srvRev=(typeof json.serverRev==='number')?json.serverRev:(typeof p.serverRev==='number'?p.serverRev:0);
     setCloudBaseRev(srvRev);
@@ -5837,6 +5948,7 @@ async function cloudPull(silent){
     clearEditDraftImgs();
     if(typeof EST_CACHE==='object'&&EST_CACHE)EST_CACHE={};
     if(typeof renderLockerUi==='function')renderLockerUi();
+    if(typeof renderCoupons==='function')renderCoupons();
     $('seatOut').value=SEATS.out||'';$('seatBack').value=SEATS.back||'';
     EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
     resetItinEditParse();resetWishEditParse();
@@ -5908,7 +6020,7 @@ if($('topPullBtn'))$('topPullBtn').onclick=function(){cloudPull(false)};
 
 if($('btnExportJson'))$('btnExportJson').onclick=function(){
   try{
-    var state={v:11,exportedAt:new Date().toISOString(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER};
+    var state={v:11,exportedAt:new Date().toISOString(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER,COUPONS:COUPONS};
     var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
     var a=document.createElement('a');
     var dt=new Date(),ymd=dt.getFullYear()+String(dt.getMonth()+1).padStart(2,'0')+String(dt.getDate()).padStart(2,'0');
@@ -5932,6 +6044,7 @@ if($('importJsonInput'))$('importJsonInput').addEventListener('change',function(
       if(!Array.isArray(p.BUY))missingNew.push('想買清單');
       if(typeof p.COVER!=='string')missingNew.push('自訂封面');
       if(!Array.isArray(p.LOCKER))missingNew.push('寄物櫃記憶卡');
+      if(!Array.isArray(p.COUPONS))missingNew.push('優惠券夾');
       var warnTxt='確定要從備份檔還原資料嗎？\n• 本機與三人共用雲端資料都將同步更新'
         +(missingNew.length?('\n• 此為舊版備份（不含：'+missingNew.join('、')+'），這些新功能資料會保留目前裝置內容'):'');
       if(!confirm(warnTxt))return;
@@ -5944,9 +6057,10 @@ if($('importJsonInput'))$('importJsonInput').addEventListener('change',function(
       if(p.SEATS)SEATS=p.SEATS;
       if(typeof p.COVER==='string')COVER=p.COVER;
       if(Array.isArray(p.LOCKER))LOCKER=p.LOCKER;
+      if(Array.isArray(p.COUPONS))COUPONS=p.COUPONS;
       normalizeAllState();
       svLocal('cover',COVER);renderHeroCover();
-      svLocal('locker',LOCKER);
+      svLocal('locker',LOCKER);svLocal('coupons',COUPONS);
       EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
       clearEditDraftImgs();DRAFT_IMGS.itin=[];
       resetItinEditParse();resetWishEditParse();
@@ -5955,6 +6069,7 @@ if($('importJsonInput'))$('importJsonInput').addEventListener('change',function(
       buildDayTabs();syncDayTabActive();renderDay();
       if(typeof renderTodayCard==='function')renderTodayCard();
       if(typeof renderLockerUi==='function')renderLockerUi();
+      if(typeof renderCoupons==='function')renderCoupons();
       if(CUR_VIEW==='itin')refreshItinMap();
       rw(false);rk();rt();re();rb();
       svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);sv('seats',SEATS);
@@ -6610,15 +6725,29 @@ document.addEventListener('click',function(ev){
   }
 });
 
+function closeImgModal(){
+  var m=$('imgModal'),cap=$('imgModalCap');
+  if(m){m.hidden=true;m.classList.remove('barcode-mode');}
+  if(cap){cap.hidden=true;cap.textContent='';}
+}
 document.addEventListener('click',function(ev){
   var img=ev.target.closest&&ev.target.closest('.item-img');
-  if(img){ev.preventDefault();$('imgModalPic').src=img.src;$('imgModal').hidden=false;return}
-  if(ev.target.id==='imgModal'||ev.target.id==='imgModalPic'||ev.target.id==='imgModalClose'){$('imgModal').hidden=true}
+  if(img){
+    ev.preventDefault();
+    var m=$('imgModal'),cap=$('imgModalCap');
+    $('imgModalPic').src=img.src;
+    var isBc=img.getAttribute('data-barcode')==='1';
+    if(m){m.classList.toggle('barcode-mode',isBc);m.hidden=false;}
+    var capTxt=img.getAttribute('data-cap')||'';
+    if(cap){cap.textContent=capTxt;cap.hidden=!capTxt;}
+    return;
+  }
+  if(ev.target.id==='imgModal'||ev.target.id==='imgModalPic'||ev.target.id==='imgModalClose')closeImgModal();
 });
 
 document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
-    if($('imgModal')&&!$('imgModal').hidden){$('imgModal').hidden=true;return;}
+    if($('imgModal')&&!$('imgModal').hidden){closeImgModal();return;}
     if($('jpBigModal')&&!$('jpBigModal').hidden){closeJpBigModal();return;}
     if($('postcardModal')&&!$('postcardModal').hidden){closePostcardModal();return;}
     if($('lockerModal')&&!$('lockerModal').hidden){closeLockerModal();return;}
@@ -8504,9 +8633,46 @@ function updateCountdown(){
 }
 
 /* 關西三城即時天氣＋未來 16 日預報（大阪・京都・奈良｜Open-Meteo） */
-var WX_CACHE=[],WX_FC_CITY=0;
+var WX_CACHE=[],WX_FC_CITY=0,WX_OUTFIT_DAY=0;
 var TRIP_DATES={'2027-01-03':'Day 1','2027-01-04':'Day 2','2027-01-05':'Day 3','2027-01-06':'Day 4','2027-01-07':'Day 5','2027-01-08':'Day 6','2027-01-09':'Day 7','2027-01-10':'Day 8'};
 var WEEK_ZH=['日','一','二','三','四','五','六'];
+function wxOutfitText(mn,mx,pop,wcode){
+  var base='';
+  if(mn<=2)base='極冷洋蔥式：發熱衣＋厚毛衣＋防風羽絨／長大衣，帶圍巾手套（室內暖氣強好穿脫）';
+  else if(mn<=6)base='標準冬裝：發熱衣＋針織／大學 T＋防風大衣，早晚偏冷建議加圍巾';
+  else if(mn<=11)base='微涼洋蔥式：長袖＋薄毛衣或帽 T＋外套，白天好走、入夜稍涼';
+  else if(mx<=20)base='舒適微涼：薄長袖搭防風外套或針織開衫即可';
+  else base='偏暖好走：透氣薄長袖／短袖，帶薄外套防室內冷氣';
+  var isSnow=(wcode>=71&&wcode<=77)||wcode===85||wcode===86;
+  var extra='';
+  if(isSnow)extra+=' · ❄️ 有降雪機率，注意保暖與防滑鞋';
+  else if(pop!==null&&pop>=50)extra+=' · ☔ 降雨機率高，必帶摺疊傘';
+  else if(pop!==null&&pop>=30)extra+=' · 🌂 可能有雨，建議帶摺疊傘';
+  if(mx-mn>=9)extra+=' · 🌡️ 溫差 '+(mx-mn)+'°';
+  return base+extra;
+}
+function renderWxOutfit(cityIdx,dayIdx){
+  var el=$('wxOutfit'),cities=['大阪','京都','奈良'];
+  if(!el)return;
+  var c=WX_CACHE&&WX_CACHE[cityIdx];
+  if(!c||!c.daily||!Array.isArray(c.daily.time)||!c.daily.time.length){
+    el.hidden=false;
+    el.innerHTML='<span>🧥</span><span><b>關西 1 月參考（3°–10°C）：</b>'+wxOutfitText(3,10,null,2)+'</span>';
+    return;
+  }
+  var i=Math.max(0,Math.min(dayIdx||0,c.daily.time.length-1));
+  WX_OUTFIT_DAY=i;
+  var iso=c.daily.time[i],parts=iso.split('-');
+  var lbl=i===0?'今天':(Number(parts[1])+'/'+Number(parts[2])+(TRIP_DATES[iso]?(' '+TRIP_DATES[iso]):''));
+  var mn=Math.round((c.daily.temperature_2m_min&&c.daily.temperature_2m_min[i])||0);
+  var mx=Math.round((c.daily.temperature_2m_max&&c.daily.temperature_2m_max[i])||0);
+  var pop=c.daily.precipitation_probability_max&&c.daily.precipitation_probability_max[i]!=null?Math.round(c.daily.precipitation_probability_max[i]):null;
+  var wcode=(c.daily.weather_code&&c.daily.weather_code[i])||0;
+  el.hidden=false;
+  el.innerHTML='<span>🧥</span><span><b>'+E(cities[cityIdx]||'關西')+' '+E(lbl)+'（'+mn+'°–'+mx+'°C）：</b>'+E(wxOutfitText(mn,mx,pop,wcode))+'</span>';
+  var strip=$('wxFcStrip');
+  if(strip)strip.querySelectorAll('.wx-fc-day').forEach(function(card,ci){card.classList.toggle('sel',ci===i);});
+}
 function renderWxForecast(cityIdx){
   var wrap=$('wxFcWrap'),strip=$('wxFcStrip');
   if(!wrap||!strip||!WX_CACHE||!WX_CACHE[cityIdx]||!WX_CACHE[cityIdx].daily)return;
@@ -8516,6 +8682,7 @@ function renderWxForecast(cityIdx){
   var times=dl.time||[];
   if(!times.length){wrap.hidden=true;return;}
   wrap.hidden=false;
+  var defDay=WX_OUTFIT_DAY<times.length?WX_OUTFIT_DAY:0;
   strip.innerHTML=times.map(function(iso,i){
     var parts=iso.split('-'),md=Number(parts[1])+'/'+Number(parts[2]);
     var wd=WEEK_ZH[new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2])).getDay()];
@@ -8524,7 +8691,7 @@ function renderWxForecast(cityIdx){
     var mx=Math.round((dl.temperature_2m_max&&dl.temperature_2m_max[i])||0);
     var pop=dl.precipitation_probability_max&&dl.precipitation_probability_max[i]!=null?Math.round(dl.precipitation_probability_max[i]):null;
     var tripLbl=TRIP_DATES[iso]||'';
-    return '<div class="wx-fc-day'+(tripLbl?' trip':'')+'">'
+    return '<div class="wx-fc-day'+(tripLbl?' trip':'')+(i===defDay?' sel':'')+'" data-wxday="'+i+'" role="button" tabindex="0" title="點此查看該日穿搭建議">'
       +'<div class="wd">'+md+' ('+wd+')</div>'
       +(tripLbl?'<span class="wtag">'+tripLbl+'</span>':'')
       +'<div class="wi">'+m.ic+'</div>'
@@ -8532,7 +8699,12 @@ function renderWxForecast(cityIdx){
       +(pop!==null?'<div class="wr">☔ '+pop+'%</div>':'')
       +'</div>';
   }).join('');
+  renderWxOutfit(cityIdx,defDay);
 }
+if($('wxFcStrip'))$('wxFcStrip').addEventListener('click',function(ev){
+  var card=ev.target.closest&&ev.target.closest('[data-wxday]');
+  if(card)renderWxOutfit(WX_FC_CITY,+card.getAttribute('data-wxday')||0);
+});
 function wmoMeta(code){
   if(code===0)return{ic:'☀️',tx:'晴朗'};
   if(code<=2)return{ic:'🌤️',tx:'晴時多雲'};
@@ -8595,6 +8767,7 @@ function fetchKansaiWeather(manual){
   if(!navigator.onLine){
     if(!Array.isArray(WX_CACHE)||!WX_CACHE.length){
       wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(2)+'</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
+      renderWxOutfit(0,0);
     }
     if(manual)toast('📴 目前離線，已顯示最近快取天氣');
     return;
@@ -8612,7 +8785,7 @@ function fetchKansaiWeather(manual){
   }).catch(function(){
     if(!Array.isArray(WX_CACHE)||!WX_CACHE.length){
       if(wxFresh)renderWxList(cachedWx.list,cachedWx.savedAt||1);
-      else wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(2)+'</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');
+      else{wl.innerHTML=cities.map(function(n){return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(2)+'</span><div><span class="wx-city">'+n+'</span><span class="wx-cond">冬季參考</span></div></div><div class="wx-info"><b>3°–10°C</b><small>離線預設參考</small></div></div>'}).join('');renderWxOutfit(0,0);}
     }
     if(manual)toast('無法連線天氣服務，維持快取資料');
   }).finally(function(){
@@ -8990,6 +9163,101 @@ updatePassportPill();
     else if(dx>0&&CUR>0){sfxSky();showDay(CUR-1);toast('Day '+(CUR+1)+'｜'+D[CUR].t);}
   },{passive:true});
 })();
+
+/* 🎟️ 藥妝／電器優惠券離線秒開夾（同步三人；COUPONS 已於檔案上方初始化） */
+var CPN_DRAFT_IMG='',CPN_IMG_BUSY=false;
+function renderCoupons(){
+  var grid=$('cpnGrid'),empty=$('cpnEmpty'),cnt=$('cpnCount');
+  if(!grid||!empty)return;
+  if(cnt)cnt.textContent=COUPONS.length+' 張';
+  if(!COUPONS.length){
+    grid.hidden=true;grid.innerHTML='';empty.hidden=false;return;
+  }
+  empty.hidden=true;grid.hidden=false;
+  grid.innerHTML=COUPONS.map(function(c,i){
+    var src=safeImgSrc(c.img);
+    if(!src)return '';
+    var cap=(c.store||'優惠券')+(c.note?('｜'+c.note):'')+' · 💡 建議調高螢幕亮度供店員刷條碼';
+    return '<div class="cpn-card">'
+      +'<button class="cpn-del" type="button" data-cpndel="'+i+'" aria-label="刪除優惠券">×</button>'
+      +'<img class="item-img cpn-img" src="'+E(src)+'" alt="'+E(c.store||'優惠券')+'" data-barcode="1" data-cap="'+E(cap)+'" loading="eager">'
+      +'<div class="cpn-meta">'
+      +'<span class="cpn-store">'+E(c.store||'優惠券')+'</span>'
+      +(c.note?'<span class="cpn-note">'+E(c.note)+'</span>':'')
+      +'<span class="cpn-tap">🔍 點擊放大刷條碼</span>'
+      +'</div></div>';
+  }).join('');
+}
+function resetCpnDraft(){
+  CPN_DRAFT_IMG='';CPN_IMG_BUSY=false;
+  if($('cpnStore'))$('cpnStore').value='';
+  if($('cpnNote'))$('cpnNote').value='';
+  if($('cpnFileInput'))$('cpnFileInput').value='';
+  if($('cpnDraftPrev'))$('cpnDraftPrev').innerHTML='';
+  if($('cpnPresets'))$('cpnPresets').querySelectorAll('button').forEach(function(b){b.classList.remove('on');});
+}
+if($('btnCpnToggleAdd'))$('btnCpnToggleAdd').onclick=function(){
+  var f=$('cpnAddForm');if(!f)return;
+  f.hidden=!f.hidden;
+  $('btnCpnToggleAdd').textContent=f.hidden?'＋ 存優惠券':'收合';
+  if(!f.hidden&&$('cpnStore'))$('cpnStore').focus();
+};
+if($('cpnPresets'))$('cpnPresets').addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-cpnp]');
+  if(!b)return;
+  var val=b.getAttribute('data-cpnp')||'';
+  if($('cpnStore'))$('cpnStore').value=(val==='其他')?'':val;
+  $('cpnPresets').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+  if(val==='其他'&&$('cpnStore'))$('cpnStore').focus();
+});
+if($('cpnFileInput'))$('cpnFileInput').addEventListener('change',async function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  if(!file)return;
+  var prev=$('cpnDraftPrev'),btn=$('btnCpnSave');
+  CPN_IMG_BUSY=true;
+  if(prev)prev.textContent='⏳ 處理圖片中…';
+  if(btn)btn.disabled=true;
+  try{
+    CPN_DRAFT_IMG=await compressImageFile(file,1400,0.88);
+    if(prev)prev.innerHTML='<img class="cpn-prev-img" src="'+E(CPN_DRAFT_IMG)+'" alt="預覽"> <span style="color:var(--ok);font-weight:600">✓ 已選好</span>';
+  }catch(_){
+    CPN_DRAFT_IMG='';
+    if(prev)prev.textContent='⚠️ 圖片讀取失敗，請重選';
+  }finally{
+    CPN_IMG_BUSY=false;
+    if(btn)btn.disabled=false;
+  }
+});
+if($('btnCpnSave'))$('btnCpnSave').onclick=function(){
+  if(CPN_IMG_BUSY){toast('圖片處理中，請稍候…');return;}
+  if(!CPN_DRAFT_IMG){toast('請先選擇優惠券截圖');return;}
+  var store=($('cpnStore')&&$('cpnStore').value.trim())||'優惠券';
+  var note=($('cpnNote')&&$('cpnNote').value.trim())||'';
+  COUPONS.unshift({id:'cpn_'+Date.now()+'_'+Math.floor(Math.random()*1000),store:store,note:note,img:CPN_DRAFT_IMG});
+  sv('coupons',COUPONS);
+  resetCpnDraft();
+  if($('cpnAddForm'))$('cpnAddForm').hidden=true;
+  if($('btnCpnToggleAdd'))$('btnCpnToggleAdd').textContent='＋ 存優惠券';
+  renderCoupons();
+  toast('🎟️ 已存入「'+store+'」優惠券並同步三人');
+};
+if($('cpnGrid'))$('cpnGrid').addEventListener('click',function(ev){
+  var del=ev.target.closest&&ev.target.closest('[data-cpndel]');
+  if(del){
+    ev.stopPropagation();
+    var i=+del.getAttribute('data-cpndel');
+    if(!COUPONS[i]||!confirm('確定要刪除「'+(COUPONS[i].store||'這張優惠券')+'」嗎？'))return;
+    COUPONS.splice(i,1);sv('coupons',COUPONS);renderCoupons();
+    toast('✓ 已刪除優惠券');
+    return;
+  }
+  if(ev.target.closest&&!ev.target.closest('.item-img')){
+    var card=ev.target.closest('.cpn-card');
+    var img=card&&card.querySelector('.item-img');
+    if(img)img.click();
+  }
+});
+renderCoupons();
 
 /* 🔐 寄物櫃＆走散集合定位記憶卡（同步三人；LOCKER 已於檔案上方初始化） */
 var LOCKER_DRAFT_TYPE='locker',LOCKER_DRAFT_POS=null,LOCKER_DRAFT_IMG='',LOCKER_GPS_BUSY=false,LOCKER_IMG_BUSY=false,LOCKER_SAVE_GEN=0;
