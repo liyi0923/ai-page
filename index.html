@@ -597,6 +597,22 @@ a.tel{
 .manual-fold[open]>summary{
   background:var(--acc-tint);border-color:rgba(93,112,73,.32);color:var(--acc);
 }
+/* 2026 退稅新制懶人小抄卡片 */
+.tax-cheat{margin:12px 0 0;background:var(--card);border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(43,48,33,.04)}
+.tax-cheat>summary{list-style:none;cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;font-size:13.5px;font-weight:700;color:var(--ink);background:var(--card-sub)}
+.tax-cheat>summary::-webkit-details-marker{display:none}
+.tax-cheat>summary .tc-chev{font-size:11px;color:var(--mute);transition:transform .2s;flex:none}
+.tax-cheat[open]>summary{border-bottom:1px dashed var(--line);color:var(--acc)}
+.tax-cheat[open]>summary .tc-chev{transform:rotate(180deg);color:var(--acc)}
+.tax-cheat-body{padding:12px 14px;font-size:12.8px;line-height:1.58;color:var(--ink)}
+.tax-rule-alert{padding:8px 11px;border-radius:11px;background:var(--warn-soft);color:var(--warn);font-size:12.3px;font-weight:600;margin-bottom:10px}
+.tax-steps{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tax-steps li{display:flex;align-items:flex-start;gap:9px}
+.tax-step-n{flex:none;width:20px;height:20px;border-radius:999px;background:var(--acc);color:#fffef9;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.tax-foot-note{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.8px;color:var(--mute);line-height:1.5}
+.tax-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.tax-acts a,.tax-acts button{flex:1 1 132px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 11px;border-radius:11px;font-size:12.3px;font-weight:600;text-decoration:none;border:1px solid var(--line-strong);background:var(--card-sub);color:var(--ink);cursor:pointer;font-family:inherit}
+.tax-acts a.primary{background:var(--acc);border-color:var(--acc);color:#fffef9}
 /* 首頁京都晨霧畫報 × 透光毛玻璃封面卡（支援自訂封面照） */
 .home-hero{
   position:relative;overflow:hidden;border-radius:26px;padding:13px;margin-bottom:15px;
@@ -2047,9 +2063,10 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
       <div class="pills" id="homeTaxModePills" style="margin:6px 0 4px">
         <button type="button" class="pill on" data-htax="none">原價換算</button>
         <button type="button" class="pill" data-htax="plus">＋10% 含稅</button>
-        <button type="button" class="pill" data-htax="refund">🧾 退稅 −10%</button>
+        <button type="button" class="pill" data-htax="refund">🧾 退稅 10%</button>
+        <button type="button" class="pill" data-htax="refund8">🍱 食品退稅 8%</button>
       </div>
-      <div class="panel-foot" id="homeFxFoot" style="margin-top:6px">日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）</div>
+      <div class="panel-foot" id="homeFxFoot" style="margin-top:6px">免稅門檻：未稅 ¥5,000（10% 含稅 ¥5,500／食品 8% 含稅 ¥5,400）</div>
     </section>
 
     <section class="todo-panel">
@@ -2166,6 +2183,23 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
           <button id="btnMapHotel" type="button">聚焦住宿</button>
         </div>
       </div>
+    </div>
+    <div id="day8TaxBanner" hidden style="margin-bottom:12px">
+      <details class="tax-cheat" open>
+        <summary><span>🧾 關西機場 T1 退稅懶人 3 步驟</span><span class="tc-chev">▼</span></summary>
+        <div class="tax-cheat-body">
+          <div class="tax-rule-alert">⚠️ 鐵律：還沒掛行李前，先在 T1 4 樓完成海關確認！</div>
+          <ol class="tax-steps">
+            <li><span class="tax-step-n">1</span><span><b>先刷護照或開 VJW：</b>抵達 T1 4 樓出發大廳，找 B/E 櫃檯附近退稅確認機（或連機場免稅專用 Wi-Fi 開 Visit Japan Web）。</span></li>
+            <li><span class="tax-step-n">2</span><span><b>看燈號：</b>🟢 綠燈直接去華航報到掛行李；🔴 紅燈提該筆商品＋護照＋收據去旁側海關人工查驗。</span></li>
+            <li><span class="tax-step-n">3</span><span><b>打包提醒：</b>免稅品先放行李箱最上層、勿拆封食用；選退同一張本人信用卡最省事（管制區內 KIX DUTY FREE 免跑此流程）。</span></li>
+          </ol>
+          <div class="tax-acts">
+            <a class="primary" href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener">🌐 開啟 Visit Japan Web</a>
+            <button type="button" id="btnTaxJpDay8">🗣️ 結帳退稅日語卡</button>
+          </div>
+        </div>
+      </details>
     </div>
     <div id="day"></div>
   </div>
@@ -2467,7 +2501,23 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
         <input class="seat-in" id="seatBack" style="margin-top:9px" placeholder="回程座位備忘">
         <div class="bp-barcode" aria-hidden="true"><span class="bp-bars"></span><span class="bp-code">CI177 · KIX → KHH</span></div>
       </div>
-      <div class="hop-pill" style="margin-top:12px;display:flex;border-radius:14px;padding:9px 13px;background:var(--warn-soft);border-color:var(--warn);color:var(--warn)">⚠️ 最晚 17:00 抵達關西機場第一航廈，預留退稅與免稅店時間</div>
+      <div class="hop-pill" style="margin-top:12px;display:flex;border-radius:14px;padding:9px 13px;background:var(--warn-soft);border-color:var(--warn);color:var(--warn)">⚠️ 建議 16:30–17:00 抵達關西機場 T1（先於 4F 辦退稅海關確認，再掛行李！）</div>
+      <details class="tax-cheat">
+        <summary><span>🧾 2026 退稅新制｜懶人 3 步驟小抄</span><span class="tc-chev">▼</span></summary>
+        <div class="tax-cheat-body">
+          <div class="tax-rule-alert">⚠️ 2026/11 起改「先付含稅、機場確認後退稅」，切記先確認再託運行李！</div>
+          <ol class="tax-steps">
+            <li><span class="tax-step-n">1</span><span><b>買東西：</b>同店同日未稅滿 ¥5,000（10% 含稅 ¥5,500／食品 8% 含稅 ¥5,400）。馬上要吃／用的<b>分開結帳</b>，其他一律退<b>護照本人同一張信用卡</b>（選 JPY 結算）最省事。</span></li>
+            <li><span class="tax-step-n">2</span><span><b>收行李：</b>已取消紅膠帶密封袋，但確認前仍<b>不可拆封食用</b>；集中放行李箱最上層，收據全放同袋（三人湊單須跟刷護照者一起帶齊）。</span></li>
+            <li><span class="tax-step-n">3</span><span><b>到機場 T1 4F：</b>掛行李前掃確認機（或連機場免稅專用 Wi-Fi 開 VJW），🟢 綠燈直接去託運、🔴 紅燈帶商品走人工查驗。</span></li>
+          </ol>
+          <div class="tax-foot-note">💡 平台手續費約 0–3%；自行郵寄別送品已廢止。管制區內 KIX DUTY FREE 本來就是免稅價，不用跑此流程。</div>
+          <div class="tax-acts">
+            <a class="primary" href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener">🌐 開啟 Visit Japan Web</a>
+            <button type="button" id="btnTaxJpInfo">🗣️ 結帳退稅日語卡</button>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section class="box">
@@ -2621,7 +2671,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
       <div class="scan-head scan-shimmer" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
         <div>
           <p class="scan-title" style="font-size:14px">💊 拍藥妝／零食包裝解說</p>
-          <p class="scan-sub">拍正面或背面說明，立刻看功效、吃法、禁忌與免稅規定</p>
+          <p class="scan-sub">拍正面或背面說明，立刻看功效、吃法、禁忌與退稅提醒</p>
         </div>
         <label class="scan-btn" id="jpProdBtn">
           📸 拍包裝
@@ -3178,7 +3228,7 @@ function DEF_D(){return[
   S('日本橋','日本橋 大阪',{tm:'11:00',hop:'走路 8 分鐘'}),
   S('住宿拿行李','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{tm:'13:07 出發',note:'13:12 惠美須町站（堺筋線 → 南海本線｜¥970）',hop:'電車 55 分鐘（13:07–14:02）',imgs:[DEF_IMGS.d8_transit]}),
   S('臨空城','りんくうタウン',{tm:'14:02',note:'可去可不去',hop:'電車 6 分鐘'}),
-  S('關西機場 第一航廈','関西国際空港 第一ターミナル',{tm:'最晚 17:00 抵達',note:'提早辦退稅；華航 CI177｜20:10 登機，22:45 抵高雄',hop:'飛行'}),
+  S('關西機場 第一航廈','関西国際空港 第一ターミナル',{tm:'16:30–17:00 抵達',note:'先於 4F 辦退稅海關確認再掛行李；華航 CI177｜20:10 起飛（提前 30–40 分登機），22:45 抵高雄',hop:'飛行'}),
   S('高雄國際機場','高雄国際空港',{tm:'22:45 抵達',note:'包車回台南'})]}
 ]}
 
@@ -3189,8 +3239,8 @@ function DEF_CK(){return[
 ].map(function(t){return{t:t,d:false}})}
 
 function DEF_TX(){return[
-{t:'環球影城 1 Day Studio Pass 成人 ×3',g:'已訂',d:'1/6｜$6,600／人（含快通）\n查詢編號 USJ-P1X000000K9FLJ\n莞云 P_1302.0.261204.2269\n奕霆 P_1302.0.261204.2268\n詠謙 P_1302.0.261204.2267'},
-{t:'Universal Express Pass 4 ×3',g:'已訂',d:'Flying Dinosaur & Mine Cart，全年齡\n查詢編號 USJ-P1X000000K9GWH\n莞云 P_1302.0.261204.2272\n奕霆 P_1302.0.261204.2271\n詠謙 P_1302.0.261204.2270'},
+{t:'環球影城 1 Day Studio Pass 成人 ×3',g:'已訂',d:'1/6｜$6,600／人（含快通）\n查詢編號已存於私人雲端，同步後自動顯示'},
+{t:'Universal Express Pass 4 ×3',g:'已訂',d:'Flying Dinosaur & Mine Cart，全年齡\n查詢編號已存於私人雲端，同步後自動顯示'},
 {t:'機票 華航 CI176／CI177',g:'已訂',d:'$50,082（每人 $16,694）\n去程 1/3 15:25 KHH → 19:10 KIX\n回程 1/10 20:10 KIX → 22:45 KHH'},
 {t:'接送機包車',g:'已訂',d:'$2,900，現場付\n1/3 12:00 出發往高雄機場；1/10 抵達後回台南'},
 {t:'南海特急 關西機場 ⇄ 通天閣方向',g:'待訂',d:'來回 $616／人'},
@@ -3280,7 +3330,7 @@ function normalizeAllState(){
         var la=(typeof st.lat==='number'&&isFinite(st.lat))?st.lat:null;
         var ln=(typeof st.lng==='number'&&isFinite(st.lng))?st.lng:null;
         var nm=String(st.n||'未命名景點');
-        var o={n:nm,q:String(st.q||nm),tm:String(st.tm||''),note:String(st.note||''),hop:String(st.hop||''),mapUrl:String(st.mapUrl||''),lat:la,lng:ln,done:!!st.done};
+        var o={n:nm,q:String(st.q||nm),tm:String(st.tm||''),note:String(st.note||'').replace(/20:10\s*登機/g,'20:10 起飛'),hop:String(st.hop||''),mapUrl:String(st.mapUrl||''),lat:la,lng:ln,done:!!st.done};
         if(Array.isArray(st.imgs)&&st.imgs.length)o.imgs=st.imgs.filter(function(u){return typeof u==='string'&&u;});
         else if(typeof st.img==='string'&&st.img)o.imgs=[st.img];
         return o;
@@ -3583,6 +3633,7 @@ function renderDay(opts){
     if($('btnOpenPassportItin'))$('btnOpenPassportItin').onclick=openPassportModal;
   }
   updatePassportPill();
+  if($('day8TaxBanner'))$('day8TaxBanner').hidden=!(CUR===D.length-1||String(x.d||'').indexOf('1/10')!==-1);
   var h='<div class="timeline">';
   x.stops.forEach(function(s,k){
     var isMain=k===0||(s.tm&&s.tm.length>0);
@@ -4594,39 +4645,48 @@ function nt(n){return 'NT$'+Math.round(n).toLocaleString('en-US')}
 function jp(n){return '¥'+Math.round(n).toLocaleString('en-US')}
 
 var HOME_TAX_MODE='none';
+var HOME_FX_DEF_FOOT='免稅門檻：未稅 ¥5,000（10% 含稅 ¥5,500／食品 8% 含稅 ¥5,400）';
+function homeFxEmptyHint(){
+  if(HOME_TAX_MODE==='refund')return '一般 10% 免稅門檻：含稅 ¥5,500｜新制先付含稅，機場確認後退稅（可能扣 0–3% 手續費）';
+  if(HOME_TAX_MODE==='refund8')return '食品 8% 免稅門檻：含稅 ¥5,400｜新制先付含稅，機場確認後退稅（可能扣 0–3% 手續費）';
+  return HOME_FX_DEF_FOOT;
+}
 function updateHomeCalc(srcField){
   var hJ=$('homeJ'),hT=$('homeT'),foot=$('homeFxFoot');
   if(!hJ||!hT)return;
   sanitizeEx();
-  var mult=HOME_TAX_MODE==='plus'?1.1:(HOME_TAX_MODE==='refund'?(1/1.1):1);
+  var isRef=HOME_TAX_MODE==='refund'||HOME_TAX_MODE==='refund8';
+  var refDiv=HOME_TAX_MODE==='refund8'?1.08:1.1;
+  var refMin=HOME_TAX_MODE==='refund8'?5400:5500;
+  var mult=HOME_TAX_MODE==='plus'?1.1:(isRef?(1/refDiv):1);
   if(srcField==='J'){
     var jv=+hJ.value;
-    if(!hJ.value||isNaN(jv)){hT.value='';if(foot)foot.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';return;}
+    if(!hJ.value||isNaN(jv)){hT.value='';if(foot)foot.textContent=homeFxEmptyHint();return;}
     var effJ=jv*mult;
     hT.value=Math.round(effJ*EX.rate);
     if(foot){
       if(HOME_TAX_MODE==='plus'){
         foot.textContent='未稅 '+jp(jv)+' ＋10% 含稅約 '+jp(jv*1.1)+'（約 '+nt(jv*1.1*EX.rate)+'）';
-      }else if(HOME_TAX_MODE==='refund'){
-        var netJ=Math.round(jv/1.1),savedJ=Math.max(0,jv-netJ),okTax=jv>=5500;
-        foot.innerHTML='含稅 '+jp(jv)+' → 退稅後 <b>'+jp(netJ)+'</b>（省 '+jp(savedJ)+'）｜'+(okTax?'<span style="color:var(--ok);font-weight:600">✅ 已達免稅門檻</span>':'<span style="color:var(--warn)">⚠️ 還差 '+jp(5500-jv)+' 達門檻</span>');
+      }else if(isRef){
+        var netJ=Math.round(jv/refDiv),savedJ=Math.max(0,jv-netJ),okTax=jv>=refMin;
+        foot.innerHTML='先付含稅 '+jp(jv)+' → 退稅後約 <b>'+jp(netJ)+'</b>（省約 '+jp(savedJ)+'，實退可能扣 0–3% 手續費）｜'+(okTax?'<span style="color:var(--ok);font-weight:600">✅ 已達免稅門檻</span>':'<span style="color:var(--warn)">⚠️ 還差 '+jp(refMin-jv)+' 達門檻</span>');
       }else{
-        foot.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';
+        foot.textContent=HOME_FX_DEF_FOOT;
       }
     }
   }else if(srcField==='T'){
     var tv=+hT.value;
-    if(!hT.value||isNaN(tv)){hJ.value='';if(foot)foot.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';return;}
+    if(!hT.value||isNaN(tv)){hJ.value='';if(foot)foot.textContent=homeFxEmptyHint();return;}
     var jOut=Math.round(tv/(EX.rate*mult));
     hJ.value=jOut;
     if(foot){
       if(HOME_TAX_MODE==='plus'){
         foot.textContent='含稅約 '+jp(jOut*1.1)+'（未稅標價約 '+jp(jOut)+'，約 '+nt(tv)+'）';
-      }else if(HOME_TAX_MODE==='refund'){
-        var netJ=Math.round(jOut/1.1),okTax=jOut>=5500;
-        foot.innerHTML='含稅標價約 '+jp(jOut)+' → 退稅後 <b>'+jp(netJ)+'</b>｜'+(okTax?'<span style="color:var(--ok);font-weight:600">✅ 已達免稅門檻</span>':'<span style="color:var(--warn)">⚠️ 還差 '+jp(5500-jOut)+' 達門檻</span>');
+      }else if(isRef){
+        var netJ=Math.round(jOut/refDiv),okTax=jOut>=refMin;
+        foot.innerHTML='先付含稅約 '+jp(jOut)+' → 退稅後約 <b>'+jp(netJ)+'</b>（實退可能扣 0–3% 手續費）｜'+(okTax?'<span style="color:var(--ok);font-weight:600">✅ 已達免稅門檻</span>':'<span style="color:var(--warn)">⚠️ 還差 '+jp(refMin-jOut)+' 達門檻</span>');
       }else{
-        foot.textContent='日本免稅門檻：未稅 ¥5,000（含稅 ¥5,500）';
+        foot.textContent=HOME_FX_DEF_FOOT;
       }
     }
   }
@@ -6672,6 +6732,8 @@ var JP_PHRASES=[
   {cat:'shop',zh:'請問可以刷卡或刷 ICOCA 嗎？',jp:'クレジットカード、または ICOCA は使えますか？',kana:'くれじっとかーど、または いこか は つかえますか？',romaji:'Kurejitto kaado, matawa ICOCA wa tsukaemasu ka?'},
   {cat:'shop',zh:'請問可以試穿嗎？／有其他尺寸嗎？',jp:'試着してもいいですか？他のサイズはありますか？',kana:'しちゃく しても いいですか？ ほか の さいず は ありますか？',romaji:'Shichaku shitemo ii desu ka? Hoka no saizu wa arimasu ka?'},
   {cat:'shop',zh:'請給我一個購物袋（謝謝）',jp:'袋を一つお願いします。ありがとうございます。',kana:'ふくろ を ひとつ おねがいします。',romaji:'Fukuro o hitotsu onegaishimasu.'},
+  {cat:'shop',zh:'這個我要馬上吃／用，請分開結帳',jp:'こちらはすぐ使うので、お会計を別にしてください。',kana:'こちらは すぐ つかうので、おかいけい を べつ に してください。',romaji:'Kochira wa sugu tsukau node, okaikei o betsu ni shite kudasai.'},
+  {cat:'shop',zh:'請問要去哪裡掃描登記退稅（QR Code）？',jp:'免税の返金登録用 QR コードはどこですか？',kana:'めんぜい の へんきん とうろくよう QR こーど は どこ ですか？',romaji:'Menzei no henkin tourokuyou QR koodo wa doko desu ka?'},
   {cat:'food',zh:'請問 3 位有位子嗎？（想坐禁菸席）',jp:'3名です。禁煙席をお願いします。',kana:'さんめい です。きんえんせき を おねがいします。',romaji:'San-mei desu. Kin-en seki o onegaishimasu.'},
   {cat:'food',zh:'不好意思，我們要結帳',jp:'すみません、お会計をお願いします。',kana:'すみません、おかいけい を おねがいします。',romaji:'Sumimasen, okaikei o onegaishimasu.'},
   {cat:'food',zh:'不要蔥／不要芥末（麻煩了）',jp:'ネギ抜き・わさび抜きでお願いします。',kana:'ねぎぬき・わさびぬき で おねがいします。',romaji:'Negi-nuki / Wasabi-nuki de onegaishimasu.'},
@@ -7179,13 +7241,13 @@ function renderJpModal(){
   if(JP_CAT==='product'){
     renderMenuBar();
     if(!CUR_PROD){
-      listEl.innerHTML='<p class="tk" style="text-align:center;padding:18px 8px">在藥妝店或超市看不懂日文藥盒、保養品或零食成分？點上方「📸 拍包裝」，立刻看中文功效、吃法用法與退稅消耗品提醒！</p>';
+      listEl.innerHTML='<p class="tk" style="text-align:center;padding:18px 8px">在藥妝店或超市看不懂日文藥盒、保養品或零食成分？點上方「📸 拍包裝」，立刻看中文功效、吃法用法與 2026 退稅提醒！</p>';
       return;
     }
     var p=CUR_PROD;
     var taxPill=p.consumable
-      ?'<span class="buy-chip" style="background:var(--warn-soft);border-color:transparent;color:var(--warn)">🛍️ 免稅消耗品（密封袋出境前不可拆封）</span>'
-      :'<span class="buy-chip who">🛍️ 一般物品（免稅後旅途中可直接使用）</span>';
+      ?'<span class="buy-chip" style="background:var(--warn-soft);border-color:transparent;color:var(--warn)">🛍️ 2026 新制免密封袋｜出境確認前勿拆封食用（要現吃請分開結）</span>'
+      :'<span class="buy-chip who">🛍️ 2026 新制先付後退｜若要退稅，出境確認前勿拆封使用</span>';
     listEl.innerHTML='<div class="prod-card">'
       +'<div style="display:flex;gap:11px;align-items:flex-start">'
       +(CUR_PROD_IMG?'<img class="item-img" src="'+E(CUR_PROD_IMG)+'" alt="" style="width:68px;height:68px;object-fit:cover;flex:none">':'')
@@ -7299,6 +7361,8 @@ function closeJpBigModal(){
 }
 if($('btnOpenJpHome'))$('btnOpenJpHome').onclick=function(){openJpModal(navigator.onLine?'voice':'shop')};
 if($('btnOpenMenuHome'))$('btnOpenMenuHome').onclick=function(){openJpModal('menu')};
+if($('btnTaxJpInfo'))$('btnTaxJpInfo').onclick=function(){openJpModal('shop')};
+if($('btnTaxJpDay8'))$('btnTaxJpDay8').onclick=function(){openJpModal('shop')};
 if($('btnBuyAskJp'))$('btnBuyAskJp').onclick=function(){openJpBigModal(JP_PHRASES[1])};
 if($('btnVoiceZh'))$('btnVoiceZh').onclick=function(){startVoiceRec('zh')};
 if($('btnVoiceJa'))$('btnVoiceJa').onclick=function(){startVoiceRec('ja')};
@@ -7395,7 +7459,7 @@ if($('jpProdInput'))$('jpProdInput').addEventListener('change',async function(ev
     var dataUrl=await compressImageFile(file,1100,0.76);
     var res=null;
     if(GEMINI_KEY){
-      var pp='你是日本藥妝、保養品與伴手禮包裝翻譯助手。辨識這張正面或背面照片並只回傳 JSON：name(繁中含品牌名)、jpName(日文原名)、category(類別)、summary(用途功效2句內)、usage(用法用量或吃法)、caution(禁忌或過敏原)、consumable(是否為免稅消耗品布林)。';
+      var pp='你是日本藥妝、保養品與伴手禮包裝翻譯助手。辨識這張正面或背面照片並只回傳 JSON：name(繁中含品牌名)、jpName(日文原名)、category(類別)、summary(用途功效2句內)、usage(用法用量或吃法)、caution(禁忌或過敏原)、consumable(是否為食品/藥品/美妝等消耗型商品布林，用於提醒想現吃現用請分開結帳)。';
       var ps={type:'OBJECT',properties:{name:{type:'STRING'},jpName:{type:'STRING'},category:{type:'STRING'},summary:{type:'STRING'},usage:{type:'STRING'},caution:{type:'STRING'},consumable:{type:'BOOLEAN'}},required:['name','jpName','category','summary','usage','caution','consumable']};
       res={product:await callGeminiDirect(dataUrl,GEMINI_KEY,pp,ps)};
     }else if(GAS_URL){
