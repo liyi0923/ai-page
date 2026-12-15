@@ -1,4 +1,4 @@
-const CACHE_NAME = 'osaka-2027-v9';
+const CACHE_NAME = 'osaka-2027-v10';
 const IMG_CACHE = 'osaka-img-v1';
 const CDN_CACHE = 'osaka-cdn-v1';
 const STATIC_ASSETS = [

@@ -1359,6 +1359,14 @@ a.tel{
   display:inline-flex;align-items:center;gap:2px;font-family:var(--mono);font-size:11.5px;font-weight:700;
   padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);
 }
+.near-tb{
+  display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:11.5px;font-weight:700;
+  padding:2px 8px;border-radius:999px;text-decoration:none;
+  background:rgba(235,152,62,.14);color:#9c4a12;border:1px solid rgba(196,109,32,.3);
+}
+:root[data-theme="dark"] .near-tb{
+  background:rgba(240,178,114,.16);color:#f2b97e;border-color:rgba(240,178,114,.32);
+}
 .near-dist{
   display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:11.5px;font-weight:600;
   padding:2px 8px;border-radius:999px;background:var(--acc-tint);color:var(--acc);
@@ -5553,7 +5561,7 @@ function renderNearResults(meta){
   if(!NEAR_PLACES.length){box.hidden=true;box.innerHTML='';return;}
   box.hidden=false;
   var isLiveG=meta&&meta.grounded==='googlePlaces';
-  var srcLabel=isLiveG?'Google 地圖即時評價':'AI 精選（星等與評價數為參考值）';
+  var srcLabel=isLiveG?'Google 地圖即時評價':'AI 精選（Google／Tabelog 評分為參考值，點按鈕看即時分數）';
   var areaTxt=(meta&&meta.area)||'目前位置附近';
   if($('nearAreaBadge'))$('nearAreaBadge').textContent=areaTxt;
   var h='<div class="cv" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">'
@@ -5567,15 +5575,17 @@ function renderNearResults(meta){
       distTxt=(p.distM<1000?(p.distM+'m'):((p.distM/1000).toFixed(1)+'km'))+' · 步行 '+walkMin+' 分';
     }
     var mapHref=E(safeHref(p.mapUrl,G(p.q||p.n)));
-    var walkHref=E('https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(hasPin?(p.lat+','+p.lng):(p.q||p.n)));
     var saved=isNearSaved(p);
+    var isFoodNear=/美食|咖啡|餐廳|拉麵|燒肉|甜點|小吃|居酒屋|市場|cafe|coffee/i.test(String(p.c||''))||!!p.tabelogRating;
+    var tbHref=isFoodNear?E(TB(p.localName||p.n,p.area||p.address||areaTxt||'')):'';
     var starTxt='';
     if(p.rating){
       var rc=p.reviewCount?((p.ratingSource==='google'?'':'約 ')+p.reviewCount+' 則'):'';
-      starTxt='⭐ '+p.rating+(rc?('（'+rc+'）'):'');
+      starTxt='Google ⭐ '+p.rating+(rc?('（'+rc+'）'):'');
     }else if(p.reviewCount){
-      starTxt='💬 '+(p.ratingSource==='google'?'':'約 ')+p.reviewCount+' 則評價';
+      starTxt='Google 💬 '+(p.ratingSource==='google'?'':'約 ')+p.reviewCount+' 則評價';
     }
+    var tbBadge=(isFoodNear&&p.tabelogRating)?('<a class="near-tb" href="'+tbHref+'" target="_blank" rel="noopener" title="AI 參考評分，點此查看 Tabelog 即時分數">🍜 Tabelog 約 '+E(p.tabelogRating)+'</a>'):'';
     var openBadge=p.openNow===true?'<span class="buy-chip who">🟢 營業中</span>':(p.openNow===false?'<span class="buy-chip" style="color:var(--warn)">🔴 已打烊</span>':'');
     return '<article class="near-card">'
       +'<div class="near-top"><div class="near-name">'+(idx+1)+'. '+E(p.n)
@@ -5583,6 +5593,7 @@ function renderNearResults(meta){
       +'</div><span class="tag">'+E(p.c||'推薦')+'</span></div>'
       +'<div class="near-badges">'
       +(starTxt?'<span class="near-star">'+E(starTxt)+'</span>':'')
+      +tbBadge
       +openBadge
       +(distTxt?'<span class="near-dist">🚶 '+E(distTxt)+'</span>':'')
       +(p.hours?'<span class="buy-chip">🕒 '+E(p.hours)+'</span>':'')
@@ -5591,9 +5602,8 @@ function renderNearResults(meta){
       +(p.mustTry?'<p class="tk" style="margin-top:4px;color:var(--acc);font-weight:600">🔥 必看／必點：'+E(p.mustTry)+'</p>':'')
       +'<div class="near-btns">'
       +(hasPin?'<button type="button" data-npin="'+idx+'">📍 標記</button>':'')
-      +'<a href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
-      +(/美食|咖啡|餐廳|拉麵|燒肉|甜點|小吃|居酒屋|市場|cafe|coffee/i.test(String(p.c||''))?'<a class="tb-btn" href="'+E(TB(p.localName||p.n,p.area||p.address||''))+'" target="_blank" rel="noopener" title="前往 Tabelog 查在地評分">🍜 Tabelog</a>':'')
-      +'<a class="go" href="'+walkHref+'" target="_blank" rel="noopener">🚶 導航</a>'
+      +'<a class="go" href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
+      +(isFoodNear?'<a class="tb-btn" href="'+tbHref+'" target="_blank" rel="noopener" title="前往 Tabelog 查在地評分">🍜 Tabelog</a>':'')
       +'<button type="button" class="'+(saved?'saved':'')+'" data-nsave="'+idx+'">'+(saved?'✓ 已存口袋':'＋ 存口袋')+'</button>'
       +'</div></article>';
   }).join('');
