@@ -1776,6 +1776,20 @@ a.tel{
 .est-foot{padding-top:10px;margin-top:8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .est-foot label{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);cursor:pointer}
 .est-foot label input{accent-color:var(--acc)}
+.dedup-grp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:10px}
+.dedup-grp.off{opacity:.58}
+.dedup-gh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.dedup-gh label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.dedup-gh input{accent-color:var(--acc);width:16px;height:16px}
+.dedup-rsn{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+.dedup-rsn.warn{background:var(--warn-soft);color:var(--warn)}
+.dedup-opt{display:flex;align-items:flex-start;gap:8px;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:var(--card-sub);margin-top:6px;cursor:pointer;transition:border-color .15s,background .15s}
+.dedup-opt.keep{border-color:var(--acc);background:var(--acc-soft)}
+.dedup-opt input{margin-top:3px;accent-color:var(--acc);flex:none}
+.dedup-body{flex:1;min-width:0}
+.dedup-name{font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dedup-badge{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--acc);color:#fff}
+.dedup-meta{font-size:11.5px;color:var(--mute);margin-top:3px;line-height:1.45;word-break:break-word}
 .edit-form{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
 .edit-form .w{flex:1 1 100%}.edit-form .half{flex:1 1 45%}
 .edit-acts{display:flex;gap:8px;width:100%;margin-top:2px}.edit-acts button{flex:1}
@@ -2415,7 +2429,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
     </section>
 
     <section class="box">
-      <h2>口袋名單 <span style="display:inline-flex;align-items:center;gap:6px"><button class="cp-btn" id="btnWishAiRates" type="button" title="用 AI 批次補上口袋名單的 Google 與 Tabelog 參考評分">✨ AI 補評分</button><span class="prog" id="wishCount"></span></span></h2>
+      <h2>口袋名單 <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cp-btn" id="btnWishDedup" type="button" title="檢查並合併重複的口袋名單地點">🧹 去重複</button><button class="cp-btn" id="btnWishAiRates" type="button" title="用 AI 批次補上口袋名單的 Google 與 Tabelog 參考評分">✨ AI 補評分</button><span class="prog" id="wishCount"></span></span></h2>
       <div class="scan-card" style="margin-top:0;margin-bottom:14px">
         <div class="scan-head">
           <div>
@@ -2498,7 +2512,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
     </section>
 
     <section class="box">
-      <h2>購物清單 <span style="display:inline-flex;align-items:center;gap:6px"><button class="cp-btn" id="btnBuyAskJp" type="button">🗣️ 問店員有貨嗎</button><span class="prog" id="buyProg">已買 0 / 0</span></span></h2>
+      <h2>購物清單 <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cp-btn" id="btnBuyDedup" type="button" title="檢查並合併重複的想買商品">🧹 去重複</button><button class="cp-btn" id="btnBuyAskJp" type="button">🗣️ 問店員有貨嗎</button><span class="prog" id="buyProg">已買 0 / 0</span></span></h2>
       <div class="prog-track" style="margin-top:0;margin-bottom:12px"><div class="prog-fill" id="buyBar" style="width:0%"></div></div>
 
       <div class="scan-card" style="margin-top:0;margin-bottom:14px">
@@ -2915,6 +2929,26 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
       <div style="display:flex;gap:8px">
         <button class="btn-sm sec" id="btnEstJustClose" type="button" style="flex:1">僅預覽關閉</button>
         <button class="btn-sm" id="btnEstApply" type="button" style="flex:2">✓ 套用到本天行程</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="dedupModal" class="modal-bg sheet-bg" hidden aria-label="檢查並合併重複項目" style="z-index:96">
+  <div class="jp-sheet">
+    <div class="jp-sheet-head">
+      <div>
+        <h3 id="dedupTitle" style="margin:0">🧹 檢查重複項目</h3>
+        <p class="tk" id="dedupSub" style="margin:2px 0 0">勾選要合併的群組，可指定保留哪一筆（自動保留兩邊圖片、備註與評分）</p>
+      </div>
+      <button class="cp-btn" id="dedupClose" type="button">✕ 關閉</button>
+    </div>
+    <div class="jp-list" id="dedupList"></div>
+    <div class="est-foot" id="dedupFoot">
+      <label id="dedupSumQtyWrap" hidden><input type="checkbox" id="dedupSumQty"> 合併時將重複項的數量相加（不勾選則保留較大數量）</label>
+      <div style="display:flex;gap:8px">
+        <button class="btn-sm sec" id="btnDedupCancel" type="button" style="flex:1">取消</button>
+        <button class="btn-sm" id="btnDedupApply" type="button" style="flex:2">🧹 確認合併移除</button>
       </div>
     </div>
   </div>
@@ -4539,6 +4573,8 @@ $('wb').onclick=async function(){
     var qHint=/大阪|京都|奈良|神戶|神戸|宇治/i.test(raw)?raw:(raw+' 大阪');
     var finalMemo=$('wm').value.trim()||((geo&&geo.memo)||'');
     var item={n:raw,a:$('wa').value,c:$('wc').value,m:finalMemo,q:qHint,mapUrl:mapUrl,lat:lat,lng:lng};
+    var wishDup=findStrongWishDup(item);
+    if(wishDup&&!confirm('口袋名單已有相似地點「'+wishDup.n+'」，確定還要重複加入嗎？'))return;
     WISH.unshift(item);
     if(EDIT_WISH>=0)EDIT_WISH++;
     sv('wish',WISH);
@@ -5374,6 +5410,8 @@ if($('bb'))$('bb').onclick=function(){
     d:false,
     imgs:DRAFT_IMGS.buy.slice()
   };
+  var buyDup=findStrongBuyDup(item);
+  if(buyDup&&!confirm('購物清單已有相似商品「'+buyDup.n+'」，確定還要重複加入嗎？'))return;
   BUY.push(item);
   $('bn').value='';$('bw').value='';$('bq').value='1';$('bp').value='';$('bs').value='';$('bm').value='';
   DRAFT_IMGS.buy=[];syncStaticImgPrev('buy');
@@ -6609,16 +6647,19 @@ document.addEventListener('click',function(ev){
     var who=$('buyScanWho')?$('buyScanWho').value.trim():'';
     var checks=document.querySelectorAll('input[data-bscanidx]:checked');
     if(!checks.length){toast('請至少勾選一項商品');return;}
-    var added=0;
+    var added=0,skipped=0;
     checks.forEach(function(cb){
       var it=PENDING_BUY_SCAN[+cb.dataset.bscanidx];
       if(!it)return;
-      BUY.push({n:it.n,c:it.c,who:who,q:1,p:it.p,shop:it.shop,m:it.m,d:false,imgs:it.img?[it.img]:[]});
+      var cand={n:it.n,c:it.c,who:who,q:1,p:it.p,shop:it.shop,m:it.m,d:false,imgs:it.img?[it.img]:[]};
+      if(findStrongBuyDup(cand)){skipped++;return;}
+      BUY.push(cand);
       added++;
     });
     PENDING_BUY_SCAN=[];
     if($('buyScanRes')){$('buyScanRes').hidden=true;$('buyScanRes').innerHTML='';}
-    if(added){sv('buy',BUY);rb();toast('🛍️ 已一次加入 '+added+' 項想買商品！');}
+    if(added){sv('buy',BUY);rb();toast('🛍️ 已加入 '+added+' 項想買商品'+(skipped?'（略過 '+skipped+' 項重複）':'')+'！');}
+    else if(skipped){toast('勾選的商品都已經在購物清單裡了');}
   }
   else if(t.id==='btnBuyScanClear'){
     PENDING_BUY_SCAN=[];
@@ -6798,6 +6839,7 @@ document.addEventListener('keydown',function(ev){
     if($('goshuinModal')&&!$('goshuinModal').hidden){closeGoshuinModal();return;}
     if($('omikujiModal')&&!$('omikujiModal').hidden){closeOmikujiModal();return;}
     if($('estModal')&&!$('estModal').hidden){closeEstModal();return;}
+    if($('dedupModal')&&!$('dedupModal').hidden){closeDedupModal();return;}
     if($('sortModal')&&!$('sortModal').hidden){closeSortModal();return;}
     if($('aiChatModal')&&!$('aiChatModal').hidden){closeAiChatModal();return;}
     if($('jpModal')&&!$('jpModal').hidden){closeJpModal();return;}
@@ -7907,7 +7949,7 @@ function batchImportWishScan(){
   checks.forEach(function(cb){
     var p=PENDING_WISH_SCAN[+cb.dataset.wscanidx];
     if(!p)return;
-    if(WISH.some(function(w){return (w.n||'').toLowerCase()===p.n.toLowerCase();})){skipped++;return;}
+    if(findStrongWishDup(p)){skipped++;return;}
     var item={
       n:p.n,a:p.a,c:p.c,m:p.m,q:p.q||p.n,mapUrl:'',
       lat:typeof p.lat==='number'?p.lat:null,
@@ -9206,6 +9248,338 @@ updatePassportPill();
     else if(dx>0&&CUR>0){sfxSky();showDay(CUR-1);toast('Day '+(CUR+1)+'｜'+D[CUR].t);}
   },{passive:true});
 })();
+
+/* 🧹 口袋名單／想買清單 本機去重複與合併 */
+var DEDUP_KANJI={'齋':'斎','燒':'焼','麵':'麺','壽':'寿','廣':'広','國':'国','澤':'沢','濱':'浜','櫻':'桜','龍':'竜','樂':'楽','豐':'豊','鐵':'鉄','驛':'駅','藥':'薬','莊':'荘','學':'学','體':'体','賣':'売','廳':'庁','區':'区','號':'号','寶':'宝','萬':'万','條':'条','邊':'辺','嶋':'島','嶌':'島','關':'関','繪':'絵','鹽':'塩','雞':'鶏','總':'総','實':'実','專':'専','圓':'円','價':'価','臺':'台','灣':'湾','兩':'両','寫':'写','眞':'真','黑':'黒','淺':'浅','澀':'渋','惠':'恵'};
+function normDedupText(s){
+  var t=String(s||'');
+  if(t.normalize)t=t.normalize('NFKC');
+  t=t.toLowerCase().replace(/./g,function(ch){return DEDUP_KANJI[ch]||ch;});
+  return t.replace(/[\s\-_·•・‧,，.。!！?？/\\|()\[\]{}「」『』【】'"`~～:：;；&＆+＋]+/g,'');
+}
+function normDedupPlaceQ(s){
+  var raw=String(s||'').replace(/\s*(大阪|京都|奈良|神戶|神戸|日本|osaka|kyoto|nara)\s*/ig,' ').trim();
+  return normDedupText(raw);
+}
+function normDedupMapUrl(u){
+  var s=String(u||'').trim();
+  if(!/^https?:\/\//i.test(s))return '';
+  if(/\/maps\/place\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\//i.test(s)){
+    return s.replace(/[?#].*$/,'').replace(/\/+$/,'').toLowerCase();
+  }
+  return s.replace(/#.*$/,'').replace(/\/+$/,'').toLowerCase();
+}
+function stripWishAreaCore(s){
+  var t=normDedupText(s);
+  return t.replace(/(大阪|京都|奈良|神戸|日本|osaka|kyoto|nara|心斎橋|道頓堀|難波|なんば|梅田|天王寺|日本橋|千日前|新世界|通天閣|南堀江|北堀江|堀江|中崎町|北新地|本町|美國村|アメリカ村|豊崎|清水寺|祇園|嵐山|河原町|本店|総本店|総店|支店|号店|店)+/g,'');
+}
+function hasMeaningfulOverlap(a,b){
+  if(!a||!b)return false;
+  var sh=a.length<=b.length?a:b,lg=a.length<=b.length?b:a;
+  for(var i=0;i<=sh.length-2;i++){
+    var s2=sh.slice(i,i+2);
+    if(/[^\x00-\x7f]{2}/.test(s2)&&lg.indexOf(s2)>=0)return true;
+  }
+  for(var j=0;j<=sh.length-4;j++){
+    var s4=sh.slice(j,j+4);
+    if(/[a-z0-9]{4}/.test(s4)&&lg.indexOf(s4)>=0)return true;
+  }
+  return false;
+}
+function matchWishDupPair(a,b){
+  var na=normDedupText(a.n),nb=normDedupText(b.n);
+  if(na&&na===nb)return{reason:'同名重複',checked:true,warn:false};
+  var ua=normDedupMapUrl(a.mapUrl),ub=normDedupMapUrl(b.mapUrl);
+  if(ua&&ua===ub)return{reason:'同一地圖連結',checked:true,warn:false};
+  var qa=normDedupPlaceQ(a.q||a.n),qb=normDedupPlaceQ(b.q||b.n);
+  if(qa.length>=3&&qa===qb)return{reason:'同一搜尋地點',checked:true,warn:false};
+  var ca=stripWishAreaCore(a.n),cb=stripWishAreaCore(b.n);
+  var cqa=stripWishAreaCore(a.q||a.n),cqb=stripWishAreaCore(b.q||b.n);
+  var dist=null;
+  if(typeof a.lat==='number'&&typeof a.lng==='number'&&typeof b.lat==='number'&&typeof b.lng==='number'){
+    dist=distMeters(a.lat,a.lng,b.lat,b.lng);
+  }
+  if(dist!==null&&dist<=45&&(hasMeaningfulOverlap(ca,cb)||hasMeaningfulOverlap(cqa,cqb))){
+    return{reason:'同位置相近名稱（'+Math.round(dist)+'m）',checked:true,warn:false};
+  }
+  var sameCat=(a.c||'景點')===(b.c||'景點');
+  if(sameCat&&ca.length>=2&&cb.length>=2){
+    var sameArea=(a.a||'')===(b.a||'');
+    var close=dist!==null&&dist<=150;
+    if(ca===cb&&(sameArea||close)){
+      return{reason:'同區同名分店（請確認）',checked:true,warn:false};
+    }
+    if(na.length>=3&&nb.length>=3&&(na.indexOf(nb)>=0||nb.indexOf(na)>=0)){
+      return{reason:sameArea||close?'名稱包含（同區相近）':'名稱包含（請確認分店）',checked:!!(sameArea||close),warn:!(sameArea||close)};
+    }
+  }
+  return null;
+}
+function matchBuyDupPair(a,b){
+  var na=normDedupText(a.n),nb=normDedupText(b.n);
+  var wa=String(a.who||'').trim(),wb=String(b.who||'').trim();
+  var diffWho=!!(wa&&wb&&wa!==wb);
+  if(na&&na===nb){
+    return{reason:diffWho?'同名（不同購買人，請確認）':'同名商品',checked:!diffWho,warn:diffWho};
+  }
+  if(na.length>=3&&nb.length>=3&&(na.indexOf(nb)>=0||nb.indexOf(na)>=0)){
+    var minL=Math.min(na.length,nb.length);
+    return{reason:diffWho?'品名相似（不同購買人）':'品名相似（請確認）',checked:!diffWho&&minL>=4,warn:true};
+  }
+  return null;
+}
+function findStrongWishDup(cand){
+  for(var i=0;i<WISH.length;i++){
+    var m=matchWishDupPair(WISH[i],cand);
+    if(m&&m.checked&&!m.warn)return WISH[i];
+  }
+  return null;
+}
+function findStrongBuyDup(cand){
+  var cn=normDedupText(cand&&cand.n);
+  if(!cn)return null;
+  var cw=String((cand&&cand.who)||'').trim();
+  for(var i=0;i<BUY.length;i++){
+    var bn=normDedupText(BUY[i].n);
+    if(!bn||bn!==cn)continue;
+    var bw=String(BUY[i].who||'').trim();
+    if(!cw||!bw||cw===bw)return BUY[i];
+  }
+  return null;
+}
+function buildDupGroups(arr,matchFn,scoreFn){
+  var n=arr.length,parent=[],reasons={},checkedMap={},warnMap={};
+  for(var i=0;i<n;i++)parent[i]=i;
+  function find(x){while(parent[x]!==x){parent[x]=parent[parent[x]];x=parent[x];}return x;}
+  function unite(x,y){var rx=find(x),ry=find(y);if(rx!==ry)parent[ry]=rx;}
+  var edges=[];
+  for(var i=0;i<n;i++){
+    for(var j=i+1;j<n;j++){
+      var m=matchFn(arr[i],arr[j]);
+      if(m){unite(i,j);edges.push({i:i,j:j,m:m});}
+    }
+  }
+  var buckets={};
+  for(var i=0;i<n;i++){
+    var r=find(i);
+    if(!buckets[r])buckets[r]=[];
+    buckets[r].push(i);
+  }
+  edges.forEach(function(e){
+    var r=find(e.i);
+    if(!reasons[r]||(!e.m.warn&&warnMap[r])){reasons[r]=e.m.reason;warnMap[r]=!!e.m.warn;}
+    if(checkedMap[r]===undefined)checkedMap[r]=!!e.m.checked;
+    else checkedMap[r]=checkedMap[r]&&!!e.m.checked;
+  });
+  var groups=[];
+  Object.keys(buckets).forEach(function(k){
+    var idxs=buckets[k];
+    if(idxs.length<2)return;
+    var bestIdx=idxs[0],bestSc=-1;
+    idxs.forEach(function(idx){
+      var sc=scoreFn(arr[idx]);
+      if(sc>bestSc){bestSc=sc;bestIdx=idx;}
+    });
+    groups.push({indices:idxs,keepIdx:bestIdx,checked:checkedMap[k]!==false,reason:reasons[k]||'重複項目',warn:!!warnMap[k]});
+  });
+  return groups;
+}
+function wishRichScore(w){
+  var sc=0;
+  if(getImgs(w).length)sc+=4+getImgs(w).length;
+  if(w.m)sc+=3;
+  if(w.rating)sc+=2;
+  if(w.tabelogRating)sc+=2;
+  if(typeof w.lat==='number'&&typeof w.lng==='number')sc+=2;
+  if(w.mapUrl)sc+=2;
+  return sc;
+}
+function buyRichScore(b){
+  var sc=0;
+  if(b.d)sc+=5;
+  if(getImgs(b).length)sc+=4+getImgs(b).length;
+  if(b.m)sc+=3;
+  if(b.shop)sc+=2;
+  if(b.who)sc+=2;
+  if(+b.p>0)sc+=2;
+  return sc;
+}
+function mergeUniqueMemo(parts){
+  var out=[];
+  parts.forEach(function(p){
+    String(p||'').split('｜').forEach(function(seg){
+      var s=seg.trim();
+      if(!s)return;
+      if(!out.some(function(ex){return ex.indexOf(s)>=0||s.indexOf(ex)>=0;}))out.push(s);
+      else{
+        for(var k=0;k<out.length;k++){
+          if(s.length>out[k].length&&s.indexOf(out[k])>=0){out[k]=s;break;}
+        }
+      }
+    });
+  });
+  return out.join('｜');
+}
+function mergeUniqueImgs(items){
+  var seen={},out=[];
+  items.forEach(function(it){
+    getImgs(it).forEach(function(u){
+      if(u&&!seen[u]){seen[u]=1;out.push(u);}
+    });
+  });
+  return out.slice(0,8);
+}
+
+var DEDUP_STATE={mode:'',groups:[]};
+function openDedupModal(mode){
+  var isWish=(mode==='wish');
+  var arr=isWish?WISH:BUY;
+  if(arr.length<2){toast(isWish?'口袋名單項目不足，沒有重複':'購物清單項目不足，沒有重複');return;}
+  var groups=buildDupGroups(arr,isWish?matchWishDupPair:matchBuyDupPair,isWish?wishRichScore:buyRichScore);
+  if(!groups.length){toast(isWish?'✨ 太棒了！口袋名單沒有重複地點':'✨ 太棒了！購物清單沒有重複商品');return;}
+  DEDUP_STATE={mode:mode,groups:groups};
+  $('dedupTitle').textContent=isWish?'🧹 口袋名單重複檢查':'🧹 購物清單重複檢查';
+  $('dedupSub').textContent='共找到 '+groups.length+' 組疑似重複；點選要保留的主項，確認後會自動合併圖片與備註';
+  if($('dedupSumQtyWrap'))$('dedupSumQtyWrap').hidden=isWish;
+  if($('dedupSumQty'))$('dedupSumQty').checked=false;
+  renderDedupList();
+  $('dedupModal').hidden=false;
+}
+function closeDedupModal(){
+  if($('dedupModal'))$('dedupModal').hidden=true;
+  DEDUP_STATE={mode:'',groups:[]};
+}
+function updateDedupApplyBtn(){
+  var btn=$('btnDedupApply');if(!btn)return;
+  var grpCnt=0,rmCnt=0;
+  DEDUP_STATE.groups.forEach(function(g){
+    if(g.checked){grpCnt++;rmCnt+=g.indices.length-1;}
+  });
+  btn.disabled=!grpCnt;
+  btn.textContent=grpCnt?('🧹 合併 '+grpCnt+' 組（移除 '+rmCnt+' 筆）'):'請至少勾選 1 組';
+}
+function renderDedupList(){
+  var box=$('dedupList');if(!box)return;
+  var isWish=(DEDUP_STATE.mode==='wish');
+  var arr=isWish?WISH:BUY;
+  box.innerHTML=DEDUP_STATE.groups.map(function(g,gi){
+    var opts=g.indices.map(function(idx){
+      var it=arr[idx];
+      var isKeep=(g.keepIdx===idx);
+      var imgsLen=getImgs(it).length;
+      var meta=[];
+      if(isWish){
+        if(it.a)meta.push('📍 '+it.a);
+        if(it.c)meta.push(it.c);
+        if(it.rating)meta.push('★ '+it.rating);
+        if(it.tabelogRating)meta.push('🍜 '+it.tabelogRating);
+        if(imgsLen)meta.push('📷 '+imgsLen+' 張');
+        if(it.m)meta.push(it.m.slice(0,42));
+      }else{
+        if(it.c)meta.push(it.c);
+        if(it.who)meta.push('👤 '+it.who);
+        var q=Math.max(1,Math.round(+it.q)||1);
+        meta.push('×'+q);
+        if(+it.p>0)meta.push(jp(+it.p));
+        if(it.d)meta.push('✓ 已買');
+        if(it.shop)meta.push('📍 '+it.shop);
+        if(imgsLen)meta.push('📷 '+imgsLen+' 張');
+        if(it.m)meta.push(it.m.slice(0,42));
+      }
+      return '<label class="dedup-opt'+(isKeep?' keep':'')+'">'
+        +'<input type="radio" name="dedupKeep_'+gi+'" data-dkg="'+gi+'" data-dki="'+idx+'"'+(isKeep?' checked':'')+'>'
+        +'<div class="dedup-body">'
+        +'<div class="dedup-name"><span>'+E(it.n)+'</span>'+(isKeep?'<span class="dedup-badge">保留</span>':'')+'</div>'
+        +(meta.length?'<div class="dedup-meta">'+E(meta.join(' · '))+'</div>':'')
+        +'</div></label>';
+    }).join('');
+    return '<div class="dedup-grp'+(g.checked?'':' off')+'">'
+      +'<div class="dedup-gh">'
+      +'<label><input type="checkbox" data-dgchk="'+gi+'"'+(g.checked?' checked':'')+'>第 '+(gi+1)+' 組（'+g.indices.length+' 筆）</label>'
+      +'<span class="dedup-rsn'+(g.warn?' warn':'')+'">'+E(g.reason)+'</span>'
+      +'</div>'+opts+'</div>';
+  }).join('');
+  updateDedupApplyBtn();
+}
+function applyDedup(){
+  var isWish=(DEDUP_STATE.mode==='wish');
+  var arr=isWish?WISH:BUY;
+  var sumQty=!isWish&&$('dedupSumQty')&&$('dedupSumQty').checked;
+  var toRemove={};
+  var mergedGroups=0,removedCnt=0;
+  DEDUP_STATE.groups.forEach(function(g){
+    if(!g.checked)return;
+    var keep=arr[g.keepIdx];
+    if(!keep)return;
+    var others=g.indices.filter(function(i){return i!==g.keepIdx;}).map(function(i){return arr[i];}).filter(Boolean);
+    if(!others.length)return;
+    keep.m=mergeUniqueMemo([keep.m].concat(others.map(function(o){return o.m;})));
+    var mergedImgs=mergeUniqueImgs([keep].concat(others));
+    if(mergedImgs.length)keep.imgs=mergedImgs;
+    if(isWish){
+      others.forEach(function(o){
+        if(!keep.rating&&o.rating)keep.rating=o.rating;
+        if(!keep.reviewCount&&o.reviewCount)keep.reviewCount=o.reviewCount;
+        if(!keep.tabelogRating&&o.tabelogRating)keep.tabelogRating=o.tabelogRating;
+        if(!keep.mapUrl&&o.mapUrl)keep.mapUrl=o.mapUrl;
+        if((typeof keep.lat!=='number'||typeof keep.lng!=='number')&&typeof o.lat==='number'&&typeof o.lng==='number'){
+          keep.lat=o.lat;keep.lng=o.lng;
+        }
+      });
+    }else{
+      var qtySum=Math.max(1,Math.round(+keep.q)||1),qtyMax=qtySum;
+      var whos=[];
+      if(String(keep.who||'').trim())whos.push(String(keep.who).trim());
+      others.forEach(function(o){
+        var oq=Math.max(1,Math.round(+o.q)||1);
+        qtySum+=oq;
+        if(oq>qtyMax)qtyMax=oq;
+        if(!keep.shop&&o.shop)keep.shop=o.shop;
+        if(!(+keep.p>0)&&+o.p>0)keep.p=+o.p;
+        if(o.d)keep.d=true;
+        var ow=String(o.who||'').trim();
+        if(ow&&whos.indexOf(ow)<0)whos.push(ow);
+      });
+      keep.q=sumQty?qtySum:qtyMax;
+      if(whos.length)keep.who=whos.join('、');
+    }
+    g.indices.forEach(function(i){if(i!==g.keepIdx){toRemove[i]=1;removedCnt++;}});
+    mergedGroups++;
+  });
+  if(!removedCnt){closeDedupModal();return;}
+  if(isWish){
+    WISH=WISH.filter(function(_,i){return !toRemove[i];});
+    EDIT_WISH=-1;
+    sv('wish',WISH);
+    rw(false);
+    toast('🧹 已合併 '+mergedGroups+' 組並移除 '+removedCnt+' 處重複地點！');
+  }else{
+    BUY=BUY.filter(function(_,i){return !toRemove[i];});
+    EDIT_BUY=-1;
+    sv('buy',BUY);
+    rb();
+    toast('🧹 已合併 '+mergedGroups+' 組並移除 '+removedCnt+' 項重複商品！');
+  }
+  closeDedupModal();
+}
+if($('btnWishDedup'))$('btnWishDedup').onclick=function(){openDedupModal('wish');};
+if($('btnBuyDedup'))$('btnBuyDedup').onclick=function(){openDedupModal('buy');};
+if($('dedupClose'))$('dedupClose').onclick=closeDedupModal;
+if($('btnDedupCancel'))$('btnDedupCancel').onclick=closeDedupModal;
+if($('btnDedupApply'))$('btnDedupApply').onclick=applyDedup;
+if($('dedupModal'))$('dedupModal').addEventListener('click',function(ev){
+  if(ev.target.id==='dedupModal')closeDedupModal();
+});
+if($('dedupList'))$('dedupList').addEventListener('change',function(ev){
+  var t=ev.target,d=t.dataset;
+  if(d.dgchk!==undefined){
+    var g=DEDUP_STATE.groups[+d.dgchk];
+    if(g){g.checked=!!t.checked;renderDedupList();}
+  }else if(d.dkg!==undefined&&d.dki!==undefined){
+    var g=DEDUP_STATE.groups[+d.dkg];
+    if(g){g.keepIdx=+d.dki;g.checked=true;renderDedupList();}
+  }
+});
 
 /* ✨ 口袋名單批次 AI 補 Google＋Tabelog 參考評分 */
 var WISH_RATE_BUSY=false;
