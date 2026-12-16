@@ -3060,7 +3060,9 @@ var TB=function(q,areaHint){
   else if(/神戶|神戸|三宮|兵庫/.test(hint))pref='hyogo/';
   else if(/大阪|難波|心齋橋|道頓堀|梅田|通天閣|日本橋|黑門|天王寺|堀江|中崎町|木津|勝尾寺|箕面|新世界|千日前/.test(hint))pref='osaka/';
   var kw=raw.replace(/\s*(大阪|京都|奈良|神戶|神戸|日本|osaka|kyoto|nara)\s*$/ig,'').trim()||raw;
-  return 'https://tabelog.com/tw/'+pref+'rstLst/?sw='+encodeURIComponent(kw)+'&SrtT=rt';
+  var isMob=/iPhone|iPod|Android|Mobile/i.test((typeof navigator!=='undefined'&&navigator.userAgent)||'');
+  var host=isMob?'https://s.tabelog.com/tw/':'https://tabelog.com/tw/';
+  return host+pref+'rstLst/?sw='+encodeURIComponent(kw)+'&SrtT=rt';
 };
 function isFoodStop(s){
   var nm=String((s&&s.n)||''),txt=nm+' '+String((s&&s.note)||'');
@@ -3789,7 +3791,7 @@ function renderDay(opts){
     h+='<div class="btns">'
       +'<button type="button" data-pin="'+k+'">📍 定位</button>'
       +'<a href="'+stopMapHref+'" target="_blank" rel="noopener">Google 地圖</a>'
-      +(isFoodStop(s)?'<a class="tb-btn" href="'+E(TB(s.q||s.n,x.t))+'" target="_blank" rel="noopener" title="前往 Tabelog 查在地評分（3.5+ 高水準）">🍜 Tabelog</a>':'')
+      +(isFoodStop(s)?'<a class="tb-btn" href="'+E(TB(s.q||s.n,x.t))+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查在地評分（3.5+ 高水準）">🍜 Tabelog</a>':'')
       +'<a class="go" href="'+stopNavHref+'" target="_blank" rel="noopener">大眾運輸導航</a>'
       +'</div>';
     if(EDIT_K===k){
@@ -4464,7 +4466,7 @@ function rw(autoFit){
     var isFoodW=w.c==='美食'||!!w.tabelogRating;
     var tbHref=isFoodW?E(TB(w.q||w.n,w.a)):'';
     var gPill=w.rating?('<span class="rate-pill g" title="Google 參考評分">Google ★ '+E(w.rating)+(w.reviewCount?' <span class="rp-sub">('+E(w.reviewCount)+')</span>':'')+'</span>'):'';
-    var tbPill=(isFoodW&&w.tabelogRating)?('<a class="rate-pill tb" href="'+tbHref+'" target="_blank" rel="noopener" title="Tabelog 參考評分，點此查看即時分數">🍜 Tabelog '+E(w.tabelogRating)+'</a>'):'';
+    var tbPill=(isFoodW&&w.tabelogRating)?('<a class="rate-pill tb" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="Tabelog 參考評分，點此查看即時分數">🍜 Tabelog '+E(w.tabelogRating)+'</a>'):'';
     var rateRow=(gPill||tbPill)?('<div class="place-ratings">'+gPill+tbPill+'</div>'):'';
     var metaParts=['<span>📍 '+E(w.a)+'</span>'];
     if(dStr)metaParts.push('<span class="pm-dist">'+E(dStr)+'</span>');
@@ -4500,7 +4502,7 @@ function rw(autoFit){
       h+='<div class="card-acts">'
         +(hasPin?'<button type="button" data-wpin="'+w.i+'">📍 定位</button>':'')
         +'<a href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
-        +(isFoodW?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener" title="前往 Tabelog 查即時評分">🍜 Tabelog</a>':'')
+        +(isFoodW?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查即時評分">🍜 Tabelog</a>':'')
         +'<button class="act-primary" type="button" data-wadd="'+w.i+'">＋ 排入行程</button></div>';
     }
     h+='</div>';
@@ -5608,7 +5610,7 @@ function renderNearResults(meta){
     }else if(p.reviewCount){
       gPill='<span class="rate-pill g">Google 💬 '+E(p.reviewCount)+'</span>';
     }
-    var tbPill=(isFoodNear&&p.tabelogRating)?('<a class="rate-pill tb" href="'+tbHref+'" target="_blank" rel="noopener" title="Tabelog 參考評分，點此查看即時分數">🍜 Tabelog '+E(p.tabelogRating)+'</a>'):'';
+    var tbPill=(isFoodNear&&p.tabelogRating)?('<a class="rate-pill tb" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="Tabelog 參考評分，點此查看即時分數">🍜 Tabelog '+E(p.tabelogRating)+'</a>'):'';
     var rateRow=(gPill||tbPill)?('<div class="place-ratings">'+gPill+tbPill+'</div>'):'';
     var metaParts=[];
     if(p.openNow===true)metaParts.push('<span class="pm-open">🟢 營業中</span>');
@@ -5626,7 +5628,7 @@ function renderNearResults(meta){
       +'<div class="card-acts">'
       +(hasPin?'<button type="button" data-npin="'+idx+'">📍 標記</button>':'')
       +'<a href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
-      +(isFoodNear?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener" title="前往 Tabelog 查即時評分">🍜 Tabelog</a>':'')
+      +(isFoodNear?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查即時評分">🍜 Tabelog</a>':'')
       +'<button type="button" class="act-primary'+(saved?' saved':'')+'" data-nsave="'+idx+'">'+(saved?'✓ 已存口袋':'＋ 存口袋')+'</button>'
       +'</div></article>';
   }).join('');
