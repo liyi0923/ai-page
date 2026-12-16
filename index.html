@@ -3052,17 +3052,16 @@ var $=function(id){return document.getElementById(id)};
 var G=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
 var N=function(q){return 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q)};
 var TB=function(q,areaHint){
-  var raw=String(q||'').replace(/（[^）]*）|\([^)]*\)/g,' ').trim();
+  var raw=String(q||'').replace(/[（()）]/g,' ').replace(/\s+/g,' ').trim();
   var hint=String(areaHint||'')+' '+raw;
-  var pref='';
-  if(/京都|清水|嵐山|祇園|宇治|伏見|河原町|錦市場/.test(hint))pref='kyoto/';
-  else if(/奈良|春日|東大寺|近鐵奈良/.test(hint))pref='nara/';
-  else if(/神戶|神戸|三宮|兵庫/.test(hint))pref='hyogo/';
-  else if(/大阪|難波|心齋橋|道頓堀|梅田|通天閣|日本橋|黑門|天王寺|堀江|中崎町|木津|勝尾寺|箕面|新世界|千日前/.test(hint))pref='osaka/';
-  var kw=raw.replace(/\s*(大阪|京都|奈良|神戶|神戸|日本|osaka|kyoto|nara)\s*$/ig,'').trim()||raw;
-  var isMob=/iPhone|iPod|Android|Mobile/i.test((typeof navigator!=='undefined'&&navigator.userAgent)||'');
-  var host=isMob?'https://s.tabelog.com/tw/':'https://tabelog.com/tw/';
-  return host+pref+'rstLst/?sw='+encodeURIComponent(kw)+'&SrtT=rt';
+  var city='';
+  if(/京都|清水|嵐山|祇園|宇治|伏見|河原町|錦市場/.test(hint))city='京都';
+  else if(/奈良|春日|東大寺|近鐵奈良/.test(hint))city='奈良';
+  else if(/神戶|神戸|三宮|兵庫/.test(hint))city='神戸';
+  else if(/大阪|難波|心齋橋|心斎橋|道頓堀|梅田|通天閣|日本橋|黑門|黒門|天王寺|堀江|中崎町|木津|勝尾寺|箕面|新世界|千日前|北新地|本町|豐崎|豊崎/.test(hint))city='大阪';
+  var hasCity=city&&(raw.indexOf(city)>=0||(city==='神戸'&&raw.indexOf('神戶')>=0));
+  var query=('site:tabelog.com '+raw+(hasCity?'':(city?' '+city:''))).trim();
+  return 'https://www.google.com/search?q='+encodeURIComponent(query);
 };
 function isFoodStop(s){
   var nm=String((s&&s.n)||''),txt=nm+' '+String((s&&s.note)||'');
