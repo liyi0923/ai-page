@@ -1977,6 +1977,149 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:130;
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== 京都口袋旅帖 Editorial Polish (①–⑧) ===== */
+/* ① 封面主次＋朱印落款 */
+.home-hero{border-radius:24px;padding:14px}
+.hero-kicker{
+  background:rgba(28,33,22,.42);border-color:rgba(255,255,255,.28);color:#fffef9;
+  font-size:11px;letter-spacing:.06em;text-transform:none;font-weight:600;
+}
+:root[data-theme="dark"] .hero-kicker{background:rgba(18,22,15,.58);border-color:rgba(180,201,152,.28);color:#f2f3ea}
+.hero-cover-btn svg{width:12px;height:12px;flex:none;display:inline-block}
+.hero-glass-panel{border-radius:16px;padding:14px 15px 12px}
+.hero-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hero-title{font-size:24px;letter-spacing:.08em}
+.hero-title::after{display:none}
+.hero-sub{margin-top:3px;letter-spacing:.03em}
+.fd-hanko{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:6px;flex:none;margin-top:1px;
+  border:1.5px solid var(--warn);color:var(--warn);background:var(--warn-soft);
+  font-family:var(--serif);font-size:9.5px;font-weight:700;line-height:1.05;
+}
+.hero-pills{
+  margin-top:10px;padding-top:9px;border-top:1px solid var(--line);gap:6px;
+}
+
+/* ② 頂部細線 SVG 對齊＋窄螢幕不截斷標題 */
+.sync-pill svg{width:13.5px;height:13.5px;flex:none;display:block}
+.sync-pill.ok{border-color:var(--line-strong)}
+@media (max-width:420px){
+  .topbar{padding-left:12px;padding-right:12px}
+  .hdr-acts{gap:5px}
+  .sync-pill{padding:0 10px;height:35px}
+  .icon-btn{width:36px;height:36px}
+}
+
+/* ③ 三層材質與圓角階層（保留毛玻璃） */
+.quick-tools{gap:8px}
+.quick-tools button{border-radius:14px;padding:10px 11px;box-shadow:0 4px 14px rgba(43,48,33,.045)}
+.quick-tools button .qt-ic{width:34px;height:34px;border-radius:10px}
+.soft-panel,.todo-panel,section.box{border-radius:18px;padding:16px}
+.panel-head{gap:8px}
+.panel-title{flex:1;min-width:0}
+.panel-title::after{
+  content:"";flex:1;height:1px;min-width:12px;margin-left:4px;
+  background:linear-gradient(90deg,var(--line-strong),transparent);
+}
+.panel-title .ic-badge{width:28px;height:28px;border-radius:9px;border:0;background:var(--acc-tint)}
+section.box>h2{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+
+/* ④ 鐵道時刻表＆地點卡片節奏 */
+.timeline{padding-left:26px}
+.timeline::before{left:10px;width:1.5px;background:var(--line-strong);opacity:.85}
+.tl-node{left:-26px;width:22px;height:22px;font-size:11px;box-shadow:0 0 0 3.5px var(--bg)}
+.stop-card{border-radius:15px;padding:13px 14px}
+.stop-card .stop-title{font-family:var(--serif);font-size:16.5px;letter-spacing:.01em}
+.wcard,.near-card{border-radius:15px}
+.wcard-title,.near-name{font-family:var(--serif);font-size:16px;letter-spacing:.01em}
+.place-ratings{gap:0;display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card-sub)}
+.place-ratings .rate-pill{border:0;border-radius:0;height:25px;padding:0 8px;background:transparent}
+.place-ratings .rate-pill+.rate-pill{border-left:1px solid var(--line)}
+.place-ratings .rate-pill.tb{background:var(--warn-soft);color:var(--warn)}
+:root[data-theme="dark"] .place-ratings .rate-pill.tb{background:rgba(234,152,119,.16);color:#f3b584}
+
+/* ⑤ 實體打孔票券＆登機證存根 */
+.tx-stub{
+  position:relative;margin-bottom:12px;padding:12px 14px 0 !important;
+  border:1px solid var(--line-strong);border-radius:14px;background:var(--card);
+  overflow:hidden;
+}
+.tx-stub:last-child{margin-bottom:0}
+.tx-stub-perf{
+  position:relative;margin:10px -14px 0;padding:9px 14px 10px;
+  border-top:1.5px dashed var(--line-strong);background:var(--card-sub);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
+}
+.tx-stub-perf::before,.tx-stub-perf::after{
+  content:"";position:absolute;top:-7px;width:13px;height:13px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--line-strong);pointer-events:none;
+}
+.tx-stub-perf::before{left:-7.5px}
+.tx-stub-perf::after{right:-7.5px}
+.tx-stub .code-chips{margin-top:0}
+.tx-stub .code-chip{background:var(--card);border-color:var(--line-strong)}
+.bp-card{border-radius:14px;border:1px solid var(--line-strong);background:var(--card)}
+.bp-card .route-node{font-family:var(--serif);font-size:14px;letter-spacing:.02em}
+.bp-card .time-box{font-size:18px;letter-spacing:.02em;background:var(--card-sub)}
+.bp-card .bp-barcode{
+  position:relative;margin:11px -13px -12px;padding:9px 13px 10px;
+  background:var(--card-sub);border-top:1.5px dashed var(--line-strong);
+}
+.bp-card .bp-barcode::before,.bp-card .bp-barcode::after{
+  content:"";position:absolute;top:-7px;width:13px;height:13px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--line-strong);pointer-events:none;
+}
+.bp-card .bp-barcode::before{left:-7.5px}
+.bp-card .bp-barcode::after{right:-7.5px}
+
+/* ⑥ 日式家計簿費用明細（無分帳） */
+.cost-donut-card{border-radius:15px;border:1px solid var(--line-strong);background:var(--card)}
+#el .ex{padding:11px 2px;border-bottom:1px solid var(--line)}
+#el .ex .nm{font-weight:700;color:var(--ink)}
+#el .ex .l2{margin-top:7px;gap:7px}
+#el .ex .l2 .cv{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--mute)}
+#el .ex .st{border-radius:999px;padding:4px 11px;font-size:11.5px;min-height:30px}
+#sum{
+  border-radius:14px;border:1px solid var(--line-strong);background:var(--card);
+  padding:12px 14px;margin-top:12px;
+}
+#sum .row:last-child{
+  margin-top:4px;padding-top:10px;border-top:1.5px solid var(--line-strong);
+  font-family:var(--mono);font-size:13.5px;color:var(--acc);flex-wrap:wrap;gap:4px 10px;
+}
+
+/* ⑦ 手帳勾選式購物清單 */
+.buy-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 13px;margin-bottom:8px;box-shadow:0 2px 8px rgba(43,48,33,.03);
+}
+.buy-chk{
+  -webkit-appearance:none;appearance:none;width:21px;height:21px;border-radius:50%;box-sizing:border-box;
+  border:1.7px solid var(--line-strong);background:var(--card);position:relative;
+  transition:background-color .16s ease,border-color .16s ease;
+}
+.buy-chk:checked{background:var(--acc);border-color:var(--acc)}
+.buy-chk:checked::after{
+  content:"";position:absolute;left:6px;top:2.5px;width:5.5px;height:10px;
+  border:solid var(--btn-ink);border-width:0 2.2px 2.2px 0;transform:rotate(42deg);
+}
+.buy-chip{background:transparent;border:0;padding:1px 0;color:var(--mute-soft);font-size:11.5px;font-weight:500}
+.buy-chip+.buy-chip::before{content:"·";margin-right:6px;color:var(--line-strong)}
+.buy-chip.who{background:var(--acc-tint);border-radius:999px;padding:1px 8px;color:var(--acc);font-weight:600}
+.buy-chip.who::before{display:none}
+.buy-price{font-size:13px;color:var(--acc)}
+
+/* ⑧ 漢字書籤日曆條＋全站章節頁眉＋微方圓浮動鈕 */
+.tab{position:relative;border-radius:12px;padding:7px 9px;overflow:hidden}
+.tab[aria-selected="true"]::before{
+  content:"";position:absolute;top:0;left:9px;right:9px;height:2.5px;
+  border-radius:0 0 3px 3px;background:var(--gold);
+}
+.sec-head{border-left:2.5px solid var(--gold);padding-left:11px;margin:4px 0 14px}
+.sec-head h2{letter-spacing:.02em}
+.fab-edit{border-radius:16px;width:50px;height:50px;box-shadow:0 10px 24px rgba(43,48,33,.24)}
+.fab-edit::after{border-radius:16px}
 </style>
 </head>
 <body>
@@ -1987,9 +2130,9 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
     <span>關西八日行</span>
   </div>
   <div class="hdr-acts">
-    <button class="sync-pill" id="topPullBtn" type="button" title="拉取雲端最新進度">⬇️ 拉取</button>
-    <button class="sync-pill ok" id="topSyncBtn" type="button" title="上傳並同步至 Google 雲端">☁️ 同步</button>
-    <button class="icon-btn ai-pulse-btn" id="btnOpenAiChat" type="button" aria-label="隨身關西 AI 助理" title="隨身關西 AI 助理" style="background:var(--gold-soft);border-color:rgba(178,138,79,.36);color:var(--gold)">🤖</button>
+    <button class="sync-pill" id="topPullBtn" type="button" title="拉取雲端最新進度"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4.5-4.5M12 16l4.5-4.5M4 20h16"/></svg><span>拉取</span></button>
+    <button class="sync-pill ok" id="topSyncBtn" type="button" title="上傳並同步至 Google 雲端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.26A7 7 0 1 0 4 14.5"/><path d="m9 15 2 2 4-4"/></svg><span id="topSyncTxt">同步</span></button>
+    <button class="icon-btn ai-pulse-btn" id="btnOpenAiChat" type="button" aria-label="隨身關西 AI 助理" title="隨身關西 AI 助理" style="background:var(--gold-soft);border-color:rgba(178,138,79,.36);color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切換深淺色" title="切換深淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
   </div>
 </header>
@@ -2058,16 +2201,21 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
       <div class="hero-motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="hero-petals" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-top-bar">
-        <p class="hero-kicker">2027 · KANSAI</p>
+        <p class="hero-kicker tnum">2027.01.03 — 01.10</p>
         <div class="hero-cover-acts">
-          <button class="hero-cover-btn" id="btnHeroSky" type="button" title="切換京都光影時辰（朝霧／晴日／暮霞／月夜）">🌅 朝霧</button>
+          <button class="hero-cover-btn" id="btnHeroSky" type="button" title="切換京都光影時辰（朝霧／晴日／暮霞／月夜）">朝霧</button>
           <button class="hero-cover-btn" id="btnResetHeroCover" type="button" hidden title="恢復京都晨霧畫報">↺ 畫報</button>
-          <label class="hero-cover-btn" title="換成你們自己的封面照片（自動同步三人）">📷 換封面<input id="heroCoverInput" type="file" accept="image/*"></label>
+          <label class="hero-cover-btn" title="換成你們自己的封面照片（自動同步三人）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>換封面<input id="heroCoverInput" type="file" accept="image/*"></label>
         </div>
       </div>
       <div class="hero-glass-panel">
-        <h1 class="hero-title">關西八日行</h1>
-        <p class="hero-sub">2027/01/03（日）– 01/10（日）· 大阪・京都・奈良</p>
+        <div class="hero-title-row">
+          <div>
+            <h1 class="hero-title">關西八日行</h1>
+            <p class="hero-sub">大阪 · 京都 · 奈良　冬日旅帖</p>
+          </div>
+          <span class="fd-hanko" aria-hidden="true">冬<br>旅</span>
+        </div>
         <div class="hero-pills">
           <span class="meta-pill acc" id="tripCountdown">⏳ 計算倒數中…</span>
           <button class="meta-pill hero-pill-btn gold" id="heroPassportPill" type="button" title="打開關西八日御朱印收集冊">⛩️ 御朱印 0/8</button>
@@ -4663,13 +4811,14 @@ function rt(){
         +'<button class="btn-sm sec" data-tcancel="1" type="button">取消</button>'
         +'</div></div>';
     }
-    return '<div class="ex"><div class="l1"><span class="nm">'+E(t.t)+' <button class="tag tag-btn '+tgClass(t.g)+'" data-tg="'+i+'" type="button" title="點擊切換狀態">'+E(t.g)+'</button></span>'
+    return '<div class="ex tx-stub"><div class="l1"><span class="nm">'+E(t.t)+' <button class="tag tag-btn '+tgClass(t.g)+'" data-tg="'+i+'" type="button" title="點擊切換狀態">'+E(t.g)+'</button></span>'
       +'<div style="display:flex;align-items:center;gap:4px;flex:none">'
       +'<button class="cp-btn" data-cp="'+E(t.t+'\n'+t.d)+'" data-cpmsg="已複製票券內容" type="button">複製</button>'
       +'<button class="ed-btn" data-ted="'+i+'" type="button" title="編輯">✎</button>'
       +'<button class="x" data-tx="'+i+'" type="button" title="刪除">×</button></div></div>'
       +'<div class="cv" style="margin-top:4px;line-height:1.7">'+lk(t.d)+'</div>'
-      +renderItemImgs(t,t.t)+chips+editHtml+'</div>';
+      +renderItemImgs(t,t.t)+editHtml
+      +(codes.length?'<div class="tx-stub-perf">'+chips+'</div>':'<div style="height:12px"></div>')+'</div>';
   }).join('')||'<p class="tk">尚無項目</p>';
 }
 $('tb').onclick=function(){
@@ -5762,16 +5911,18 @@ var GAS_URL=ld('gas_url','')||DEF_GAS_URL;
 
 function updateCloudUi(msg,isOk){
   var topBtn=$('topSyncBtn');
+  var topTxt=$('topSyncTxt');
   var pullBtn=$('topPullBtn');
   var st=$('cloudStatus');
   if(!GAS_URL){
-    if(topBtn){topBtn.textContent='☁️ 未綁定';topBtn.classList.remove('ok','busy')}
+    if(topBtn){if(topTxt)topTxt.textContent='未綁定';else topBtn.textContent='未綁定';topBtn.classList.remove('ok','busy')}
     if(pullBtn){pullBtn.classList.remove('busy')}
     if(st)st.textContent=msg||'尚未設定雲端網址';
     return;
   }
   if(topBtn){
-    topBtn.textContent=CLOUD_BUSY?'⏳ 同步中…':'☁️ 同步';
+    var syncLbl=CLOUD_BUSY?'同步中…':'同步';
+    if(topTxt)topTxt.textContent=syncLbl;else topBtn.textContent=syncLbl;
     topBtn.classList.toggle('busy',CLOUD_BUSY);
     topBtn.classList.toggle('ok',!CLOUD_BUSY&&(isOk!==false));
   }
@@ -9011,10 +9162,10 @@ syncSfxPill();
 
 /* 🌅☀️🌇🌙 京都四季時辰光影引擎 ＋ 點擊畫報灑冬櫻互動 */
 var HERO_SKIES=[
-  {id:'dawn',lbl:'🌅 朝霧'},
-  {id:'day',lbl:'☀️ 晴日'},
-  {id:'dusk',lbl:'🌇 暮霞'},
-  {id:'night',lbl:'🌙 月夜'}
+  {id:'dawn',lbl:'朝霧',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2m6.4 1.6-1.4 1.4M5 12H3m3.6-5.4L5.2 5.2M7 16a5 5 0 0 1 10 0M3 20h18"/></svg>'},
+  {id:'day',lbl:'晴日',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2"/></svg>'},
+  {id:'dusk',lbl:'暮霞',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 10v2m6.4-2.4-1.4 1.4M6.6 11 5.2 9.6M7 17a5 5 0 0 1 10 0M3 20h18"/></svg>'},
+  {id:'night',lbl:'月夜',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'}
 ];
 function getAutoSkyId(){
   var hr=new Date().getHours();
@@ -9027,7 +9178,7 @@ function applyHeroSky(id,persist){
   var hero=$('homeHero'),btn=$('btnHeroSky');
   var item=HERO_SKIES.find(function(x){return x.id===id})||HERO_SKIES[0];
   if(hero)hero.setAttribute('data-sky',item.id);
-  if(btn)btn.textContent=item.lbl;
+  if(btn)btn.innerHTML=(item.ic||'')+'<span>'+item.lbl+'</span>';
   if(persist)try{localStorage.setItem('osaka_hero_sky',item.id);}catch(_){}
 }
 (function initHeroSky(){
