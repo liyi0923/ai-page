@@ -1,4 +1,4 @@
-const CACHE_NAME = 'osaka-2027-v23';
+const CACHE_NAME = 'osaka-2027-v24';
 const IMG_CACHE = 'osaka-img-v1';
 const CDN_CACHE = 'osaka-cdn-v1';
 const STATIC_ASSETS = [
@@ -91,6 +91,7 @@ self.addEventListener('fetch', function (event) {
     url.hostname.indexOf('script.google.com') >= 0 ||
     url.hostname.indexOf('script.googleusercontent.com') >= 0 ||
     url.hostname.indexOf('open-meteo.com') >= 0 ||
+    url.hostname.indexOf('www.jma.go.jp') >= 0 ||
     url.hostname.indexOf('open.er-api.com') >= 0 ||
     url.hostname.indexOf('nominatim.openstreetmap.org') >= 0 ||
     url.hostname.indexOf('tile.openstreetmap.org') >= 0 ||
@@ -99,45 +100,44 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // 同源資源：網路優先（8s 逾時支援漫遊下載 1.5MB HTML＋5xx 回退），頁面導覽統一寫入 ./ 與 ./index.html 避免 query 參數膨脹快取
+  // 同源資源：快取優先秒開＋背景更新（SWR，嚴格限定目前 CACHE_NAME，日本地鐵／弱訊號體感秒開）
   if (url.origin === self.location.origin) {
     const isNav = req.mode === 'navigate';
     event.respondWith(
-      fetchWithTimeout(req.url, { cache: 'no-cache', credentials: 'same-origin' }, 8000)
-        .then(function (res) {
-          if (!res || res.status >= 500) throw new Error('Server error ' + (res && res.status));
-          if (res.status === 200) {
+      caches.open(CACHE_NAME).then(function (cache) {
+        const lookup = isNav
+          ? cache.match('./index.html').then(function (h) { return h || cache.match('./'); })
+          : cache.match(req);
+        const netReqUrl = isNav ? './index.html' : req.url;
+        const revalidate = fetchWithTimeout(netReqUrl, { cache: 'no-cache', credentials: 'same-origin' }, 8000)
+          .then(function (res) {
+            if (!res || res.status !== 200) return res;
             if (isNav) {
               const c1 = res.clone();
               const c2 = res.clone();
-              event.waitUntil(
-                caches.open(CACHE_NAME).then(function (cache) {
-                  return Promise.all([cache.put('./', c1), cache.put('./index.html', c2)]);
-                }).catch(function () {})
-              );
-            } else {
-              const c1 = res.clone();
-              event.waitUntil(
-                caches.open(CACHE_NAME).then(function (cache) {
-                  return cache.put(req, c1);
-                }).catch(function () {})
-              );
+              return Promise.all([cache.put('./', c1), cache.put('./index.html', c2)]).then(function () { return res; });
             }
-          }
-          return res;
-        })
-        .catch(function () {
-          return caches.match(req).then(function (hit) {
-            if (hit) return hit;
-            if (!isNav) return Response.error();
-            return caches.match('./index.html').then(function (h2) {
-              if (h2) return h2;
-              return caches.match('./').then(function (h3) {
-                return h3 || Response.error();
-              });
-            });
+            const c1 = res.clone();
+            return cache.put(req, c1).then(function () { return res; });
           });
-        })
+        return lookup.then(function (cached) {
+          if (cached) {
+            event.waitUntil(revalidate.catch(function () {}));
+            return cached;
+          }
+          return revalidate.then(function (res) {
+            if (!res || res.status >= 500) throw new Error('Server error ' + (res && res.status));
+            return res;
+          }).catch(function () {
+            if (isNav) {
+              return cache.match('./index.html').then(function (h2) {
+                return h2 || cache.match('./').then(function (h3) { return h3 || Response.error(); });
+              });
+            }
+            return Response.error();
+          });
+        });
+      })
     );
     return;
   }
