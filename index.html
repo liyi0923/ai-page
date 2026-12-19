@@ -1612,16 +1612,54 @@ a.tel{
   border:1px solid var(--line);border-bottom-left-radius:5px;
 }
 .chat-msg.bot b{color:var(--acc)}
-.chat-bar{
-  display:flex;gap:7px;padding-top:9px;border-top:1px solid var(--line);flex:none;align-items:center;
+.chat-msg.bot h4{margin:6px 0 3px;font-size:13.2px;font-family:var(--serif);color:var(--ink)}
+.chat-msg.bot h4:first-child{margin-top:0}
+.chat-msg.bot ul{margin:4px 0 4px 16px;padding:0;display:flex;flex-direction:column;gap:3px}
+.chat-msg.bot li{line-height:1.5}
+.chat-msg.user .chat-has-img{display:inline-flex;align-items:center;gap:4px;font-size:11px;opacity:.9;margin-bottom:3px}
+.chat-msg-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--mute)}
+.chat-copy-btn{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:2px 8px;font:inherit;font-size:10.5px;font-weight:600;cursor:pointer}
+.chat-copy-btn:hover{border-color:var(--acc);color:var(--acc)}
+.chat-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chat-act-btn{
+  border:1px solid var(--line-strong);background:var(--card);color:var(--acc);
+  border-radius:10px;padding:5px 10px;font:inherit;font-size:11.8px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;
 }
-.chat-bar input{
-  flex:1;min-width:0;font:inherit;font-size:14px;padding:10px 14px;
+.chat-act-btn:hover{border-color:var(--acc);background:var(--acc-tint)}
+.chat-act-btn.done{border-color:rgba(77,111,86,.4);background:var(--acc-tint);color:var(--ok);pointer-events:none}
+.chat-followups{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chat-fu-btn{
+  border:1px dashed var(--line-strong);background:transparent;color:var(--mute);
+  border-radius:999px;padding:3px 9px;font:inherit;font-size:11.2px;font-weight:600;cursor:pointer;
+}
+.chat-fu-btn:hover{border-color:var(--acc);color:var(--acc)}
+.ai-mode-pill{font-weight:700}
+.ai-mode-pill.deep{border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
+.chat-img-bar{
+  display:flex;align-items:center;gap:8px;padding:6px 10px;margin-top:6px;
+  border-radius:12px;border:1px dashed var(--line-strong);background:var(--card-sub);flex:none;
+}
+.chat-img-bar[hidden]{display:none}
+.chat-img-bar img{width:38px;height:38px;object-fit:cover;border-radius:8px;flex:none}
+.chat-bar{
+  display:flex;gap:6px;padding-top:9px;border-top:1px solid var(--line);flex:none;align-items:center;
+}
+.chat-bar input[type="text"],.chat-bar input:not([type="file"]){
+  flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 13px;
   border:1px solid var(--line-strong);border-radius:999px;background:var(--card-sub);color:var(--ink);
 }
 .chat-bar input:focus{outline:none;border-color:var(--acc);background:var(--card)}
-.chat-bar button{
-  flex:none;border:0;border-radius:999px;padding:10px 16px;
+.chat-ic-btn{
+  flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);
+  background:var(--card-sub);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;
+}
+.chat-ic-btn:hover{border-color:var(--acc);background:var(--acc-tint)}
+.chat-ic-btn.rec{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.chat-ic-btn svg{width:17px;height:17px;display:block}
+.chat-bar #btnAiChatSend{
+  flex:none;border:0;border-radius:999px;padding:9px 14px;
   background:var(--btn-bg);color:var(--btn-ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
 }
 .chat-bar button:disabled{opacity:.55;pointer-events:none}
@@ -3300,20 +3338,28 @@ main>div.slide-r{animation:viewSlideR .24s cubic-bezier(.22,1,.36,1)}
         <h3 style="margin:0"><svg class="title-ic" viewBox="0 0 24 24" aria-hidden="true"><g class="an-bot-bob"><line x1="12" y1="3.5" x2="12" y2="6.5" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/><circle class="an-star" cx="12" cy="2.8" r="1.5" fill="var(--gold)"/><rect x="4.5" y="6.5" width="15" height="12.5" rx="4" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6"/><circle class="an-bot-eye" cx="9.2" cy="12.2" r="1.4" fill="var(--acc)"/><circle class="an-bot-eye" cx="14.8" cy="12.2" r="1.4" fill="var(--acc)"/><path d="M9.5 15.6 Q12 17.3 14.5 15.6" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round"/></g></svg>隨身關西 AI 助理</h3>
         <p class="tk" id="aiChatSub" style="margin:2px 0 0">即時讀懂你們的 8 天行程、口袋名單、想買與票券</p>
       </div>
-      <div style="display:flex;gap:6px;align-items:center">
+      <div style="display:flex;gap:5px;align-items:center">
+        <button class="cp-btn ai-mode-pill" id="btnAiMode" type="button" title="切換極速快答／深度規劃模式" aria-label="切換極速快答或深度規劃模式">極速</button>
         <button class="cp-btn" id="aiChatClr" type="button">清空</button>
         <button class="cp-btn" id="aiChatClose" type="button">✕ 關閉</button>
       </div>
     </div>
-    <div class="chat-chips" id="aiChatChips">
-      <button type="button" data-aiq="根據我們目前的 8 天行程，哪一天走起來最累？動線或順序可以怎麼微調更順？">🧭 健檢行程動線</button>
-      <button type="button" data-aiq="如果旅途中遇到下雨天，請從我們的行程和口袋名單幫忙排一份不淋雨的室內備案！">☔ 關西雨備方案</button>
-      <button type="button" data-aiq="幫我整理目前「想買」清單裡還沒買的商品，分別適合安排在行程哪幾天順路一次買齊？">🛍️ 順路採購攻略</button>
-      <button type="button" data-aiq="我們住榮-和inn401（日本橋東），晚上回民宿前在周邊有什麼推薦宵夜、超市或交通小提醒？">🌙 民宿周邊宵夜</button>
-    </div>
+    <div class="chat-chips" id="aiChatChips"></div>
     <div class="chat-log" id="aiChatLog"></div>
+    <div class="chat-img-bar" id="aiChatImgBar" hidden>
+      <img id="aiChatImgThumb" alt="附加圖片預覽" decoding="async">
+      <span class="tk" id="aiChatImgTxt" style="margin:0;flex:1">已附加圖片，送出後一起讓 AI 判斷</span>
+      <button class="cp-btn" id="aiChatImgClr" type="button" aria-label="移除附加圖片">✕</button>
+    </div>
     <div class="chat-bar">
-      <input id="aiChatIn" placeholder="問行程、動線、口袋名單怎麼排、現在去哪吃…" autocomplete="off" aria-label="向隨身關西 AI 助理提問">
+      <label class="chat-ic-btn" id="aiChatImgBtn" title="拍照或選圖直接問 AI" aria-label="拍照或選圖直接問 AI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+        <input id="aiChatImgIn" type="file" accept="image/*" style="display:none">
+      </label>
+      <button class="chat-ic-btn" id="btnAiChatMic" type="button" title="語音輸入提問" aria-label="語音輸入提問">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+      </button>
+      <input id="aiChatIn" placeholder="問行程、傳圖問路、或直接叫我加入清單…" autocomplete="off" aria-label="向隨身關西 AI 助理提問">
       <button id="btnAiChatSend" type="button">送出</button>
     </div>
   </div>
@@ -6928,7 +6974,7 @@ function buildTripIcs(){
     var dayMemo=day.memo?('當日筆記：'+day.memo):'';
     var nextMin=9*60;
     stops.forEach(function(st,si){
-      var tStr=String(st.t||'').replace(/：/g,':');
+      var tStr=String(st.tm||st.t||'').replace(/：/g,':');
       var mRange=/(\d{1,2}):(\d{2})\s*[–\-~〜至]\s*(\d{1,2}):(\d{2})/.exec(tStr);
       var mOne=/(\d{1,2}):(\d{2})/.exec(tStr);
       var sMin,eMin;
@@ -6945,7 +6991,7 @@ function buildTripIcs(){
       }
       nextMin=Math.min(22*60+30,Math.max(nextMin,eMin));
       var sh=Math.floor(sMin/60)%24,sm=sMin%60,eh=Math.floor(eMin/60)%24,em=eMin%60;
-      var desc=[st.m||'',st.h?('交通：'+st.h):'',dayMemo].filter(Boolean).join('\n');
+      var desc=[st.note||st.m||'',(st.hop||st.h)?('交通：'+(st.hop||st.h)):'',dayMemo].filter(Boolean).join('\n');
       lines.push('BEGIN:VEVENT');
       lines.push('UID:osaka2027-d'+(di+1)+'-s'+(si+1)+'@ai-page');
       lines.push('DTSTAMP:'+stamp);
@@ -8963,123 +9009,303 @@ function batchImportWishScan(){
   }
 }
 
-/* 🤖 隨身關西 AI 助理（即時讀懂行程、口袋名單、想買、票券與目前定位） */
+/* 隨身關西 AI 旅伴 v25（即時天氣／費用／寄物櫃／優惠券上下文、極速／深度雙模式、看圖＋語音、一鍵動作卡片與追問鈕） */
 var AI_CHAT=ld('ai_chat_v1',null);if(!Array.isArray(AI_CHAT))AI_CHAT=[];
-var AI_CHAT_BUSY=false;
+var AI_CHAT_MODE=ld('ai_chat_mode_v1','fast');if(AI_CHAT_MODE!=='deep')AI_CHAT_MODE='fast';
+var AI_CHAT_BUSY=false,AI_CHAT_IMG='',AI_CHAT_REC=null;
+
+function syncAiModeBtn(){
+  var b=$('btnAiMode');if(!b)return;
+  var deep=AI_CHAT_MODE==='deep';
+  b.classList.toggle('deep',deep);
+  b.textContent=deep?'深度':'極速';
+  b.title=deep?'目前：深度規劃模式（gemini-4-hydrogen），點擊切回極速':'目前：極速快答模式（gemini-3.5-flash-lite），點擊切換深度規劃';
+}
+function renderAiChatChips(){
+  var box=$('aiChatChips');if(!box)return;
+  var diff=getTripDayToday(),inTrip=diff>=0&&diff<D.length;
+  var dNum=(inTrip?diff:CUR)+1;
+  var pools={
+    itin:[
+      ['健檢 Day '+dNum+' 動線','幫我健檢 Day '+dNum+' 的行程順序與體力分配，有更順的走法嗎？'],
+      ['雨天室內備案','如果 Day '+dNum+' 下雨，請從行程和口袋名單幫我排室內備案，必要時給加入行程按鈕！'],
+      ['順路塞口袋名單','看看 Day '+dNum+' 周邊有哪些還沒排進去的想去口袋名單最順路？'],
+      ['日落後行程','依 Day '+dNum+' 的日落時間，傍晚到晚上怎麼排最好玩？']
+    ],
+    buy:[
+      ['免稅湊單規劃','幫我整理未買的想買清單，依店家看哪些快達免稅門檻 ¥5,500、排哪天買最順？'],
+      ['藥妝比價提醒','清單裡的商品去唐吉訶德還是松本清比較划算？有什麼優惠券可用？'],
+      ['幫我加想買','推薦 2 個關西超人氣伴手禮，直接給我一鍵加入想買按鈕！'],
+      ['問店員日語','我等等想問店員商品有沒有庫存和能不能退稅，幫我開日語卡。']
+    ],
+    cost:[
+      ['檢視目前花費','幫我總結目前旅費（已付／已訂／預計）台幣與日幣結構，給接下來幾天的預算建議。'],
+      ['快記一筆','剛才花費怎麼透過你直接記帳？舉個例子。'],
+      ['退稅省錢提醒','依 2026 退稅新制，機場掛行李前有哪些一定要注意的步驟？'],
+      ['剩下該換多少日幣','依目前未買清單與剩餘行程估算大概還要準備多少日幣現金？']
+    ],
+    wish:[
+      ['把口袋排進行程','挑 3 個順路的想去口袋名單，建議排到哪幾天並給一鍵加入行程按鈕！'],
+      ['雨天優先去哪','口袋名單裡有哪些是下雨天也能安心去的室內好店？'],
+      ['篩選深夜美食','口袋名單或民宿周邊有哪些晚上 9 點後還開著的美食？'],
+      ['健檢行程動線','根據我們目前的 8 天行程，哪一天走起來最累？怎麼微調更順？']
+    ]
+  };
+  var list=pools[CUR_VIEW]||[
+    [inTrip?'今天接下來怎麼走':'健檢 8 天動線',inTrip?('今天是 Day '+dNum+'，結合現在日本時間與天氣，接下來怎麼排最順？'):'根據我們目前的 8 天行程，哪一天走起來最累？動線或順序可以怎麼微調更順？'],
+    ['關西雨備方案','結合 JMA 天氣與我們的口袋名單，若遇到下雨天該怎麼改室內備案？'],
+    ['順路採購與免稅','幫我整理目前未買商品，適合排在哪幾天買、哪些店家快達免稅 ¥5,500？'],
+    ['民宿周邊宵夜','我們住榮-和inn401（日本橋東），晚上回民宿前周邊有什麼宵夜、超市或交通提醒？']
+  ];
+  box.innerHTML=list.map(function(it){
+    return '<button type="button" data-aiq="'+E(it[1])+'">'+E(it[0])+'</button>';
+  }).join('');
+}
 
 function buildTripContextText(){
   var lines=[];
-  lines.push('同行人數：共 3 人');
+  var nowJst=new Date(Date.now()+9*3600000);
+  var jstStr=nowJst.getUTCFullYear()+'/'+String(nowJst.getUTCMonth()+1).padStart(2,'0')+'/'+String(nowJst.getUTCDate()).padStart(2,'0')+' '+String(nowJst.getUTCHours()).padStart(2,'0')+':'+String(nowJst.getUTCMinutes()).padStart(2,'0')+' JST';
+  lines.push('現在日本時間：'+jstStr+'｜目前停在分頁：'+CUR_VIEW+'｜選取：Day '+(CUR+1));
+  lines.push('同行人數：共 3 人（注意：勿在回覆中強調個人名字，勿提分帳）');
   lines.push('日期：2027/01/03 (日) ～ 2027/01/10 (日)，關西八日遊');
-  lines.push('航班：去程 1/3 中華航空 CI176（高雄小港 KHH 15:25→關西機場 KIX T1 19:10）｜回程 1/10 中華航空 CI177（關西機場 KIX T1 20:10→高雄小港 KHH 22:45，最晚 17:00 抵達機場）');
+  lines.push('航班：去程 1/3 CI176（KHH 15:25→KIX T1 19:10）｜回程 1/10 CI177（KIX T1 20:10→KHH 22:45，建議 16:30–17:00 抵達 T1 4F 先辦退稅確認再掛行李）');
   lines.push('住宿：榮-和inn401（〒556-0006 大阪市浪速區日本橋東 3-15-3，近地鐵惠美須町站／南海難波站）');
   var diff=getTripDayToday();
   if(diff>=0&&diff<D.length)lines.push('目前狀態：旅途進行中，今天是 Day '+(diff+1)+'（'+D[diff].d+'）');
-  else if(diff<0)lines.push('目前狀態：出發前（距離 2027/01/03 還有 '+(-diff)+' 天），使用者目前停在 Day '+(CUR+1));
+  else if(diff<0)lines.push('目前狀態：出發前（倒數 '+(-diff)+' 天）');
   else lines.push('目前狀態：旅途已結束');
-  if(USER_POS)lines.push('使用者目前 GPS 座標：'+USER_POS[0].toFixed(4)+', '+USER_POS[1].toFixed(4));
+  if(typeof calcKansaiSunset==='function'){
+    lines.push('Day '+(CUR+1)+' 關西日落約：'+calcKansaiSunset(2027,1,3+CUR,34.6937,135.5023)+' JST');
+  }
+  if(USER_POS)lines.push('使用者目前 GPS：'+USER_POS[0].toFixed(4)+', '+USER_POS[1].toFixed(4));
+
+  if(Array.isArray(WX_CACHE)&&WX_CACHE.length){
+    var wxNames=['大阪','京都','奈良'];
+    lines.push('\n【即時 JMA 天氣與預報】');
+    WX_CACHE.forEach(function(c,i){
+      if(!c||!c.current)return;
+      var feel=c.current.apparent_temperature!=null?('體感'+Math.round(c.current.apparent_temperature)+'°'):'';
+      var wind=c.current.wind_speed_10m!=null?('風'+Math.round(c.current.wind_speed_10m)+'km/h'):'';
+      var pop=c.daily&&c.daily.precipitation_probability_max&&c.daily.precipitation_probability_max[0]!=null?('降雨'+Math.round(c.daily.precipitation_probability_max[0])+'%'):'';
+      var off=c.jmaOfficial&&c.jmaOfficial.weather?('｜官方：'+c.jmaOfficial.weather.slice(0,28)):'';
+      lines.push('- '+(wxNames[i]||'關西')+'：現在 '+Math.round(c.current.temperature_2m)+'° '+[feel,wind,pop].filter(Boolean).join(' ')+off);
+    });
+  }
 
   lines.push('\n【8 天行程明細（✓=已造訪，○=未去）】');
   D.forEach(function(day,di){
-    lines.push('Day '+(di+1)+' ('+day.d+') '+day.t+'：');
+    lines.push('Day '+(di+1)+' ('+day.d+') '+day.t+(day.memo?('｜旅記：'+String(day.memo).slice(0,60)):'')+'：');
     (day.stops||[]).forEach(function(s,si){
       var seg=(s.done?'✓':'○')+' '+(si+1)+'.'+(s.tm?(s.tm+' '):'')+s.n;
-      if(s.note)seg+='（'+String(s.note).slice(0,42)+'）';
-      if(s.hop)seg+=' → '+String(s.hop).slice(0,32);
+      if(s.note)seg+='（'+String(s.note).slice(0,48)+'）';
+      if(s.hop)seg+=' → '+String(s.hop).slice(0,36);
       lines.push('  '+seg);
     });
   });
 
+  if(typeof EX==='object'&&EX&&Array.isArray(EX.items)){
+    var paidTwd=0,bookedTwd=0,planTwd=0,rate=+EX.rate||0.205;
+    EX.items.forEach(function(it){
+      var twd=it.c==='JPY'?Math.round((+it.a||0)*rate):Math.round(+it.a||0);
+      if(+it.s===0)paidTwd+=twd;else if(+it.s===1)bookedTwd+=twd;else planTwd+=twd;
+    });
+    lines.push('\n【旅費摘要（匯率 ¥1 = NT$'+rate.toFixed(4)+'）】');
+    lines.push('已付 NT$'+paidTwd.toLocaleString()+'｜已訂待付 NT$'+bookedTwd.toLocaleString()+'｜預計 NT$'+planTwd.toLocaleString()+'｜總計 NT$'+(paidTwd+bookedTwd+planTwd).toLocaleString());
+    EX.items.slice(-8).forEach(function(it){
+      lines.push('- '+it.n+' '+(it.c==='JPY'?'¥':'NT$')+it.a+' ['+(['已付','已訂','預計'][+it.s]||'預計')+']');
+    });
+  }
+
   if(WISH.length){
     lines.push('\n【想去口袋名單（共 '+WISH.length+' 處）】');
-    WISH.slice(0,35).forEach(function(w){
-      lines.push('- '+w.n+' ['+w.a+'/'+w.c+']'+(w.m?('：'+String(w.m).slice(0,35)):''));
+    WISH.slice(0,40).forEach(function(w){
+      lines.push('- '+w.n+' ['+w.a+'/'+w.c+']'+(w.m?('：'+String(w.m).slice(0,40)):''));
     });
   }
   var unbought=BUY.filter(function(b){return!b.d;});
   if(unbought.length){
-    lines.push('\n【想買清單（尚有 '+unbought.length+' 項未買）】');
-    unbought.slice(0,25).forEach(function(b){
-      lines.push('- '+b.n+(b.q>1?(' ×'+b.q):'')+(b.c?(' ['+b.c+']'):'')+(b.shop?(' @'+b.shop):'')+(b.who?('（'+b.who+'）'):''));
+    lines.push('\n【想買清單（未買 '+unbought.length+' 項）】');
+    unbought.slice(0,30).forEach(function(b){
+      lines.push('- '+b.n+(b.q>1?(' ×'+b.q):'')+(b.p>0?(' ¥'+b.p):'')+(b.c?(' ['+b.c+']'):'')+(b.shop?(' @'+b.shop):''));
+    });
+  }
+  if(Array.isArray(COUPONS)&&COUPONS.length){
+    lines.push('\n【已存優惠券夾】');
+    COUPONS.slice(0,15).forEach(function(cp){
+      lines.push('- '+(cp.store||'優惠券')+(cp.note?('：'+String(cp.note).slice(0,36)):''));
+    });
+  }
+  if(Array.isArray(LOCKER)&&LOCKER.length){
+    lines.push('\n【寄物櫃與集合點定位】');
+    LOCKER.slice(0,10).forEach(function(lk){
+      lines.push('- '+(lk.title||'定位')+(lk.exit?(' @'+lk.exit):'')+(lk.code?('｜'+lk.code):'')+(lk.note?('（'+String(lk.note).slice(0,30)+'）'):''));
     });
   }
   if(TX.length){
     lines.push('\n【票券與預約】');
-    TX.forEach(function(x){lines.push('- '+x.t+' ['+x.g+']'+(x.d?('：'+String(x.d).slice(0,36)):''));});
+    TX.forEach(function(x){lines.push('- '+x.t+' ['+x.g+']'+(x.d?('：'+String(x.d).slice(0,40)):''));});
   }
   var todoLeft=CK.filter(function(c){return!c.d;});
   if(todoLeft.length){
-    lines.push('\n【尚未完成的行前待辦】');
+    lines.push('\n【未完成行前待辦】');
     todoLeft.slice(0,15).forEach(function(c){lines.push('- '+c.t);});
   }
   return lines.join('\n');
 }
+window.__buildTripContextText=buildTripContextText;
 
 function formatChatMd(raw){
-  var s=E(String(raw||'').trim());
-  s=s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-  s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
-  return s.replace(/\n/g,'<br>');
+  var lines=String(raw||'').trim().split('\n');
+  var out=[],inUl=false;
+  var inline=function(t){
+    return E(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  };
+  lines.forEach(function(ln){
+    var s=ln.trim();
+    if(!s){if(inUl){out.push('</ul>');inUl=false;}return;}
+    var mh=/^#{1,4}\s+(.+)$/.exec(s);
+    if(mh){if(inUl){out.push('</ul>');inUl=false;}out.push('<h4>'+inline(mh[1])+'</h4>');return;}
+    var mb=/^(?:[-*•]|\d+\.)\s+(.+)$/.exec(s);
+    if(mb){if(!inUl){out.push('<ul>');inUl=true;}out.push('<li>'+inline(mb[1])+'</li>');return;}
+    if(inUl){out.push('</ul>');inUl=false;}
+    out.push('<div>'+inline(s)+'</div>');
+  });
+  if(inUl)out.push('</ul>');
+  return out.join('');
 }
+
+function execAiAction(msgIdx,actIdx){
+  var msg=AI_CHAT[msgIdx];if(!msg||!Array.isArray(msg.actions))return;
+  var a=msg.actions[actIdx];if(!a||a._done)return;
+  var type=a.type||'';
+  if(type==='add_stop'){
+    var di=Math.max(0,Math.min(D.length-1,(parseInt(a.day,10)||CUR+1)-1));
+    var st={n:String(a.name||a.label||'新景點').trim(),q:String(a.query||a.name||'').trim(),tm:String(a.time||'').trim(),note:String(a.note||'').trim(),hop:String(a.hop||'').trim(),done:false};
+    D[di].stops.push(st);
+    var pos=D[di].stops.length-1;
+    sv('itin',D);if(CUR===di){renderDay();refreshItinMap();}renderTodayCard();
+    toastUndo('已加入 Day '+(di+1)+'：'+st.n,function(){D[di].stops.splice(pos,1);sv('itin',D);if(CUR===di)renderDay();renderTodayCard();});
+  }else if(type==='add_wish'){
+    var w={n:String(a.name||a.label||'想去地點').trim(),a:WAREAS.indexOf(a.area)>=0?a.area:'奈良・其他地區',c:a.category||'美食',m:String(a.note||'').trim(),q:String(a.query||a.name||'').trim()};
+    WISH.push(w);var wi=WISH.length-1;
+    sv('wish',WISH);rw(false);
+    toastUndo('已加入想去：'+w.n,function(){WISH.splice(wi,1);sv('wish',WISH);rw(false);});
+  }else if(type==='add_buy'){
+    var b={n:String(a.name||a.label||'想買商品').trim(),c:BUY_CATS.indexOf(a.category)>=0?a.category:'藥妝',p:Math.max(0,+a.price||0),q:1,shop:String(a.shop||'').trim(),m:String(a.note||'').trim(),d:false};
+    BUY.push(b);var bi=BUY.length-1;
+    sv('buy',BUY);rb();
+    toastUndo('已加入想買：'+b.n,function(){BUY.splice(bi,1);sv('buy',BUY);rb();});
+  }else if(type==='add_expense'){
+    var cur=String(a.currency||'JPY').toUpperCase()==='TWD'?'TWD':'JPY';
+    var ex={n:String(a.name||a.label||'旅費支出').trim(),a:Math.max(0,+a.price||0),c:cur,s:0,m:String(a.note||'').trim()};
+    EX.items.push(ex);var ei=EX.items.length-1;
+    sv('exp',EX);re();
+    toastUndo('已記帳：'+ex.n+' '+(cur==='JPY'?'¥':'NT$')+ex.a,function(){EX.items.splice(ei,1);sv('exp',EX);re();});
+  }else if(type==='open_map'){
+    var q=encodeURIComponent(String(a.query||a.name||'Osaka'));
+    window.open('https://www.google.com/maps/search/?api=1&query='+q,'_blank','noopener');
+  }else if(type==='open_driver'){
+    closeAiChatModal();
+    var addr=String(a.query||a.note||a.name||'');
+    openDriverModal({name:String(a.name||a.label||'目的地'),addr:addr,sub:'',copy:addr});
+  }else if(type==='jump_day'){
+    closeAiChatModal();
+    showDay(Math.max(0,Math.min(D.length-1,(parseInt(a.day,10)||1)-1)));
+  }else if(type==='open_jp'){
+    closeAiChatModal();
+    openJpModal(a.jpCat||'常用');
+  }
+  a._done=true;
+  svLocal('ai_chat_v1',AI_CHAT);
+  renderAiChat();
+}
+window.__execAiAction=execAiAction;
 
 function renderAiChat(){
   var log=$('aiChatLog');if(!log)return;
   var sub=$('aiChatSub');
   if(sub){
     var unb=BUY.filter(function(b){return!b.d;}).length;
-    sub.textContent='已讀入 8 天行程・'+WISH.length+' 處想去・'+unb+' 項未買'+(USER_POS?'・已定位':'');
+    var hasWx=Array.isArray(WX_CACHE)&&WX_CACHE.length>0;
+    sub.textContent='已同步 8 天行程・'+WISH.length+' 想去・'+unb+' 未買'+(hasWx?'・JMA 天氣':'')+(USER_POS?'・定位':'');
   }
+  syncAiModeBtn();
+  renderAiChatChips();
   if(!AI_CHAT.length){
-    log.innerHTML='<div class="chat-msg bot"><div class="crane-welcome"><svg class="crane-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 L18 14 L34 8 L23 22 L32 30 L17 24 L9 32 L13 21 Z"/><path d="M18 14 L23 22 M13 21 L23 22"/></svg><div><b>關西隨身 AI 旅伴已就緒</b><div style="font-size:11.5px;color:var(--mute)">隨時問行程、交通、美食或即時改排！</div></div></div>我已經看過你們 <b>2027/1/3–1/10</b> 的 8 天關西行程、民宿位置、口袋名單跟想買清單了。<br><br>可以直接點上方快捷問題，或是隨時問我：<br>• 「今天下午提前逛完，順路塞哪家口袋名單？」<br>• 「Day 5 勝尾寺回來走不動了怎麼調整？」<br>• 「十日戎晚上去今宮戎神社要注意什麼？」</div>';
+    log.innerHTML='<div class="chat-msg bot"><div class="crane-welcome"><svg class="crane-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 L18 14 L34 8 L23 22 L32 30 L17 24 L9 32 L13 21 Z"/><path d="M18 14 L23 22 M13 21 L23 22"/></svg><div><b>關西隨身 AI 旅伴已就緒</b><div style="font-size:11.5px;color:var(--mute)">可看圖・語音提問・一鍵幫你改行程與記帳</div></div></div>我已掌握你們 <b>2027/1/3–1/10</b> 行程、<b>JMA 天氣</b>、費用、優惠券與寄物櫃狀態。<br>點右上「<b>極速 / 深度</b>」可切換推理模型（深度走 <code>gemini-4-hydrogen</code>），下方可傳圖或用講的！</div>';
     return;
   }
-  log.innerHTML=AI_CHAT.map(function(m){
-    return '<div class="chat-msg '+(m.role==='user'?'user':'bot')+'">'+(m.role==='user'?E(m.text).replace(/\n/g,'<br>'):formatChatMd(m.text))+'</div>';
-  }).join('')+(AI_CHAT_BUSY?'<div class="chat-msg bot" id="aiChatTyping" style="color:var(--acc);font-weight:600"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>正在比對行程與口袋名單思考中…</div>':'');
+  log.innerHTML=AI_CHAT.map(function(m,mi){
+    if(m.role==='user'){
+      return '<div class="chat-msg user">'+(m.hasImg?'<div class="chat-has-img">'+uiIc('cam')+' 已附圖片</div>':'')+E(m.text).replace(/\n/g,'<br>')+'</div>';
+    }
+    var acts=(Array.isArray(m.actions)&&m.actions.length)?('<div class="chat-actions">'+m.actions.map(function(a,ai){
+      return '<button type="button" class="chat-act-btn'+(a._done?' done':'')+'" data-aiact="'+mi+':'+ai+'">'+(a._done?'✓ ':'')+E(a.label||'執行')+'</button>';
+    }).join('')+'</div>'):'';
+    var fus=(Array.isArray(m.followUps)&&m.followUps.length&&mi===AI_CHAT.length-1&&!AI_CHAT_BUSY)?('<div class="chat-followups">'+m.followUps.map(function(f){
+      return '<button type="button" class="chat-fu-btn" data-aifu="'+E(f)+'">'+E(f)+'</button>';
+    }).join('')+'</div>'):'';
+    var meta=(m.mode==='deep'?'深度 · ':'')+(m.model?String(m.model).replace('gemini-',''):'AI');
+    return '<div class="chat-msg bot">'+formatChatMd(m.text)+acts+fus+'<div class="chat-msg-foot"><span>'+E(meta)+'</span><button type="button" class="chat-copy-btn" data-aicopy="'+mi+'">複製</button></div></div>';
+  }).join('')+(AI_CHAT_BUSY?'<div class="chat-msg bot" id="aiChatTyping" style="color:var(--acc);font-weight:600"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>'+(AI_CHAT_MODE==='deep'?'深度規劃思考中…':'正在比對行程與即時狀態…')+'</div>':'');
   log.scrollTop=log.scrollHeight;
 }
 
+function clearAiChatImg(){
+  AI_CHAT_IMG='';
+  if($('aiChatImgBar'))$('aiChatImgBar').hidden=true;
+  if($('aiChatImgThumb'))$('aiChatImgThumb').removeAttribute('src');
+  if($('aiChatImgIn'))$('aiChatImgIn').value='';
+}
 function openAiChatModal(){
   renderAiChat();
   if($('aiChatModal'))$('aiChatModal').hidden=false;
   setTimeout(function(){var log=$('aiChatLog');if(log)log.scrollTop=log.scrollHeight;},50);
 }
-function closeAiChatModal(){if($('aiChatModal'))$('aiChatModal').hidden=true}
+function closeAiChatModal(){
+  if(AI_CHAT_REC){try{AI_CHAT_REC.stop();}catch(_){}AI_CHAT_REC=null;}
+  if($('btnAiChatMic'))$('btnAiChatMic').classList.remove('rec');
+  if($('aiChatModal'))$('aiChatModal').hidden=true;
+}
 
 var AI_CHAT_SEQ=0;
 async function sendAiChat(presetText){
   if(AI_CHAT_BUSY)return;
   var inp=$('aiChatIn');
-  var q=String(presetText!==undefined?presetText:(inp?inp.value:'')).trim();
-  if(!q)return;
+  var imgToSend=AI_CHAT_IMG||'';
+  var qRaw=String(presetText!==undefined?presetText:(inp?inp.value:'')).trim();
+  if(!qRaw&&!imgToSend)return;
+  var q=qRaw||'請看這張圖片，結合我的關西行程給我實用建議';
   if(inp&&presetText===undefined)inp.value='';
+  if(imgToSend)clearAiChatImg();
   var prevHist=AI_CHAT.slice(-6).map(function(m){return{role:m.role==='user'?'user':'model',text:m.text};});
   while(prevHist.length&&prevHist[0].role!=='user')prevHist.shift();
   var mySeq=++AI_CHAT_SEQ;
-  AI_CHAT.push({role:'user',text:q});
+  AI_CHAT.push({role:'user',text:q,hasImg:!!imgToSend});
   if(AI_CHAT.length>16)AI_CHAT=AI_CHAT.slice(-16);
   AI_CHAT_BUSY=true;
   if($('btnAiChatSend'))$('btnAiChatSend').disabled=true;
   renderAiChat();
   try{
     var ctx=buildTripContextText();
-    var reply='';
+    var out=null;
     if(GEMINI_KEY){
       var cCtrl=typeof AbortController!=='undefined'?new AbortController():null;
       var cTm=cCtrl?setTimeout(function(){cCtrl.abort()},35000):null;
       try{
-        var sysText='你是「2027 關西大阪八日行（3 人）」的專屬隨身旅遊 AI 助理。請使用親切、精簡、條列式的繁體中文回答（手機螢幕好讀為主，重點加粗）。請優先根據下方真實行程、住宿、口袋名單與想買資料回答，不要憑空編造。\n\n【目前旅遊資料】\n'+ctx;
+        var gModel=AI_CHAT_MODE==='deep'?'gemini-4-hydrogen':'gemini-3.5-flash-lite';
+        var parts=[{text:q}];
+        var im=/^data:(image\/(?:jpeg|jpg|png|webp|heic|heif));base64,(.+)$/i.exec(imgToSend);
+        if(im)parts.push({inline_data:{mime_type:im[1],data:im[2]}});
+        var sysText='你是「2027 關西大阪八日行（3 人）」的專屬隨身旅遊 AI 旅伴，精簡條列繁中回答（勿提分帳或強調個人名字）。\n\n【目前旅遊資料】\n'+ctx;
         var contents=[];
         prevHist.forEach(function(m){
-          if(contents.length&&contents[contents.length-1].role===m.role){
-            contents[contents.length-1].parts[0].text+='\n'+m.text;
-          }else{
-            contents.push({role:m.role,parts:[{text:m.text}]});
-          }
+          if(contents.length&&contents[contents.length-1].role===m.role)contents[contents.length-1].parts[0].text+='\n'+m.text;
+          else contents.push({role:m.role,parts:[{text:m.text}]});
         });
-        if(contents.length&&contents[contents.length-1].role==='user')contents[contents.length-1].parts[0].text+='\n'+q;
-        else contents.push({role:'user',parts:[{text:q}]});
-        var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{
+        contents.push({role:'user',parts:parts});
+        var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+gModel+':generateContent',{
           method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
           body:JSON.stringify({systemInstruction:{parts:[{text:sysText}]},contents:contents}),
           signal:cCtrl?cCtrl.signal:undefined
@@ -9088,23 +9314,31 @@ async function sendAiChat(presetText){
         if(gResp.ok&&gJson&&gJson.candidates&&gJson.candidates[0]){
           var gp=(gJson.candidates[0].content&&gJson.candidates[0].content.parts)||[];
           var ga=gp.find(function(p){return p&&!p.thought&&p.text})||gp[gp.length-1];
-          if(ga&&ga.text)reply=String(ga.text).trim();
+          if(ga&&ga.text)out={reply:String(ga.text).trim(),actions:[],followUps:[],model:gModel,mode:AI_CHAT_MODE};
         }
       }catch(_){}
       finally{if(cTm)clearTimeout(cTm);}
     }
-    if(!reply){
+    if(!out){
       if(!GAS_URL)throw new Error('尚未設定雲端後端');
-      var res=await gasPost({action:'askTrip',question:q,context:ctx,history:prevHist},45000);
+      var payload={action:'askTrip',question:q,context:ctx,history:prevHist,mode:AI_CHAT_MODE};
+      if(imgToSend)payload.dataUrl=imgToSend;
+      var res=await gasPost(payload,55000);
       if(!res||!res.reply)throw new Error((res&&res.error)||'AI 助理暫時無法回應');
-      reply=String(res.reply).trim();
+      out={
+        reply:String(res.reply).trim(),
+        actions:Array.isArray(res.actions)?res.actions:[],
+        followUps:Array.isArray(res.followUps)?res.followUps:[],
+        model:res.model||'',
+        mode:res.mode||AI_CHAT_MODE
+      };
     }
     if(mySeq!==AI_CHAT_SEQ)return;
-    AI_CHAT.push({role:'model',text:reply});
+    AI_CHAT.push({role:'model',text:out.reply,actions:out.actions,followUps:out.followUps,model:out.model,mode:out.mode});
     if(AI_CHAT.length>16)AI_CHAT=AI_CHAT.slice(-16);
     svLocal('ai_chat_v1',AI_CHAT);
   }catch(err){
-    if(mySeq===AI_CHAT_SEQ)AI_CHAT.push({role:'model',text:'⚠️ 暫時無法連線 AI 助理：'+((err&&err.message)||'請稍後再試')});
+    if(mySeq===AI_CHAT_SEQ)AI_CHAT.push({role:'model',text:'暫時無法連線 AI 助理：'+((err&&err.message)||'請稍後再試')});
   }finally{
     AI_CHAT_BUSY=false;
     if($('btnAiChatSend'))$('btnAiChatSend').disabled=false;
@@ -9116,10 +9350,53 @@ if($('btnOpenAiChat'))$('btnOpenAiChat').onclick=openAiChatModal;
 if($('aiChatClose'))$('aiChatClose').onclick=closeAiChatModal;
 if($('aiChatModal'))$('aiChatModal').addEventListener('click',function(ev){if(ev.target.id==='aiChatModal')closeAiChatModal()});
 if($('aiChatClr'))$('aiChatClr').onclick=function(){
-  AI_CHAT_SEQ++;
-  AI_CHAT=[];svLocal('ai_chat_v1',AI_CHAT);renderAiChat();toast('已清空助理對話');
+  AI_CHAT_SEQ++;AI_CHAT=[];clearAiChatImg();svLocal('ai_chat_v1',AI_CHAT);renderAiChat();toast('已清空助理對話');
 };
+if($('btnAiMode'))$('btnAiMode').onclick=function(){
+  AI_CHAT_MODE=AI_CHAT_MODE==='deep'?'fast':'deep';
+  svLocal('ai_chat_mode_v1',AI_CHAT_MODE);
+  syncAiModeBtn();
+  toast(AI_CHAT_MODE==='deep'?'已切至深度規劃模式（gemini-4-hydrogen）':'已切回極速快答模式（gemini-3.5-flash-lite）');
+};
+if($('aiChatImgIn'))$('aiChatImgIn').addEventListener('change',async function(ev){
+  var f=ev.target.files&&ev.target.files[0];if(!f)return;
+  try{
+    var du=await compressImageFile(f,1024,0.76);
+    AI_CHAT_IMG=du;
+    if($('aiChatImgThumb'))$('aiChatImgThumb').src=du;
+    if($('aiChatImgBar'))$('aiChatImgBar').hidden=false;
+    if($('aiChatIn'))$('aiChatIn').focus();
+  }catch(_){toast('圖片讀取失敗，請換一張重試');}
+});
+if($('aiChatImgClr'))$('aiChatImgClr').onclick=clearAiChatImg;
+if($('btnAiChatMic'))$('btnAiChatMic').onclick=function(){
+  var btn=$('btnAiChatMic');
+  if(AI_CHAT_REC){try{AI_CHAT_REC.stop();}catch(_){}AI_CHAT_REC=null;btn.classList.remove('rec');return;}
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('此瀏覽器不支援語音輸入，可用鍵盤麥克風');return;}
+  try{
+    var rec=new SR();
+    rec.lang='zh-TW';rec.interimResults=false;rec.maxAlternatives=1;
+    AI_CHAT_REC=rec;btn.classList.add('rec');
+    rec.onresult=function(e){
+      var t=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:'';
+      if(t&&$('aiChatIn'))$('aiChatIn').value=($('aiChatIn').value?($('aiChatIn').value+' '):'')+t;
+    };
+    rec.onerror=function(){toast('語音辨識失敗，請再試一次');};
+    rec.onend=function(){AI_CHAT_REC=null;btn.classList.remove('rec');};
+    rec.start();
+  }catch(_){AI_CHAT_REC=null;btn.classList.remove('rec');toast('無法啟動麥克風');}
+};
+if($('aiChatLog'))$('aiChatLog').addEventListener('click',function(ev){
+  var act=ev.target.closest&&ev.target.closest('[data-aiact]');
+  if(act){var ps=act.getAttribute('data-aiact').split(':');execAiAction(+ps[0],+ps[1]);return;}
+  var fu=ev.target.closest&&ev.target.closest('[data-aifu]');
+  if(fu){sendAiChat(fu.getAttribute('data-aifu')||'');return;}
+  var cp=ev.target.closest&&ev.target.closest('[data-aicopy]');
+  if(cp){var m=AI_CHAT[+cp.getAttribute('data-aicopy')];if(m&&m.text)copyText(m.text,'已複製 AI 回覆');}
+});
 if($('btnAiChatSend'))$('btnAiChatSend').onclick=function(){sendAiChat();};
+syncAiModeBtn();
 
 /* 🧳 個人冬季行李打包清單（純本機儲存，不覆蓋別人） */
 function DEF_PACK(){return[
