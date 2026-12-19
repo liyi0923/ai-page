@@ -2126,7 +2126,6 @@ section.box>h2{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bo
 .buy-card{
   background:var(--card);border:1px solid var(--line);border-radius:14px;
   padding:12px 13px;margin-bottom:8px;box-shadow:0 2px 8px rgba(43,48,33,.03);
-  content-visibility:auto;contain-intrinsic-size:auto 96px;
 }
 .buy-chk{
   -webkit-appearance:none;appearance:none;width:21px;height:21px;border-radius:50%;box-sizing:border-box;
@@ -5507,9 +5506,8 @@ function rb(){
         h+='<div class="buy-price">'+(qty>1?(jp(unit)+' × '+qty+' = '+jp(tot)):jp(tot))+'（約 '+nt(tot*EX.rate)+'）</div>';
       }
       if(b.m)h+='<p class="tk" style="margin-top:6px">'+lk(b.m)+'</p>';
-      h+=renderItemImgs(b,b.n);
       if(EDIT_BUY===i){
-        h+='<div class="edit-form">'
+        h+='<div class="edit-form" id="buyEditForm">'
           +'<input class="w" id="ebn" value="'+E(b.n)+'" placeholder="商品名稱">'
           +'<select class="half" id="ebc">'+BUY_CATS.slice(1).map(function(ct){return '<option value="'+E(ct)+'"'+((b.c||'藥妝')===ct?' selected':'')+'>'+E(ct)+'</option>'}).join('')+'</select>'
           +'<input class="half" id="ebw" list="buyOwnerList" value="'+E(b.who||'')+'" placeholder="誰要買">'
@@ -5522,7 +5520,9 @@ function rb(){
           +'<button class="btn-sm" data-bsave="'+i+'" type="button">儲存修改</button>'
           +'<button class="btn-sm sec" data-bcancel="1" type="button">取消</button>'
           +'</div></div>';
+        h+=renderItemImgs(b,b.n);
       }else{
+        h+=renderItemImgs(b,b.n);
         h+='<div class="buy-foot">'
           +'<button type="button" data-bchkbtn="'+i+'">'+(b.d?'↩ 改回未買':'✓ 標記已買')+'</button>'
           +'<button class="go" type="button" data-bexp="'+i+'">💸 轉記到費用</button>'
@@ -6665,9 +6665,26 @@ document.addEventListener('click',function(ev){
     if(BUY[bi]){BUY[bi].d=!BUY[bi].d;sv('buy',BUY);rb();toast(BUY[bi].d?'✓ 已標記買到了！':'已改回未買');}
   }
   else if(d.bed!==undefined){
-    EDIT_BUY=(EDIT_BUY===+d.bed)?-1:+d.bed;
+    var nextEd=(EDIT_BUY===+d.bed)?-1:+d.bed;
+    var anchorY=t.getBoundingClientRect().top;
+    EDIT_BUY=nextEd;
     DRAFT_IMGS.buyEdit=(EDIT_BUY>=0)?getImgs(BUY[EDIT_BUY]).slice():[];
     rb();
+    if(EDIT_BUY>=0){
+      var ef=$('buyEditForm');
+      if(ef){
+        var curBtn=document.querySelector('[data-bed="'+EDIT_BUY+'"]');
+        if(curBtn){
+          var delta=curBtn.getBoundingClientRect().top-anchorY;
+          if(Math.abs(delta)>2)window.scrollBy(0,delta);
+        }
+        var rect=ef.getBoundingClientRect();
+        var topSafe=72,botSafe=window.innerHeight-90;
+        if(rect.top<topSafe||rect.bottom>botSafe){
+          ef.scrollIntoView({behavior:'smooth',block:'center'});
+        }
+      }
+    }
   }
   else if(d.bcancel!==undefined){EDIT_BUY=-1;DRAFT_IMGS.buyEdit=[];rb()}
   else if(d.bsave!==undefined){
