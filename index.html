@@ -1514,8 +1514,9 @@ a.tel{
 }
 .chat-chips button:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-tint)}
 .chat-log{
-  flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;
-  padding:4px 2px 10px;min-height:120px;
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;touch-action:pan-y;
+  display:flex;flex-direction:column;gap:9px;padding:4px 2px 10px;
 }
 .chat-msg{
   max-width:88%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.58;word-break:break-word;
@@ -9068,7 +9069,16 @@ function renderAiChat(){
     var meta=(m.mode==='deep'?'深度 · ':'')+(m.model?String(m.model).replace('gemini-',''):'AI');
     return '<div class="chat-msg bot">'+formatChatMd(m.text)+acts+fus+'<div class="chat-msg-foot"><span>'+E(meta)+'</span><button type="button" class="chat-copy-btn" data-aicopy="'+mi+'">複製</button></div></div>';
   }).join('')+(AI_CHAT_BUSY?'<div class="chat-msg bot" id="aiChatTyping" style="color:var(--acc);font-weight:600"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>'+(AI_CHAT_MODE==='deep'?'深度規劃思考中…':'正在比對行程與即時狀態…')+'</div>':'');
-  log.scrollTop=log.scrollHeight;
+  scrollAiChatSmart(log);
+}
+function scrollAiChatSmart(log){
+  if(!log)return;
+  var last=log.lastElementChild;
+  if(last&&!AI_CHAT_BUSY&&last.classList&&last.classList.contains('bot')&&last.offsetHeight>log.clientHeight-24&&log.clientHeight>60){
+    log.scrollTop=Math.max(0,last.offsetTop-8);
+  }else{
+    log.scrollTop=log.scrollHeight;
+  }
 }
 
 function clearAiChatImg(){
@@ -9080,7 +9090,7 @@ function clearAiChatImg(){
 function openAiChatModal(){
   renderAiChat();
   if($('aiChatModal'))$('aiChatModal').hidden=false;
-  setTimeout(function(){var log=$('aiChatLog');if(log)log.scrollTop=log.scrollHeight;},50);
+  setTimeout(function(){scrollAiChatSmart($('aiChatLog'));},50);
 }
 function closeAiChatModal(){
   if(AI_CHAT_REC){try{AI_CHAT_REC.stop();}catch(_){}AI_CHAT_REC=null;}
@@ -11186,8 +11196,13 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     var sy=0,sx=0,dy=0,tracking=false;
     sheet.addEventListener('touchstart',function(ev){
       if(!ev.touches||ev.touches.length!==1)return;
-      var scrollEl=sheet.querySelector('.jp-list,.sheet-scroll');
-      if(scrollEl&&scrollEl.contains(ev.target)&&scrollEl.scrollTop>2)return;
+      var tg=ev.target;
+      // 僅允許從抽屜頂部拖曳條或標題列下滑關閉，絕不攔截聊天記錄／列表／按鈕內的滑動
+      if(tg&&tg.closest&&tg.closest('button,a,input,select,textarea,label,.chat-log,.jp-list,.sheet-scroll,.chat-chips,.pills'))return;
+      var rect=sheet.getBoundingClientRect();
+      var fromTop=(ev.touches[0].clientY-rect.top)<=56;
+      var inHead=!!(tg&&tg.closest&&tg.closest('.jp-sheet-head'));
+      if(!fromTop&&!inHead)return;
       sy=ev.touches[0].clientY;sx=ev.touches[0].clientX;dy=0;tracking=true;
       sheet.style.transition='none';
     },{passive:true});
