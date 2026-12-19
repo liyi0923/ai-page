@@ -2184,6 +2184,74 @@ nav.bnav{border-radius:20px}
 }
 #swUpdateBar .sw-reload-btn{background:var(--card);color:var(--acc)}
 #swUpdateBar .sw-dismiss-btn{background:rgba(255,255,255,.18);color:var(--btn-ink);padding:5px 9px}
+/* ===== v21 Upgrades (外觀 1+2+3 · 功能 4+6+7) ===== */
+.ui-ic{width:13.5px;height:13.5px;flex:none;display:inline-block;vertical-align:-2px}
+.lacq-legend{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 11px;font-size:12px;color:var(--mute)}
+.lacq-legend span{display:inline-flex;align-items:center;gap:4px}
+.lacq-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.tb-dot{width:5.5px;height:5.5px;border-radius:50%;background:currentColor;display:inline-block;margin-right:4px;vertical-align:1px;opacity:.85}
+.img-gal.single .img-frame{
+  position:relative;width:100%;max-width:340px;aspect-ratio:16/10;
+  border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card-sub);cursor:zoom-in;
+}
+.img-gal.multi .img-frame{
+  position:relative;flex:none;width:172px;aspect-ratio:16/10;
+  border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card-sub);cursor:zoom-in;
+}
+.img-gal .img-frame .item-img{
+  width:100%;height:100%;max-width:none;max-height:none;
+  object-fit:cover;object-position:center 22%;border:0;border-radius:0;display:block;
+}
+.img-cnt-badge{
+  position:absolute;right:7px;bottom:7px;padding:2px 8px;border-radius:999px;
+  background:rgba(24,28,20,.72);color:#fffef9;font-size:10.5px;font-weight:600;
+  letter-spacing:.02em;pointer-events:none;
+}
+.prep-compact-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;margin-bottom:16px;border-radius:14px;
+  border:1px solid var(--line-strong);background:var(--glass);
+  font-size:12.5px;color:var(--mute);
+  box-shadow:0 2px 10px rgba(43,48,33,.04),inset 0 1px 0 rgba(255,255,255,.5);
+}
+:root[data-theme="dark"] .prep-compact-bar{box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05)}
+.prep-compact-bar b{color:var(--ink);font-variant-numeric:tabular-nums}
+.itin-add-fold{
+  margin-top:14px;padding:11px 14px;border-radius:14px;
+  border:1px dashed var(--line-strong);background:var(--glass);
+}
+.qpass-row{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  margin-top:10px;padding-top:9px;border-top:1px dashed var(--line-strong);
+}
+#itinQuickPasses:not(:empty){margin:-2px 0 12px}
+#itinQuickPasses .qpass-row{margin-top:0;padding-top:0;border-top:0}
+.qpass-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 11px;min-height:31px;border-radius:999px;
+  border:1px solid rgba(184,144,80,.46);background:var(--gold-soft);color:var(--ink);
+  font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.qpass-btn.acc{border-color:var(--line-strong);background:var(--acc-tint);color:var(--acc)}
+#imgModalCopy{
+  padding:7px 15px;border-radius:999px;border:1px solid rgba(255,254,249,.35);
+  background:var(--btn-bg);color:var(--btn-ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+@keyframes txFlash{0%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:none}}
+.tx-stub.flash-hi{animation:txFlash 1.6s ease}
+.itin-sunset-bar{
+  display:flex;align-items:flex-start;gap:8px;
+  margin:-2px 0 12px;padding:9px 12px;border-radius:13px;
+  border:1px dashed var(--line-strong);background:var(--card-sub);
+  font-size:12.2px;line-height:1.5;color:var(--mute);
+}
+.itin-sunset-bar b{color:var(--ink);font-family:var(--mono);font-size:11.8px;white-space:nowrap}
+.fab-edit{
+  width:auto;min-width:48px;height:46px;padding:0 14px;border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+}
+.fab-edit .fab-plus{font-size:20px;line-height:1;font-weight:600}
+.fab-edit .fab-lbl{font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2281,9 +2349,9 @@ nav.bnav{border-radius:20px}
           <span class="fd-hanko" aria-hidden="true">冬<br>旅</span>
         </div>
         <div class="hero-pills">
-          <span class="meta-pill acc" id="tripCountdown">⏳ 計算倒數中…</span>
-          <button class="meta-pill hero-pill-btn gold" id="heroPassportPill" type="button" title="打開關西八日御朱印收集冊">⛩️ 御朱印 0/8</button>
-          <button class="meta-pill hero-pill-btn" id="heroSfxPill" type="button" title="開關和風微音效（風鈴・搖籤・御朱印）">🔔 音效開</button>
+          <span class="meta-pill acc" id="tripCountdown">計算倒數中…</span>
+          <button class="meta-pill hero-pill-btn gold" id="heroPassportPill" type="button" title="打開關西八日御朱印收集冊">御朱印 0/8</button>
+          <button class="meta-pill hero-pill-btn" id="heroSfxPill" type="button" title="開關和風微音效（風鈴・搖籤・御朱印）">音效開</button>
           <span class="meta-pill" id="topSyncMeta" style="display:none">🕒 尚無同步紀錄</span>
           <span class="meta-pill warn" id="offlineMeta" style="display:none">📴 離線快取中</span>
         </div>
@@ -2316,6 +2384,50 @@ nav.bnav{border-radius:20px}
 
     <section class="soft-panel today-card" id="todayNextCard"></section>
 
+    <div class="prep-compact-bar" id="homePrepCompact" hidden></div>
+
+    <section class="todo-panel" id="todoPanel">
+      <div class="panel-head" style="margin-bottom:0">
+        <h2 class="panel-title"><span class="ic-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.6" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.5"/><rect x="9" y="2.8" width="6" height="3" rx="1.2" fill="var(--gold)"/><path class="an-chk-draw" d="M8.5 13.4l2.4 2.4 4.8-5" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>出發前待辦</h2>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="prog" id="chkProg">已完成 0 / 0</span>
+          <button class="cp-btn" id="btnTodoToggle" type="button">收合</button>
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="chkBar" style="width:0%"></div></div>
+      <div id="todoBody">
+        <div id="chk"></div>
+        <div class="add">
+          <input id="kn" placeholder="新增出發前待辦項目" style="flex:1">
+          <button id="kb" type="button">新增</button>
+          <div class="img-row">
+            <label class="img-pick">插入圖片<input type="file" accept="image/*" multiple data-imgkey="prep"></label>
+            <span id="prev-prep"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="todo-panel" id="packPanel">
+      <div class="panel-head" style="margin-bottom:0">
+        <h2 class="panel-title"><span class="ic-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><g class="an-luggage"><path d="M9.5 6.5V4.8a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v1.7" fill="none" stroke="var(--gold)" stroke-width="1.5"/><rect x="6" y="6.5" width="12" height="12.5" rx="2.6" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.5"/><line x1="9.5" y1="6.8" x2="9.5" y2="18.7" stroke="var(--gold)" stroke-width="1.1" opacity=".75"/><line x1="14.5" y1="6.8" x2="14.5" y2="18.7" stroke="var(--gold)" stroke-width="1.1" opacity=".75"/><circle cx="8.8" cy="20.4" r="1.2" fill="var(--acc)"/><circle cx="15.2" cy="20.4" r="1.2" fill="var(--acc)"/></g><circle class="an-star" cx="19.8" cy="5.2" r="1.2" fill="var(--gold)"/></svg></span>個人冬季行李</h2>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="prog" id="packProg">已收 0 / 0</span>
+          <button class="cp-btn" id="btnPackToggle" type="button">展開</button>
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="packBar" style="width:0%"></div></div>
+      <p class="tk" style="margin:6px 0 0">僅存於你自己的手機，三人各自勾選不互相覆蓋</p>
+      <div id="packBody" hidden>
+        <div id="packList"></div>
+        <div class="add">
+          <input id="pkIn" placeholder="新增個人必帶物品（例：相機、眼罩）" style="flex:1">
+          <button id="pkAdd" type="button">新增</button>
+          <button id="btnPackReset" class="btn-sm sec" type="button" style="width:100%">↺ 全部取消勾選</button>
+        </div>
+      </div>
+    </section>
+
     <section class="soft-panel">
       <div class="panel-head">
         <h2 class="panel-title"><span class="ic-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><g class="wx-sun-rays-sm" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><line x1="10" y1="3.4" x2="10" y2="5.1"/><line x1="10" y1="14.9" x2="10" y2="16.6"/><line x1="3.4" y1="10" x2="5.1" y2="10"/><line x1="14.9" y1="10" x2="16.6" y2="10"/><line x1="5.4" y1="5.4" x2="6.6" y2="6.6"/><line x1="13.4" y1="13.4" x2="14.6" y2="14.6"/><line x1="14.6" y1="5.4" x2="13.4" y2="6.6"/><line x1="6.6" y1="13.4" x2="5.4" y2="14.6"/></g><circle cx="10" cy="10" r="3.4" fill="var(--gold)"/><path class="wx-cloud" d="M8.5 18.8h10a3.1 3.1 0 0 0 .3-6.2A4.2 4.2 0 0 0 10.6 11.3a3.4 3.4 0 0 0-2.1 7.5z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.4"/></svg></span>關西天氣與預報</h2>
@@ -2328,7 +2440,7 @@ nav.bnav{border-radius:20px}
       </div>
       <div class="wx-fc-wrap" id="wxFcWrap" hidden>
         <div class="wx-fc-head">
-          <span class="cv" style="font-weight:600">📅 未來 16 日預報（含降雨機率）</span>
+          <span class="cv" style="font-weight:600">未來 16 日預報（含降雨機率）</span>
           <div class="wx-fc-cities" id="wxFcCities">
             <button type="button" class="on" data-wxcity="0">大阪</button>
             <button type="button" data-wxcity="1">京都</button>
@@ -2375,52 +2487,10 @@ nav.bnav{border-radius:20px}
       <div class="pills" id="homeTaxModePills" style="margin:6px 0 4px">
         <button type="button" class="pill on" data-htax="none">原價換算</button>
         <button type="button" class="pill" data-htax="plus">＋10% 含稅</button>
-        <button type="button" class="pill" data-htax="refund">🧾 退稅 10%</button>
-        <button type="button" class="pill" data-htax="refund8">🍱 食品退稅 8%</button>
+        <button type="button" class="pill" data-htax="refund">退稅 10%</button>
+        <button type="button" class="pill" data-htax="refund8">食品退稅 8%</button>
       </div>
       <div class="panel-foot" id="homeFxFoot" style="margin-top:6px">免稅門檻：未稅 ¥5,000（10% 含稅 ¥5,500／食品 8% 含稅 ¥5,400）</div>
-    </section>
-
-    <section class="todo-panel">
-      <div class="panel-head" style="margin-bottom:0">
-        <h2 class="panel-title"><span class="ic-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.6" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.5"/><rect x="9" y="2.8" width="6" height="3" rx="1.2" fill="var(--gold)"/><path class="an-chk-draw" d="M8.5 13.4l2.4 2.4 4.8-5" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>出發前待辦</h2>
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="prog" id="chkProg">已完成 0 / 0</span>
-          <button class="cp-btn" id="btnTodoToggle" type="button">收合</button>
-        </div>
-      </div>
-      <div class="prog-track"><div class="prog-fill" id="chkBar" style="width:0%"></div></div>
-      <div id="todoBody">
-        <div id="chk"></div>
-        <div class="add">
-          <input id="kn" placeholder="新增出發前待辦項目" style="flex:1">
-          <button id="kb" type="button">新增</button>
-          <div class="img-row">
-            <label class="img-pick">📷 插入圖片<input type="file" accept="image/*" multiple data-imgkey="prep"></label>
-            <span id="prev-prep"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="todo-panel" id="packPanel">
-      <div class="panel-head" style="margin-bottom:0">
-        <h2 class="panel-title"><span class="ic-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><g class="an-luggage"><path d="M9.5 6.5V4.8a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v1.7" fill="none" stroke="var(--gold)" stroke-width="1.5"/><rect x="6" y="6.5" width="12" height="12.5" rx="2.6" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.5"/><line x1="9.5" y1="6.8" x2="9.5" y2="18.7" stroke="var(--gold)" stroke-width="1.1" opacity=".75"/><line x1="14.5" y1="6.8" x2="14.5" y2="18.7" stroke="var(--gold)" stroke-width="1.1" opacity=".75"/><circle cx="8.8" cy="20.4" r="1.2" fill="var(--acc)"/><circle cx="15.2" cy="20.4" r="1.2" fill="var(--acc)"/></g><circle class="an-star" cx="19.8" cy="5.2" r="1.2" fill="var(--gold)"/></svg></span>個人冬季行李</h2>
-        <div style="display:flex;align-items:center;gap:6px">
-          <span class="prog" id="packProg">已收 0 / 0</span>
-          <button class="cp-btn" id="btnPackToggle" type="button">展開</button>
-        </div>
-      </div>
-      <div class="prog-track"><div class="prog-fill" id="packBar" style="width:0%"></div></div>
-      <p class="tk" style="margin:6px 0 0">📱 僅存於你自己的手機，三人各自勾選不互相覆蓋</p>
-      <div id="packBody" hidden>
-        <div id="packList"></div>
-        <div class="add">
-          <input id="pkIn" placeholder="新增個人必帶物品（例：相機、眼罩）" style="flex:1">
-          <button id="pkAdd" type="button">新增</button>
-          <button id="btnPackReset" class="btn-sm sec" type="button" style="width:100%">↺ 全部取消勾選</button>
-        </div>
-      </div>
     </section>
 
     <div class="base-card">
@@ -2430,7 +2500,7 @@ nav.bnav{border-radius:20px}
       </div>
       <div class="base-acts">
         <button id="btnCopyHotelHome" type="button">📋 複製地址</button>
-        <a href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">🧭 導航回民宿</a>
+        <a href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg> 導航回民宿</a>
       </div>
     </div>
   </div>
@@ -2477,8 +2547,8 @@ nav.bnav{border-radius:20px}
         <h2>
           <span id="itinTitle">Day 1｜出發 · 抵達大阪</span>
           <span style="display:inline-flex;gap:5px;flex:0 1 auto;max-width:100%;flex-wrap:wrap">
-            <button class="cp-btn" id="btnOpenPostcard" type="button">📸 明信片</button>
-            <button class="cp-btn" id="btnEstTimes" type="button">⏱️ AI 估時間</button>
+            <button class="cp-btn" id="btnOpenPostcard" type="button"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>明信片</button>
+            <button class="cp-btn" id="btnEstTimes" type="button"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>AI 估時間</button>
             <button class="cp-btn" id="btnOpenSort" type="button">⇅ 排序</button>
           </span>
         </h2>
@@ -2486,6 +2556,8 @@ nav.bnav{border-radius:20px}
       </div>
     </div>
     <div class="itin-prog-wrap" id="itinProgWrap"></div>
+    <div class="itin-sunset-bar" id="itinSunsetBar" hidden></div>
+    <div id="itinQuickPasses"></div>
     <div class="map-card">
       <div id="itinMap"></div>
       <div class="map-bar">
@@ -2530,11 +2602,11 @@ nav.bnav{border-radius:20px}
       <div class="scan-card" style="margin-top:0;margin-bottom:14px">
         <div class="scan-head">
           <div>
-            <p class="scan-title">✨ 票券／訂位截圖 AI 一鍵匯入</p>
+            <p class="scan-title">票券／訂位截圖 AI 一鍵匯入</p>
             <p class="scan-sub">丟機票、USJ 門票、特急車票或餐廳預約截圖（可多選），自動抓代號時間並保留原圖 QR Code</p>
           </div>
           <label class="scan-btn" id="tixScanBtn">
-            📸 選截圖匯入
+            <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg> 選截圖匯入
             <input id="tixScanInput" type="file" accept="image/*" multiple>
           </label>
         </div>
@@ -2576,11 +2648,11 @@ nav.bnav{border-radius:20px}
       <div class="scan-card" style="margin-top:0;margin-bottom:12px">
         <div class="scan-head">
           <div>
-            <p class="scan-title">🧾 拍收據 AI 自動記帳</p>
+            <p class="scan-title">拍收據 AI 自動記帳</p>
             <p class="scan-sub">拍日本／台灣收據，自動填入店名、含稅總額、幣別並附圖</p>
           </div>
           <label class="scan-btn" id="receiptScanBtn">
-            📸 拍照／選收據
+            <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg> 拍照／選收據
             <input id="receiptScanInput" type="file" accept="image/*">
           </label>
         </div>
@@ -2621,9 +2693,9 @@ nav.bnav{border-radius:20px}
     <div class="map-card">
       <div id="wishMap" style="width:100%;height:250px;background:var(--chip);z-index:1"></div>
       <div class="map-bar">
-        <span>🟤 住宿　🟠 美食　🟢 購物／景點　💠 我的位置</span>
+        <span class="lacq-legend"><span><i class="lacq-dot" style="background:#7a5a40"></i>住宿</span><span><i class="lacq-dot" style="background:#b8622e"></i>美食</span><span><i class="lacq-dot" style="background:#546840"></i>購物／景點</span><span><i class="lacq-dot" style="background:#467494"></i>我的位置</span></span>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
-          <button id="btnWishLoc" type="button">📡 開啟即時定位</button>
+          <button id="btnWishLoc" type="button"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> 開啟即時定位</button>
           <button id="btnWishFit" type="button">顯示全部</button>
           <button id="btnWishHotel" type="button">聚焦住宿</button>
         </div>
@@ -2632,7 +2704,7 @@ nav.bnav{border-radius:20px}
     </div>
 
     <section class="box" id="nearRecBox">
-      <h2>🧭 附近熱門推薦 <span class="prog" id="nearAreaBadge">GPS + AI</span></h2>
+      <h2><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--acc)"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>附近熱門推薦 <span class="prog" id="nearAreaBadge">GPS + AI</span></h2>
       <p class="tk" style="margin-top:0">依你目前 GPS 位置自動推薦附近熱門美食、景點或咖啡廳，結果會同步標記在上方地圖，喜歡可一鍵存進口袋名單。</p>
       <div class="pills" id="nearTypePills" style="margin-top:10px"></div>
       <div class="add" style="margin-top:4px">
@@ -2642,22 +2714,22 @@ nav.bnav{border-radius:20px}
           <option value="3000">附近 3 公里</option>
         </select>
         <input id="nearKw" style="flex:1" placeholder="選填條件（例：拉麵、燒肉、營業中、夜景）">
-        <button id="btnNearGps" type="button" style="flex:1 1 56%">📡 用目前位置推薦</button>
-        <button id="btnNearHotel" class="btn-sm sec" type="button" style="flex:1 1 36%">🏨 試用住宿附近</button>
+        <button id="btnNearGps" type="button" style="flex:1 1 56%">用目前位置推薦</button>
+        <button id="btnNearHotel" class="btn-sm sec" type="button" style="flex:1 1 36%">試用住宿附近</button>
       </div>
       <div id="nearRes" hidden style="margin-top:10px"></div>
     </section>
 
     <section class="box">
-      <h2>口袋名單 <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cp-btn" id="btnWishDedup" type="button" title="檢查並合併重複的口袋名單地點">🧹 去重複</button><button class="cp-btn" id="btnWishAiRates" type="button" title="用 AI 批次補上口袋名單的 Google 與 Tabelog 參考評分">✨ AI 補評分</button><span class="prog" id="wishCount"></span></span></h2>
+      <h2>口袋名單 <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cp-btn" id="btnWishDedup" type="button" title="檢查並合併重複的口袋名單地點"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16l7-7 3 3-7 7H7v-3zM14 9l2-2"/></svg>去重複</button><button class="cp-btn" id="btnWishAiRates" type="button" title="用 AI 批次補上口袋名單的 Google 與 Tabelog 參考評分"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.8L18.5 9.6l-4.7 1.8L12 16.2l-1.8-4.8L5.5 9.6l4.7-1.8L12 3z"/></svg>AI 補評分</button><span class="prog" id="wishCount"></span></span></h2>
       <div class="scan-card" style="margin-top:0;margin-bottom:14px">
         <div class="scan-head">
           <div>
-            <p class="scan-title">✨ 美食／景點截圖 AI 一鍵匯入</p>
+            <p class="scan-title">美食／景點截圖 AI 一鍵匯入</p>
             <p class="scan-sub">選 IG／Threads／小紅書／攻略截圖（支援多張或一家以上合集），自動抽店名、分區並標上地圖</p>
           </div>
           <label class="scan-btn" id="wishScanBtn">
-            📸 選截圖匯入
+            <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg> 選截圖匯入
             <input id="wishScanInput" type="file" accept="image/*" multiple>
           </label>
         </div>
@@ -2669,27 +2741,30 @@ nav.bnav{border-radius:20px}
       </div>
       <div class="pills" id="wishAreaPills"></div>
       <div class="pills" id="wishCatPills"></div>
-      <div class="add" style="margin:8px 0 12px">
-        <input class="w" id="wn" placeholder="貼上 Google Maps 連結，或輸入地點名稱">
-        <p class="tk" id="wParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>
-        <select id="wa" style="flex:1 1 55%">
-          <option value="心齋橋・美國村・堀江">心齋橋・美國村・堀江</option>
-          <option value="難波・道頓堀・千日前">難波・道頓堀・千日前</option>
-          <option value="日本橋・黑門市場">日本橋・黑門市場</option>
-          <option value="通天閣・新世界・天王寺">通天閣・新世界・天王寺</option>
-          <option value="梅田・北新地・本町">梅田・北新地・本町</option>
-          <option value="奈良・其他地區">奈良・其他地區</option>
-        </select>
-        <select id="wc" style="flex:1 1 35%">
-          <option value="美食">美食</option>
-          <option value="購物">購物</option>
-          <option value="景點">景點</option>
-          <option value="伴手禮">伴手禮</option>
-        </select>
-        <input id="wm" placeholder="備註（選填：必吃、必逛亮點）" style="flex:1">
-        <button class="btn-sm sec" type="button" data-ainote="wishAdd" title="依地點名稱請 AI 自動寫必逛亮點與推薦">✨ AI 補推薦</button>
-        <button class="w" id="wb" type="button">加入並標記地圖</button>
-      </div>
+      <details class="manual-fold" id="wishManualFold" style="margin:8px 0 12px">
+        <summary>＋ 手動新增想去地點</summary>
+        <div class="add" style="margin-top:10px">
+          <input class="w" id="wn" placeholder="貼上 Google Maps 連結，或輸入地點名稱">
+          <p class="tk" id="wParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>
+          <select id="wa" style="flex:1 1 55%">
+            <option value="心齋橋・美國村・堀江">心齋橋・美國村・堀江</option>
+            <option value="難波・道頓堀・千日前">難波・道頓堀・千日前</option>
+            <option value="日本橋・黑門市場">日本橋・黑門市場</option>
+            <option value="通天閣・新世界・天王寺">通天閣・新世界・天王寺</option>
+            <option value="梅田・北新地・本町">梅田・北新地・本町</option>
+            <option value="奈良・其他地區">奈良・其他地區</option>
+          </select>
+          <select id="wc" style="flex:1 1 35%">
+            <option value="美食">美食</option>
+            <option value="購物">購物</option>
+            <option value="景點">景點</option>
+            <option value="伴手禮">伴手禮</option>
+          </select>
+          <input id="wm" placeholder="備註（選填：必吃、必逛亮點）" style="flex:1">
+          <button class="btn-sm sec" type="button" data-ainote="wishAdd" title="依地點名稱請 AI 自動寫必逛亮點與推薦">AI 補推薦</button>
+          <button class="w" id="wb" type="button">加入並標記地圖</button>
+        </div>
+      </details>
       <div id="wishList"></div>
     </section>
   </div>
@@ -2705,7 +2780,7 @@ nav.bnav{border-radius:20px}
     </div>
     <section class="box" id="couponBox" style="margin-bottom:14px;padding:13px 14px">
       <div class="cpn-head">
-        <h2>🎟️ 優惠券秒開夾 <span class="prog" id="cpnCount">0 張</span></h2>
+        <h2><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--gold)"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/></svg>優惠券秒開夾 <span class="prog" id="cpnCount">0 張</span></h2>
         <button class="cp-btn" id="btnCpnToggleAdd" type="button">＋ 存優惠券</button>
       </div>
       <p class="tk" id="cpnEmpty" style="margin:0">把唐吉訶德、松本清、Bic Camera 等官方優惠券截圖存進來，自動同步三人並離線快取，結帳點一下全螢幕白底刷條碼。</p>
@@ -2732,17 +2807,17 @@ nav.bnav{border-radius:20px}
     </section>
 
     <section class="box">
-      <h2>購物清單 <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cp-btn" id="btnBuyDedup" type="button" title="檢查並合併重複的想買商品">🧹 去重複</button><button class="cp-btn" id="btnBuyAskJp" type="button">🗣️ 問店員有貨嗎</button><span class="prog" id="buyProg">已買 0 / 0</span></span></h2>
+      <h2>購物清單 <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cp-btn" id="btnBuyDedup" type="button" title="檢查並合併重複的想買商品"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16l7-7 3 3-7 7H7v-3zM14 9l2-2"/></svg>去重複</button><button class="cp-btn" id="btnBuyAskJp" type="button"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6z"/></svg>問店員有貨嗎</button><span class="prog" id="buyProg">已買 0 / 0</span></span></h2>
       <div class="prog-track" style="margin-top:0;margin-bottom:12px"><div class="prog-fill" id="buyBar" style="width:0%"></div></div>
 
       <div class="scan-card" style="margin-top:0;margin-bottom:14px">
         <div class="scan-head">
           <div>
-            <p class="scan-title">✨ 截圖 AI 自動辨識想買</p>
+            <p class="scan-title">截圖 AI 自動辨識想買</p>
             <p class="scan-sub">選 IG／小紅書／網拍／必買攻略截圖（支援多張或單圖多品項），自動填入並附圖</p>
           </div>
           <label class="scan-btn" id="buyScanBtn">
-            📸 選截圖 AI 辨識
+            <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg> 選截圖 AI 辨識
             <input id="buyScanInput" type="file" accept="image/*" multiple>
           </label>
         </div>
@@ -2803,7 +2878,7 @@ nav.bnav{border-radius:20px}
 
     <section class="box" style="padding:14px">
       <div class="stop-top" style="margin-bottom:4px">
-        <h3 class="stop-title">✈️ 去程｜中華航空 CI176</h3>
+        <h3 class="stop-title">去程｜中華航空 CI176</h3>
         <span class="pill-badge">出發</span>
       </div>
       <div class="inner-dashed bp-card">
@@ -2823,7 +2898,7 @@ nav.bnav{border-radius:20px}
       </div>
 
       <div class="stop-top" style="margin-top:14px;margin-bottom:4px">
-        <h3 class="stop-title">✈️ 回程｜中華航空 CI177</h3>
+        <h3 class="stop-title">回程｜中華航空 CI177</h3>
         <span class="pill-badge" style="background:var(--warn-soft);color:var(--warn)">返程</span>
       </div>
       <div class="inner-dashed bp-card">
@@ -2868,14 +2943,14 @@ nav.bnav{border-radius:20px}
         <dt>退房</dt><dd>1/10 最晚 11:00</dd>
       </dl>
       <div class="btns">
-        <button id="btnDriverInfo" type="button">🚕 放大給司機看</button>
+        <button id="btnDriverInfo" type="button">放大給司機看</button>
         <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">Google 地圖</a>
         <a class="go" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">大眾運輸導航</a>
       </div>
     </section>
 
     <section class="box">
-      <h2>🆘 緊急聯絡</h2>
+      <h2>緊急聯絡</h2>
       <div class="row"><span>日本 警察</span><a class="tel" href="tel:110">110</a></div>
       <div class="row"><span>日本 消防／救護車</span><a class="tel" href="tel:119">119</a></div>
       <div class="row"><span>駐大阪辦事處（上班時間）</span><a class="tel" href="tel:+81662278623">+81-6-6227-8623</a></div>
@@ -2916,7 +2991,7 @@ nav.bnav{border-radius:20px}
   </div>
 </main>
 
-<button class="fab-edit" id="fabQuickAdd" type="button" title="快速新增景點" aria-label="快速新增景點">＋</button>
+<button class="fab-edit" id="fabQuickAdd" type="button" title="快速記一筆" aria-label="快速記一筆"><span class="fab-plus" aria-hidden="true">＋</span><span class="fab-lbl" id="fabQuickLbl">記一筆</span></button>
 
 <nav class="bnav" aria-label="主導覽">
   <div class="bnav-in" id="bnav" role="tablist">
@@ -2935,6 +3010,7 @@ nav.bnav{border-radius:20px}
   <button class="img-modal-close" id="imgModalClose" type="button" aria-label="關閉圖片">✕</button>
   <img id="imgModalPic" alt="放大圖片" decoding="async">
   <div id="imgModalCap" hidden></div>
+  <button id="imgModalCopy" type="button" hidden></button>
 </div>
 
 <div id="driverModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-label="給司機看地址">
@@ -3424,11 +3500,192 @@ function getImgs(obj){
   if(obj.img)return[obj.img];
   return[];
 }
+function uiIc(name){
+  var p={
+    pin:'<circle cx="12" cy="10" r="3"/><path d="M12 21s-6-5.5-6-10.5a6 6 0 1 1 12 0C18 15.5 12 21 12 21z"/>',
+    nav:'<polygon points="3 11 22 2 13 21 11 13 3 11"/>',
+    train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="13.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="13.5" r=".8" fill="currentColor" stroke="none"/>',
+    stamp:'<path d="M5 20h14M8 20v-3a4 4 0 0 1 8 0v3M12 4a2.5 2.5 0 0 1 2 4l-1 4h-2l-1-4a2.5 2.5 0 0 1 2-4z"/>',
+    book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/>',
+    spark:'<path d="M12 3l1.8 4.8L18.5 9.6l-4.7 1.8L12 16.2l-1.8-4.8L5.5 9.6l4.7-1.8L12 3z"/>',
+    clean:'<path d="M4 20h16M7 16l7-7 3 3-7 7H7v-3zM14 9l2-2"/>',
+    cam:'<path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/>',
+    ticket:'<path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/>',
+    sunset:'<path d="M12 10V4M5.6 10.6l1.4 1.4M18.4 10.6l-1.4 1.4M3 16h18M7 16a5 5 0 0 1 10 0M8 20h8"/>',
+    bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21a2 2 0 0 0 4 0"/>',
+    mute:'<path d="M18 8a6 6 0 0 0-9.3-5M6.2 6.2C6 6.8 6 7.4 6 8c0 7-3 7-3 9h14M10 21a2 2 0 0 0 4 0M3 3l18 18"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    transfer:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+    check:'<path d="m5 12 4.5 4.5L19 7"/>',
+    user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'
+  }[name];
+  if(!p)return '';
+  return '<svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+}
+function cleanDayTitle(t){
+  return String(t||'').replace(/\s*(?:🍵|🦌|🌍|🏯|👹|🛍️|🏠)\s*$/u,'').trim();
+}
+function calcKansaiSunset(year,month,day,lat,lng){
+  var dObj=new Date(Date.UTC(year,month-1,day));
+  var y0=new Date(Date.UTC(year,0,1));
+  var N=Math.round((dObj-y0)/86400000)+1;
+  var gamma=2*Math.PI/365*(N-1+5/24);
+  var eqtime=229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
+  var decl=0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
+  var latR=lat*Math.PI/180,zenR=90.833*Math.PI/180;
+  var cosHa=(Math.cos(zenR)/(Math.cos(latR)*Math.cos(decl)))-Math.tan(latR)*Math.tan(decl);
+  if(cosHa>1)cosHa=1;else if(cosHa<-1)cosHa=-1;
+  var haDeg=Math.acos(cosHa)*180/Math.PI;
+  var jstMin=Math.round(720-4*(lng-haDeg)-eqtime+540);
+  var hh=Math.floor(jstMin/60),mm=jstMin%60;
+  return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+}
+var DAY_TIPS_2027=[
+  '正月尾聲人潮較多，關空轉乘南海特急預留緩衝，備妥 VJW 與電子票。',
+  '正月剛過初詣人潮仍多；16:30 離開伏見稻荷剛好銜接日落。',
+  '1/5 木津市場部分攤位仍在年初休市，早段建議先巡營業攤位。',
+  '環球影城靠海風大、日落後體感驟降，記得多帶一件防風層與暖暖包。',
+  '週四下午先至唐吉訶德 1F 售票站確認道頓堀遊船班次並預訂晚上船票。',
+  '勝尾寺巴士無現金請備 IC 卡；藍天大廈建議 16:40 登頂一次看夕陽與夜景。',
+  '綱敷天神社御旅社 13:00 開賣哥吉拉御守；晚間可順遊難波光旅點燈。',
+  '16:30–17:00 抵達關空 T1，掛行李前務必先至 4F 完成退稅海關確認。'
+];
+function renderItinSunsetBar(dayIdx,dayObj){
+  var el=$('itinSunsetBar');if(!el||!dayObj)return;
+  var dm=/(\d{1,2})\s*\/\s*(\d{1,2})/.exec(String(dayObj.d||''));
+  var month=dm?parseInt(dm[1],10):1;
+  var day=dm?parseInt(dm[2],10):(3+dayIdx);
+  var text=(dayObj.t||'')+' '+(dayObj.stops||[]).map(function(s){return s.n||'';}).join(' ');
+  var lat=34.6937,lng=135.5023,city='大阪';
+  if(/京都|清水|伏見|祇園/.test(text)){lat=35.0116;lng=135.7681;city='京都';}
+  else if(/奈良|東大寺/.test(text)){lat=34.6851;lng=135.8048;city='奈良';}
+  var ss=calcKansaiSunset(2027,month,day,lat,lng);
+  var tip=DAY_TIPS_2027[dayIdx]||'';
+  el.innerHTML=uiIc('sunset')+'<div><b>'+city+'日落 '+ss+'</b>'+(tip?(' · '+E(tip)):'')+'</div>';
+  el.hidden=false;
+}
+function shortPassLabel(title){
+  var s=String(title||'').trim();
+  if(/Visit Japan|VJW/i.test(s))return 'Visit Japan Web';
+  if(/Express\s*Pass\s*4/i.test(s))return 'Express Pass 4';
+  if(/Studio\s*Pass|1\s*Day/i.test(s))return 'USJ Studio Pass';
+  if(/南海特急/.test(s))return '南海特急';
+  if(/CI176|CI177/.test(s))return '華航機票';
+  if(/勝尾寺/.test(s))return '勝尾寺門票';
+  if(/接送機包車/.test(s))return '接送機包車';
+  return s.length>14?(s.slice(0,14)+'…'):s;
+}
+function getDayQuickPasses(dayIdx){
+  var dayObj=D[dayIdx];
+  if(!dayObj||!Array.isArray(TX)||!TX.length)return[];
+  var dateRe=new RegExp('(?:^|[^0-9])0?1\\s*[\\/.月-]\\s*0?'+(dayIdx+3)+'(?![0-9])');
+  var dayKwMap={
+    0:/Visit Japan|VJW|入境|南海|CI176|包車/i,
+    3:/環球|USJ|Universal|Express Pass|Studio Pass/i,
+    5:/勝尾寺/i,
+    7:/南海|CI177|Visit Japan|VJW|退稅|包車/i
+  };
+  var kwRe=dayKwMap[dayIdx]||null;
+  var stopKeys=(dayObj.stops||[]).map(function(s){
+    return String(s&&s.n||'').replace(/[（(][^）)]*[）)]/g,'').trim();
+  }).filter(function(nm){
+    return nm.length>=2&&!/住宿|出發|返回|機場|逛街|購物|公園|市場|商圈|旅遊|回家/.test(nm);
+  });
+  var out=[];
+  for(var i=0;i<TX.length&&out.length<4;i++){
+    var tx=TX[i];if(!tx||!tx.t)continue;
+    var hay=String(tx.t||'')+'\n'+String(tx.d||'');
+    var matched=dateRe.test(hay)||(kwRe&&kwRe.test(hay));
+    if(!matched&&stopKeys.length){
+      for(var k=0;k<stopKeys.length;k++){
+        if(hay.indexOf(stopKeys[k])!==-1){matched=true;break;}
+      }
+    }
+    if(matched){
+      var codes=extractCodes(tx.d);
+      out.push({
+        idx:i,
+        t:tx.t,
+        shortLabel:shortPassLabel(tx.t),
+        hasImg:getImgs(tx).map(safeImgSrc).filter(Boolean).length>0,
+        code:codes[0]||''
+      });
+    }
+  }
+  return out;
+}
+function renderQuickPassesHtml(dayIdx){
+  var list=getDayQuickPasses(dayIdx);
+  if(!list.length)return '';
+  return '<div class="qpass-row">'+list.map(function(p,i){
+    return '<button type="button" class="qpass-btn'+(i===0?'':' acc')+'" data-qpass="'+p.idx+'" title="'+E(p.t)+'">'+uiIc('ticket')+'<span>'+E(p.shortLabel)+'</span></button>';
+  }).join('')+'</div>';
+}
+function openQuickPass(txIdx){
+  var tx=TX[txIdx];if(!tx)return;
+  var imgs=getImgs(tx).map(safeImgSrc).filter(Boolean);
+  var codes=extractCodes(tx.d);
+  if(imgs.length){
+    var m=$('imgModal'),cap=$('imgModalCap'),cp=$('imgModalCopy');
+    $('imgModalPic').src=imgs[0];
+    if(cap){
+      cap.textContent=tx.t+(codes[0]?('｜代號：'+codes[0]):'');
+      cap.hidden=false;
+    }
+    if(cp){
+      if(codes[0]){
+        cp.dataset.code=codes[0];
+        cp.textContent='複製代號 '+codes[0];
+        cp.hidden=false;
+      }else{
+        cp.hidden=true;
+      }
+    }
+    if(m){m.classList.add('barcode-mode');m.hidden=false;}
+    return;
+  }
+  switchView('tix',false);
+  setTimeout(function(){
+    var card=document.querySelector('.tx-stub[data-txidx="'+txIdx+'"]');
+    if(card){
+      card.scrollIntoView({behavior:'smooth',block:'center'});
+      card.classList.remove('flash-hi');
+      void card.offsetWidth;
+      card.classList.add('flash-hi');
+    }
+    toast(codes[0]?('已跳至憑證（代號：'+codes[0]+'）'):'已跳至憑證，可點連結或補傳 QR 截圖');
+  },80);
+}
+var HOME_PREP_OPEN_OVERRIDE=false;
+function syncHomeTripHierarchy(){
+  var bar=$('homePrepCompact'),todo=$('todoPanel'),pack=$('packPanel');
+  if(!bar||!todo||!pack)return;
+  var diff=getTripDayToday();
+  var ckDone=CK.filter(function(k){return!!k.d}).length,ckTot=CK.length;
+  var pkDone=PACK.filter(function(p){return!!p.d}).length,pkTot=PACK.length;
+  var shouldCollapse=(diff>=0)||(ckTot>0&&ckDone===ckTot&&pkTot>0&&pkDone===pkTot);
+  if(shouldCollapse&&!HOME_PREP_OPEN_OVERRIDE){
+    todo.hidden=true;pack.hidden=true;
+    bar.innerHTML='<span>'+uiIc('check')+' 行前待辦 <b>'+ckDone+'/'+ckTot+'</b> · 個人行李 <b>'+pkDone+'/'+pkTot+'</b></span><button class="cp-btn" type="button" data-prepexpand="1">展開</button>';
+    bar.hidden=false;
+  }else if(shouldCollapse&&HOME_PREP_OPEN_OVERRIDE){
+    todo.hidden=false;pack.hidden=false;
+    bar.innerHTML='<span>行前待辦 <b>'+ckDone+'/'+ckTot+'</b> · 個人行李 <b>'+pkDone+'/'+pkTot+'</b></span><button class="cp-btn" type="button" data-prepcollapse="1">收起</button>';
+    bar.hidden=false;
+  }else{
+    bar.hidden=true;
+    todo.hidden=false;pack.hidden=false;
+  }
+}
 function renderItemImgs(obj,alt){
   var list=getImgs(obj).map(safeImgSrc).filter(Boolean);
   if(!list.length)return '';
-  var cls=list.length>1?'img-gal multi':'img-gal';
-  return '<div class="'+cls+'">'+list.map(function(u){return '<img class="item-img" src="'+E(u)+'" alt="'+E(alt)+'" loading="lazy" decoding="async">'}).join('')+'</div>';
+  if(list.length===1){
+    return '<div class="img-gal single"><div class="img-frame"><img class="item-img" src="'+E(list[0])+'" alt="'+E(alt)+'" loading="lazy" decoding="async"><span class="img-cnt-badge">點開全圖</span></div></div>';
+  }
+  return '<div class="img-gal multi">'+list.map(function(u,idx){
+    return '<div class="img-frame"><img class="item-img" src="'+E(u)+'" alt="'+E(alt)+'" loading="lazy" decoding="async"><span class="img-cnt-badge">'+(idx+1)+'/'+list.length+'</span></div>';
+  }).join('')+'</div>';
 }
 function compressImageFile(file,maxSideOpt,qualOpt){
   return new Promise(function(resolve,reject){
@@ -3585,7 +3842,7 @@ function DEF_D(){return[
   S('高雄國際機場','高雄國際機場',{tm:'約 13:00',note:'華航 CI176｜15:25 登機',hop:'飛行 2 小時 45 分'}),
   S('關西國際機場 第一航廈','關西國際機場 第一航廈',{tm:'19:10 抵達',note:'搭南海特急轉堺筋線至通天閣住宿（約 1 小時｜20:35–21:26 ¥1,860）',hop:'南海特急 → 堺筋線（52 分）',imgs:[DEF_IMGS.d1_transit]}),
   S('通天閣住宿（榮-和inn401）','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{note:'辦理入住，吃晚餐（超商）'})]},
-{d:'1/4 一',t:'京都 🍵',stops:[
+{d:'1/4 一',t:'京都',stops:[
   S('住宿出發','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{tm:'05:27',note:'05:32 惠美須町站（堺筋線 → 京阪本線 → 80 公車｜¥960）',hop:'電車＋公車 1 小時 44 分（07:10 抵達）',imgs:[DEF_IMGS.d2_transit]}),
   S('清水寺','清水寺 京都',{tm:'07:10',note:'現場買票（附京都散步參考路線圖）',hop:'走路',imgs:[DEF_IMGS.d2_kyoto_map]}),
   S('二年坂・三年坂・八坂塔','八坂の塔 京都',{hop:'走路 10 分鐘'}),
@@ -3593,7 +3850,7 @@ function DEF_D(){return[
   S('平等寺','平等寺 京都',{tm:'14:00 前到',note:'寵物御守（六貓無病守）',hop:'電車 23 分鐘'}),
   S('伏見稻荷大社','伏見稲荷大社',{tm:'16:30 離開',hop:'電車 1 小時'}),
   S('通天閣住宿（返回）','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
-{d:'1/5 二',t:'奈良 🦌',stops:[
+{d:'1/5 二',t:'奈良',stops:[
   S('住宿出發','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{hop:'走路 12 分鐘'}),
   S('木津市場','木津市場 大阪',{tm:'06:00–13:00',note:'09:05 大國町站（四橋線 → 近鐵奈良線｜¥870）',hop:'電車 50 分鐘（09:00–09:50）',imgs:[DEF_IMGS.d3_transit]}),
   S('奈良公園','奈良公園',{tm:'09:50',hop:'走路 3 分鐘'}),
@@ -3601,24 +3858,24 @@ function DEF_D(){return[
   S('奈良東向商店街・中谷堂','中谷堂 奈良',{hop:'電車 1 小時'}),
   S('天王寺・阿倍野','阿倍野 天王寺',{hop:'電車 14 分鐘'}),
   S('通天閣住宿（返回）','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
-{d:'1/6 三',t:'環球影城 🌍',stops:[
+{d:'1/6 三',t:'環球影城',stops:[
   S('住宿出發','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{tm:'07:55',note:'08:08 新今宮站（大阪環狀線 → JR 夢咲線｜¥200）',hop:'電車 35 分鐘（07:55–08:30）',imgs:[DEF_IMGS.d4_transit]}),
   S('日本環球影城','ユニバーサル・スタジオ・ジャパン',{tm:'08:30',note:'已訂票（Studio Pass＋Express Pass 4：飛天翼龍＆礦車）',hop:'電車 30 分鐘'}),
   S('通天閣住宿（返回）','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
-{d:'1/7 四',t:'大阪 🏯',stops:[
+{d:'1/7 四',t:'大阪',stops:[
   S('住宿出發','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{tm:'08:40',note:'08:53 新今宮站（JR 關空／紀州路快速直通阪和線｜¥320）',hop:'電車 41 分鐘（08:40–09:21）',imgs:[DEF_IMGS.d5_transit]}),
   S('大鳥大社','大鳥大社',{tm:'09:00',note:'透明御守',hop:'電車 1 小時'}),
   S('大阪城','大阪城天守閣',{note:'天守閣需買票',hop:'電車 34 分鐘'}),
   S('心齋橋','心斎橋',{hop:'走路 8 分鐘'}),
   S('道頓堀川水上觀光船','道頓堀リバークルーズ',{note:'約 20 分鐘；週四下午先至唐吉訶德 1F 售票站問 Makoto 班次並預訂晚上船票',hop:'電車 15 分鐘',imgs:[DEF_IMGS.d5_makoto]}),
   S('通天閣住宿（返回）','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
-{d:'1/8 五',t:'勝尾寺 👹',stops:[
+{d:'1/8 五',t:'勝尾寺',stops:[
   S('住宿出發','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{tm:'08:30',note:'08:35 惠美須町站（堺筋線 → 御堂筋線 → 箕面萱野 30 系統直達巴士｜¥1,330）',hop:'電車＋巴士 1 小時 23 分（08:30–09:53）',imgs:[DEF_IMGS.d6_transit]}),
   S('勝尾寺','勝尾寺',{tm:'09:53',note:'先網路訂票（巴士完全無現金，請備 IC 卡）',hop:'電車 1 小時'}),
   S('梅田北側購物（LUCUA、Grand Front）','LUCUA 大阪',{note:'附梅田魔王迷宮 2F 通關攻略地圖',hop:'走路 14 分鐘',imgs:[DEF_IMGS.umeda_map]}),
   S('梅田藍天大廈','梅田スカイビル',{hop:'電車 34 分鐘'}),
   S('通天閣住宿（返回）','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
-{d:'1/9 六',t:'梅田 🛍️',stops:[
+{d:'1/9 六',t:'梅田',stops:[
   S('住宿出發','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{tm:'08:33',note:'08:42 今宮戎車站（南海高野線｜¥180）',hop:'電車＋走路 21 分鐘（08:33–08:53）',imgs:[DEF_IMGS.d7_transit]}),
   S('難波八阪神社','難波八阪神社',{tm:'08:53',hop:'電車 30 分鐘'}),
   S('綱敷天神社御旅社','綱敷天神社 御旅所',{tm:'12:40',note:'哥吉拉御守（週六日 13:00 開賣）',hop:'走路 6 分鐘'}),
@@ -3626,7 +3883,7 @@ function DEF_D(){return[
   S('梅田南側購物（阪急）','阪急うめだ本店',{note:'附梅田魔王迷宮 2F 通關攻略地圖',hop:'電車 15 分鐘',imgs:[DEF_IMGS.umeda_map]}),
   S('難波 PARKS','なんばパークス',{note:'晚上順看難波光旅冬季點燈（免費）',hop:'走路 15 分鐘'}),
   S('通天閣住宿（返回）','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka')]},
-{d:'1/10 日',t:'回家 🏠',stops:[
+{d:'1/10 日',t:'回家',stops:[
   S('住宿出發','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{tm:'最晚 11:00 退房',hop:'電車 11 分鐘'}),
   S('黑門市場','黑門市場 大阪',{tm:'09:00',hop:'走路 10 分鐘'}),
   S('日本橋','日本橋 大阪',{tm:'11:00',hop:'走路 8 分鐘'}),
@@ -3894,8 +4151,24 @@ function switchView(v,keepHash){
     dayTabs.hidden=(v!=='itin');
     dayTabs.style.display=(v==='itin')?'flex':'none';
   }
-  var fab=$('fabQuickAdd');
-  if(fab)fab.style.display=(v==='itin')?'flex':'none';
+  var FAB_CFG={
+    home:{lbl:'記一筆',title:'快速記一筆旅費支出',fold:'costManualFold',inp:'an',goTab:'cost'},
+    itin:{lbl:'加景點',title:'新增景點到當日行程',fold:'itinManualFold',inp:'in'},
+    tix:{lbl:'存票券',title:'手動新增票券或憑證',fold:'tixManualFold',inp:'tn'},
+    cost:{lbl:'記帳',title:'手動記一筆支出',fold:'costManualFold',inp:'an'},
+    wish:{lbl:'加想去',title:'手動新增想去地點',fold:'wishManualFold',inp:'wn'},
+    buy:{lbl:'加想買',title:'手動新增想買商品',fold:'buyManualFold',inp:'bn'},
+    info:null
+  };
+  var fab=$('fabQuickAdd'),fLbl=$('fabQuickLbl'),fCfg=FAB_CFG[v]||null;
+  if(fab){
+    fab.style.display=fCfg?'inline-flex':'none';
+    if(fCfg){
+      fab.title=fCfg.title;
+      fab.setAttribute('aria-label',fCfg.title);
+      if(fLbl)fLbl.textContent=fCfg.lbl;
+    }
+  }
   if(v==='home'&&typeof renderTodayCard==='function')renderTodayCard();
   if(v==='itin'){
     syncDayTabActive();
@@ -3929,11 +4202,27 @@ VIEWS.forEach(function(k){
 });
 
 $('fabQuickAdd').onclick=function(){
-  var inp=$('in');
-  if(inp){
-    inp.scrollIntoView({behavior:'smooth',block:'center'});
-    try{inp.focus({preventScroll:true});}catch(e){inp.focus();}
-  }
+  var map={
+    home:{fold:'costManualFold',inp:'an',goTab:'cost'},
+    itin:{fold:'itinManualFold',inp:'in'},
+    tix:{fold:'tixManualFold',inp:'tn'},
+    cost:{fold:'costManualFold',inp:'an'},
+    wish:{fold:'wishManualFold',inp:'wn'},
+    buy:{fold:'buyManualFold',inp:'bn'}
+  };
+  var cfg=map[CUR_VIEW];if(!cfg)return;
+  if(cfg.goTab)switchView(cfg.goTab,false);
+  setTimeout(function(){
+    var fold=$(cfg.fold);
+    if(fold)fold.open=true;
+    var inp=$(cfg.inp)||fold;
+    if(inp){
+      inp.scrollIntoView({behavior:'smooth',block:'center'});
+      if(inp.tagName==='INPUT'||inp.tagName==='TEXTAREA'){
+        try{inp.focus({preventScroll:true});}catch(e){inp.focus();}
+      }
+    }
+  },cfg.goTab?80:10);
 };
 
 if($('btnTodoToggle'))$('btnTodoToggle').onclick=function(){
@@ -4009,17 +4298,19 @@ function renderDay(opts){
   var x=D[CUR];
   var doAnim=!!(opts&&opts.animate);
   var popIdx=(opts&&typeof opts.popIdx==='number')?opts.popIdx:-1;
-  if($('itinTitle'))$('itinTitle').textContent='Day '+(CUR+1)+'｜'+x.t;
+  if($('itinTitle'))$('itinTitle').textContent='Day '+(CUR+1)+'｜'+cleanDayTitle(x.t);
   if($('itinDayEmblem'))$('itinDayEmblem').innerHTML=dayEmblemSvg(CUR);
   var doneCnt=x.stops.filter(function(s){return!!s.done}).length;
   var firstTodoIdx=-1;
   for(var fi=0;fi<x.stops.length;fi++){if(!x.stops[fi].done){firstTodoIdx=fi;break;}}
   if($('itinSub'))$('itinSub').textContent='2027/'+x.d+'｜已完成 '+doneCnt+'/'+x.stops.length+' 站　點「已訪」可打勾記錄';
+  if(typeof renderItinSunsetBar==='function')renderItinSunsetBar(CUR,x);
+  if($('itinQuickPasses'))$('itinQuickPasses').innerHTML=renderQuickPassesHtml(CUR);
   if($('itinProgWrap')){
     var pw=$('itinProgWrap'),tot=x.stops.length,pct=tot?Math.round(doneCnt/tot*100):0;
     var trainLeft=tot<=1?(doneCnt?96:4):Math.max(4,Math.min(96,pct));
     var needBuild=pw.getAttribute('data-day')!==String(CUR)||pw.getAttribute('data-tot')!==String(tot)||!pw.querySelector('.itin-mini-train');
-    var gBtn=(tot>0&&doneCnt===tot)?'<button class="goshuin-pill" id="btnViewGoshuin" type="button">⛩️ 看完走御朱印</button>':'<button class="goshuin-pill" id="btnOpenPassportItin" type="button">📖 御朱印帳 '+countStampedDays()+'/8</button>';
+    var gBtn=(tot>0&&doneCnt===tot)?('<button class="goshuin-pill" id="btnViewGoshuin" type="button">'+uiIc('stamp')+' 看完走御朱印</button>'):('<button class="goshuin-pill" id="btnOpenPassportItin" type="button">'+uiIc('book')+' 御朱印帳 '+countStampedDays()+'/8</button>');
     if(needBuild){
       var dotsH='';
       for(var di=0;di<tot;di++){
@@ -4027,13 +4318,13 @@ function renderDay(opts){
         dotsH+='<span class="'+dCls+'" title="'+E(x.stops[di].n)+'"></span>';
       }
       pw.setAttribute('data-day',String(CUR));pw.setAttribute('data-tot',String(tot));
-      pw.innerHTML='<div class="itin-prog-top"><span class="itin-prog-lbl" id="itinProgLbl">🚄 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站（'+pct+'%）</span><span id="itinProgAct">'+gBtn+'</span></div>'
+      pw.innerHTML='<div class="itin-prog-top"><span class="itin-prog-lbl" id="itinProgLbl">'+uiIc('train')+' 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站（'+pct+'%）</span><span id="itinProgAct">'+gBtn+'</span></div>'
         +'<div class="itin-track"><div class="itin-track-line"><div class="itin-track-fill" style="width:'+pct+'%"></div></div>'
         +'<div class="itin-track-dots">'+dotsH+'</div>'
         +'<svg class="itin-mini-train" style="left:'+trainLeft+'%" viewBox="0 0 28 18" aria-hidden="true"><rect x="2" y="3" width="22" height="10" rx="4" fill="#5d7049" stroke="#fffef9" stroke-width="1.2"/><rect x="5" y="5.5" width="4.5" height="3.8" rx=".8" fill="#ffe9a8"/><rect x="11" y="5.5" width="4.5" height="3.8" rx=".8" fill="#ffe9a8"/><rect x="17" y="5.5" width="4.5" height="3.8" rx="1" fill="#ffe9a8"/><rect x="3" y="10.8" width="20" height="1.3" fill="#d9b677"/><circle cx="8" cy="14.5" r="1.7" fill="#2b3021"/><circle cx="19" cy="14.5" r="1.7" fill="#2b3021"/></svg></div>';
     }else{
       var lblEl=$('itinProgLbl'),actEl=$('itinProgAct'),fillEl=pw.querySelector('.itin-track-fill'),trEl=pw.querySelector('.itin-mini-train'),dotEls=pw.querySelectorAll('.itin-dot');
-      if(lblEl)lblEl.innerHTML='🚄 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站（'+pct+'%）';
+      if(lblEl)lblEl.innerHTML=uiIc('train')+' 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站（'+pct+'%）';
       if(actEl)actEl.innerHTML=gBtn;
       if(fillEl)fillEl.style.width=pct+'%';
       if(trEl)trEl.style.left=trainLeft+'%';
@@ -4093,21 +4384,21 @@ function renderDay(opts){
       var stopMapHref=E(safeHref(s.mapUrl,G(s.q||s.n)));
       var stopNavHref=E(stopHasPin?N(s.lat+','+s.lng):N(s.q||s.n));
       h+='<div class="btns">'
-        +'<button type="button" data-pin="'+k+'">📍 定位</button>'
+        +'<button type="button" data-pin="'+k+'">'+uiIc('pin')+' 定位</button>'
         +'<a href="'+stopMapHref+'" target="_blank" rel="noopener">Google 地圖</a>'
-        +(isFoodStop(s)?'<a class="tb-btn" href="'+E(TB(s.q||s.n,x.t))+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查在地評分（3.5+ 高水準）">🍜 Tabelog</a>':'')
+        +(isFoodStop(s)?'<a class="tb-btn" href="'+E(TB(s.q||s.n,x.t))+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查在地評分（3.5+ 高水準）"><i class="tb-dot"></i>Tabelog</a>':'')
         +'<a class="go" href="'+stopNavHref+'" target="_blank" rel="noopener">大眾運輸導航</a>'
         +'</div>';
     }
     h+='</article>';
-    if(s.hop&&k<x.stops.length-1)h+='<div class="hop-wrap"><div class="hop-pill">🚃 <b>前往下一站：</b>'+E(s.hop)+'</div></div>';
+    if(s.hop&&k<x.stops.length-1)h+='<div class="hop-wrap"><div class="hop-pill">'+uiIc('train')+' <b>前往下一站：</b>'+E(s.hop)+'</div></div>';
     else if(k<x.stops.length-1)h+='<div style="height:12px"></div>';
     h+='</div>';
   });
   h+='</div>';
-  var posOpts='<option value="'+x.stops.length+'">📍 放在最後（第 '+(x.stops.length+1)+' 站）</option>';
+  var posOpts='<option value="'+x.stops.length+'">放在最後（第 '+(x.stops.length+1)+' 站）</option>';
   if(x.stops.length){
-    posOpts+='<option value="0">⬆️ 插在最前面（第 1 站）</option>';
+    posOpts+='<option value="0">插在最前面（第 1 站）</option>';
     x.stops.forEach(function(stItem,idx){
       if(idx<x.stops.length-1){
         var sn=stItem.n.length>16?(stItem.n.slice(0,16)+'…'):stItem.n;
@@ -4115,17 +4406,17 @@ function renderDay(opts){
       }
     });
   }
-  h+='<section class="box" style="margin-top:14px;padding:13px"><div class="nm">＋ 新增景點到 Day '+(CUR+1)+'</div>'
-    +'<div class="add">'
+  h+='<details class="manual-fold itin-add-fold" id="itinManualFold"><summary>＋ 新增景點到 Day '+(CUR+1)+'</summary>'
+    +'<div class="add" style="margin-top:10px">'
     +'<input class="w" id="in" placeholder="貼上 Google Maps 連結，或輸入景點名稱">'
     +'<p class="tk" id="iParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>'
     +'<select class="w" id="ipos" aria-label="選擇插入位置">'+posOpts+'</select>'
     +'<input id="it" placeholder="時間（選填）" style="width:7.2em">'
     +'<input id="inn" placeholder="備註（選填：必逛亮點）" style="flex:1">'
-    +'<button class="btn-sm sec" type="button" data-ainote="itinAdd" title="依景點名稱請 AI 自動寫必逛亮點與推薦">✨ AI 補推薦</button>'
+    +'<button class="btn-sm sec" type="button" data-ainote="itinAdd" title="依景點名稱請 AI 自動寫必逛亮點與推薦">AI 補推薦</button>'
     +'<input class="w" id="ih" placeholder="從上一站過來的交通（選填）">'
-    +imgPickerHtml('itin','📷 插入景點圖片')
-    +'<button id="ia" type="button">新增景點</button></div></section>';
+    +imgPickerHtml('itin','插入景點圖片')
+    +'<button id="ia" type="button">新增景點</button></div></details>';
   box.innerHTML=h;
 }
 
@@ -4747,9 +5038,9 @@ function rw(autoFit){
     var isFoodW=w.c==='美食'||!!w.tabelogRating;
     var tbHref=isFoodW?E(TB(w.q||w.n,w.a)):'';
     var gPill=w.rating?('<span class="rate-pill g" title="Google 參考評分">Google ★ '+E(w.rating)+(w.reviewCount?' <span class="rp-sub">('+E(w.reviewCount)+')</span>':'')+'</span>'):'';
-    var tbPill=(isFoodW&&w.tabelogRating)?('<a class="rate-pill tb" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="Tabelog 參考評分，點此查看即時分數">🍜 Tabelog '+E(w.tabelogRating)+'</a>'):'';
+    var tbPill=(isFoodW&&w.tabelogRating)?('<a class="rate-pill tb" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="Tabelog 參考評分，點此查看即時分數"><i class="tb-dot"></i>Tabelog '+E(w.tabelogRating)+'</a>'):'';
     var rateRow=(gPill||tbPill)?('<div class="place-ratings">'+gPill+tbPill+'</div>'):'';
-    var metaParts=['<span>📍 '+E(w.a)+'</span>'];
+    var metaParts=['<span>'+uiIc('pin')+' '+E(w.a)+'</span>'];
     if(dStr)metaParts.push('<span class="pm-dist">'+E(dStr)+'</span>');
     var h='<div class="wcard">'
       +'<div class="wcard-top">'
@@ -4782,9 +5073,9 @@ function rw(autoFit){
     }else{
       h+=renderItemImgs(w,w.n);
       h+='<div class="card-acts">'
-        +(hasPin?'<button type="button" data-wpin="'+w.i+'">📍 定位</button>':'')
-        +'<a href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
-        +(isFoodW?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查即時評分">🍜 Tabelog</a>':'')
+        +(hasPin?'<button type="button" data-wpin="'+w.i+'">'+uiIc('pin')+' 定位</button>':'')
+        +'<a href="'+mapHref+'" target="_blank" rel="noopener">Google</a>'
+        +(isFoodW?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查即時評分"><i class="tb-dot"></i>Tabelog</a>':'')
         +'<button class="act-primary" type="button" data-wadd="'+w.i+'">＋ 排入行程</button></div>';
     }
     h+='</div>';
@@ -4862,6 +5153,7 @@ function rk(){
       +'<span style="flex:1">'+E(k.t)+'</span></label>'+renderItemImgs(k,k.t)+'</div>'
       +'<button class="x" data-kx="'+i+'" type="button" title="刪除">×</button></div>';
   }).join('');
+  if(typeof syncHomeTripHierarchy==='function')syncHomeTripHierarchy();
 }
 $('kb').onclick=function(){
   var t=$('kn').value.trim();if(!t)return;
@@ -4902,7 +5194,7 @@ function rt(){
         +'<button class="btn-sm sec" data-tcancel="1" type="button">取消</button>'
         +'</div></div>';
     }
-    return '<div class="ex tx-stub"><div class="l1"><span class="nm">'+E(t.t)+' <button class="tag tag-btn '+tgClass(t.g)+'" data-tg="'+i+'" type="button" title="點擊切換狀態">'+E(t.g)+'</button></span>'
+    return '<div class="ex tx-stub" data-txidx="'+i+'"><div class="l1"><span class="nm">'+E(t.t)+' <button class="tag tag-btn '+tgClass(t.g)+'" data-tg="'+i+'" type="button" title="點擊切換狀態">'+E(t.g)+'</button></span>'
       +'<div style="display:flex;align-items:center;gap:4px;flex:none">'
       +'<button class="cp-btn" data-cp="'+E(t.t+'\n'+t.d)+'" data-cpmsg="已複製票券內容" type="button">複製</button>'
       +'<button class="ed-btn" data-ted="'+i+'" type="button" title="編輯">✎</button>'
@@ -5522,8 +5814,8 @@ function rb(){
         +'<div class="buy-acts"><button class="ed-btn" data-bed="'+i+'" type="button" title="編輯">✎</button>'
         +'<button class="x" data-bx="'+i+'" type="button" title="刪除">×</button></div></div>';
       h+='<div class="buy-meta"><span class="buy-chip">'+E(b.c||'藥妝')+'</span>'
-        +(b.who?'<span class="buy-chip who">👤 '+E(b.who)+'</span>':'')
-        +(b.shop?'<span class="buy-chip">📍 '+E(b.shop)+'</span>':'')
+        +(b.who?'<span class="buy-chip who">'+uiIc('user')+' '+E(b.who)+'</span>':'')
+        +(b.shop?'<span class="buy-chip">'+uiIc('pin')+' '+E(b.shop)+'</span>':'')
         +'</div>';
       if(unit>0){
         h+='<div class="buy-price">'+(qty>1?(jp(unit)+' × '+qty+' = '+jp(tot)):jp(tot))+'（約 '+nt(tot*EX.rate)+'）</div>';
@@ -5548,7 +5840,7 @@ function rb(){
         h+=renderItemImgs(b,b.n);
         h+='<div class="buy-foot">'
           +'<button type="button" data-bchkbtn="'+i+'">'+(b.d?'↩ 改回未買':'✓ 標記已買')+'</button>'
-          +'<button class="go" type="button" data-bexp="'+i+'">💸 轉記到費用</button>'
+          +'<button class="go" type="button" data-bexp="'+i+'">'+uiIc('transfer')+' 轉記到費用</button>'
           +'</div>';
       }
       h+='</article>';
@@ -5821,7 +6113,7 @@ function renderNearResults(meta){
     }else if(p.reviewCount){
       gPill='<span class="rate-pill g">Google 💬 '+E(p.reviewCount)+'</span>';
     }
-    var tbPill=(isFoodNear&&p.tabelogRating)?('<a class="rate-pill tb" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="Tabelog 參考評分，點此查看即時分數">🍜 Tabelog '+E(p.tabelogRating)+'</a>'):'';
+    var tbPill=(isFoodNear&&p.tabelogRating)?('<a class="rate-pill tb" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="Tabelog 參考評分，點此查看即時分數"><i class="tb-dot"></i>Tabelog '+E(p.tabelogRating)+'</a>'):'';
     var rateRow=(gPill||tbPill)?('<div class="place-ratings">'+gPill+tbPill+'</div>'):'';
     var metaParts=[];
     if(p.openNow===true)metaParts.push('<span class="pm-open">🟢 營業中</span>');
@@ -5837,9 +6129,9 @@ function renderNearResults(meta){
       +(p.reason?'<p class="near-desc">'+E(p.reason)+'</p>':'')
       +(p.mustTry?'<p class="tk" style="margin-top:5px;color:var(--acc);font-weight:600">🔥 必看／必點：'+E(p.mustTry)+'</p>':'')
       +'<div class="card-acts">'
-      +(hasPin?'<button type="button" data-npin="'+idx+'">📍 標記</button>':'')
-      +'<a href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
-      +(isFoodNear?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查即時評分">🍜 Tabelog</a>':'')
+      +(hasPin?'<button type="button" data-npin="'+idx+'">'+uiIc('pin')+' 標記</button>':'')
+      +'<a href="'+mapHref+'" target="_blank" rel="noopener">Google</a>'
+      +(isFoodNear?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查即時評分"><i class="tb-dot"></i>Tabelog</a>':'')
       +'<button type="button" class="act-primary'+(saved?' saved':'')+'" data-nsave="'+idx+'">'+(saved?'✓ 已存口袋':'＋ 存口袋')+'</button>'
       +'</div></article>';
   }).join('');
@@ -6970,6 +7262,9 @@ document.addEventListener('click',function(ev){
     }
   }
   else if(d.tday!==undefined){showDay(+d.tday);}
+  else if(d.qpass!==undefined){openQuickPass(+d.qpass);}
+  else if(d.prepexpand!==undefined){HOME_PREP_OPEN_OVERRIDE=true;syncHomeTripHierarchy();}
+  else if(d.prepcollapse!==undefined){HOME_PREP_OPEN_OVERRIDE=false;syncHomeTripHierarchy();}
   else if(d.tdone!==undefined){
     var ps=d.tdone.split('_'),di=+ps[0],si=+ps[1];
     if(D[di]&&D[di].stops[si]){
@@ -6986,20 +7281,27 @@ document.addEventListener('click',function(ev){
 });
 
 function closeImgModal(){
-  var m=$('imgModal'),cap=$('imgModalCap');
+  var m=$('imgModal'),cap=$('imgModalCap'),cp=$('imgModalCopy');
   if(m){m.hidden=true;m.classList.remove('barcode-mode');}
   if(cap){cap.hidden=true;cap.textContent='';}
+  if(cp){cp.hidden=true;cp.textContent='';delete cp.dataset.code;}
 }
 document.addEventListener('click',function(ev){
+  if(ev.target.id==='imgModalCopy'){
+    var code=ev.target.dataset&&ev.target.dataset.code;
+    if(code)copyText(code,'已複製代碼：'+code);
+    return;
+  }
   var img=ev.target.closest&&ev.target.closest('.item-img');
   if(img){
     ev.preventDefault();
-    var m=$('imgModal'),cap=$('imgModalCap');
+    var m=$('imgModal'),cap=$('imgModalCap'),cp=$('imgModalCopy');
     $('imgModalPic').src=img.src;
     var isBc=img.getAttribute('data-barcode')==='1';
     if(m){m.classList.toggle('barcode-mode',isBc);m.hidden=false;}
     var capTxt=img.getAttribute('data-cap')||'';
     if(cap){cap.textContent=capTxt;cap.hidden=!capTxt;}
+    if(cp){cp.hidden=true;cp.textContent='';delete cp.dataset.code;}
     return;
   }
   if(ev.target.id==='imgModal'||ev.target.id==='imgModalPic'||ev.target.id==='imgModalClose')closeImgModal();
@@ -8354,6 +8656,7 @@ function rpack(){
       +'<span style="flex:1">'+E(c.t)+'</span>'
       +'<button class="x" data-pkx="'+i+'" type="button" title="刪除">×</button></div>';
   }).join('');
+  if(typeof syncHomeTripHierarchy==='function')syncHomeTripHierarchy();
 }
 if($('btnPackToggle'))$('btnPackToggle').onclick=function(){
   var bd=$('packBody');if(!bd)return;
@@ -8385,7 +8688,7 @@ function renderTodayCard(){
   var nextIdx=-1;
   for(var i=0;i<stops.length;i++){if(!stops[i].done){nextIdx=i;break;}}
   var headIc='<span class="ic-badge" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="9.5" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6"/><g class="an-compass"><polygon points="14,7.4 16.2,14 14,15.5 11.8,14" fill="var(--gold)"/><polygon points="14,20.6 16.2,14 14,15.5 11.8,14" fill="var(--acc)"/></g><circle cx="14" cy="14" r="1.3" fill="var(--card)"/></svg></span>';
-  var headTitle=headIc+(inTrip?('今日行程 · Day '+(dayIdx+1)+'（'+E(dayObj.t)+'）'):('下一趟出發 · Day 1 搶先看'));
+  var headTitle=headIc+(inTrip?('今日行程 · Day '+(dayIdx+1)+'（'+E(cleanDayTitle(dayObj.t))+'）'):('下一趟出發 · Day 1 搶先看'));
   var h='<div class="panel-head"><h2 class="panel-title">'+headTitle+'</h2>'
     +'<span class="prog">'+doneCnt+' / '+stops.length+' 站</span></div>';
   if(nextIdx<0){
@@ -8401,14 +8704,16 @@ function renderTodayCard(){
       +'<div class="today-stop-name">'+(nextIdx+1)+'. '+E(s.n)+'</div>'
       +(s.tm?'<span class="pill-badge">'+E(s.tm)+'</span>':'')+'</div>'
       +(s.note?'<p class="tk" style="margin-top:3px">'+E(s.note)+'</p>':'')
-      +(s.hop?'<p class="tk" style="margin-top:3px;color:var(--acc);font-weight:600">🚃 往下一站：'+E(s.hop)+'</p>':'')
+      +(s.hop?'<p class="tk" style="margin-top:3px;color:var(--acc);font-weight:600">'+uiIc('train')+' 往下一站：'+E(s.hop)+'</p>':'')
       +'<div class="today-acts">'
       +(inTrip?'<button type="button" data-tdone="'+dayIdx+'_'+nextIdx+'">✓ 標記已訪</button>':'')
-      +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">🧭 導航前往</a>'
+      +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">'+uiIc('nav')+' 導航前往</a>'
       +'<button type="button" data-tday="'+dayIdx+'">完整 Day '+(dayIdx+1)+' →</button>'
-      +'</div>';
+      +'</div>'
+      +renderQuickPassesHtml(dayIdx);
   }
   card.innerHTML=h;
+  if(typeof syncHomeTripHierarchy==='function')syncHomeTripHierarchy();
   if(typeof updatePassportPill==='function')updatePassportPill();
 }
 
@@ -8883,13 +9188,13 @@ function updateCountdown(){
   var el=$('tripCountdown');if(!el)return;
   var diff=getTripDayToday();
   if(diff<0){
-    el.textContent='⏳ 距離 2027/1/3 出發還有 '+(-diff)+' 天';
+    el.innerHTML=uiIc('clock')+' 距離 2027/1/3 出發還有 '+(-diff)+' 天';
   }else if(diff>=0&&diff<8){
-    el.textContent='🇯🇵 關西旅途進行中 · Day '+(diff+1)+' →';
+    el.innerHTML='關西旅途進行中 · Day '+(diff+1)+' →';
     el.style.cursor='pointer';
     el.onclick=function(){showDay(diff);};
   }else{
-    el.textContent='✨ 關西八日行回憶錄';
+    el.innerHTML=uiIc('spark')+' 關西八日行回憶錄';
   }
 }
 
@@ -9076,7 +9381,7 @@ var SFX_ON=true,SFX_CTX=null,CHIME_STEP=0,OMI_SFX_NODES=[];
 try{if(localStorage.getItem('osaka_sfx_v1')==='0')SFX_ON=false;}catch(_){}
 function syncSfxPill(){
   var b=$('heroSfxPill');if(!b)return;
-  b.textContent=SFX_ON?'🔔 音效開':'🔇 靜音';
+  b.innerHTML=SFX_ON?(uiIc('bell')+' 音效開'):(uiIc('mute')+' 靜音');
 }
 function withSfxCtx(fn,fromAsync){
   if(!SFX_ON)return;
@@ -9339,7 +9644,7 @@ function countStampedDays(){
 function updatePassportPill(){
   var b=$('heroPassportPill');if(!b)return;
   var n=countStampedDays();
-  b.textContent='⛩️ 御朱印 '+n+'/'+D.length;
+  b.innerHTML=uiIc('stamp')+' 御朱印 '+n+'/'+D.length;
 }
 var LAST_GOSHUIN_DAY=0;
 function openGoshuinModal(dayIdx){
