@@ -546,7 +546,7 @@ a.tel{
 .st.s1{border-color:transparent;color:var(--acc);background:var(--acc-tint)}
 .x,.ed-btn,.cp-btn{border:0;background:none;color:var(--mute-soft);font-size:18px;line-height:1;cursor:pointer;padding:6px}
 .x,.ed-btn{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
-.ed-btn{font-size:15px}
+.ed-btn{font-size:16px;color:var(--mute)}
 .cp-btn{
   font-size:12px;border:1px solid var(--line);background:var(--panel);
   color:var(--mute);min-height:34px;padding:6px 12px;border-radius:999px;white-space:nowrap;font-weight:600;
@@ -3392,6 +3392,25 @@ function S(n,q,o){
   if(Array.isArray(o.imgs)&&o.imgs.length)obj.imgs=o.imgs.slice();
   return obj;
 }
+function withEditAnchor(triggerEl,attrName,idx,formId,renderFn){
+  var anchorY=triggerEl?triggerEl.getBoundingClientRect().top:null;
+  renderFn();
+  if(idx<0)return;
+  var ef=$(formId);
+  if(!ef)return;
+  if(anchorY!==null){
+    var curBtn=document.querySelector('['+attrName+'="'+idx+'"]');
+    if(curBtn){
+      var delta=curBtn.getBoundingClientRect().top-anchorY;
+      if(Math.abs(delta)>2)window.scrollBy(0,delta);
+    }
+  }
+  var rect=ef.getBoundingClientRect();
+  var topSafe=72,botSafe=window.innerHeight-90;
+  if(rect.top<topSafe||rect.bottom>botSafe){
+    ef.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
 var toastT=null;
 function toast(msg){
   var t=$('toast');if(!t)return;
@@ -4044,20 +4063,10 @@ function renderDay(opts){
       +'<button class="x" data-ds="'+k+'" type="button" title="刪除">×</button>'
       +'</div></div>';
     if(s.note)h+='<p class="stop-note">'+E(s.note)+'</p>';
-    h+=renderItemImgs(s,s.n);
-    var stopHasPin=typeof s.lat==='number'&&typeof s.lng==='number'&&isFinite(s.lat)&&isFinite(s.lng);
-    var stopMapHref=E(safeHref(s.mapUrl,G(s.q||s.n)));
-    var stopNavHref=E(stopHasPin?N(s.lat+','+s.lng):N(s.q||s.n));
-    h+='<div class="btns">'
-      +'<button type="button" data-pin="'+k+'">📍 定位</button>'
-      +'<a href="'+stopMapHref+'" target="_blank" rel="noopener">Google 地圖</a>'
-      +(isFoodStop(s)?'<a class="tb-btn" href="'+E(TB(s.q||s.n,x.t))+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查在地評分（3.5+ 高水準）">🍜 Tabelog</a>':'')
-      +'<a class="go" href="'+stopNavHref+'" target="_blank" rel="noopener">大眾運輸導航</a>'
-      +'</div>';
     if(EDIT_K===k){
       var dayOpts=D.map(function(dd,di){return '<option value="'+di+'"'+(di===CUR?' selected':'')+'>Day '+(di+1)+'（'+E(dd.d)+'）</option>';}).join('');
       var editPosOpts=x.stops.map(function(stItem,si){return '<option value="'+si+'"'+(si===k?' selected':'')+'>排在第 '+(si+1)+' 站</option>';}).join('');
-      h+='<div class="edit-form">'
+      h+='<div class="edit-form" id="itinEditForm">'
         +'<input class="w" id="en" value="'+E(s.n)+'" data-orig-n="'+E(s.n)+'" placeholder="貼上 Google Maps 連結，或輸入景點名稱">'
         +'<p class="tk" id="eParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>'
         +'<input class="half" id="etm" value="'+E(s.tm||'')+'" placeholder="時間（選填）">'
@@ -4077,6 +4086,18 @@ function renderDay(opts){
         +'<button class="btn-sm" data-save="'+k+'" type="button">儲存修改</button>'
         +'<button class="btn-sm sec" data-cancel="1" type="button">取消</button>'
         +'</div></div>';
+      h+=renderItemImgs(s,s.n);
+    }else{
+      h+=renderItemImgs(s,s.n);
+      var stopHasPin=typeof s.lat==='number'&&typeof s.lng==='number'&&isFinite(s.lat)&&isFinite(s.lng);
+      var stopMapHref=E(safeHref(s.mapUrl,G(s.q||s.n)));
+      var stopNavHref=E(stopHasPin?N(s.lat+','+s.lng):N(s.q||s.n));
+      h+='<div class="btns">'
+        +'<button type="button" data-pin="'+k+'">📍 定位</button>'
+        +'<a href="'+stopMapHref+'" target="_blank" rel="noopener">Google 地圖</a>'
+        +(isFoodStop(s)?'<a class="tb-btn" href="'+E(TB(s.q||s.n,x.t))+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查在地評分（3.5+ 高水準）">🍜 Tabelog</a>':'')
+        +'<a class="go" href="'+stopNavHref+'" target="_blank" rel="noopener">大眾運輸導航</a>'
+        +'</div>';
     }
     h+='</article>';
     if(s.hop&&k<x.stops.length-1)h+='<div class="hop-wrap"><div class="hop-pill">🚃 <b>前往下一站：</b>'+E(s.hop)+'</div></div>';
@@ -4737,10 +4758,9 @@ function rw(autoFit){
       +'<button class="x" data-wx="'+w.i+'" type="button" title="刪除">×</button></div></div>'
       +rateRow
       +'<div class="place-meta-line">'+metaParts.join('<span>·</span>')+'</div>'
-      +(w.m?'<div class="wcard-memo">'+lk(w.m)+'</div>':'')
-      +renderItemImgs(w,w.n);
+      +(w.m?'<div class="wcard-memo">'+lk(w.m)+'</div>':'');
     if(EDIT_WISH===w.i){
-      h+='<div class="edit-form">'
+      h+='<div class="edit-form" id="wishEditForm">'
         +'<input class="w" id="ewn" value="'+E(w.n)+'" data-orig-n="'+E(w.n)+'" placeholder="貼上 Google Maps 連結，或輸入地點名稱">'
         +'<p class="tk" id="ewParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>'
         +'<select class="half" id="ewa">'+WAREAS.slice(1).map(function(ar){return '<option value="'+E(ar)+'"'+(w.a===ar?' selected':'')+'>'+E(ar)+'</option>'}).join('')+'</select>'
@@ -4757,8 +4777,10 @@ function rw(autoFit){
         +'<div class="edit-acts">'
         +'<button class="btn-sm" data-wsave="'+w.i+'" type="button">儲存修改</button>'
         +'<button class="btn-sm sec" data-wcancel="1" type="button">取消</button>'
-        +'</div></div>';
+        +'</div></div>'
+        +renderItemImgs(w,w.n);
     }else{
+      h+=renderItemImgs(w,w.n);
       h+='<div class="card-acts">'
         +(hasPin?'<button type="button" data-wpin="'+w.i+'">📍 定位</button>':'')
         +'<a href="'+mapHref+'" target="_blank" rel="noopener">🗺️ Google</a>'
@@ -4870,7 +4892,7 @@ function rt(){
     var chips=codes.length?'<div class="code-chips">'+codes.map(function(c){return '<button class="code-chip" data-cp="'+E(c)+'" data-cpmsg="已複製代碼" type="button">📋 '+E(c)+'</button>'}).join('')+'</div>':'';
     var editHtml='';
     if(EDIT_TX===i){
-      editHtml='<div class="edit-form">'
+      editHtml='<div class="edit-form" id="tixEditForm">'
         +'<input class="w" id="etn" value="'+E(t.t)+'" placeholder="票券名稱">'
         +'<select class="w" id="etg">'+TG_LIST.map(function(g){return '<option'+(t.g===g?' selected':'')+'>'+g+'</option>'}).join('')+'</select>'
         +'<textarea class="w" id="etd" style="min-height:76px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:11px;background:var(--card);color:var(--ink)" placeholder="日期、金額、訂位代號、連結…">'+E(t.d||'')+'</textarea>'
@@ -4886,7 +4908,7 @@ function rt(){
       +'<button class="ed-btn" data-ted="'+i+'" type="button" title="編輯">✎</button>'
       +'<button class="x" data-tx="'+i+'" type="button" title="刪除">×</button></div></div>'
       +'<div class="cv" style="margin-top:4px;line-height:1.7">'+lk(t.d)+'</div>'
-      +renderItemImgs(t,t.t)+editHtml
+      +editHtml+renderItemImgs(t,t.t)
       +(codes.length?'<div class="tx-stub-perf">'+chips+'</div>':'<div style="height:12px"></div>')+'</div>';
   }).join('')||'<p class="tk">尚無項目</p>';
 }
@@ -5107,10 +5129,9 @@ function re(){
       +'<div style="display:flex;align-items:center;gap:2px;flex:none">'
       +'<button class="ed-btn" data-eed="'+i+'" type="button" title="編輯">✎</button>'
       +'<button class="x" data-ex="'+i+'" type="button" title="刪除">×</button></div></div>'
-      +(e.note?'<div class="cv">'+lk(e.note)+'</div>':'')
-      +renderItemImgs(e,e.n);
+      +(e.note?'<div class="cv">'+lk(e.note)+'</div>':'');
     if(EDIT_EX===i){
-      h+='<div class="edit-form">'
+      h+='<div class="edit-form" id="costEditForm">'
         +'<input class="w" id="een" value="'+E(e.n)+'" placeholder="支出項目名稱">'
         +'<input class="w" id="eenote" value="'+E(e.note||'')+'" placeholder="備註（品項摘要、日期、免稅紀錄…）">'
         +'<input class="half" id="eea" type="number" inputmode="decimal" min="0" value="'+e.a+'" placeholder="金額">'
@@ -5120,8 +5141,10 @@ function re(){
         +'<div class="edit-acts">'
         +'<button class="btn-sm" data-esave="'+i+'" type="button">儲存修改</button>'
         +'<button class="btn-sm sec" data-ecancel="1" type="button">取消</button>'
-        +'</div></div>';
+        +'</div></div>'
+        +renderItemImgs(e,e.n);
     }else{
+      h+=renderItemImgs(e,e.n);
       h+='<div class="l2"><input type="number" inputmode="decimal" min="0" value="'+e.a+'" data-a="'+i+'">'
         +'<select data-c="'+i+'"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select>'
         +'<span class="cv">'+o+'</span>'
@@ -6332,7 +6355,7 @@ document.addEventListener('click',function(ev){
     EDIT_K=(EDIT_K===+d.ed)?-1:+d.ed;
     resetItinEditParse();
     DRAFT_IMGS.edit=(EDIT_K>=0)?getImgs(D[CUR].stops[EDIT_K]).slice():[];
-    renderDay();
+    withEditAnchor(t,'data-ed',EDIT_K,'itinEditForm',renderDay);
   }
   else if(d.cancel!==undefined){EDIT_K=-1;resetItinEditParse();DRAFT_IMGS.edit=[];renderDay()}
   else if(d.syncq!==undefined){
@@ -6535,7 +6558,7 @@ document.addEventListener('click',function(ev){
     EDIT_WISH=(EDIT_WISH===+d.wed)?-1:+d.wed;
     resetWishEditParse();
     DRAFT_IMGS.wishEdit=(EDIT_WISH>=0)?getImgs(WISH[EDIT_WISH]).slice():[];
-    rw(false);
+    withEditAnchor(t,'data-wed',EDIT_WISH,'wishEditForm',function(){rw(false);});
   }
   else if(d.wcancel!==undefined){EDIT_WISH=-1;resetWishEditParse();DRAFT_IMGS.wishEdit=[];rw(false)}
   else if(d.wsave!==undefined){
@@ -6665,26 +6688,9 @@ document.addEventListener('click',function(ev){
     if(BUY[bi]){BUY[bi].d=!BUY[bi].d;sv('buy',BUY);rb();toast(BUY[bi].d?'✓ 已標記買到了！':'已改回未買');}
   }
   else if(d.bed!==undefined){
-    var nextEd=(EDIT_BUY===+d.bed)?-1:+d.bed;
-    var anchorY=t.getBoundingClientRect().top;
-    EDIT_BUY=nextEd;
+    EDIT_BUY=(EDIT_BUY===+d.bed)?-1:+d.bed;
     DRAFT_IMGS.buyEdit=(EDIT_BUY>=0)?getImgs(BUY[EDIT_BUY]).slice():[];
-    rb();
-    if(EDIT_BUY>=0){
-      var ef=$('buyEditForm');
-      if(ef){
-        var curBtn=document.querySelector('[data-bed="'+EDIT_BUY+'"]');
-        if(curBtn){
-          var delta=curBtn.getBoundingClientRect().top-anchorY;
-          if(Math.abs(delta)>2)window.scrollBy(0,delta);
-        }
-        var rect=ef.getBoundingClientRect();
-        var topSafe=72,botSafe=window.innerHeight-90;
-        if(rect.top<topSafe||rect.bottom>botSafe){
-          ef.scrollIntoView({behavior:'smooth',block:'center'});
-        }
-      }
-    }
+    withEditAnchor(t,'data-bed',EDIT_BUY,'buyEditForm',rb);
   }
   else if(d.bcancel!==undefined){EDIT_BUY=-1;DRAFT_IMGS.buyEdit=[];rb()}
   else if(d.bsave!==undefined){
@@ -6750,7 +6756,7 @@ document.addEventListener('click',function(ev){
   else if(d.ted!==undefined){
     EDIT_TX=(EDIT_TX===+d.ted)?-1:+d.ted;
     DRAFT_IMGS.tixEdit=(EDIT_TX>=0)?getImgs(TX[EDIT_TX]).slice():[];
-    rt();
+    withEditAnchor(t,'data-ted',EDIT_TX,'tixEditForm',rt);
   }
   else if(d.tcancel!==undefined){EDIT_TX=-1;DRAFT_IMGS.tixEdit=[];rt()}
   else if(d.tsave!==undefined){
@@ -6772,7 +6778,7 @@ document.addEventListener('click',function(ev){
   else if(d.eed!==undefined){
     EDIT_EX=(EDIT_EX===+d.eed)?-1:+d.eed;
     DRAFT_IMGS.costEdit=(EDIT_EX>=0)?getImgs(EX.items[EDIT_EX]).slice():[];
-    re();
+    withEditAnchor(t,'data-eed',EDIT_EX,'costEditForm',re);
   }
   else if(d.ecancel!==undefined){EDIT_EX=-1;DRAFT_IMGS.costEdit=[];re()}
   else if(d.esave!==undefined){
