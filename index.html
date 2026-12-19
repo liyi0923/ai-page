@@ -1037,16 +1037,7 @@ a.tel{
   border-color:#485938 !important;color:#394a2b !important;background:#f3f7ec !important;
 }
 .btn-sm:disabled{opacity:.52;pointer-events:none}
-/* 和紙彈窗專屬按鈕色（深色模式下依然保持高對比和紙精品感） */
-.goshuin-card .btn-sm,.passport-card .btn-sm{
-  background:#5d7049;color:#fffef9;border-color:transparent;
-}
-.goshuin-card .btn-sm.sec,.passport-card .btn-sm.sec{
-  background:#f2ebe0;color:#39442c;border:1px solid rgba(178,138,79,.38);
-}
-.goshuin-card .cp-btn,.passport-card .cp-btn{
-  background:#f2ebe0;color:#485938;border:1px solid rgba(178,138,79,.38);
-}
+/* 和紙彈窗專屬按鈕色已隨御朱印帳移除 */
 .sheet-scroll{
   flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;padding-right:2px;
@@ -1106,12 +1097,6 @@ a.tel{
 .itin-prog-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px;font-size:12px}
 .itin-prog-lbl{color:var(--mute);font-weight:600}
 .itin-prog-lbl b{color:var(--acc);font-family:var(--mono)}
-.goshuin-pill{
-  border:1px solid rgba(194,75,51,.45);background:rgba(194,75,51,.10);color:#b9432c;
-  border-radius:999px;padding:3px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
-  white-space:nowrap;flex:none;
-}
-:root[data-theme="dark"] .goshuin-pill{background:rgba(234,124,99,.18);color:#ffaa96;border-color:rgba(234,124,99,.45)}
 .itin-track{position:relative;height:22px;display:flex;align-items:center}
 .itin-track-line{position:absolute;left:6px;right:6px;height:4px;border-radius:999px;background:var(--panel);overflow:hidden}
 .itin-track-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--gold));transition:width .48s cubic-bezier(.22,1,.36,1)}
@@ -1126,67 +1111,6 @@ a.tel{
   position:absolute;top:-5px;left:0%;transform:translateX(-50%);z-index:2;pointer-events:none;
   width:24px;height:16px;transition:left .52s cubic-bezier(.22,1,.36,1);
   filter:drop-shadow(0 2px 4px rgba(36,44,24,.28));
-}
-/* ⛩️ 單日全破關京都御朱印慶祝彈窗 */
-.goshuin-card{
-  background:linear-gradient(180deg,#fffef8 0%,#f5eee0 100%);color:#262d1c;
-  width:100%;max-width:390px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  border-radius:26px;padding:24px 20px 20px;text-align:center;
-  border:2px solid #b28a4f;box-shadow:0 24px 60px rgba(18,22,14,.42),inset 0 0 0 5px #fffef8,inset 0 0 0 6.5px rgba(93,112,73,.34);
-  animation:omiUnfurl .42s cubic-bezier(.22,1,.36,1) both;
-}
-.goshuin-stamp{
-  width:92px;height:92px;margin:6px auto 12px;border-radius:50%;
-  border:3px double #c24b33;color:#c24b33;background:rgba(194,75,51,.06);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-family:var(--serif);font-weight:700;letter-spacing:.12em;
-  box-shadow:0 6px 18px rgba(194,75,51,.16);
-  animation:hankoSlam .52s cubic-bezier(.22,1,.36,1) .08s both;
-}
-.goshuin-stamp b{font-size:24px;line-height:1.1}
-.goshuin-stamp span{font-size:10.5px;margin-top:2px;letter-spacing:.2em}
-.goshuin-title{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.08em;margin:0 0 6px;color:#262d1c}
-.goshuin-meta{font-size:13px;color:#5c644c;margin:0 0 14px;line-height:1.6}
-/* 📖 關西八日御朱印收集冊 */
-.passport-card{
-  background:linear-gradient(180deg,#fffef9 0%,#f5efe1 100%);color:#262d1c;
-  width:100%;max-width:440px;border-radius:26px;padding:20px 18px 18px;text-align:center;
-  border:1.5px solid rgba(178,138,79,.5);box-shadow:0 24px 60px rgba(18,22,14,.42);
-  max-height:90vh;overflow-y:auto;animation:omiUnfurl .36s cubic-bezier(.22,1,.36,1) both;
-}
-.passport-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;text-align:left}
-.passport-head h3{font-family:var(--serif);font-size:18px;margin:0;color:#262d1c;letter-spacing:.05em}
-.passport-head small{display:block;font-size:11.5px;color:#6c705d;margin-top:2px}
-.passport-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 14px}
-@media (max-width:410px){.passport-grid{grid-template-columns:repeat(2,1fr)}}
-.p-slot{
-  border:1px solid rgba(178,138,79,.32);background:#fffdf8;border-radius:15px;
-  padding:10px 6px 8px;cursor:pointer;font:inherit;color:#2b3021;
-  display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;
-}
-.p-slot.stamped{
-  background:linear-gradient(180deg,#fffdf8 0%,#fdf4ec 100%);
-  border-color:rgba(194,75,51,.44);box-shadow:0 4px 12px rgba(194,75,51,.10);
-}
-.p-seal{
-  width:52px;height:52px;border-radius:50%;
-  border:1.6px dashed rgba(178,138,79,.5);color:#9c8f78;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-family:var(--serif);font-weight:700;line-height:1.05;
-}
-.p-seal b{font-size:15px;letter-spacing:.08em}
-.p-seal span{font-size:9px;margin-top:1px;letter-spacing:.08em}
-.p-slot.stamped .p-seal{
-  border:2.2px double #c24b33;color:#c24b33;background:rgba(194,75,51,.07);
-  transform:rotate(-7deg);box-shadow:inset 0 0 0 1px rgba(194,75,51,.22);
-}
-.p-day{font-family:var(--mono);font-size:10px;font-weight:700;color:#6c705d}
-.p-prog{font-size:10.5px;color:#546840;font-weight:600}
-.p-slot.stamped .p-prog{color:#c24b33}
-.passport-master{
-  padding:10px 12px;border-radius:14px;margin-bottom:12px;
-  background:linear-gradient(135deg,rgba(217,161,59,.22),rgba(194,75,51,.14));
-  border:1px solid rgba(178,138,79,.55);font-family:var(--serif);font-size:13.5px;font-weight:700;color:#7a4a18;
 }
 /* 📊 旅費動態和風甜甜圈儀表板 */
 .cost-donut-card{
@@ -1910,7 +1834,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   .flight-plane,.ai-pulse-btn::after,.crane-svg,.typing-dots i,.bnav button[aria-selected="true"] .ic svg,
   .fx-swap,.prog-fill::after,.an-daruma,.an-ferris,.an-deer,.an-lantern,.an-shrine-ltn,.an-wave,.an-star,.an-star-2,.an-pin,.an-radar,.an-coin,.an-tix,.an-bag,.an-plane-arc,
   .tl-item.is-next .tl-node::after,.an-compass,.an-shutter,.an-taxi-bob,.an-taxi-drive,.an-eq1,.an-eq2,.an-eq3,.an-chk-draw,.an-luggage,.an-sync-spin,.an-bot-bob,.an-bot-eye,.ky-pg-glow,.ky-pg-glow-2,.ky-sun-halo,.hero-petals i,.eq-bars i,.sp-burst i,
-  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.goshuin-card,.goshuin-stamp,.passport-card,.is-speaking,.view,.sheet,.scan-res,.voice-btn.listening,.hero-snow i,.hero-rain i,.buy-card.just-stamped .buy-stamp,.washi-confetti i,main>div.slide-l,main>div.slide-r,#day.day-flip-l,#day.day-flip-r,#imgModal:not([hidden]),#imgModal:not([hidden]) img,.modal-bg:not([hidden]),.modal-bg:not([hidden]) .driver-card,.modal-bg.sheet-bg:not([hidden]) .jp-sheet{animation:none !important}
+  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.is-speaking,.view,.sheet,.scan-res,.voice-btn.listening,.hero-snow i,.hero-rain i,.buy-card.just-stamped .buy-stamp,.washi-confetti i,main>div.slide-l,main>div.slide-r,#day.day-flip-l,#day.day-flip-r,#imgModal:not([hidden]),#imgModal:not([hidden]) img,.modal-bg:not([hidden]),.modal-bg:not([hidden]) .driver-card,.modal-bg.sheet-bg:not([hidden]) .jp-sheet{animation:none !important}
   .bnav-slider{transition:none !important}
 }
 #toast{
@@ -2260,12 +2184,13 @@ body.modal-open{overflow:hidden;overscroll-behavior:none}
   .fab-edit{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 }
 /* ===== v22 Motion & Practical Upgrades (1–7, 9, 10) ===== */
-@keyframes viewSlideL{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:none}}
-@keyframes viewSlideR{from{opacity:0;transform:translate3d(-18px,0,0)}to{opacity:1;transform:none}}
-main>div.slide-l{animation:viewSlideL .24s cubic-bezier(.22,1,.36,1)}
-main>div.slide-r{animation:viewSlideR .24s cubic-bezier(.22,1,.36,1)}
+@keyframes viewSlideL{from{opacity:.35;transform:translate3d(22px,0,0)}to{opacity:1;transform:none}}
+@keyframes viewSlideR{from{opacity:.35;transform:translate3d(-22px,0,0)}to{opacity:1;transform:none}}
+main>div.slide-l{animation:viewSlideL .2s cubic-bezier(.22,1,.36,1)}
+main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
 #day.day-flip-l{animation:viewSlideL .22s cubic-bezier(.22,1,.36,1)}
 #day.day-flip-r{animation:viewSlideR .22s cubic-bezier(.22,1,.36,1)}
+#day{will-change:transform,opacity}
 :root .home-hero[data-sky="snow"] .hero-scene .ky-sky1{stop-color:#cad6d9}
 :root .home-hero[data-sky="snow"] .hero-scene .ky-sky2{stop-color:#e9eef0}
 :root .home-hero[data-sky="snow"] .hero-scene .ky-sky3{stop-color:#dce3d8}
@@ -2319,7 +2244,7 @@ main>div.slide-r{animation:viewSlideR .24s cubic-bezier(.22,1,.36,1)}
 #imgModal:not([hidden]){animation:modalFadeIn .18s ease}
 #imgModal:not([hidden]) img{animation:modalZoomIn .24s cubic-bezier(.22,1,.36,1)}
 .modal-bg:not([hidden]){animation:modalFadeIn .18s ease}
-.modal-bg:not([hidden]) .driver-card,.modal-bg:not([hidden]) .goshuin-card,.modal-bg:not([hidden]) .passport-card,.modal-bg:not([hidden]) .plan-card{animation:modalZoomIn .24s cubic-bezier(.22,1,.36,1)}
+.modal-bg:not([hidden]) .driver-card,.modal-bg:not([hidden]) .plan-card{animation:modalZoomIn .24s cubic-bezier(.22,1,.36,1)}
 .modal-bg.sheet-bg:not([hidden]) .jp-sheet{animation:sheetSlideUp .26s cubic-bezier(.22,1,.36,1)}
 .driver-extra-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 #toast.has-undo{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;padding:7px 10px 7px 16px}
@@ -2425,8 +2350,7 @@ main>div.slide-r{animation:viewSlideR .24s cubic-bezier(.22,1,.36,1)}
         <div class="hero-pills">
           <span class="meta-pill acc" id="tripCountdown">計算倒數中…</span>
           <span class="meta-pill tnum" id="jpClockPill"></span>
-          <button class="meta-pill hero-pill-btn gold" id="heroPassportPill" type="button" title="打開關西八日御朱印收集冊">御朱印 0/8</button>
-          <button class="meta-pill hero-pill-btn" id="heroSfxPill" type="button" title="開關和風微音效（風鈴・御朱印）">音效開</button>
+          <button class="meta-pill hero-pill-btn" id="heroSfxPill" type="button" title="開關和風微音效（風鈴・完成提示）">音效開</button>
           <span class="meta-pill" id="topSyncMeta" style="display:none"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 尚無同步紀錄</span>
           <span class="meta-pill warn" id="offlineMeta" style="display:none"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.17-2.69M19 13a10 10 0 0 0-2.06-1.5M12 20h.01"/></svg> 離線快取中</span>
         </div>
@@ -3340,29 +3264,6 @@ main>div.slide-r{animation:viewSlideR .24s cubic-bezier(.22,1,.36,1)}
   </div>
 </div>
 
-<div id="goshuinModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-label="單日完走御朱印" style="z-index:97">
-  <div class="goshuin-card">
-    <div id="goshuinBody"></div>
-    <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
-      <button class="btn-sm sec" id="goshuinOpenPass" type="button" style="flex:1"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg> 八日收集冊</button>
-      <button class="btn-sm" id="goshuinClose" type="button" style="width:100%"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.8L18.5 9.6l-4.7 1.8L12 16.2l-1.8-4.8L5.5 9.6l4.7-1.8L12 3z"/></svg> 收進回憶</button>
-    </div>
-  </div>
-</div>
-
-<div id="passportModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-label="關西八日御朱印收集冊" style="z-index:97">
-  <div class="passport-card">
-    <div class="passport-head">
-      <div>
-        <h3><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg> 關西八日御朱印帳</h3>
-        <small id="passportSub">每完走一天所有景點，即自動蓋下當日專屬朱印</small>
-      </div>
-      <button class="cp-btn" id="passportClose" type="button">✕ 關閉</button>
-    </div>
-    <div id="passportBody"></div>
-  </div>
-</div>
-
 <div id="lockerModal" class="modal-bg sheet-bg" hidden role="dialog" aria-modal="true" aria-label="寄物櫃與集合點定位記憶卡" style="z-index:97">
   <div class="jp-sheet">
     <div class="jp-sheet-head">
@@ -4206,10 +4107,17 @@ var CUR=0,EDIT_K=-1,EDIT_TX=-1,EDIT_EX=-1,EDIT_WISH=-1,EDIT_BUY=-1,WISH_AREA='�
 var dayTabs=$('dayTabs'),box=$('day');
 var VIEWS=['home','itin','tix','cost','wish','buy','info'];
 
-function syncDayTabActive(){
+function syncDayTabActive(smooth){
   var tabs=dayTabs.children;
   for(var j=0;j<tabs.length;j++)tabs[j].setAttribute('aria-selected',j===CUR?'true':'false');
-  if(tabs[CUR])dayTabs.scrollLeft=Math.max(0,tabs[CUR].offsetLeft-(dayTabs.clientWidth-tabs[CUR].offsetWidth)/2);
+  if(tabs[CUR]){
+    var target=Math.max(0,tabs[CUR].offsetLeft-(dayTabs.clientWidth-tabs[CUR].offsetWidth)/2);
+    if(smooth&&typeof dayTabs.scrollTo==='function'){
+      try{dayTabs.scrollTo({left:target,behavior:'smooth'});}catch(_){dayTabs.scrollLeft=target;}
+    }else{
+      dayTabs.scrollLeft=target;
+    }
+  }
 }
 
 function buildDayTabs(){
@@ -4346,6 +4254,7 @@ if($('btnTodoToggle'))$('btnTodoToggle').onclick=function(){
   $('btnTodoToggle').textContent=bd.hidden?'展開':'收合';
 };
 
+var ITIN_MAP_DEBOUNCE=null;
 function showDay(i,keepScroll){
   if(i<0||i>=D.length)i=0;
   var prevDay=CUR;
@@ -4355,33 +4264,64 @@ function showDay(i,keepScroll){
   resetItinEditParse();
   if(CUR_VIEW!=='itin')switchView('itin',true);
   else{
-    syncDayTabActive();
-    renderDay({animate:true,dir:(prevDay!==i?(i>prevDay?'l':'r'):'')});
-    refreshItinMap();
+    syncDayTabActive(true);
+    renderDay({animate:false,dir:(prevDay!==i?(i>prevDay?'l':'r'):'')});
+    clearTimeout(ITIN_MAP_DEBOUNCE);
+    ITIN_MAP_DEBOUNCE=setTimeout(function(){
+      if(CUR_VIEW==='itin')refreshItinMap(true);
+    },90);
   }
   try{if(location.hash!=='#day'+(i+1))history.replaceState(null,'','#day'+(i+1))}catch(e){}
   if(!keepScroll)try{window.scrollTo(0,0)}catch(e){}
 }
-(function bindItinSwipe(){
-  var el=$('view-itin');if(!el)return;
-  var sx=0,sy=0,st=0,active=false;
-  el.addEventListener('touchstart',function(ev){
-    if(ev.touches.length!==1){active=false;return;}
+/* 單一滑動切換控制器：即時跟手拖曳回饋＋避免雙重監聽跳天 */
+(function initSingleItinSwipe(){
+  var vi=$('view-itin');if(!vi)return;
+  var sx=0,sy=0,st=0,dx=0,dy=0,locked='',active=false;
+  vi.addEventListener('touchstart',function(ev){
+    if(EDIT_K>=0||!ev.touches||ev.touches.length!==1){active=false;return;}
     var tg=ev.target;
-    if(tg&&tg.closest&&tg.closest('#itinMap,.map-card,.img-gal,input,textarea,select,button,a')){active=false;return;}
-    sx=ev.touches[0].clientX;sy=ev.touches[0].clientY;st=Date.now();active=true;
+    if(tg&&tg.closest&&tg.closest('#itinMap,.map-card,.tabs,.img-gal,.edit-form,.itin-quick-passes,input,textarea,select,button,a')){active=false;return;}
+    var x0=ev.touches[0].clientX,w=window.innerWidth||390;
+    if(x0<20||x0>w-20){active=false;return;}
+    sx=x0;sy=ev.touches[0].clientY;st=Date.now();dx=0;dy=0;locked='';active=true;
   },{passive:true});
-  el.addEventListener('touchend',function(ev){
-    if(!active||!ev.changedTouches.length)return;
-    active=false;
-    var dx=ev.changedTouches[0].clientX-sx;
-    var dy=ev.changedTouches[0].clientY-sy;
-    var dt=Date.now()-st;
-    if(dt<550&&Math.abs(dx)>=64&&Math.abs(dx)>Math.abs(dy)*1.7){
-      if(dx<0&&CUR<D.length-1)showDay(CUR+1);
-      else if(dx>0&&CUR>0)showDay(CUR-1);
+  vi.addEventListener('touchmove',function(ev){
+    if(!active||!ev.touches||ev.touches.length!==1)return;
+    dx=ev.touches[0].clientX-sx;dy=ev.touches[0].clientY-sy;
+    if(!locked){
+      if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
+      if(Math.abs(dx)>Math.abs(dy)*1.25)locked='x';
+      else{locked='y';active=false;return;}
+    }
+    if(locked==='x'&&$('day')){
+      var atEdge=(dx>0&&CUR===0)||(dx<0&&CUR===D.length-1);
+      var move=atEdge?(dx*0.22):(dx*0.55);
+      move=Math.max(-96,Math.min(96,move));
+      $('day').style.transition='none';
+      $('day').style.transform='translate3d('+move.toFixed(1)+'px,0,0)';
     }
   },{passive:true});
+  function endSwipe(){
+    if(!active&&locked!=='x')return;
+    var dayEl=$('day'),dt=Date.now()-st,shouldFlip=false,nextIdx=CUR;
+    if(locked==='x'&&Math.abs(dx)>=58&&dt<650){
+      if(dx<0&&CUR<D.length-1){shouldFlip=true;nextIdx=CUR+1;}
+      else if(dx>0&&CUR>0){shouldFlip=true;nextIdx=CUR-1;}
+    }
+    active=false;locked='';dx=0;dy=0;
+    if(shouldFlip){
+      if(dayEl){dayEl.style.transition='';dayEl.style.transform='';}
+      sfxSky();
+      showDay(nextIdx,true);
+    }else if(dayEl){
+      dayEl.style.transition='transform .2s cubic-bezier(.22,1,.36,1)';
+      dayEl.style.transform='translate3d(0,0,0)';
+      setTimeout(function(){if(dayEl){dayEl.style.transition='';dayEl.style.transform='';}},210);
+    }
+  }
+  vi.addEventListener('touchend',endSwipe,{passive:true});
+  vi.addEventListener('touchcancel',endSwipe,{passive:true});
 })();
 
 function dayEmblemSvg(idx){
@@ -4453,7 +4393,7 @@ function renderDay(opts){
     var pw=$('itinProgWrap'),tot=x.stops.length,pct=tot?Math.round(doneCnt/tot*100):0;
     var trainLeft=tot<=1?(doneCnt?96:4):Math.max(4,Math.min(96,pct));
     var needBuild=pw.getAttribute('data-day')!==String(CUR)||pw.getAttribute('data-tot')!==String(tot)||!pw.querySelector('.itin-mini-train');
-    var gBtn=(tot>0&&doneCnt===tot)?('<button class="goshuin-pill" id="btnViewGoshuin" type="button">'+uiIc('stamp')+' 看完走御朱印</button>'):('<button class="goshuin-pill" id="btnOpenPassportItin" type="button">'+uiIc('book')+' 御朱印帳 '+countStampedDays()+'/8</button>');
+    var gBtn='';
     if(needBuild){
       var dotsH='';
       for(var di=0;di<tot;di++){
@@ -4461,24 +4401,20 @@ function renderDay(opts){
         dotsH+='<span class="'+dCls+'" title="'+E(x.stops[di].n)+'"></span>';
       }
       pw.setAttribute('data-day',String(CUR));pw.setAttribute('data-tot',String(tot));
-      pw.innerHTML='<div class="itin-prog-top"><span class="itin-prog-lbl" id="itinProgLbl">'+uiIc('train')+' 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站（'+pct+'%）</span><span id="itinProgAct">'+gBtn+'</span></div>'
+      pw.innerHTML='<div class="itin-prog-top"><span class="itin-prog-lbl" id="itinProgLbl">'+uiIc('train')+' 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站（'+pct+'%）</span></div>'
         +'<div class="itin-track"><div class="itin-track-line"><div class="itin-track-fill" style="width:'+pct+'%"></div></div>'
         +'<div class="itin-track-dots">'+dotsH+'</div>'
         +dayVehicleSvg(CUR,trainLeft)+'</div>';
     }else{
-      var lblEl=$('itinProgLbl'),actEl=$('itinProgAct'),fillEl=pw.querySelector('.itin-track-fill'),trEl=pw.querySelector('.itin-mini-train'),dotEls=pw.querySelectorAll('.itin-dot');
+      var lblEl=$('itinProgLbl'),fillEl=pw.querySelector('.itin-track-fill'),trEl=pw.querySelector('.itin-mini-train'),dotEls=pw.querySelectorAll('.itin-dot');
       if(lblEl)lblEl.innerHTML=uiIc('train')+' 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站（'+pct+'%）';
-      if(actEl)actEl.innerHTML=gBtn;
       if(fillEl)fillEl.style.width=pct+'%';
       if(trEl)trEl.style.left=trainLeft+'%';
       for(var dj=0;dj<dotEls.length;dj++){
         dotEls[dj].className='itin-dot'+(x.stops[dj]&&x.stops[dj].done?' done':(dj===firstTodoIdx?' next':''));
       }
     }
-    if($('btnViewGoshuin'))$('btnViewGoshuin').onclick=function(){openGoshuinModal(CUR);};
-    if($('btnOpenPassportItin'))$('btnOpenPassportItin').onclick=openPassportModal;
   }
-  updatePassportPill();
   if($('day8TaxBanner'))$('day8TaxBanner').hidden=!(CUR===D.length-1||String(x.d||'').indexOf('1/10')!==-1);
   var h='<div class="timeline">';
   x.stops.forEach(function(s,k){
@@ -4583,7 +4519,7 @@ function makeTileLayer(map){
   });
   gRoad.addTo(map);
 }
-function refreshItinMap(){
+function refreshItinMap(instant){
   var el=$('itinMap');
   if(!el||el.offsetParent===null)return;
   if(typeof L==='undefined'){
@@ -4617,8 +4553,8 @@ function refreshItinMap(){
     L.polyline(pts,{color:'#5d7049',weight:3.5,opacity:0.85,dashArray:'6,6'}).addTo(ITIN_LAYER);
   }
   if(!bounds.length)bounds.push(HOTEL_POS);
-  if(bounds.length===1)ITIN_MAP.setView(bounds[0],14);
-  else ITIN_MAP.fitBounds(bounds,{padding:[28,28],maxZoom:15});
+  if(bounds.length===1)ITIN_MAP.setView(bounds[0],14,{animate:!instant});
+  else ITIN_MAP.fitBounds(bounds,{padding:[28,28],maxZoom:15,animate:!instant});
 }
 window.refreshItinMap=refreshItinMap;
 
@@ -6954,7 +6890,7 @@ document.addEventListener('click',function(ev){
       if(stObj.done){spawnSparkle(t);sfxPop();}
       sv('itin',D);renderDay({popIdx:dk});renderTodayCard();
       var nowAll=D[CUR].stops.length>0&&D[CUR].stops.every(function(s){return!!s.done});
-      if(!wasAll&&nowAll){openGoshuinModal(CUR);}
+      if(!wasAll&&nowAll){spawnWashiConfetti();sfxGoshuin();toast('Day '+(CUR+1)+' 全部站點完走！');}
       else toast(stObj.done?'✓ 已標記造訪：'+stObj.n:'已取消造訪標記');
     }
   }
@@ -7597,7 +7533,7 @@ document.addEventListener('click',function(ev){
       sv('itin',D);renderTodayCard();
       if(CUR===di)renderDay();
       var nowAllT=D[di].stops.length>0&&D[di].stops.every(function(s){return!!s.done});
-      if(!wasAllT&&nowAllT)openGoshuinModal(di);
+      if(!wasAllT&&nowAllT){spawnWashiConfetti();sfxGoshuin();toast('Day '+(di+1)+' 全部站點完走！');}
       else toast('✓ 已標記完成：'+D[di].stops[si].n);
     }
   }
@@ -7635,8 +7571,6 @@ document.addEventListener('keydown',function(ev){
     if($('imgModal')&&!$('imgModal').hidden){closeImgModal();return;}
     if($('jpBigModal')&&!$('jpBigModal').hidden){closeJpBigModal();return;}
     if($('lockerModal')&&!$('lockerModal').hidden){closeLockerModal();return;}
-    if($('passportModal')&&!$('passportModal').hidden){closePassportModal();return;}
-    if($('goshuinModal')&&!$('goshuinModal').hidden){closeGoshuinModal();return;}
     if($('estModal')&&!$('estModal').hidden){closeEstModal();return;}
     if($('dedupModal')&&!$('dedupModal').hidden){closeDedupModal();return;}
     if($('sortModal')&&!$('sortModal').hidden){closeSortModal();return;}
@@ -9316,7 +9250,6 @@ function renderTodayCard(){
   }
   card.innerHTML=h;
   if(typeof syncHomeTripHierarchy==='function')syncHomeTripHierarchy();
-  if(typeof updatePassportPill==='function')updatePassportPill();
 }
 
 /* ⇅ 拖曳調整當日景點順序彈窗（支援手機觸控與電腦滑鼠直覺拖曳＋一秒指定順位） */
@@ -10274,102 +10207,6 @@ function applyHeroSky(id,persist){
       }
     }catch(_){}
   });
-})();
-
-/* ⛩️ 單日全破關・京都完走御朱印 ＋ 📖 八日御朱印收集冊 */
-var PASSPORT_SEALS=[
-  {kanji:'初抵',sub:'大阪'},{kanji:'古韻',sub:'京都'},{kanji:'鹿鳴',sub:'奈良'},{kanji:'奇幻',sub:'環球'},
-  {kanji:'百味',sub:'浪速'},{kanji:'勝運',sub:'達摩'},{kanji:'星夜',sub:'梅田'},{kanji:'圓滿',sub:'歸途'}
-];
-function countStampedDays(){
-  return D.filter(function(day){return day&&day.stops&&day.stops.length>0&&day.stops.every(function(s){return!!s.done});}).length;
-}
-function updatePassportPill(){
-  var b=$('heroPassportPill');if(!b)return;
-  var n=countStampedDays();
-  b.innerHTML=uiIc('stamp')+' 御朱印 '+n+'/'+D.length;
-}
-var LAST_GOSHUIN_DAY=0;
-function openGoshuinModal(dayIdx){
-  var m=$('goshuinModal'),bd=$('goshuinBody'),day=D[dayIdx];
-  if(!m||!bd||!day)return;
-  LAST_GOSHUIN_DAY=dayIdx;
-  var seal=PASSPORT_SEALS[dayIdx%PASSPORT_SEALS.length];
-  bd.innerHTML='<p style="font-size:11px;letter-spacing:.22em;color:#8c6a4a;font-weight:700;margin:0 0 6px">KYOTO · OSAKA · NARA</p>'
-    +'<div class="goshuin-stamp"><b>'+E(seal.kanji)+'</b><span>完走御朱印</span></div>'
-    +'<h3 class="goshuin-title">奉拜 · Day '+(dayIdx+1)+' 圓滿達成</h3>'
-    +'<p class="goshuin-meta"><b>'+E(day.t)+'</b><br>2027/'+E(day.d)+'｜全 '+day.stops.length+' 站完走制霸 🎊<br>辛苦啦～今天也在關西收集了超棒的回憶！</p>';
-  m.hidden=false;
-  sfxGoshuin();
-  setTimeout(function(){spawnSparkle(bd);},160);
-}
-function closeGoshuinModal(){
-  var m=$('goshuinModal');if(m)m.hidden=true;
-}
-function openPassportModal(){
-  var m=$('passportModal'),bd=$('passportBody'),sub=$('passportSub');
-  if(!m||!bd)return;
-  var stamped=countStampedDays();
-  if(sub)sub.textContent='已收集 '+stamped+' / '+D.length+' 枚朱印（點任一天即可前往行程或重溫印章）';
-  var masterH=(stamped===D.length&&D.length>0)?'<div class="passport-master">🏆 關西八日全制霸 · 極上金印已解鎖！</div>':'';
-  var slots=D.map(function(day,i){
-    var tot=(day&&day.stops)?day.stops.length:0;
-    var dn=tot?day.stops.filter(function(s){return!!s.done}).length:0;
-    var ok=tot>0&&dn===tot;
-    var seal=PASSPORT_SEALS[i%PASSPORT_SEALS.length];
-    return '<button class="p-slot'+(ok?' stamped':'')+'" type="button" data-pidx="'+i+'" data-pok="'+(ok?'1':'0')+'">'
-      +'<span class="p-day">DAY '+(i+1)+'</span>'
-      +'<span class="p-seal"><b>'+E(seal.kanji)+'</b><span>'+E(seal.sub)+'</span></span>'
-      +'<span class="p-prog">'+(ok?'✓ 完走':(dn+'/'+tot+' 站'))+'</span>'
-      +'</button>';
-  }).join('');
-  bd.innerHTML=masterH+'<div class="passport-grid">'+slots+'</div>';
-  bd.querySelectorAll('.p-slot').forEach(function(btn){
-    btn.onclick=function(){
-      var i=+btn.getAttribute('data-pidx'),ok=btn.getAttribute('data-pok')==='1';
-      closePassportModal();
-      if(ok){openGoshuinModal(i);}
-      else{showDay(i);toast('前往 Day '+(i+1)+'，完走全部站點即可集印！');}
-    };
-  });
-  m.hidden=false;
-  sfxSky();
-}
-function closePassportModal(){
-  var m=$('passportModal');if(m)m.hidden=true;
-}
-if($('goshuinClose'))$('goshuinClose').onclick=closeGoshuinModal;
-if($('goshuinOpenPass'))$('goshuinOpenPass').onclick=function(){closeGoshuinModal();openPassportModal();};
-if($('goshuinModal'))$('goshuinModal').addEventListener('click',function(ev){if(ev.target.id==='goshuinModal')closeGoshuinModal();});
-if($('heroPassportPill'))$('heroPassportPill').onclick=function(ev){ev.stopPropagation();openPassportModal();};
-if($('passportClose'))$('passportClose').onclick=closePassportModal;
-if($('passportModal'))$('passportModal').addEventListener('click',function(ev){if(ev.target.id==='passportModal')closePassportModal();});
-updatePassportPill();
-
-/* 👆 行程頁手機左右滑動快速切換 Day 1–Day 8（自動避開地圖、相簿、邊緣返回與編輯中表單） */
-(function initItinSwipe(){
-  var vi=$('view-itin');if(!vi)return;
-  var sx=0,sy=0,st=0,ok=false;
-  vi.addEventListener('touchstart',function(ev){
-    if(EDIT_K>=0||!ev.touches||ev.touches.length!==1){ok=false;return;}
-    var tg=ev.target;
-    if(tg&&tg.closest&&tg.closest('#itinMap,.map-card,.tabs,.img-gal,.edit-form,input,textarea,select,button,a')){ok=false;return;}
-    var x0=ev.touches[0].clientX,w=window.innerWidth||390;
-    if(x0<24||x0>w-24){ok=false;return;}
-    sx=x0;sy=ev.touches[0].clientY;st=Date.now();ok=true;
-  },{passive:true});
-  vi.addEventListener('touchmove',function(ev){
-    if(ev.touches&&ev.touches.length>1)ok=false;
-  },{passive:true});
-  vi.addEventListener('touchcancel',function(){ok=false;},{passive:true});
-  vi.addEventListener('touchend',function(ev){
-    if(!ok||!ev.changedTouches||!ev.changedTouches.length)return;
-    ok=false;
-    var dx=ev.changedTouches[0].clientX-sx,dy=ev.changedTouches[0].clientY-sy,dt=Date.now()-st;
-    if(dt>650||Math.abs(dx)<68||Math.abs(dx)<Math.abs(dy)*1.65)return;
-    if(dx<0&&CUR<D.length-1){sfxSky();showDay(CUR+1);toast('Day '+(CUR+1)+'｜'+D[CUR].t);}
-    else if(dx>0&&CUR>0){sfxSky();showDay(CUR-1);toast('Day '+(CUR+1)+'｜'+D[CUR].t);}
-  },{passive:true});
 })();
 
 /* 🧹 口袋名單／想買清單 本機去重複與合併 */
