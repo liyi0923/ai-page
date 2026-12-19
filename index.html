@@ -1970,7 +1970,7 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   .flight-plane,.ai-pulse-btn::after,.crane-svg,.typing-dots i,.bnav button[aria-selected="true"] .ic svg,
   .fx-swap,.prog-fill::after,.an-daruma,.an-ferris,.an-deer,.an-lantern,.an-shrine-ltn,.an-wave,.an-star,.an-star-2,.an-pin,.an-radar,.an-coin,.an-tix,.an-bag,.an-plane-arc,
   .tl-item.is-next .tl-node::after,.an-compass,.an-shutter,.an-taxi-bob,.an-taxi-drive,.an-eq1,.an-eq2,.an-eq3,.an-chk-draw,.an-luggage,.an-sync-spin,.an-bot-bob,.an-bot-eye,.ky-pg-glow,.ky-pg-glow-2,.ky-sun-halo,.hero-petals i,.fab-edit::after,.eq-bars i,.sp-burst i,
-  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.an-omi-idle,.omi-stage.shaking .omi-cyl-wrap,.omi-stage.shaking .omi-stick,.omi-slip,.hanko-seal,.goshuin-card,.goshuin-stamp,.passport-card,.is-speaking,.view,.sheet,.scan-res,.voice-btn.listening{animation:none !important}
+  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.an-omi-idle,.omi-stage.shaking .omi-cyl-wrap,.omi-stage.shaking .omi-stick,.omi-slip,.hanko-seal,.goshuin-card,.goshuin-stamp,.passport-card,.is-speaking,.view,.sheet,.scan-res,.voice-btn.listening,.hero-snow i,.hero-rain i,.buy-card.just-stamped .buy-stamp,.washi-confetti i,main>div.slide-l,main>div.slide-r,#day.day-flip-l,#day.day-flip-r,#imgModal:not([hidden]),#imgModal:not([hidden]) img,.modal-bg:not([hidden]),.modal-bg:not([hidden]) .driver-card,.modal-bg.sheet-bg:not([hidden]) .jp-sheet{animation:none !important}
   .bnav-slider{transition:none !important}
 }
 #toast{
@@ -2252,6 +2252,76 @@ nav.bnav{border-radius:20px}
 }
 .fab-edit .fab-plus{font-size:20px;line-height:1;font-weight:600}
 .fab-edit .fab-lbl{font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+/* ===== v22 Motion & Practical Upgrades (1–7, 9, 10) ===== */
+@keyframes viewSlideL{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:none}}
+@keyframes viewSlideR{from{opacity:0;transform:translate3d(-18px,0,0)}to{opacity:1;transform:none}}
+main>div.slide-l{animation:viewSlideL .24s cubic-bezier(.22,1,.36,1)}
+main>div.slide-r{animation:viewSlideR .24s cubic-bezier(.22,1,.36,1)}
+#day.day-flip-l{animation:viewSlideL .22s cubic-bezier(.22,1,.36,1)}
+#day.day-flip-r{animation:viewSlideR .22s cubic-bezier(.22,1,.36,1)}
+:root .home-hero[data-sky="snow"] .hero-scene .ky-sky1{stop-color:#cad6d9}
+:root .home-hero[data-sky="snow"] .hero-scene .ky-sky2{stop-color:#e9eef0}
+:root .home-hero[data-sky="snow"] .hero-scene .ky-sky3{stop-color:#dce3d8}
+:root .home-hero[data-sky="snow"] .hero-scene .ky-m1{fill:#8da09d}
+:root .home-hero[data-sky="snow"] .hero-scene .ky-m2{fill:#5f7470}
+:root .home-hero[data-sky="snow"] .hero-scene .ky-pg{fill:#364744}
+:root .home-hero[data-sky="snow"] .hero-scene .ky-bm{stroke:#4e6360}
+:root .home-hero[data-sky="snow"] .hero-scene .ky-mist-1{fill:#fff;opacity:.54}
+:root .home-hero[data-sky="snow"] .hero-scene .ky-mist-2{fill:#f0f5f7;opacity:.42}
+.hero-snow,.hero-rain{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;opacity:0;transition:opacity .7s ease}
+.home-hero[data-sky="snow"] .hero-snow,.home-hero[data-wx-fx="snow"] .hero-snow{opacity:1}
+.home-hero[data-wx-fx="rain"] .hero-rain{opacity:.55}
+.hero-snow i{position:absolute;top:-12px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 6px rgba(255,255,255,.7);animation:heroSnowFall 7.5s linear infinite}
+.hero-snow i:nth-child(1){left:6%;width:4px;height:4px;animation-duration:7.8s;animation-delay:-1.2s}
+.hero-snow i:nth-child(2){left:15%;width:6px;height:6px;animation-duration:6.6s;animation-delay:-3.4s}
+.hero-snow i:nth-child(3){left:25%;width:4.5px;height:4.5px;animation-duration:8.4s;animation-delay:-.8s}
+.hero-snow i:nth-child(4){left:36%;width:5.5px;height:5.5px;animation-duration:7.1s;animation-delay:-5.1s}
+.hero-snow i:nth-child(5){left:47%;width:3.8px;height:3.8px;animation-duration:8.8s;animation-delay:-2.3s}
+.hero-snow i:nth-child(6){left:58%;width:5.5px;height:5.5px;animation-duration:6.9s;animation-delay:-4.2s}
+.hero-snow i:nth-child(7){left:68%;width:4.2px;height:4.2px;animation-duration:7.9s;animation-delay:-.4s}
+.hero-snow i:nth-child(8){left:77%;width:6px;height:6px;animation-duration:7.3s;animation-delay:-3.8s}
+.hero-snow i:nth-child(9){left:86%;width:4px;height:4px;animation-duration:8.6s;animation-delay:-6.1s}
+.hero-snow i:nth-child(10){left:94%;width:5px;height:5px;animation-duration:7.0s;animation-delay:-1.9s}
+@keyframes heroSnowFall{0%{transform:translate3d(0,-10px,0);opacity:0}12%{opacity:.92}88%{opacity:.78}100%{transform:translate3d(18px,235px,0);opacity:0}}
+.hero-rain i{position:absolute;top:-18px;width:1.2px;height:14px;border-radius:2px;background:rgba(255,255,255,.68);transform:rotate(14deg);animation:heroRainFall 1.35s linear infinite}
+.hero-rain i:nth-child(1){left:10%;animation-delay:-.2s}
+.hero-rain i:nth-child(2){left:22%;animation-delay:-.9s}
+.hero-rain i:nth-child(3){left:34%;animation-delay:-.4s}
+.hero-rain i:nth-child(4){left:46%;animation-delay:-1.1s}
+.hero-rain i:nth-child(5){left:58%;animation-delay:-.6s}
+.hero-rain i:nth-child(6){left:70%;animation-delay:-.1s}
+.hero-rain i:nth-child(7){left:82%;animation-delay:-.75s}
+.hero-rain i:nth-child(8){left:92%;animation-delay:-1.2s}
+@keyframes heroRainFall{0%{transform:translate3d(10px,-16px,0) rotate(14deg);opacity:0}18%{opacity:.85}100%{transform:translate3d(-24px,235px,0) rotate(14deg);opacity:0}}
+.buy-card{position:relative}
+.buy-stamp{
+  position:absolute;right:82px;top:9px;width:30px;height:30px;border-radius:50%;
+  border:1.8px solid var(--ok);color:var(--ok);background:var(--acc-tint);
+  font-family:var(--serif);font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+  transform:rotate(-12deg);pointer-events:none;opacity:.88;
+}
+.buy-card.just-stamped .buy-stamp{animation:buyStampDrop .38s cubic-bezier(.22,1.25,.36,1) both}
+@keyframes buyStampDrop{0%{transform:scale(1.85) rotate(-26deg);opacity:0}65%{transform:scale(.92) rotate(-10deg);opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:.88}}
+.washi-confetti{position:fixed;inset:0;pointer-events:none;z-index:140;overflow:hidden}
+.washi-confetti i{position:absolute;top:-14px;width:8px;height:11px;border-radius:2px;opacity:.92;animation:confettiDrop var(--dur,1.5s) cubic-bezier(.2,.7,.3,1) var(--dl,0s) forwards}
+@keyframes confettiDrop{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:1}80%{opacity:.92}100%{transform:translate3d(var(--dx,20px),82vh,0) rotate(var(--rot,360deg));opacity:0}}
+@keyframes modalFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalZoomIn{from{opacity:0;transform:scale(.93) translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sheetSlideUp{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
+#imgModal:not([hidden]){animation:modalFadeIn .18s ease}
+#imgModal:not([hidden]) img{animation:modalZoomIn .24s cubic-bezier(.22,1,.36,1)}
+.modal-bg:not([hidden]){animation:modalFadeIn .18s ease}
+.modal-bg:not([hidden]) .driver-card,.modal-bg:not([hidden]) .omi-card,.modal-bg:not([hidden]) .goshuin-card,.modal-bg:not([hidden]) .passport-card,.modal-bg:not([hidden]) .plan-card{animation:modalZoomIn .24s cubic-bezier(.22,1,.36,1)}
+.modal-bg.sheet-bg:not([hidden]) .jp-sheet{animation:sheetSlideUp .26s cubic-bezier(.22,1,.36,1)}
+.driver-extra-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.day-memo-box{margin-top:14px;padding:12px 13px;border-radius:14px;border:1px solid var(--line-strong);background:var(--glass);box-shadow:0 2px 10px rgba(43,48,33,.04)}
+.day-memo-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.day-memo-head small{font-size:11px;font-weight:500;color:var(--mute-soft)}
+.day-memo-row{display:flex;gap:7px;align-items:center}
+.day-memo-in{flex:1;min-width:0;padding:8px 11px;border-radius:11px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+#toast.has-undo{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;padding:7px 10px 7px 16px}
+#toast .toast-undo{border:0;border-radius:999px;padding:4px 12px;min-height:28px;background:var(--gold);color:#1f2218;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2332,10 +2402,12 @@ nav.bnav{border-radius:20px}
       <img id="heroCoverImg" class="hero-cover-img" alt="關西八日行自訂封面" decoding="async">
       <div class="hero-motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="hero-petals" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-snow" id="heroSnow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-rain" id="heroRain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="hero-top-bar">
         <p class="hero-kicker tnum">2027.01.03 — 01.10</p>
         <div class="hero-cover-acts">
-          <button class="hero-cover-btn" id="btnHeroSky" type="button" title="切換京都光影時辰（朝霧／晴日／暮霞／月夜）">朝霧</button>
+          <button class="hero-cover-btn" id="btnHeroSky" type="button" title="切換京都光影時辰（朝霧／晴日／暮霞／月夜／冬雪）">朝霧</button>
           <button class="hero-cover-btn" id="btnResetHeroCover" type="button" hidden title="恢復京都晨霧畫報">↺ 畫報</button>
           <label class="hero-cover-btn" title="換成你們自己的封面照片（自動同步三人）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>換封面<input id="heroCoverInput" type="file" accept="image/*"></label>
         </div>
@@ -2350,6 +2422,7 @@ nav.bnav{border-radius:20px}
         </div>
         <div class="hero-pills">
           <span class="meta-pill acc" id="tripCountdown">計算倒數中…</span>
+          <span class="meta-pill tnum" id="jpClockPill"></span>
           <button class="meta-pill hero-pill-btn gold" id="heroPassportPill" type="button" title="打開關西八日御朱印收集冊">御朱印 0/8</button>
           <button class="meta-pill hero-pill-btn" id="heroSfxPill" type="button" title="開關和風微音效（風鈴・搖籤・御朱印）">音效開</button>
           <span class="meta-pill" id="topSyncMeta" style="display:none">🕒 尚無同步紀錄</span>
@@ -3028,11 +3101,15 @@ nav.bnav{border-radius:20px}
         <circle cx="34" cy="24" r="3.4" fill="#2b3021"/><circle cx="34" cy="24" r="1.4" fill="#faf6ef"/>
       </g>
     </svg>
-    <p class="driver-jp-lead">🚕 運転手さん、こちらまでお願いします</p>
-    <p class="driver-zip">〒556-0006</p>
-    <p class="driver-addr">大阪府大阪市浪速区<br>日本橋東 3-15-3</p>
-    <div class="driver-name">榮-和inn 401</div>
-    <p class="driver-sub">（日本橋・恵美須町・通天閣エリア）</p>
+    <p class="driver-jp-lead" id="driverLead">運転手さん、こちらまでお願いします</p>
+    <p class="driver-zip" id="driverZip">〒556-0006</p>
+    <p class="driver-addr" id="driverAddr">大阪府大阪市浪速区<br>日本橋東 3-15-3</p>
+    <div class="driver-name" id="driverName">榮-和inn 401</div>
+    <p class="driver-sub" id="driverSub">（日本橋・恵美須町・通天閣エリア）</p>
+    <div class="driver-extra-acts">
+      <button class="cp-btn" id="driverCopyBtn" type="button">複製目的地</button>
+      <button class="cp-btn" id="driverResetHotel" type="button" hidden>↺ 切回民宿地址</button>
+    </div>
     <button class="driver-close" id="driverClose" type="button">✕ 關閉全螢幕</button>
   </div>
 </div>
@@ -3487,11 +3564,84 @@ function withEditAnchor(triggerEl,attrName,idx,formId,renderFn){
     ef.scrollIntoView({behavior:'smooth',block:'center'});
   }
 }
-var toastT=null;
+var toastT=null,UNDO_STATE=null,JUST_STAMPED_BUY=-1;
 function toast(msg){
   var t=$('toast');if(!t)return;
+  UNDO_STATE=null;
+  t.classList.remove('has-undo');
   t.textContent=msg;t.classList.add('show');
   clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2400);
+}
+function toastUndo(msg,undoFn){
+  var t=$('toast');if(!t)return;
+  UNDO_STATE={fn:undoFn};
+  t.innerHTML='<span>'+E(msg)+'</span><button class="toast-undo" type="button" id="btnToastUndo">復原</button>';
+  t.classList.add('has-undo','show');
+  clearTimeout(toastT);
+  toastT=setTimeout(function(){
+    UNDO_STATE=null;
+    t.classList.remove('show','has-undo');
+  },5200);
+}
+if($('toast'))$('toast').addEventListener('click',function(ev){
+  if(ev.target&&ev.target.id==='btnToastUndo'&&UNDO_STATE&&typeof UNDO_STATE.fn==='function'){
+    var fn=UNDO_STATE.fn;
+    UNDO_STATE=null;
+    clearTimeout(toastT);
+    fn();
+    toast('已復原剛才刪除的項目');
+  }
+});
+function spawnWashiConfetti(){
+  try{
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var wrap=document.createElement('div');
+    wrap.className='washi-confetti';
+    var cols=['#b89050','#e0be86','#546840','#a9bf8b','#bc5d3c','#fffdf6'];
+    for(var i=0;i<24;i++){
+      var p=document.createElement('i');
+      p.style.left=(4+Math.random()*92).toFixed(1)+'%';
+      p.style.background=cols[i%cols.length];
+      p.style.setProperty('--dx',(Math.random()*90-45).toFixed(0)+'px');
+      p.style.setProperty('--rot',(Math.random()*540-270).toFixed(0)+'deg');
+      p.style.setProperty('--dur',(1.25+Math.random()*0.65).toFixed(2)+'s');
+      p.style.setProperty('--dl',(Math.random()*0.28).toFixed(2)+'s');
+      wrap.appendChild(p);
+    }
+    document.body.appendChild(wrap);
+    setTimeout(function(){if(wrap.parentNode)wrap.parentNode.removeChild(wrap);},2300);
+  }catch(_){}
+}
+function dayVehicleSvg(dayIdx,leftPct){
+  var leftSty='left:'+leftPct+'%';
+  var inner=[
+    // Day 1: plane
+    '<path d="M24 7l-7 2.4-5-2.6-1.5.9 3.5 3.3-3.6 1.3-2.2-1-1.2.7 2.4 2 .6 2.4 1.2-.7-.1-2.4 3.4-1.4 1.6 4.5 1.4-.7-.6-5.5 6.3-2.2c.6-.3.5-1.5-1.2-1z" fill="#5d7049" stroke="#fffef9" stroke-width="1"/>',
+    // Day 2: Keihan train
+    '<rect x="2" y="3" width="22" height="10" rx="4" fill="#5d7049" stroke="#fffef9" stroke-width="1.2"/><rect x="5" y="5.5" width="4.5" height="3.8" rx=".8" fill="#ffe9a8"/><rect x="11" y="5.5" width="4.5" height="3.8" rx=".8" fill="#ffe9a8"/><rect x="17" y="5.5" width="4.5" height="3.8" rx="1" fill="#ffe9a8"/><rect x="3" y="10.8" width="20" height="1.3" fill="#d9b677"/><circle cx="8" cy="14.5" r="1.7" fill="#2b3021"/><circle cx="19" cy="14.5" r="1.7" fill="#2b3021"/>',
+    // Day 3: Nara deer
+    '<path d="M8 15v-4.5l2-1.5h7l3-4 .8 1-1.8 3.2L21 10v1.8l-2 1.2v2h-1.8v-2h-6.4v2z" fill="#b8844c" stroke="#fffef9" stroke-width=".9"/><path d="M19.5 5l1.8-2.8M20.6 5.4l2.4-1.4" stroke="#8f6333" stroke-width="1.1" stroke-linecap="round"/><circle cx="18.6" cy="9.2" r=".7" fill="#2b3021"/>',
+    // Day 4: USJ coaster car
+    '<path d="M3 12L6 6h14l4 6v2H3z" fill="#467494" stroke="#fffef9" stroke-width="1.1"/><rect x="7" y="7.5" width="5" height="3.2" rx=".7" fill="#ffe9a8"/><rect x="13.5" y="7.5" width="5" height="3.2" rx=".7" fill="#ffe9a8"/><circle cx="8" cy="14.8" r="1.8" fill="#2b3021"/><circle cx="19" cy="14.8" r="1.8" fill="#2b3021"/>',
+    // Day 5: Dotonbori cruise boat
+    '<path d="M3 10h22l-3.5 5h-15z" fill="#5d7049" stroke="#fffef9" stroke-width="1.1"/><rect x="7" y="5.5" width="12" height="4.5" rx="1.5" fill="#d9b677"/><rect x="9" y="6.8" width="3" height="2" fill="#fffef9"/><rect x="13.5" y="6.8" width="3" height="2" fill="#fffef9"/>',
+    // Day 6: Katsuo-ji crimson bus
+    '<rect x="3" y="3.5" width="22" height="10" rx="3" fill="#b64f33" stroke="#fffef9" stroke-width="1.1"/><rect x="6" y="5.8" width="4.5" height="3.6" rx=".7" fill="#fff5d6"/><rect x="12" y="5.8" width="4.5" height="3.6" rx=".7" fill="#fff5d6"/><rect x="18" y="5.8" width="4.5" height="3.6" rx=".7" fill="#ffe9a8"/><circle cx="8.5" cy="14.5" r="1.8" fill="#2b3021"/><circle cx="19.5" cy="14.5" r="1.8" fill="#2b3021"/>',
+    // Day 7: Osaka retro tram
+    '<rect x="3" y="3.5" width="22" height="10" rx="3.5" fill="#4f6d5a" stroke="#fffef9" stroke-width="1.1"/><line x1="11" y1="3.5" x2="14" y2="1" stroke="#b89050" stroke-width="1.2"/><rect x="6" y="5.8" width="5" height="3.6" rx=".7" fill="#ffe9a8"/><rect x="13" y="5.8" width="5" height="3.6" rx=".7" fill="#ffe9a8"/><circle cx="8.5" cy="14.5" r="1.8" fill="#2b3021"/><circle cx="19.5" cy="14.5" r="1.8" fill="#2b3021"/>',
+    // Day 8: Return plane
+    '<path d="M24 7l-7 2.4-5-2.6-1.5.9 3.5 3.3-3.6 1.3-2.2-1-1.2.7 2.4 2 .6 2.4 1.2-.7-.1-2.4 3.4-1.4 1.6 4.5 1.4-.7-.6-5.5 6.3-2.2c.6-.3.5-1.5-1.2-1z" fill="#b89050" stroke="#fffef9" stroke-width="1"/>'
+  ];
+  return '<svg class="itin-mini-train" data-veh="'+dayIdx+'" style="'+leftSty+'" viewBox="0 0 28 18" aria-hidden="true">'+inner[dayIdx%inner.length]+'</svg>';
+}
+function updateDualClock(){
+  var el=$('jpClockPill');if(!el)return;
+  var now=new Date();
+  var pad=function(n){return n<10?'0'+n:String(n);};
+  var mm=pad(now.getUTCMinutes());
+  var jst=pad((now.getUTCHours()+9)%24)+':'+mm;
+  var twd=pad((now.getUTCHours()+8)%24)+':'+mm;
+  el.innerHTML=uiIc('clock')+' 日本 '+jst+'（台灣 '+twd+'）';
 }
 var DRAFT_IMGS={itin:[],edit:[],prep:[],tix:[],cost:[],costEdit:[],tixEdit:[],wishEdit:[],buy:[],buyEdit:[]};
 function getImgs(obj){
@@ -3517,7 +3667,9 @@ function uiIc(name){
     clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     transfer:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
     check:'<path d="m5 12 4.5 4.5L19 7"/>',
-    user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'
+    user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+    car:'<path d="M5 14l2-5a2 2 0 0 1 1.9-1.3h6.2A2 2 0 0 1 17 9l2 5v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-4z"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/>',
+    pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
   }[name];
   if(!p)return '';
   return '<svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
@@ -4134,14 +4286,20 @@ window.addEventListener('orientationchange',function(){setTimeout(function(){mov
 
 function switchView(v,keepHash){
   if(VIEWS.indexOf(v)<0)v='home';
+  var prevV=CUR_VIEW,pi=VIEWS.indexOf(prevV),ni=VIEWS.indexOf(v);
   CUR_VIEW=v;
   window.__CUR_TAB=v;
   for(var i=0;i<VIEWS.length;i++){
     var k=VIEWS[i];
     var view=$('view-'+k);
     if(view){
+      view.classList.remove('slide-l','slide-r');
       view.hidden=(k!==v);
       view.style.display=(k===v)?'block':'none';
+      if(k===v&&prevV!==v&&pi>=0&&ni>=0){
+        void view.offsetWidth;
+        view.classList.add(ni>pi?'slide-l':'slide-r');
+      }
     }
     var btn=$('nav-'+k);
     if(btn)btn.setAttribute('aria-selected',k===v?'true':'false');
@@ -4233,6 +4391,7 @@ if($('btnTodoToggle'))$('btnTodoToggle').onclick=function(){
 
 function showDay(i,keepScroll){
   if(i<0||i>=D.length)i=0;
+  var prevDay=CUR;
   CUR=i;window.CUR=i;EDIT_K=-1;
   clearTimeout(ITIN_PARSE_T);ITIN_PARSE_SEQ++;DRAFT_ITIN_GEO=null;
   DRAFT_IMGS.itin=[];DRAFT_IMGS.edit=[];
@@ -4240,12 +4399,33 @@ function showDay(i,keepScroll){
   if(CUR_VIEW!=='itin')switchView('itin',true);
   else{
     syncDayTabActive();
-    renderDay({animate:true});
+    renderDay({animate:true,dir:(prevDay!==i?(i>prevDay?'l':'r'):'')});
     refreshItinMap();
   }
   try{if(location.hash!=='#day'+(i+1))history.replaceState(null,'','#day'+(i+1))}catch(e){}
   if(!keepScroll)try{window.scrollTo(0,0)}catch(e){}
 }
+(function bindItinSwipe(){
+  var el=$('view-itin');if(!el)return;
+  var sx=0,sy=0,st=0,active=false;
+  el.addEventListener('touchstart',function(ev){
+    if(ev.touches.length!==1){active=false;return;}
+    var tg=ev.target;
+    if(tg&&tg.closest&&tg.closest('#itinMap,.map-card,.img-gal,input,textarea,select,button,a')){active=false;return;}
+    sx=ev.touches[0].clientX;sy=ev.touches[0].clientY;st=Date.now();active=true;
+  },{passive:true});
+  el.addEventListener('touchend',function(ev){
+    if(!active||!ev.changedTouches.length)return;
+    active=false;
+    var dx=ev.changedTouches[0].clientX-sx;
+    var dy=ev.changedTouches[0].clientY-sy;
+    var dt=Date.now()-st;
+    if(dt<550&&Math.abs(dx)>=64&&Math.abs(dx)>Math.abs(dy)*1.7){
+      if(dx<0&&CUR<D.length-1)showDay(CUR+1);
+      else if(dx>0&&CUR>0)showDay(CUR-1);
+    }
+  },{passive:true});
+})();
 
 function dayEmblemSvg(idx){
   var arr=[
@@ -4298,6 +4478,12 @@ function renderDay(opts){
   var x=D[CUR];
   var doAnim=!!(opts&&opts.animate);
   var popIdx=(opts&&typeof opts.popIdx==='number')?opts.popIdx:-1;
+  var flipDir=(opts&&opts.dir)||'';
+  if(flipDir&&$('day')){
+    $('day').classList.remove('day-flip-l','day-flip-r');
+    void $('day').offsetWidth;
+    $('day').classList.add(flipDir==='l'?'day-flip-l':'day-flip-r');
+  }
   if($('itinTitle'))$('itinTitle').textContent='Day '+(CUR+1)+'｜'+cleanDayTitle(x.t);
   if($('itinDayEmblem'))$('itinDayEmblem').innerHTML=dayEmblemSvg(CUR);
   var doneCnt=x.stops.filter(function(s){return!!s.done}).length;
@@ -4321,7 +4507,7 @@ function renderDay(opts){
       pw.innerHTML='<div class="itin-prog-top"><span class="itin-prog-lbl" id="itinProgLbl">'+uiIc('train')+' 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站（'+pct+'%）</span><span id="itinProgAct">'+gBtn+'</span></div>'
         +'<div class="itin-track"><div class="itin-track-line"><div class="itin-track-fill" style="width:'+pct+'%"></div></div>'
         +'<div class="itin-track-dots">'+dotsH+'</div>'
-        +'<svg class="itin-mini-train" style="left:'+trainLeft+'%" viewBox="0 0 28 18" aria-hidden="true"><rect x="2" y="3" width="22" height="10" rx="4" fill="#5d7049" stroke="#fffef9" stroke-width="1.2"/><rect x="5" y="5.5" width="4.5" height="3.8" rx=".8" fill="#ffe9a8"/><rect x="11" y="5.5" width="4.5" height="3.8" rx=".8" fill="#ffe9a8"/><rect x="17" y="5.5" width="4.5" height="3.8" rx="1" fill="#ffe9a8"/><rect x="3" y="10.8" width="20" height="1.3" fill="#d9b677"/><circle cx="8" cy="14.5" r="1.7" fill="#2b3021"/><circle cx="19" cy="14.5" r="1.7" fill="#2b3021"/></svg></div>';
+        +dayVehicleSvg(CUR,trainLeft)+'</div>';
     }else{
       var lblEl=$('itinProgLbl'),actEl=$('itinProgAct'),fillEl=pw.querySelector('.itin-track-fill'),trEl=pw.querySelector('.itin-mini-train'),dotEls=pw.querySelectorAll('.itin-dot');
       if(lblEl)lblEl.innerHTML=uiIc('train')+' 當日路線進度 <b>'+doneCnt+' / '+tot+'</b> 站（'+pct+'%）';
@@ -4385,6 +4571,7 @@ function renderDay(opts){
       var stopNavHref=E(stopHasPin?N(s.lat+','+s.lng):N(s.q||s.n));
       h+='<div class="btns">'
         +'<button type="button" data-pin="'+k+'">'+uiIc('pin')+' 定位</button>'
+        +'<button type="button" data-driverstop="'+k+'" title="放大給司機看">'+uiIc('car')+' 司機看</button>'
         +'<a href="'+stopMapHref+'" target="_blank" rel="noopener">Google 地圖</a>'
         +(isFoodStop(s)?'<a class="tb-btn" href="'+E(TB(s.q||s.n,x.t))+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查在地評分（3.5+ 高水準）"><i class="tb-dot"></i>Tabelog</a>':'')
         +'<a class="go" href="'+stopNavHref+'" target="_blank" rel="noopener">大眾運輸導航</a>'
@@ -4406,6 +4593,12 @@ function renderDay(opts){
       }
     });
   }
+  h+='<div class="day-memo-box">'
+    +'<label class="day-memo-head" for="dayMemoInput"><span>'+uiIc('pen')+' 今日一句旅帖筆記</span><small>同步三人 · 自動印上明信片</small></label>'
+    +'<div class="day-memo-row">'
+    +'<input id="dayMemoInput" class="day-memo-in" maxlength="120" value="'+E(x.memo||'')+'" placeholder="記一句今天最難忘、最好吃或最好笑的事…">'
+    +'<button class="cp-btn" id="btnSaveDayMemo" type="button">儲存</button>'
+    +'</div></div>';
   h+='<details class="manual-fold itin-add-fold" id="itinManualFold"><summary>＋ 新增景點到 Day '+(CUR+1)+'</summary>'
     +'<div class="add" style="margin-top:10px">'
     +'<input class="w" id="in" placeholder="貼上 Google Maps 連結，或輸入景點名稱">'
@@ -5074,6 +5267,7 @@ function rw(autoFit){
       h+=renderItemImgs(w,w.n);
       h+='<div class="card-acts">'
         +(hasPin?'<button type="button" data-wpin="'+w.i+'">'+uiIc('pin')+' 定位</button>':'')
+        +'<button type="button" data-driverwish="'+w.i+'" title="放大給司機看">'+uiIc('car')+' 司機看</button>'
         +'<a href="'+mapHref+'" target="_blank" rel="noopener">Google</a>'
         +(isFoodW?'<a class="tb-lite" href="'+tbHref+'" target="_blank" rel="noopener noreferrer" title="前往 Tabelog 查即時評分"><i class="tb-dot"></i>Tabelog</a>':'')
         +'<button class="act-primary" type="button" data-wadd="'+w.i+'">＋ 排入行程</button></div>';
@@ -5808,7 +6002,8 @@ function rb(){
   }else{
     listEl.innerHTML=rows.map(function(r){
       var b=r.b,i=r.i,qty=Math.max(1,Math.round(+b.q)||1),unit=Math.max(0,+b.p||0),tot=unit*qty;
-      var h='<article class="buy-card'+(b.d?' bought':'')+'">';
+      var h='<article class="buy-card'+(b.d?' bought':'')+(i===JUST_STAMPED_BUY?' just-stamped':'')+'">';
+      if(b.d)h+='<span class="buy-stamp" aria-hidden="true">済</span>';
       h+='<div class="buy-top"><label class="buy-left"><input class="buy-chk" type="checkbox" data-bchk="'+i+'"'+(b.d?' checked':'')+'>'
         +'<div><span class="buy-name">'+E(b.n)+'</span>'+(qty>1?'<span class="buy-qty">×'+qty+'</span>':'')+'</div></label>'
         +'<div class="buy-acts"><button class="ed-btn" data-bed="'+i+'" type="button" title="編輯">✎</button>'
@@ -5846,6 +6041,7 @@ function rb(){
       h+='</article>';
       return h;
     }).join('');
+    JUST_STAMPED_BUY=-1;
   }
   if(sumEl){
     var unboughtJpy=0,boughtJpy=0;
@@ -6773,8 +6969,16 @@ document.addEventListener('click',function(ev){
     })();
   }
   else if(d.ds!==undefined){
-    var s=D[CUR].stops[+d.ds];
-    if(confirm('確定要刪除「'+s.n+'」嗎？')){D[CUR].stops.splice(+d.ds,1);sv('itin',D);EDIT_K=-1;resetItinEditParse();renderDay();refreshItinMap();renderTodayCard();toast('已刪除景點')}
+    var diDel=CUR,idxDel=+d.ds,s=D[diDel].stops[idxDel];
+    if(s&&confirm('確定要刪除「'+s.n+'」嗎？')){
+      var backupS=JSON.parse(JSON.stringify(s));
+      D[diDel].stops.splice(idxDel,1);sv('itin',D);EDIT_K=-1;resetItinEditParse();renderDay();refreshItinMap();renderTodayCard();
+      toastUndo('已刪除「'+backupS.n+'」',function(){
+        if(!D[diDel])return;
+        D[diDel].stops.splice(Math.min(idxDel,D[diDel].stops.length),0,backupS);
+        EDIT_K=-1;sv('itin',D);renderDay();refreshItinMap();renderTodayCard();
+      });
+    }
   }
   else if(t.id==='ia'){
     if(IA_BUSY)return;
@@ -6935,10 +7139,15 @@ document.addEventListener('click',function(ev){
   else if(d.wx!==undefined){
     var wi=+d.wx,w=WISH[wi];
     if(w&&confirm('確定要刪除「'+w.n+'」嗎？')){
+      var backupW=JSON.parse(JSON.stringify(w));
       WISH.splice(wi,1);
       if(EDIT_WISH===wi){EDIT_WISH=-1;resetWishEditParse();DRAFT_IMGS.wishEdit=[];}
       else if(EDIT_WISH>wi)EDIT_WISH--;
-      sv('wish',WISH);rw();toast('已刪除地點');
+      sv('wish',WISH);rw();
+      toastUndo('已刪除「'+backupW.n+'」',function(){
+        WISH.splice(Math.min(wi,WISH.length),0,backupW);
+        EDIT_WISH=-1;sv('wish',WISH);rw(false);
+      });
     }
   }
   else if(d.ntype!==undefined){NEAR_TYPE=d.ntype;renderNearTypePills();}
@@ -6977,7 +7186,11 @@ document.addEventListener('click',function(ev){
   else if(d.bcat!==undefined){BUY_CAT=d.bcat;rb()}
   else if(d.bchkbtn!==undefined){
     var bi=+d.bchkbtn;
-    if(BUY[bi]){BUY[bi].d=!BUY[bi].d;sv('buy',BUY);rb();toast(BUY[bi].d?'✓ 已標記買到了！':'已改回未買');}
+    if(BUY[bi]){
+      BUY[bi].d=!BUY[bi].d;
+      if(BUY[bi].d){JUST_STAMPED_BUY=bi;spawnSparkle(t);sfxPop();}
+      sv('buy',BUY);rb();toast(BUY[bi].d?'已蓋「済」章買到了！':'已改回未買');
+    }
   }
   else if(d.bed!==undefined){
     EDIT_BUY=(EDIT_BUY===+d.bed)?-1:+d.bed;
@@ -7005,10 +7218,15 @@ document.addEventListener('click',function(ev){
   else if(d.bx!==undefined){
     var bi=+d.bx,bItem=BUY[bi];
     if(bItem&&confirm('確定要刪除「'+bItem.n+'」嗎？')){
+      var backupB=JSON.parse(JSON.stringify(bItem));
       BUY.splice(bi,1);
       if(EDIT_BUY===bi){EDIT_BUY=-1;DRAFT_IMGS.buyEdit=[];}
       else if(EDIT_BUY>bi)EDIT_BUY--;
-      sv('buy',BUY);rb();toast('已刪除想買項目');
+      sv('buy',BUY);rb();
+      toastUndo('已刪除「'+backupB.n+'」',function(){
+        BUY.splice(Math.min(bi,BUY.length),0,backupB);
+        EDIT_BUY=-1;sv('buy',BUY);rb();
+      });
     }
   }
   else if(d.bexp!==undefined){
@@ -7060,11 +7278,18 @@ document.addEventListener('click',function(ev){
   }
   else if(d.tx!==undefined){
     var ti=+d.tx,x=TX[ti];
-    if(confirm('確定要刪除「'+x.t+'」嗎？')){
+    if(x&&confirm('確定要刪除「'+x.t+'」嗎？')){
+      var backupT=JSON.parse(JSON.stringify(x));
       TX.splice(ti,1);
       if(EDIT_TX===ti){EDIT_TX=-1;DRAFT_IMGS.tixEdit=[];}
       else if(EDIT_TX>ti)EDIT_TX--;
-      sv('tix',TX);rt();
+      sv('tix',TX);rt();renderTodayCard();
+      if($('itinQuickPasses'))$('itinQuickPasses').innerHTML=renderQuickPassesHtml(CUR);
+      toastUndo('已刪除「'+backupT.t+'」',function(){
+        TX.splice(Math.min(ti,TX.length),0,backupT);
+        EDIT_TX=-1;sv('tix',TX);rt();renderTodayCard();
+        if($('itinQuickPasses'))$('itinQuickPasses').innerHTML=renderQuickPassesHtml(CUR);
+      });
     }
   }
   else if(d.eed!==undefined){
@@ -7089,10 +7314,15 @@ document.addEventListener('click',function(ev){
   else if(d.ex!==undefined){
     var ei=+d.ex,e=EX.items[ei];
     if(e&&confirm('確定要刪除「'+e.n+'」嗎？')){
+      var backupE=JSON.parse(JSON.stringify(e));
       EX.items.splice(ei,1);
       if(EDIT_EX===ei){EDIT_EX=-1;DRAFT_IMGS.costEdit=[];}
       else if(EDIT_EX>ei)EDIT_EX--;
       sv('exp',EX);re();
+      toastUndo('已刪除「'+backupE.n+'」',function(){
+        EX.items.splice(Math.min(ei,EX.items.length),0,backupE);
+        EDIT_EX=-1;sv('exp',EX);re();
+      });
     }
   }
   else if(d.s!==undefined){
@@ -7263,6 +7493,22 @@ document.addEventListener('click',function(ev){
   }
   else if(d.tday!==undefined){showDay(+d.tday);}
   else if(d.qpass!==undefined){openQuickPass(+d.qpass);}
+  else if(d.driverstop!==undefined){
+    var dsItem=D[CUR]&&D[CUR].stops[+d.driverstop];
+    if(dsItem)openDriverModal({name:dsItem.n,query:dsItem.q||dsItem.n,sub:dsItem.note?dsItem.note.slice(0,28):('Day '+(CUR+1)+' 行程站點')});
+  }
+  else if(d.driverwish!==undefined){
+    var dwItem=WISH[+d.driverwish];
+    if(dwItem)openDriverModal({name:dwItem.n,query:dwItem.q||dwItem.n,sub:dwItem.a||'口袋名單地點'});
+  }
+  else if(t.id==='btnSaveDayMemo'){
+    var mi=$('dayMemoInput');
+    if(mi&&D[CUR]){
+      D[CUR].memo=mi.value.trim();
+      sv('itin',D);
+      toast('已儲存 Day '+(CUR+1)+' 旅帖筆記');
+    }
+  }
   else if(d.prepexpand!==undefined){HOME_PREP_OPEN_OVERRIDE=true;syncHomeTripHierarchy();}
   else if(d.prepcollapse!==undefined){HOME_PREP_OPEN_OVERRIDE=false;syncHomeTripHierarchy();}
   else if(d.tdone!==undefined){
@@ -7335,6 +7581,7 @@ document.addEventListener('keydown',function(ev){
     else if(id==='an'||id==='anote'||id==='aa'){$('ab').click();}
     else if(id==='bn'||id==='bp'||id==='bs'||id==='bm'){if($('bb'))$('bb').click();}
     else if(id==='in'||id==='it'||id==='inn'||id==='ih'){if($('ia'))$('ia').click();}
+    else if(id==='dayMemoInput'){if($('btnSaveDayMemo'))$('btnSaveDayMemo').click();}
   }
 });
 
@@ -7354,9 +7601,27 @@ document.addEventListener('change',async function(ev){
     }catch(e){toast('圖片載入失敗')}
     t.value='';return;
   }
-  if(d.k!==undefined){if(t.checked){spawnSparkle(t);sfxPop();}CK[+d.k].d=t.checked;sv('chk2',CK);rk()}
-  else if(d.pk!==undefined){var pi=+d.pk;if(PACK[pi]){if(t.checked){spawnSparkle(t);sfxPop();}PACK[pi].d=t.checked;svLocal('pack_v1',PACK);rpack();}}
-  else if(d.bchk!==undefined){var bi=+d.bchk;if(BUY[bi]){if(t.checked){spawnSparkle(t);sfxPop();}BUY[bi].d=t.checked;sv('buy',BUY);rb();}}
+  if(d.k!==undefined){
+    var wasAllCk=CK.length>0&&CK.every(function(x){return!!x.d});
+    if(t.checked){spawnSparkle(t);sfxPop();}
+    CK[+d.k].d=t.checked;sv('chk2',CK);rk();
+    if(!wasAllCk&&CK.length>0&&CK.every(function(x){return!!x.d})){spawnWashiConfetti();sfxGoshuin();toast('出發前待辦全部完成！');}
+  }
+  else if(d.pk!==undefined){
+    var pi=+d.pk,wasAllPk=PACK.length>0&&PACK.every(function(x){return!!x.d});
+    if(PACK[pi]){
+      if(t.checked){spawnSparkle(t);sfxPop();}
+      PACK[pi].d=t.checked;svLocal('pack_v1',PACK);rpack();
+      if(!wasAllPk&&PACK.length>0&&PACK.every(function(x){return!!x.d})){spawnWashiConfetti();sfxGoshuin();toast('個人冬季行李全部收齊！');}
+    }
+  }
+  else if(d.bchk!==undefined){
+    var bi=+d.bchk;
+    if(BUY[bi]){
+      if(t.checked){JUST_STAMPED_BUY=bi;spawnSparkle(t);sfxPop();}
+      BUY[bi].d=t.checked;sv('buy',BUY);rb();
+    }
+  }
   else if(d.bscanidx!==undefined){
     var bBtn=$('btnBuyScanBatch');
     if(bBtn){var cnt=document.querySelectorAll('input[data-bscanidx]:checked').length;bBtn.textContent='✓ 一次加入勾選的 '+cnt+' 項';}
@@ -7394,11 +7659,34 @@ document.addEventListener('change',async function(ev){
   }
 });
 
-/* 司機全螢幕放大卡 */
-function openDriverModal(){if($('driverModal'))$('driverModal').hidden=false}
+/* 司機全螢幕放大卡（支援民宿與任一行程站點／口袋名單） */
+var CURRENT_DRIVER_COPY='〒556-0006 大阪府大阪市浪速区日本橋東 3-15-3 榮-和inn 401';
+function openDriverModal(placeOpt){
+  var m=$('driverModal');if(!m)return;
+  var custom=placeOpt&&typeof placeOpt==='object'&&placeOpt.name;
+  if(custom){
+    var q=String(placeOpt.query||placeOpt.name).trim();
+    CURRENT_DRIVER_COPY=placeOpt.name+(q&&q!==placeOpt.name?(' '+q):'');
+    if($('driverZip'))$('driverZip').textContent='目的地';
+    if($('driverAddr'))$('driverAddr').textContent=q;
+    if($('driverName'))$('driverName').textContent=placeOpt.name;
+    if($('driverSub'))$('driverSub').textContent=placeOpt.sub||'';
+    if($('driverResetHotel'))$('driverResetHotel').hidden=false;
+  }else{
+    CURRENT_DRIVER_COPY='〒556-0006 大阪府大阪市浪速区日本橋東 3-15-3 榮-和inn 401';
+    if($('driverZip'))$('driverZip').textContent='〒556-0006';
+    if($('driverAddr'))$('driverAddr').innerHTML='大阪府大阪市浪速区<br>日本橋東 3-15-3';
+    if($('driverName'))$('driverName').textContent='榮-和inn 401';
+    if($('driverSub'))$('driverSub').textContent='（日本橋・恵美須町・通天閣エリア）';
+    if($('driverResetHotel'))$('driverResetHotel').hidden=true;
+  }
+  m.hidden=false;
+}
 function closeDriverModal(){if($('driverModal'))$('driverModal').hidden=true}
-if($('btnDriverQuick'))$('btnDriverQuick').onclick=openDriverModal;
-if($('btnDriverInfo'))$('btnDriverInfo').onclick=openDriverModal;
+if($('btnDriverQuick'))$('btnDriverQuick').onclick=function(){openDriverModal();};
+if($('btnDriverInfo'))$('btnDriverInfo').onclick=function(){openDriverModal();};
+if($('driverResetHotel'))$('driverResetHotel').onclick=function(){openDriverModal();};
+if($('driverCopyBtn'))$('driverCopyBtn').onclick=function(){copyText(CURRENT_DRIVER_COPY,'已複製目的地地址');};
 if($('driverClose'))$('driverClose').onclick=closeDriverModal;
 if($('driverModal'))$('driverModal').addEventListener('click',function(ev){if(ev.target.id==='driverModal')closeDriverModal()});
 if($('btnCopyHotelHome'))$('btnCopyHotelHome').onclick=function(){copyText($('hotelAddr').textContent.trim(),'已複製住宿地址')};
@@ -9318,6 +9606,17 @@ function renderWxList(list,cacheStamp){
     return '<div class="wx-row"><div class="wx-left"><span class="wx-ico">'+wmoAnimSvg(wcode)+'</span><div><span class="wx-city">'+(cities[idx]||'關西')+'</span><span class="wx-cond">'+m.tx+(pop!==null?' · ☔'+pop+'%':'')+(stampTxt&&idx===0?stampTxt:'')+'</span></div></div><div class="wx-info"><b>現在 '+now+'°</b><small>今天 '+mn+'° – '+mx+'°</small></div></div>';
   }).join('');
   renderWxForecast(WX_FC_CITY);
+  var hero=$('homeHero');
+  if(hero&&WX_CACHE.length){
+    var wxSample=WX_CACHE[0];
+    var wc=Number(wxSample.current&&wxSample.current.weather_code)||0;
+    var temp=Number(wxSample.current&&wxSample.current.temperature_2m);
+    var isSnowWx=(wc>=71&&wc<=77)||wc===85||wc===86||(isFinite(temp)&&temp<=3);
+    var isRainWx=(wc>=51&&wc<=67)||(wc>=80&&wc<=82)||wc>=95;
+    if(isSnowWx)hero.setAttribute('data-wx-fx','snow');
+    else if(isRainWx)hero.setAttribute('data-wx-fx','rain');
+    else hero.removeAttribute('data-wx-fx');
+  }
 }
 function fetchKansaiWeather(manual){
   var wl=$('wxList');
@@ -9485,7 +9784,8 @@ var HERO_SKIES=[
   {id:'dawn',lbl:'朝霧',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2m6.4 1.6-1.4 1.4M5 12H3m3.6-5.4L5.2 5.2M7 16a5 5 0 0 1 10 0M3 20h18"/></svg>'},
   {id:'day',lbl:'晴日',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2"/></svg>'},
   {id:'dusk',lbl:'暮霞',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 10v2m6.4-2.4-1.4 1.4M6.6 11 5.2 9.6M7 17a5 5 0 0 1 10 0M3 20h18"/></svg>'},
-  {id:'night',lbl:'月夜',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'}
+  {id:'night',lbl:'月夜',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'},
+  {id:'snow',lbl:'冬雪',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/></svg>'}
 ];
 function getAutoSkyId(){
   var hr=new Date().getHours();
@@ -9523,7 +9823,7 @@ function applyHeroSky(id,persist){
       var hero=$('homeHero'),r=hero.getBoundingClientRect();
       var x=ev.clientX-r.left,y=ev.clientY-r.top;
       var sky=hero.getAttribute('data-sky');
-      var cols=(sky==='night')?['#ffe694','#fff4cf','#e0be86','#b4c998']:['#f6cbb9','#ffe8c2','#fff7ea','#e2b87a'];
+      var cols=(sky==='night')?['#ffe694','#fff4cf','#e0be86','#b4c998']:(sky==='snow'?['#ffffff','#e8f3f8','#cfe4ee','#d9e4d8']:['#f6cbb9','#ffe8c2','#fff7ea','#e2b87a']);
       for(var i=0;i<7;i++){
         var p=document.createElement('span');
         p.className='hero-tap-petal';
@@ -10591,7 +10891,7 @@ async function renderPostcardCanvas(){
     ctx.fillText('＋ 還有 '+extraCnt+' 站精彩足跡',154,ty+14+stops.length*stepY+2);
   }
 
-  var cap=($('pcCaption')&&$('pcCaption').value.trim())||('在關西慢慢收集每一段冬日風景 · Day '+(PC_DAY+1));
+  var cap=($('pcCaption')&&$('pcCaption').value.trim())||(day&&day.memo&&day.memo.trim())||('在關西慢慢收集每一段冬日風景 · Day '+(PC_DAY+1));
   ctx.strokeStyle=th.gold;ctx.globalAlpha=0.38;ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(94,1606);ctx.lineTo(756,1606);ctx.stroke();ctx.globalAlpha=1;
   ctx.fillStyle=th.ink;ctx.font='600 30px '+serif;
@@ -10625,8 +10925,9 @@ async function renderPostcardCanvas(){
 function openPostcardModal(dayIdx){
   PC_DAY=(typeof dayIdx==='number'&&D[dayIdx])?dayIdx:CUR;
   if($('pcDaySel')){
-    $('pcDaySel').innerHTML=D.map(function(d,i){return '<option value="'+i+'"'+(i===PC_DAY?' selected':'')+'>Day '+(i+1)+'｜'+E(d.t)+'</option>';}).join('');
+    $('pcDaySel').innerHTML=D.map(function(d,i){return '<option value="'+i+'"'+(i===PC_DAY?' selected':'')+'>Day '+(i+1)+'｜'+E(cleanDayTitle(d.t))+'</option>';}).join('');
   }
+  if($('pcCaption'))$('pcCaption').value=(D[PC_DAY]&&D[PC_DAY].memo)||'';
   if($('postcardModal'))$('postcardModal').hidden=false;
   renderPostcardCanvas();
   sfxSky();
@@ -10643,6 +10944,7 @@ if($('pcThemePills'))$('pcThemePills').addEventListener('click',function(ev){
 });
 if($('pcDaySel'))$('pcDaySel').addEventListener('change',function(){
   PC_DAY=parseInt($('pcDaySel').value,10)||0;
+  if($('pcCaption'))$('pcCaption').value=(D[PC_DAY]&&D[PC_DAY].memo)||'';
   renderPostcardCanvas();
 });
 if($('pcCaption'))$('pcCaption').addEventListener('input',function(){
@@ -10700,6 +11002,7 @@ if($('btnPcShare'))$('btnPcShare').onclick=async function(){
 
 window.renderDay=renderDay;
 try{updateCountdown();}catch(e){}
+try{updateDualClock();setInterval(function(){if(document.visibilityState!=='hidden')updateDualClock();},30000);}catch(e){}
 try{renderTodayCard();}catch(e){}
 try{rpack();}catch(e){}
 try{rw(false);}catch(e){}
