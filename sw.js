@@ -1,10 +1,12 @@
-const CACHE_NAME = 'osaka-2027-v16';
+const CACHE_NAME = 'osaka-2027-v17';
 const IMG_CACHE = 'osaka-img-v1';
 const CDN_CACHE = 'osaka-cdn-v1';
 const STATIC_ASSETS = [
   './manifest.webmanifest',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-192-maskable.png',
+  './icon-512-maskable.png'
 ];
 const CDN_WARM_ASSETS = [
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
