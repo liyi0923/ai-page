@@ -5767,9 +5767,9 @@ async function callGeminiDirect(dataUrl,apiKey,promptText,schemaObj){
   var pr=promptText||RECEIPT_PROMPT;
   var sc=schemaObj||RECEIPT_SCHEMA;
   var tries=[
-    {id:'gemini-flash-lite-latest',cfg:{responseMimeType:'application/json',responseSchema:sc}},
-    {id:'gemini-3.1-flash-lite',cfg:{responseMimeType:'application/json',responseSchema:sc}},
-    {id:'gemini-3.6-flash',cfg:{responseMimeType:'application/json',responseSchema:sc}}
+    {id:'gemini-4-hydrogen',cfg:{responseMimeType:'application/json',responseSchema:sc}},
+    {id:'gemini-3.5-flash-lite',cfg:{responseMimeType:'application/json',responseSchema:sc}},
+    {id:'gemini-3.1-flash-lite',cfg:{responseMimeType:'application/json',responseSchema:sc}}
   ];
   var lastErr=null;
   for(var i=0;i<tries.length;i++){
@@ -8065,7 +8065,7 @@ async function runVoiceTranslate(mode,rawText){
         try{
           var jpPrompt='你是日本旅遊現場溝通助手。請將以下台灣旅客想對日本店員／司機／路人說的中文，翻成自然、有禮貌（丁寧語）、直接給對方看就能懂的日文：「'+txt+'」。只回傳 JSON：jp(日文原文)、kana(平假名讀音)、romaji(羅馬拼音)、note(超簡短補充最多18字，沒有就留空)。';
           var jpSchema={type:'OBJECT',properties:{jp:{type:'STRING'},kana:{type:'STRING'},romaji:{type:'STRING'},note:{type:'STRING'}},required:['jp','kana','romaji','note']};
-          var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{
+          var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
             method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
             body:JSON.stringify({contents:[{role:'user',parts:[{text:jpPrompt}]}],generationConfig:{responseMimeType:'application/json',responseSchema:jpSchema}}),
             signal:gCtrl?gCtrl.signal:undefined
@@ -8098,7 +8098,7 @@ async function runVoiceTranslate(mode,rawText){
         try{
           var zhPrompt='你是日本旅遊現場即時口譯員。請將以下日本店員、司機或路人說的日文翻成自然口語的繁體中文：「'+txt+'」。只回傳 JSON：zh(繁體中文翻譯)、note(超簡短補充最多22字，不需要留空)。';
           var zhSchema={type:'OBJECT',properties:{zh:{type:'STRING'},note:{type:'STRING'}},required:['zh','note']};
-          var zResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{
+          var zResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
             method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
             body:JSON.stringify({contents:[{role:'user',parts:[{text:zhPrompt}]}],generationConfig:{responseMimeType:'application/json',responseSchema:zhSchema}}),
             signal:zCtrl?zCtrl.signal:undefined
@@ -9652,7 +9652,7 @@ async function runEstTimes(forceRefresh){
       try{
         var ep='你是日本關西自由行時間與交通估算師（住宿榮-和inn401 日本橋東）。依各站與 distToNextKm（-1代表未知）估算每站 stayMin(建議停留分鐘)、toNextMin(到下一站交通+步行分鐘，最後一站0)、toNextMode(簡短繁中交通方式與時間如「🚇 御堂筋線＋步行約 22 分」，最後一站空字串)、tip(簡短提醒最多22字，無則空字串)及整體 summary(最多42字)。日期：'+day.d+' '+day.t+'，出發：'+startClock+'。清單：'+JSON.stringify(payloadStops);
         var es={type:'OBJECT',properties:{summary:{type:'STRING'},items:{type:'ARRAY',items:{type:'OBJECT',properties:{index:{type:'INTEGER'},stayMin:{type:'INTEGER'},toNextMin:{type:'INTEGER'},toNextMode:{type:'STRING'},tip:{type:'STRING'}},required:['index','stayMin','toNextMin','toNextMode','tip']}}},required:['summary','items']};
-        var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{
+        var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent',{
           method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
           body:JSON.stringify({contents:[{role:'user',parts:[{text:ep}]}],generationConfig:{responseMimeType:'application/json',responseSchema:es}}),
           signal:eCtrl?eCtrl.signal:undefined
