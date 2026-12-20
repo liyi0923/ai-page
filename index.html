@@ -2124,21 +2124,6 @@ nav.bnav{border-radius:20px}
 }
 .wx-jma-note b{color:var(--acc);white-space:nowrap}
 .wx-feel{display:block;font-size:11px;color:var(--mute);font-family:var(--mono)}
-.buy-tax-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin-bottom:12px}
-.buy-tax-card{
-  appearance:none;text-align:left;font:inherit;cursor:pointer;
-  padding:9px 11px;border-radius:13px;border:1px solid var(--line);background:var(--card-sub);
-  display:flex;flex-direction:column;gap:5px;transition:border-color .18s ease,background .18s ease;
-}
-.buy-tax-card:hover,.buy-tax-card:focus-visible{border-color:var(--acc)}
-.buy-tax-card.ok{border-color:rgba(77,111,86,.42);background:var(--acc-tint)}
-.buy-tax-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px}
-.buy-tax-top b{color:var(--ink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.buy-tax-top span{font-family:var(--mono);font-size:11px;font-weight:600;white-space:nowrap;color:var(--gold)}
-.buy-tax-card.ok .buy-tax-top span{color:var(--ok)}
-.buy-tax-track{height:5px;border-radius:999px;background:var(--line);overflow:hidden}
-.buy-tax-fill{height:100%;border-radius:999px;background:var(--gold);transition:width .25s ease}
-.buy-tax-card.ok .buy-tax-fill{background:var(--ok)}
 .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:middle;margin:0 2px 1px 0}
 .status-dot.ok{background:var(--ok)}
 .status-dot.err{background:var(--warn)}
@@ -2833,7 +2818,6 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
           <button class="w" id="bb" type="button">＋ 加入想買清單</button>
         </div>
       </details>
-      <div id="buyTaxBar" class="buy-tax-bar" hidden></div>
       <div id="buyList"></div>
       <div class="sum" id="buySum" hidden></div>
     </section>
@@ -5788,65 +5772,9 @@ function matchBuy(b){
   }
   return true;
 }
-function normShopName(s){
-  var raw=String(s||'').trim();
-  if(!raw)return '';
-  var low=raw.toLowerCase();
-  if(/唐吉訶德|唐吉|驚安|ドンキ|donki|don quijote/.test(low))return '唐吉訶德';
-  if(/松本清|マツモトキヨシ|matsukiyo/.test(low))return '松本清';
-  if(/大國藥妝|大国薬局|daikoku/.test(low))return '大國藥妝';
-  if(/sugi|スギ薬局/.test(low))return 'SUGI 藥局';
-  if(/bic\s*camera|ビックカメラ/.test(low))return 'Bic Camera';
-  if(/愛電王|エディオン|edion/.test(low))return '愛電王';
-  if(/大丸|daimaru/.test(low))return '大丸百貨';
-  if(/高島屋|takashimaya/.test(low))return '高島屋';
-  if(/阪急|hankyu/.test(low))return '阪急百貨';
-  if(/parco|パルコ/.test(low))return 'PARCO';
-  if(/7-?11|seven|セブン/.test(low))return '7-11';
-  if(/lawson|ローソン/.test(low))return 'LAWSON';
-  if(/family\s*mart|全家|ファミマ/.test(low))return 'FamilyMart';
-  return raw.split(/[（(／/・]/)[0].trim().slice(0,14);
-}
-function renderBuyTaxBar(){
-  var bar=$('buyTaxBar');if(!bar)return;
-  var map={};
-  BUY.forEach(function(b){
-    if(b.d)return;
-    var amt=Math.max(0,+b.p||0)*Math.max(1,Math.round(+b.q)||1);
-    if(amt<=0)return;
-    var sk=normShopName(b.shop);
-    if(!sk)return;
-    if(!map[sk])map[sk]={shop:sk,sum:0,cnt:0};
-    map[sk].sum+=amt;
-    map[sk].cnt++;
-  });
-  var arr=Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return b.sum-a.sum}).slice(0,4);
-  if(!arr.length){bar.hidden=true;bar.innerHTML='';return;}
-  bar.hidden=false;
-  var THRESH=5500;
-  bar.innerHTML=arr.map(function(it){
-    var ok=it.sum>=THRESH;
-    var pct=Math.min(100,Math.round(it.sum/THRESH*100));
-    var diff=Math.max(0,THRESH-it.sum);
-    var statusTxt=ok?('已達免稅門檻 '+jp(it.sum)):('差 '+jp(diff)+' 達免稅（'+jp(it.sum)+'）');
-    return '<button type="button" class="buy-tax-card'+(ok?' ok':'')+'" data-taxshop="'+E(it.shop)+'" title="點此篩選此店家未買商品">'
-      +'<div class="buy-tax-top"><b>'+E(it.shop)+' · '+it.cnt+' 項</b><span>'+statusTxt+'</span></div>'
-      +'<div class="buy-tax-track"><div class="buy-tax-fill" style="width:'+pct+'%"></div></div>'
-      +'</button>';
-  }).join('');
-}
-if($('buyTaxBar'))$('buyTaxBar').addEventListener('click',function(ev){
-  var btn=ev.target.closest&&ev.target.closest('[data-taxshop]');
-  if(!btn)return;
-  var q=btn.getAttribute('data-taxshop')||'';
-  if($('buySearch')){$('buySearch').value=q;if($('buySearchClr'))$('buySearchClr').hidden=!q;}
-  BUY_Q=q;BUY_STAT='未買';
-  rb();
-});
 function rb(){
   var listEl=$('buyList'),progEl=$('buyProg'),barEl=$('buyBar'),sumEl=$('buySum');
   if(!listEl)return;
-  renderBuyTaxBar();
   var doneCnt=BUY.filter(function(b){return!!b.d}).length;
   if(progEl)progEl.textContent='已買 '+doneCnt+' / '+BUY.length;
   if(barEl)barEl.style.width=(BUY.length?Math.round(doneCnt/BUY.length*100):0)+'%';
