@@ -1810,7 +1810,8 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   .flight-plane,.ai-pulse-btn::after,.crane-svg,.typing-dots i,.bnav button[aria-selected="true"] .ic svg,
   .fx-swap,.prog-fill::after,.an-daruma,.an-ferris,.an-deer,.an-lantern,.an-shrine-ltn,.an-wave,.an-star,.an-star-2,.an-pin,.an-radar,.an-coin,.an-tix,.an-bag,.an-plane-arc,
   .tl-item.is-next .tl-node::after,.an-compass,.an-shutter,.an-taxi-bob,.an-taxi-drive,.an-eq1,.an-eq2,.an-eq3,.an-chk-draw,.an-luggage,.an-sync-spin,.an-bot-bob,.an-bot-eye,.ky-pg-glow,.ky-pg-glow-2,.ky-sun-halo,.hero-petals i,.eq-bars i,.sp-burst i,
-  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.is-speaking,.view,.sheet,.scan-res,.voice-btn.listening,.hero-snow i,.hero-rain i,.buy-card.just-stamped .buy-stamp,.washi-confetti i,main>div.slide-l,main>div.slide-r,#day.day-flip-l,#day.day-flip-r,#imgModal:not([hidden]),#imgModal:not([hidden]) img,.modal-bg:not([hidden]),.modal-bg:not([hidden]) .driver-card,.modal-bg.sheet-bg:not([hidden]) .jp-sheet{animation:none !important}
+  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.is-speaking,.view,.sheet,.scan-res,.voice-btn.listening,.hero-snow i,.hero-rain i,.buy-card.just-stamped .buy-stamp,.washi-confetti i,main>div.slide-l,main>div.slide-r,#day.day-flip-l,#day.day-flip-r,#imgModal:not([hidden]),#imgModal:not([hidden]) img,.modal-bg:not([hidden]),.modal-bg:not([hidden]) .driver-card,.modal-bg.sheet-bg:not([hidden]) .jp-sheet,
+  .fd-hanko,.tab-banner .tb-drift,.tab-banner .tb-drift-2,.tab-banner .tb-train,.tab-banner .tb-noren,.tab-banner .tb-ripple,.tab-banner .tb-dot,.tab-banner .tb-plane,.tab-banner .tb-mote,.base-card .ic-badge::before,.flight-track::after,.bp-barcode .bp-bars::after,.sec-head h2::after,.sync-pill.ok::before,.ink-ripple,.card-cascade,details[open]>:not(summary){animation:none !important}
   .bnav-slider{transition:none !important}
 }
 #toast{
@@ -2255,6 +2256,134 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
   #printBooklet .pb-note{font-size:9pt;color:#5d624f;margin-top:0.6mm}
   #printBooklet .pb-row{padding:1.5mm 0;border-bottom:0.5pt dashed rgba(93,112,73,.3);font-size:9.5pt;break-inside:avoid}
 }
+/* ===== v34 Motion Craft & Washi Mini-Banners ===== */
+.read-prog{
+  position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;overflow:hidden;z-index:2;
+}
+.read-prog i{
+  display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--acc) 0%,var(--gold) 68%,#f0d79d 100%);
+  box-shadow:0 0 8px rgba(178,138,79,.48);
+  transition:transform .08s linear;will-change:transform;
+}
+@media print{.read-prog{display:none !important}}
+@keyframes hankoStamp{
+  0%{opacity:0;transform:scale(1.38) rotate(-14deg)}
+  58%{opacity:1;transform:scale(.94) rotate(-6deg)}
+  100%{opacity:.96;transform:scale(1) rotate(-4deg)}
+}
+.fd-hanko{animation:hankoStamp .62s cubic-bezier(.22,1,.36,1) .18s both;transform-origin:center}
+@keyframes syncPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(93,112,73,.42)}
+  55%{box-shadow:0 0 0 4px rgba(93,112,73,0)}
+}
+.sync-pill.ok::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none;
+  animation:syncPulse 2.8s ease-in-out infinite;
+}
+:root[data-theme="dark"] .sync-pill.ok::before{background:#9eb97f}
+@keyframes dividerGlint{
+  0%,70%{background-position:-120% 0}
+  100%{background-position:220% 0}
+}
+.sec-head h2::after{
+  background:linear-gradient(90deg,var(--line-strong) 0%,var(--gold) 48%,var(--line-strong) 62%,transparent 100%);
+  background-size:200% 100%;
+  animation:dividerGlint 6.5s ease-in-out infinite;
+}
+/* 五個內頁專屬和紙透墨微景觀頁眉 */
+.tab-banner{
+  position:relative;overflow:hidden;border-radius:16px;padding:14px 14px 14px 15px;margin:2px 0 14px;
+  border:1px solid var(--line-strong);border-left:3px solid var(--gold);
+  background:linear-gradient(125deg,var(--card) 0%,var(--surface) 62%,var(--gold-soft) 100%);
+  box-shadow:0 6px 18px rgba(43,48,33,.06);
+}
+:root[data-theme="dark"] .tab-banner{
+  background:linear-gradient(125deg,#1d2219 0%,#22281d 62%,rgba(178,138,79,.14) 100%);
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+}
+.tab-banner::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 88% 22%,rgba(224,190,134,.20),transparent 54%);
+}
+.tab-banner .tb-bg{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.72;
+}
+:root[data-theme="dark"] .tab-banner .tb-bg{opacity:.52}
+.tab-banner>:not(.tb-bg){position:relative;z-index:1}
+.tab-banner.tb-wish{background:linear-gradient(125deg,var(--card) 0%,var(--acc-tint) 60%,var(--surface) 100%)}
+:root[data-theme="dark"] .tab-banner.tb-wish{background:linear-gradient(125deg,#1d2219 0%,#212c1d 62%,#262d20 100%)}
+.tab-banner.tb-buy{background:linear-gradient(125deg,var(--card) 0%,var(--gold-soft) 68%,var(--surface) 100%)}
+:root[data-theme="dark"] .tab-banner.tb-buy{background:linear-gradient(125deg,#1d2219 0%,rgba(184,132,78,.15) 64%,#24211a 100%)}
+.tab-banner.tb-info{background:linear-gradient(125deg,var(--card) 0%,#edf1ea 60%,var(--gold-soft) 100%)}
+:root[data-theme="dark"] .tab-banner.tb-info{background:linear-gradient(125deg,#1c211a 0%,#1f2622 62%,#28251c 100%)}
+.tab-banner h2{font-size:19px}
+.tab-banner p{max-width:86%;font-size:12.2px}
+@keyframes tbDrift{0%,100%{transform:translateX(-10px)}50%{transform:translateX(12px)}}
+@keyframes tbDrift2{0%,100%{transform:translateX(10px)}50%{transform:translateX(-12px)}}
+@keyframes tbTrainGlide{0%{transform:translateX(-92px)}100%{transform:translateX(440px)}}
+@keyframes tbNorenSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.8deg)}}
+@keyframes tbRipple{0%{transform:scale(.55);opacity:.65}100%{transform:scale(1.65);opacity:0}}
+@keyframes tbDashMove{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes tbMote{0%,100%{transform:translateY(0);opacity:.28}50%{transform:translateY(-6px);opacity:.78}}
+.tab-banner .tb-drift{animation:tbDrift 14s ease-in-out infinite}
+.tab-banner .tb-drift-2{animation:tbDrift2 18s ease-in-out -4s infinite}
+.tab-banner .tb-train{animation:tbTrainGlide 15s linear -5s infinite;will-change:transform}
+.tab-banner .tb-noren{transform-origin:top center;animation:tbNorenSway 5.2s ease-in-out infinite}
+.tab-banner .tb-noren-2{animation-delay:-1.7s}
+.tab-banner .tb-noren-3{animation-delay:-3.1s}
+.tab-banner .tb-ripple{transform-box:fill-box;transform-origin:center;animation:tbRipple 3.4s ease-out infinite}
+.tab-banner .tb-ripple-2{animation-delay:-1.7s}
+.tab-banner .tb-arc{animation:tbDashMove 2.6s linear infinite}
+.tab-banner .tb-plane{offset-path:path("M28 58 Q190 6 382 40");animation:tbPlaneArc 7.2s ease-in-out infinite}
+@keyframes tbPlaneArc{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.tab-banner .tb-mote{animation:tbMote 4.6s ease-in-out infinite}
+.tab-banner .tb-mote-2{animation-delay:-2.1s}
+/* 住宿基地燈籠暖暈 */
+.base-card .ic-badge{position:relative}
+@keyframes lanternAura{0%,100%{opacity:.48;transform:scale(.92)}50%{opacity:.88;transform:scale(1.12)}}
+.base-card .ic-badge::before{
+  content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(230,185,109,.44) 0%,rgba(230,185,109,0) 70%);
+  animation:lanternAura 3.8s ease-in-out infinite;
+}
+:root[data-theme="dark"] .base-card .ic-badge::before{
+  background:radial-gradient(circle,rgba(240,196,118,.52) 0%,rgba(240,196,118,0) 72%);
+}
+/* 登機證航線光點與條碼輕微掃描反光 */
+@keyframes routeDotGlide{0%{transform:translateX(-20px);opacity:0}20%{opacity:.95}80%{opacity:.95}100%{transform:translateX(20px);opacity:0}}
+.flight-track::after{
+  content:"";position:absolute;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 6px var(--gold);
+  animation:routeDotGlide 2.8s ease-in-out infinite;pointer-events:none;
+}
+.flight-track.ret::after{animation-direction:reverse;background:var(--warn);box-shadow:0 0 6px var(--warn)}
+.bp-barcode .bp-bars{position:relative;overflow:hidden}
+@keyframes barcodeScan{0%,62%{transform:translateX(-110%);opacity:0}74%{opacity:.9}100%{transform:translateX(140%);opacity:0}}
+.bp-barcode .bp-bars::after{
+  content:"";position:absolute;inset:0;width:40%;
+  background:linear-gradient(90deg,transparent,rgba(224,190,134,.55),transparent);
+  animation:barcodeScan 5.2s ease-in-out infinite;pointer-events:none;
+}
+/* 卡片錯落進場與 <details> 平滑展開 */
+@keyframes cardCascade{
+  from{opacity:.01;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.card-cascade{animation:cardCascade .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes detailsReveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,1)}
+/* 全域觸感墨波紋 */
+.ripple-host{position:relative;overflow:hidden}
+@keyframes inkRipple{to{transform:scale(2.6);opacity:0}}
+.ink-ripple{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(178,138,79,.32) 0%,rgba(93,112,73,.16) 60%,transparent 75%);
+  transform:scale(0);opacity:.85;animation:inkRipple .48s cubic-bezier(.22,1,.36,1) forwards;z-index:2;
+}
+:root[data-theme="dark"] .ink-ripple{
+  background:radial-gradient(circle,rgba(224,190,134,.36) 0%,rgba(158,185,127,.16) 62%,transparent 75%);
+}
 </style>
 </head>
 <body>
@@ -2270,6 +2399,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
     <button class="icon-btn ai-pulse-btn" id="btnOpenAiChat" type="button" aria-label="隨身關西 AI 助理" title="隨身關西 AI 助理" style="background:var(--gold-soft);border-color:rgba(178,138,79,.36);color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切換深淺色" title="切換深淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
   </div>
+  <div class="read-prog" aria-hidden="true"><i id="readProgBar"></i></div>
 </header>
 
 <nav class="tabs" id="dayTabs" role="tablist" hidden></nav>
@@ -2592,7 +2722,18 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
 
   <!-- 票券分頁 -->
   <div id="view-tix" hidden>
-    <div class="sec-head sec-head-row">
+    <div class="sec-head sec-head-row tab-banner tb-tix">
+      <svg class="tb-bg" viewBox="0 0 420 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <ellipse class="tb-drift" cx="120" cy="24" rx="58" ry="12" fill="var(--gold-soft)"/>
+        <ellipse class="tb-drift-2" cx="320" cy="18" rx="46" ry="10" fill="var(--acc-tint)"/>
+        <line x1="0" y1="74" x2="420" y2="74" stroke="var(--line-strong)" stroke-width="1"/>
+        <g class="tb-train" opacity=".48">
+          <path d="M0 64h22v7H0zM24 64h22v7H24zM48 64h24c6 0 11 4 11 7H48z" fill="var(--acc)"/>
+          <line x1="2" y1="68" x2="78" y2="68" stroke="var(--gold)" stroke-width="1.2"/>
+        </g>
+        <circle class="tb-mote" cx="246" cy="26" r="1.6" fill="var(--gold)"/>
+        <circle class="tb-mote tb-mote-2" cx="84" cy="48" r="1.3" fill="var(--gold)"/>
+      </svg>
       <div>
         <h2>票券與交通憑證</h2>
         <p>點擊下方編號膠囊可一鍵複製查詢代碼</p>
@@ -2633,7 +2774,18 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
 
   <!-- 費用分頁 -->
   <div id="view-cost" hidden>
-    <div class="sec-head sec-head-row">
+    <div class="sec-head sec-head-row tab-banner tb-cost">
+      <svg class="tb-bg" viewBox="0 0 420 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="tb-drift" d="M210 84 Q265 44 330 62 T420 48 L420 84 Z" fill="var(--acc-tint)" opacity=".7"/>
+        <circle class="tb-mote" cx="282" cy="24" r="2" fill="var(--gold)"/>
+        <circle class="tb-mote tb-mote-2" cx="318" cy="44" r="1.5" fill="var(--gold)"/>
+        <circle class="tb-mote" cx="196" cy="18" r="1.4" fill="var(--acc)"/>
+        <g class="tb-noren" opacity=".32" stroke="var(--acc)" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <path d="M352 84 Q346 42 362 6"/>
+          <path d="M368 84 Q366 50 380 14"/>
+          <path d="M354 34 Q370 28 380 32" stroke-width="1.2"/>
+        </g>
+      </svg>
       <div>
         <h2>旅費記帳</h2>
         <p>拍收據自動記帳，即時換算台幣與總花費統計（匯率／退稅計算器在首頁）</p>
@@ -2685,7 +2837,14 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
 
   <!-- 想去分頁 -->
   <div id="view-wish" hidden>
-    <div class="sec-head sec-head-row">
+    <div class="sec-head sec-head-row tab-banner tb-wish">
+      <svg class="tb-bg" viewBox="0 0 420 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="tb-drift" d="M0 70 Q92 38 190 58 T360 44 T420 56 L420 84 L0 84 Z" fill="var(--acc-tint)" opacity=".75"/>
+        <path class="tb-drift-2" d="M0 76 Q130 48 250 66 T420 54 L420 84 L0 84 Z" fill="var(--acc-soft)" opacity=".6"/>
+        <circle class="tb-ripple" cx="304" cy="46" r="14" fill="none" stroke="var(--gold)" stroke-width="1.2"/>
+        <circle class="tb-ripple tb-ripple-2" cx="304" cy="46" r="14" fill="none" stroke="var(--acc)" stroke-width="1"/>
+        <circle cx="304" cy="46" r="2.2" fill="var(--gold)" opacity=".7"/>
+      </svg>
       <div>
         <h2>想去地點與地圖</h2>
         <p>即時定位追蹤距離、關鍵字搜尋與地區篩選</p>
@@ -2773,7 +2932,15 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
 
   <!-- 想買分頁 -->
   <div id="view-buy" hidden>
-    <div class="sec-head sec-head-row">
+    <div class="sec-head sec-head-row tab-banner tb-buy">
+      <svg class="tb-bg" viewBox="0 0 420 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <line x1="252" y1="6" x2="404" y2="6" stroke="var(--line-strong)" stroke-width="1.6"/>
+        <rect class="tb-noren" x="258" y="6" width="28" height="24" rx="2" fill="var(--acc-soft)" opacity=".65"/>
+        <rect class="tb-noren tb-noren-2" x="290" y="6" width="28" height="24" rx="2" fill="var(--gold-soft)" opacity=".85"/>
+        <rect class="tb-noren tb-noren-3" x="322" y="6" width="28" height="24" rx="2" fill="var(--acc-soft)" opacity=".65"/>
+        <circle class="tb-mote" cx="220" cy="60" r="1.8" fill="var(--gold)"/>
+        <circle class="tb-mote tb-mote-2" cx="286" cy="54" r="1.4" fill="var(--gold)"/>
+      </svg>
       <div>
         <h2>想買購物清單</h2>
         <p>直接丟截圖讓 AI 自動辨識品名、日文與價格，附圖給店員看超方便</p>
@@ -2870,7 +3037,15 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
 
   <!-- 航班資訊與同步分頁 -->
   <div id="view-info" hidden>
-    <div class="sec-head sec-head-row">
+    <div class="sec-head sec-head-row tab-banner tb-info">
+      <svg class="tb-bg" viewBox="0 0 420 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <ellipse class="tb-drift" cx="150" cy="22" rx="52" ry="11" fill="var(--card)" opacity=".65"/>
+        <ellipse class="tb-drift-2" cx="300" cy="64" rx="58" ry="12" fill="var(--acc-tint)" opacity=".55"/>
+        <path class="tb-arc" d="M28 58 Q190 6 382 40" fill="none" stroke="var(--gold)" stroke-width="1.3" stroke-dasharray="4 4" opacity=".62"/>
+        <circle cx="28" cy="58" r="2.6" fill="var(--acc)" opacity=".65"/>
+        <circle cx="382" cy="40" r="2.6" fill="var(--gold)" opacity=".8"/>
+        <circle class="tb-plane" r="3" fill="var(--gold)"/>
+      </svg>
       <div>
         <h2>航班資訊與同步</h2>
         <p>去程／回程航班時刻、住宿基地與三人雲端同步</p>
@@ -4174,6 +4349,7 @@ function switchView(v,keepHash){
     dayTabs.hidden=(v!=='itin');
     dayTabs.style.display=(v==='itin')?'flex':'none';
   }
+  if(prevV!==v&&typeof window.__cascadeView==='function')window.__cascadeView(v);
   var FAB_CFG={
     home:{lbl:'記一筆',title:'快速記一筆旅費支出',fold:'costManualFold',inp:'an',goTab:'cost'},
     itin:{lbl:'加景點',title:'新增景點到當日行程',fold:'itinManualFold',inp:'in'},
@@ -11036,6 +11212,52 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     buildPrintBooklet();
     setTimeout(function(){try{window.print();}catch(_){toast('此環境不支援列印視窗');}},60);
   };
+  /* v34: Scroll progress hairline, tactile ink ripple & view card cascade */
+  var _rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var _progBar=$('readProgBar'),_progRaf=0;
+  function _updProg(){
+    _progRaf=0;if(!_progBar)return;
+    var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    var p=Math.min(1,Math.max(0,(window.scrollY||0)/max));
+    _progBar.style.transform='scaleX('+p.toFixed(4)+')';
+  }
+  window.addEventListener('scroll',function(){if(!_progRaf)_progRaf=requestAnimationFrame(_updProg);},{passive:true});
+  window.addEventListener('resize',_updProg,{passive:true});
+  window.__cascadeView=function(v){
+    setTimeout(_updProg,60);
+    if(_rm)return;
+    var root=$('view-'+v);if(!root)return;
+    var cards=root.querySelectorAll('section.box,section.soft-panel,.base-card,.map-card');
+    var max=Math.min(cards.length,4);
+    for(var i=0;i<max;i++){
+      (function(el,idx){
+        el.classList.remove('card-cascade');
+        el.style.animationDelay=(idx*48)+'ms';
+        void el.offsetWidth;
+        el.classList.add('card-cascade');
+        setTimeout(function(){el.classList.remove('card-cascade');el.style.animationDelay='';},560+idx*48);
+      })(cards[i],i);
+    }
+  };
+  if(!_rm){
+    var _rSel='.btns button,.btns a,.btn-sm,.buy-acts button,.quick-tools button,.sync-pill,.cp-btn,.scan-btn,.omikuji-bar,.tab';
+    document.addEventListener('pointerdown',function(ev){
+      var el=ev.target&&ev.target.closest?ev.target.closest(_rSel):null;
+      if(!el||el.disabled)return;
+      var rect=el.getBoundingClientRect();
+      if(rect.width<16||rect.height<16)return;
+      el.classList.add('ripple-host');
+      var sz=Math.max(rect.width,rect.height)*0.95;
+      var sp=document.createElement('span');
+      sp.className='ink-ripple';
+      sp.style.width=sz+'px';sp.style.height=sz+'px';
+      sp.style.left=(ev.clientX-rect.left-sz/2)+'px';
+      sp.style.top=(ev.clientY-rect.top-sz/2)+'px';
+      el.appendChild(sp);
+      setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},500);
+    },{passive:true});
+  }
+  _updProg();
 })();
 </script>
 </body>
