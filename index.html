@@ -1900,12 +1900,18 @@ section.box>h2{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bo
 .timeline::before{left:10px;width:1.5px;background:var(--line-strong);opacity:.85}
 .tl-node{left:-26px;width:22px;height:22px;font-size:11px;box-shadow:0 0 0 3.5px var(--bg)}
 .stop-card{
-  border-radius:14px;padding:13px 14px;border-color:var(--line-strong);
-  box-shadow:0 2px 10px rgba(43,48,33,.04),inset 0 1px 0 rgba(255,255,255,.55);
+  border-radius:15px;padding:14px 15px;border-color:var(--line);
+  background:var(--card);
+  box-shadow:0 2px 12px rgba(43,48,33,.045);
 }
-.stop-card .stop-title{font-family:var(--serif);font-size:16.5px;letter-spacing:.01em}
-.wcard,.near-card{border-radius:14px;border-color:var(--line-strong)}
-.wcard-title,.near-name{font-family:var(--serif);font-size:16px;letter-spacing:.01em}
+.stop-card .stop-title{font-family:var(--serif);font-size:16.5px;font-weight:700;letter-spacing:.015em;line-height:1.38}
+.stop-card .stop-note{font-size:12.8px;line-height:1.58;color:var(--mute);margin-top:6px}
+.wcard,.near-card{
+  border-radius:15px;border-color:var(--line);background:var(--card);
+  padding:13px 14px;box-shadow:0 2px 10px rgba(43,48,33,.04);
+}
+.wcard-title,.near-name{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.015em;line-height:1.38}
+.wcard-memo,.near-reason{font-size:12.6px;line-height:1.55;color:var(--mute)}
 .place-ratings{gap:0;display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card-sub)}
 .place-ratings .rate-pill{border:0;border-radius:0;height:25px;padding:0 8px;background:transparent}
 .place-ratings .rate-pill+.rate-pill{border-left:1px solid var(--line)}
@@ -1964,9 +1970,11 @@ section.box>h2{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bo
 
 /* ⑦ 手帳勾選式購物清單 */
 .buy-card{
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:12px 13px;margin-bottom:8px;box-shadow:0 2px 8px rgba(43,48,33,.03);
+  background:var(--card);border:1px solid var(--line);border-radius:15px;
+  padding:13px 14px;margin-bottom:9px;box-shadow:0 2px 10px rgba(43,48,33,.035);
 }
+.buy-name{font-weight:700;letter-spacing:.01em;line-height:1.4}
+.buy-meta{margin-top:6px;gap:5px}
 .buy-chk{
   -webkit-appearance:none;appearance:none;width:21px;height:21px;border-radius:50%;box-sizing:border-box;
   border:1.7px solid var(--line-strong);background:var(--card);position:relative;
@@ -2210,6 +2218,43 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
 .driver-extra-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 #toast.has-undo{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;padding:7px 10px 7px 16px}
 #toast .toast-undo{border:0;border-radius:999px;padding:4px 12px;min-height:28px;background:var(--gold);color:#1f2218;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+/* ===== v32 Dark Map Filter, Print Booklet & Scroll-to-Top ===== */
+:root[data-theme="dark"] .leaflet-container{background:#191c15}
+:root[data-theme="dark"] .leaflet-tile-pane{
+  filter:invert(92%) hue-rotate(180deg) saturate(0.60) brightness(0.86) contrast(0.92);
+}
+:root[data-theme="dark"] .leaflet-control-zoom a{
+  background:#20241b;color:#f2f3ea;border-color:rgba(176,194,148,.24);
+}
+:root[data-theme="dark"] .leaflet-control-attribution{
+  background:rgba(20,23,18,.80);color:#969b86;
+}
+:root[data-theme="dark"] .leaflet-control-attribution a{color:#b4c998}
+.topbar .brand{cursor:pointer;user-select:none}
+#printBooklet{display:none}
+@media print{
+  @page{size:A4 portrait;margin:14mm 12mm}
+  body{
+    max-width:none !important;background:#fff !important;background-image:none !important;
+    color:#1f2418 !important;padding:0 !important;font-size:11pt;line-height:1.45;
+  }
+  .topbar,nav.tabs,nav.bnav,.fab-edit,#toast,#swUpdateBar,.modal-bg,.scan-card,.map-card,
+  .btns,.buy-acts,.ed-btn,.x,.done-btn,.mv-btn,.manual-fold,.search-bar,.pills,.quick-tools,
+  .concierge-row,.hero-acts,.itin-sunset-bar{display:none !important}
+  main{display:none !important}
+  body.has-print-booklet #printBooklet{display:block !important}
+  body:not(.has-print-booklet) main{display:block !important}
+  #printBooklet h1{font-family:var(--serif);font-size:20pt;margin:0 0 2mm;color:#2b3021;border-bottom:1.5px solid #5d7049;padding-bottom:3mm}
+  #printBooklet .pb-meta{font-size:9.5pt;color:#5d624f;margin:0 0 6mm}
+  #printBooklet .pb-sec{margin:0 0 6mm;break-inside:avoid}
+  #printBooklet .pb-sec h2{font-family:var(--serif);font-size:13pt;margin:0 0 2.5mm;color:#425233;border-left:3px solid #b89050;padding-left:2.5mm}
+  #printBooklet .pb-stop{padding:2mm 0;border-bottom:0.5pt dashed rgba(93,112,73,.35);display:flex;gap:3mm;break-inside:avoid}
+  #printBooklet .pb-tm{flex:none;width:18mm;font-family:var(--mono);font-size:9pt;color:#5d7049;font-weight:600}
+  #printBooklet .pb-body{flex:1;min-width:0}
+  #printBooklet .pb-body b{color:#1f2418}
+  #printBooklet .pb-note{font-size:9pt;color:#5d624f;margin-top:0.6mm}
+  #printBooklet .pb-row{padding:1.5mm 0;border-bottom:0.5pt dashed rgba(93,112,73,.3);font-size:9.5pt;break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -2510,7 +2555,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
             <button class="cp-btn" id="btnOpenSort" type="button">⇅ 排序</button>
           </span>
         </h2>
-        <p id="itinSub">2027/01/03（日）　點地圖標記看路線，點 ✎ 可修改內容</p>
+        <p id="itinSub">2027/01/03（日）　點地圖標記看路線，點編輯鈕可修改內容</p>
       </div>
     </div>
     <div class="itin-sunset-bar" id="itinSunsetBar" hidden></div>
@@ -2924,6 +2969,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
         <button class="btn-sm sec" id="btnCloudPull" type="button" style="flex:1">重新拉取</button>
         <button class="btn-sm sec" id="btnExportJson" type="button" style="flex:1">匯出備份</button>
         <button class="btn-sm sec" id="btnExportIcs" type="button" style="flex:1">行事曆 .ics</button>
+        <button class="btn-sm sec" id="btnPrintBooklet" type="button" style="flex:1">列印手冊</button>
       </div>
       <details id="advSettingsBox" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
         <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);user-select:none"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21h-2.8v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3v-2.8h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3h2.8v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21v2.8h-.2a1.6 1.6 0 0 0-1.4.9z"/></svg> 進階設定與還原（平常不需調整）</summary>
@@ -2965,7 +3011,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
 </nav>
 
 <div id="imgModal" hidden role="dialog" aria-modal="true" aria-label="放大圖片檢視">
-  <button class="img-modal-close" id="imgModalClose" type="button" aria-label="關閉圖片">✕</button>
+  <button class="img-modal-close" id="imgModalClose" type="button" aria-label="關閉圖片">×</button>
   <img id="imgModalPic" alt="放大圖片" decoding="async">
   <div id="imgModalCap" hidden></div>
   <span class="wake-pill" data-wakepill hidden>螢幕常亮中</span>
@@ -2997,7 +3043,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
       <button class="cp-btn" id="driverResetHotel" type="button" hidden>↺ 切回民宿地址</button>
     </div>
     <div><span class="wake-pill" data-wakepill hidden>螢幕常亮中</span></div>
-    <button class="driver-close" id="driverClose" type="button">✕ 關閉全螢幕</button>
+    <button class="driver-close" id="driverClose" type="button">× 關閉全螢幕</button>
   </div>
 </div>
 
@@ -3005,7 +3051,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
   <div class="jp-sheet">
     <div class="jp-sheet-head">
       <h3><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6z"/></svg> 日語溝通・雙向語音<span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span></h3>
-      <button class="cp-btn" id="jpClose" type="button">✕ 關閉</button>
+      <button class="cp-btn" id="jpClose" type="button">× 關閉</button>
     </div>
     <div class="pills" id="jpCatPills" style="margin-bottom:8px"></div>
     <div id="jpVoiceBox" hidden style="margin-bottom:8px">
@@ -3051,11 +3097,11 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
     <div id="jpProdBox" hidden style="margin-bottom:8px">
       <div class="scan-head scan-shimmer" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
         <div>
-          <p class="scan-title" style="font-size:14px">💊 拍藥妝／零食包裝解說</p>
+          <p class="scan-title" style="font-size:14px">拍藥妝／零食包裝解說</p>
           <p class="scan-sub">拍正面或背面說明，立刻看功效、吃法、禁忌與退稅提醒</p>
         </div>
         <label class="scan-btn" id="jpProdBtn">
-          📸 拍包裝
+          <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg> 拍包裝
           <input id="jpProdInput" type="file" accept="image/*">
         </label>
       </div>
@@ -3064,11 +3110,11 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
     <div id="jpSignBox" hidden style="margin-bottom:8px">
       <div class="scan-head scan-shimmer" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
         <div>
-          <p class="scan-title" style="font-size:14px">🪧 拍告示／售票機／候位牌／抽籤</p>
+          <p class="scan-title" style="font-size:14px">拍告示／售票機／候位牌／抽籤</p>
           <p class="scan-sub">拍售票機按鈕、餐廳排隊規則、公休看板或神社籤詩，秒翻重點＋操作建議</p>
         </div>
         <label class="scan-btn" id="jpSignBtn">
-          📸 拍畫面
+          <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg> 拍畫面
           <input id="jpSignInput" type="file" accept="image/*">
         </label>
       </div>
@@ -3077,11 +3123,11 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
     <div id="jpTransitBox" hidden style="margin-bottom:8px">
       <div class="scan-head scan-shimmer" style="background:var(--card-sub);padding:10px 12px;border-radius:14px;border:1px dashed var(--line-strong)">
         <div style="flex:1;min-width:160px">
-          <p class="scan-title" style="font-size:14px">🚆 拍車站月台／發車看板救命判讀</p>
+          <p class="scan-title" style="font-size:14px"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="13.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="13.5" r=".8" fill="currentColor" stroke="none"/></svg> 拍車站月台／發車看板判讀</p>
           <p class="scan-sub">自動判斷該搭哪一班、第幾月台、免不免加特急券、關空快速坐前幾節！</p>
         </div>
         <label class="scan-btn" id="jpTransitBtn">
-          📸 拍月台看板
+          <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg> 拍月台看板
           <input id="jpTransitInput" type="file" accept="image/*">
         </label>
       </div>
@@ -3089,11 +3135,11 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
         <input id="jpTransitDest" placeholder="目的地（可留空，例：奈良、京都、日本橋、關西機場）" aria-label="交通目的地">
       </div>
       <div class="transit-chips" id="jpTransitChips">
-        <button type="button" data-tdest="__next__">⚡ 自動帶入下一站</button>
-        <button type="button" data-tdest="日本橋（回榮-和inn401民宿）">🏠 回民宿</button>
-        <button type="button" data-tdest="關西機場 KIX">✈️ 關西機場</button>
-        <button type="button" data-tdest="京都／河原町">⛩️ 京都</button>
-        <button type="button" data-tdest="近鐵奈良">🦌 奈良</button>
+        <button type="button" data-tdest="__next__">自動帶入下一站</button>
+        <button type="button" data-tdest="日本橋（回榮-和inn401民宿）">回民宿</button>
+        <button type="button" data-tdest="關西機場 KIX">關西機場</button>
+        <button type="button" data-tdest="京都／河原町">京都</button>
+        <button type="button" data-tdest="近鐵奈良">奈良</button>
       </div>
       <div id="jpTransitStatus" class="tk" style="margin-top:6px" hidden></div>
     </div>
@@ -3111,9 +3157,9 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
     <p class="jp-big-romaji" id="jpBigRomaji"></p>
     <div class="jp-big-zh" id="jpBigZh"></div>
     <div class="jp-big-acts">
-      <button type="button" id="jpBigSpeak">🔊 唸出來</button>
-      <button type="button" id="jpBigCopy">📋 複製</button>
-      <button type="button" class="go" id="jpBigClose">✕ 關閉</button>
+      <button type="button" id="jpBigSpeak"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg> 唸出來</button>
+      <button type="button" id="jpBigCopy"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> 複製</button>
+      <button type="button" class="go" id="jpBigClose">× 關閉</button>
     </div>
   </div>
 </div>
@@ -3128,7 +3174,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
       <div style="display:flex;gap:5px;align-items:center">
         <button class="cp-btn ai-mode-pill" id="btnAiMode" type="button" title="切換極速快答／深度規劃模式" aria-label="切換極速快答或深度規劃模式">極速</button>
         <button class="cp-btn" id="aiChatClr" type="button">清空</button>
-        <button class="cp-btn" id="aiChatClose" type="button">✕ 關閉</button>
+        <button class="cp-btn" id="aiChatClose" type="button">× 關閉</button>
       </div>
     </div>
     <div class="chat-chips" id="aiChatChips"></div>
@@ -3136,7 +3182,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
     <div class="chat-img-bar" id="aiChatImgBar" hidden>
       <img id="aiChatImgThumb" alt="附加圖片預覽" decoding="async">
       <span class="tk" id="aiChatImgTxt" style="margin:0;flex:1">已附加圖片，送出後一起讓 AI 判斷</span>
-      <button class="cp-btn" id="aiChatImgClr" type="button" aria-label="移除附加圖片">✕</button>
+      <button class="cp-btn" id="aiChatImgClr" type="button" aria-label="移除附加圖片">×</button>
     </div>
     <div class="chat-bar">
       <label class="chat-ic-btn" id="aiChatImgBtn" title="拍照或選圖直接問 AI" aria-label="拍照或選圖直接問 AI">
@@ -3168,12 +3214,12 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
         <h3 id="sortTitle" style="margin:0">⇅ 調整行程順序</h3>
         <p class="tk" style="margin:2px 0 0">按住左側 ⠿ 上下拖曳，或點右側選單 1 秒跳到指定站</p>
       </div>
-      <button class="cp-btn" id="sortClose" type="button">✕ 關閉</button>
+      <button class="cp-btn" id="sortClose" type="button">× 關閉</button>
     </div>
     <div class="jp-list" id="sortList"></div>
     <div class="sort-foot">
       <button class="btn-sm sec" id="btnSortCancel" type="button" style="flex:1">取消</button>
-      <button class="btn-sm" id="btnSortSave" type="button" style="flex:2">✓ 套用新順序</button>
+      <button class="btn-sm" id="btnSortSave" type="button" style="flex:2">套用新順序</button>
     </div>
   </div>
 </div>
@@ -3185,7 +3231,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
         <h3 id="estTitle" style="margin:0"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> AI 時間與交通預估</h3>
         <p class="tk" style="margin:2px 0 0">純預覽不會自動改寫行程；可微調出發或停留時間即時重算</p>
       </div>
-      <button class="cp-btn" id="estClose" type="button">✕ 關閉</button>
+      <button class="cp-btn" id="estClose" type="button">× 關閉</button>
     </div>
     <div class="est-ctrl">
       <label>第一站時間 <input type="time" id="estStartTime" value="09:00" aria-label="第一站出發時間"></label>
@@ -3197,7 +3243,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
       <label><input type="checkbox" id="estOverwrite" aria-label="一併覆蓋既有時間與交通"> 一併覆蓋原本已填寫的時間與站間交通（不勾選則只補空白欄位）</label>
       <div style="display:flex;gap:8px">
         <button class="btn-sm sec" id="btnEstJustClose" type="button" style="flex:1">僅預覽關閉</button>
-        <button class="btn-sm" id="btnEstApply" type="button" style="flex:2">✓ 套用到本天行程</button>
+        <button class="btn-sm" id="btnEstApply" type="button" style="flex:2">套用到本天行程</button>
       </div>
     </div>
   </div>
@@ -3210,7 +3256,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
         <h3 id="dedupTitle" style="margin:0"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16l7-7 3 3-7 7H7v-3zM14 9l2-2"/></svg> 檢查重複項目</h3>
         <p class="tk" id="dedupSub" style="margin:2px 0 0">勾選要合併的群組，可指定保留哪一筆（自動保留兩邊圖片、備註與評分）</p>
       </div>
-      <button class="cp-btn" id="dedupClose" type="button">✕ 關閉</button>
+      <button class="cp-btn" id="dedupClose" type="button">× 關閉</button>
     </div>
     <div class="jp-list" id="dedupList"></div>
     <div class="est-foot" id="dedupFoot">
@@ -3230,7 +3276,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
         <h3 style="margin:0"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> 寄物櫃＆集合點記憶卡</h3>
         <p class="tk" style="margin:2px 0 0">記下 GPS、櫃號與照片自動同步三人，逛完一鍵導航取行李！</p>
       </div>
-      <button class="cp-btn" id="lockerClose" type="button">✕ 關閉</button>
+      <button class="cp-btn" id="lockerClose" type="button">× 關閉</button>
     </div>
     <div class="sheet-scroll">
       <button class="btn-sm sec" id="btnShareMyLoc" type="button" style="width:100%;margin-bottom:10px"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-6-5.5-6-10.5a6 6 0 1 1 12 0C18 15.5 12 21 12 21z"/></svg> 一鍵複製「我現在在這」傳給旅伴會合</button>
@@ -3263,6 +3309,7 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
   <button type="button" class="sw-reload-btn" id="btnSwReload">立即更新</button>
   <button type="button" class="sw-dismiss-btn" id="btnSwDismiss" aria-label="稍後更新">×</button>
 </div>
+<div id="printBooklet" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script id="leafletScript" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" async></script>
@@ -10926,6 +10973,53 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     sheet.addEventListener('touchend',finish,{passive:true});
     sheet.addEventListener('touchcancel',finish,{passive:true});
   });
+})();
+
+/* v32: 點頂部列回頂端 ＋ 列印 A4 和紙手冊產生器 */
+(function initTopbarScrollAndPrint(){
+  var tb=document.querySelector('header.topbar');
+  if(tb){
+    tb.addEventListener('click',function(ev){
+      if(ev.target&&ev.target.closest&&ev.target.closest('button,a,input,label'))return;
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+  function buildPrintBooklet(){
+    var root=$('printBooklet');if(!root)return;
+    var h='<h1>2027 關西大阪八日行｜旅帖手冊</h1>'
+      +'<p class="pb-meta">2027/01/03（日）– 2027/01/10（日）｜航班 CI176（15:25→19:10）／ CI177（20:10→22:45）｜住宿：榮-和inn401（〒556-0006 大阪市浪速區日本橋東 3-15-3）</p>';
+    D.forEach(function(day,di){
+      h+='<section class="pb-sec"><h2>Day '+(di+1)+'｜'+E(cleanDayTitle(day.t))+'（2027/'+E(day.d)+'）</h2>';
+      (day.stops||[]).forEach(function(s,si){
+        h+='<div class="pb-stop"><div class="pb-tm">'+E(s.tm||('站 '+(si+1)))+'</div><div class="pb-body"><b>'+(si+1)+'. '+E(s.n)+'</b>'
+          +(s.note?('<div class="pb-note">'+E(s.note)+'</div>'):'')
+          +(s.hop?('<div class="pb-note">交通：'+E(s.hop)+'</div>'):'')
+          +'</div></div>';
+      });
+      h+='</section>';
+    });
+    if(Array.isArray(TX)&&TX.length){
+      h+='<section class="pb-sec"><h2>票券與交通憑證</h2>';
+      TX.forEach(function(t){
+        h+='<div class="pb-row"><b>'+E(t.t)+'</b> ['+E(t.g||'')+']'+(t.d?(' — '+E(t.d).replace(/\n/g,' ')):'')+'</div>';
+      });
+      h+='</section>';
+    }
+    h+='<section class="pb-sec"><h2>緊急聯絡電話</h2>'
+      +'<div class="pb-row">日本警察：<b>110</b>　｜　消防／救護：<b>119</b></div>'
+      +'<div class="pb-row">駐大阪辦事處：<b>+81-6-6227-8623</b>　｜　24H 急難救助：<b>+81-90-8794-4568</b></div>'
+      +'<div class="pb-row">外交部緊急服務：<b>+886-800-085-095</b>　｜　日本旅遊局中文熱線：<b>+81-50-3816-2787</b></div>'
+      +'</section>';
+    root.innerHTML=h;
+    document.body.classList.add('has-print-booklet');
+  }
+  window.__buildPrintBooklet=buildPrintBooklet;
+  window.addEventListener('beforeprint',buildPrintBooklet);
+  window.addEventListener('afterprint',function(){document.body.classList.remove('has-print-booklet');});
+  if($('btnPrintBooklet'))$('btnPrintBooklet').onclick=function(){
+    buildPrintBooklet();
+    setTimeout(function(){try{window.print();}catch(_){toast('此環境不支援列印視窗');}},60);
+  };
 })();
 </script>
 </body>
