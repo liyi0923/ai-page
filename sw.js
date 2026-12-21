@@ -1,6 +1,7 @@
-const CACHE_NAME = 'osaka-2027-v36';
+const CACHE_NAME = 'osaka-2027-v37';
 const IMG_CACHE = 'osaka-img-v1';
 const CDN_CACHE = 'osaka-cdn-v1';
+const TILE_CACHE = 'osaka-tiles-v1';
 const STATIC_ASSETS = [
   './manifest.webmanifest',
   './icon-192.png',
@@ -13,6 +14,7 @@ const CDN_WARM_ASSETS = [
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
 ];
 const MAX_IMG_ENTRIES = 80;
+const MAX_TILE_ENTRIES = 240;
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -55,7 +57,7 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (keys) {
       return Promise.all(
         keys
-          .filter(function (k) { return k !== CACHE_NAME && k !== IMG_CACHE && k !== CDN_CACHE; })
+          .filter(function (k) { return k !== CACHE_NAME && k !== IMG_CACHE && k !== CDN_CACHE && k !== TILE_CACHE; })
           .map(function (k) { return caches.delete(k); })
       );
     }).then(function () {
@@ -86,17 +88,39 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // 即時 API（Apps Script、天氣、匯率、Nominatim、地圖圖磚）永遠直連網路，不快取
+  // 即時 API（Apps Script、天氣、匯率、Nominatim）永遠直連網路，不快取
   if (
     url.hostname.indexOf('script.google.com') >= 0 ||
     url.hostname.indexOf('script.googleusercontent.com') >= 0 ||
     url.hostname.indexOf('open-meteo.com') >= 0 ||
     url.hostname.indexOf('www.jma.go.jp') >= 0 ||
     url.hostname.indexOf('open.er-api.com') >= 0 ||
-    url.hostname.indexOf('nominatim.openstreetmap.org') >= 0 ||
+    url.hostname.indexOf('nominatim.openstreetmap.org') >= 0
+  ) {
+    return;
+  }
+
+  // 地圖圖磚（Google Maps / OpenStreetMap）：限量離線快取（上限 240 張自動淘汰），進日本地鐵／山區訊號弱也能秒開不灰格
+  if (
     url.hostname.indexOf('tile.openstreetmap.org') >= 0 ||
     /mt[0-3]\.google\.com/.test(url.hostname)
   ) {
+    event.respondWith(
+      caches.open(TILE_CACHE).then(function (cache) {
+        return cache.match(req).then(function (cached) {
+          if (cached) return cached;
+          return fetch(req).then(function (res) {
+            if (res && (res.status === 200 || res.type === 'opaque')) {
+              const copy = res.clone();
+              event.waitUntil(
+                cache.put(req, copy).then(function () { return trimCache(cache, MAX_TILE_ENTRIES); }).catch(function () {})
+              );
+            }
+            return res;
+          }).catch(function () { return cached || Response.error(); });
+        });
+      })
+    );
     return;
   }
 

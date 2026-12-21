@@ -2511,6 +2511,56 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
   border-color:rgba(184,96,52,.34);background:var(--warn-soft);color:var(--warn);
 }
 .hotel-near-chips a.sos svg{color:var(--warn)}
+/* ===== v37 Cloud Time Machine & Lightbox Zoom ===== */
+.bkp-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.bkp-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 11px;border-radius:12px;background:var(--surface);border:1px solid var(--line);
+}
+.bkp-meta{min-width:0;flex:1}
+.bkp-meta b{display:block;font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.bkp-meta small{display:block;font-size:11.3px;color:var(--mute);margin-top:2px;line-height:1.4}
+.img-modal-cnt{
+  position:fixed;top:calc(17px + env(safe-area-inset-top,0px));left:16px;z-index:101;
+  padding:5px 12px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:700;
+  background:rgba(36,42,28,.78);color:#fffef9;border:1px solid rgba(255,254,249,.32);
+}
+.img-stage{
+  position:relative;flex:1;width:100%;min-height:0;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+#imgModal .img-stage img{
+  max-width:100%;max-height:74vh;border-radius:14px;
+  transform-origin:center center;will-change:transform;cursor:grab;
+}
+#imgModal .img-stage img.is-interacting{animation:none !important;transition:none !important}
+#imgModal .img-stage img.is-anim{animation:none !important;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.img-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:102;
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,254,249,.34);
+  background:rgba(28,33,22,.72);color:#fffef9;font-size:22px;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.img-nav.prev{left:6px}
+.img-nav.next{right:6px}
+.img-nav[hidden]{display:none !important}
+.img-modal-foot{
+  position:relative;z-index:101;display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding-bottom:env(safe-area-inset-bottom,0px);max-width:96vw;
+}
+.img-modal-tools{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:999px;
+  background:rgba(28,33,22,.82);border:1px solid rgba(255,254,249,.26);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.img-modal-tools button{
+  border:0;background:transparent;color:#fffef9;font:inherit;font-size:12.5px;font-weight:700;
+  min-width:34px;height:30px;padding:0 9px;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+}
+.img-modal-tools button:active{background:rgba(255,254,249,.18)}
+#imgZoomReset{font-family:var(--mono);font-size:11.5px;min-width:48px}
 </style>
 </head>
 <body>
@@ -3336,6 +3386,16 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
           <label class="btn-sm sec" style="display:inline-flex;align-items:center;gap:4px"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg> 匯入備份檔<input id="importJsonInput" type="file" accept="application/json,.json" style="display:none"></label>
           <button class="btn-sm sec" id="btnApplyDefItin" type="button"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11A8 8 0 1 0 6.3 17M20 4v7h-7"/></svg> 套用新版內建行程（含圖片）</button>
         </div>
+        <div id="cloudBackupBox" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div>
+              <b style="font-size:12.5px;color:var(--ink)">雲端時光機（最近 5 版自動快照）</b>
+              <p class="tk" style="margin:2px 0 0">刪除項目、強制覆蓋或每滿 10 分鐘自動備份；還原前也會先存下目前版本。</p>
+            </div>
+            <button class="btn-sm sec" id="btnLoadBackups" type="button">查看備份版本</button>
+          </div>
+          <div class="bkp-list" id="cloudBackupList" hidden></div>
+        </div>
         <div id="aiReceiptSettingsBox" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
           <p class="tk" style="margin-top:0"><b>本機備用 Gemini Key（選填）：</b>已透過三人共用後端啟用全部 AI 功能，一般不用設定。</p>
           <div class="add" style="margin-top:6px">
@@ -3367,11 +3427,26 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
 </nav>
 
 <div id="imgModal" hidden role="dialog" aria-modal="true" aria-label="放大圖片檢視">
+  <span class="img-modal-cnt" id="imgModalCount" hidden>1 / 1</span>
   <button class="img-modal-close" id="imgModalClose" type="button" aria-label="關閉圖片">×</button>
-  <img id="imgModalPic" alt="放大圖片" decoding="async">
-  <div id="imgModalCap" hidden></div>
-  <span class="wake-pill" data-wakepill hidden>螢幕常亮中</span>
-  <button id="imgModalCopy" type="button" hidden></button>
+  <div class="img-stage" id="imgModalStage">
+    <button class="img-nav prev" id="imgModalPrev" type="button" aria-label="上一張圖片" hidden>‹</button>
+    <img id="imgModalPic" alt="放大圖片" decoding="async" draggable="false">
+    <button class="img-nav next" id="imgModalNext" type="button" aria-label="下一張圖片" hidden>›</button>
+  </div>
+  <div class="img-modal-foot">
+    <div id="imgModalCap" hidden></div>
+    <div class="img-modal-tools">
+      <button type="button" id="imgZoomOut" aria-label="縮小圖片">−</button>
+      <button type="button" id="imgZoomReset" aria-label="重設縮放比例">100%</button>
+      <button type="button" id="imgZoomIn" aria-label="放大圖片">＋</button>
+      <button type="button" id="imgSaveBtn" aria-label="儲存原圖"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>存圖</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
+      <span class="wake-pill" data-wakepill hidden>螢幕常亮中</span>
+      <button id="imgModalCopy" type="button" hidden></button>
+    </div>
+  </div>
 </div>
 
 <div id="driverModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-label="給司機看地址">
@@ -3997,22 +4072,7 @@ function openQuickPass(txIdx){
   var imgs=getImgs(tx).map(safeImgSrc).filter(Boolean);
   var codes=extractCodes(tx.d);
   if(imgs.length){
-    var m=$('imgModal'),cap=$('imgModalCap'),cp=$('imgModalCopy');
-    $('imgModalPic').src=imgs[0];
-    if(cap){
-      cap.textContent=tx.t+(codes[0]?('｜代號：'+codes[0]):'');
-      cap.hidden=false;
-    }
-    if(cp){
-      if(codes[0]){
-        cp.dataset.code=codes[0];
-        cp.textContent='複製代號 '+codes[0];
-        cp.hidden=false;
-      }else{
-        cp.hidden=true;
-      }
-    }
-    if(m){m.classList.add('barcode-mode');m.hidden=false;}
+    openImgViewer(imgs.map(function(u){return {src:u,cap:tx.t+(codes[0]?('｜代號：'+codes[0]):''),barcode:true};}),0,{code:codes[0]||''});
     return;
   }
   switchView('tix',false);
@@ -4058,6 +4118,12 @@ function renderItemImgs(obj,alt){
     return '<div class="img-frame"><img class="item-img" src="'+E(u)+'" alt="'+E(alt)+'" loading="lazy" decoding="async"><span class="img-cnt-badge">'+(idx+1)+'/'+list.length+'</span></div>';
   }).join('')+'</div>';
 }
+var CAN_ENCODE_WEBP=(function(){
+  try{
+    var c=document.createElement('canvas');c.width=1;c.height=1;
+    return c.toDataURL('image/webp').indexOf('data:image/webp')===0;
+  }catch(_){return false;}
+})();
 function compressImageFile(file,maxSideOpt,qualOpt){
   return new Promise(function(resolve,reject){
     var reader=new FileReader();
@@ -4075,6 +4141,10 @@ function compressImageFile(file,maxSideOpt,qualOpt){
         ctx.fillStyle='#ffffff';
         ctx.fillRect(0,0,w,h);
         ctx.drawImage(img,0,0,w,h);
+        if(CAN_ENCODE_WEBP){
+          var wp=canvas.toDataURL('image/webp',qualOpt||0.80);
+          if(wp&&wp.indexOf('data:image/webp')===0){resolve(wp);return;}
+        }
         resolve(canvas.toDataURL('image/jpeg',qualOpt||0.78));
       };
       img.onerror=function(){reject(new Error('圖片讀取失敗'))};
@@ -6747,7 +6817,191 @@ function refreshAfterImgUpload(){
   if(EDIT_WISH<0)rw(false);
 }
 
-async function cloudPush(silent,force){
+var CLOUD_BASE_SNAP=null,RETRY_PUSH_TIMER=null;
+function cloneSnapObj(x){try{return JSON.parse(JSON.stringify(x));}catch(_){return null;}}
+function captureCloudBaseSnap(){
+  CLOUD_BASE_SNAP=cloneSnapObj({rev:getCloudBaseRev(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER,COUPONS:COUPONS});
+}
+function normMergeKey(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ');}
+function unionImgs(a,b){
+  var out=[],seen={};
+  [a,b].forEach(function(arr){
+    if(!Array.isArray(arr))return;
+    arr.forEach(function(u){
+      var k=String(u||'').trim();
+      if(k&&!seen[k]){seen[k]=1;out.push(k);}
+    });
+  });
+  return out;
+}
+function mergeArray3Way(baseArr,localArr,serverArr,rawKeyFn,mergeBothFn){
+  var hasBase=Array.isArray(baseArr);
+  function toKeyedMap(arr){
+    var m=new Map(),counts={};
+    (Array.isArray(arr)?arr:[]).forEach(function(it){
+      if(!it||typeof it!=='object')return;
+      var rk=rawKeyFn(it)||JSON.stringify(it).slice(0,80);
+      counts[rk]=(counts[rk]||0)+1;
+      var uk=counts[rk]>1?(rk+'#'+counts[rk]):rk;
+      m.set(uk,it);
+    });
+    return m;
+  }
+  var bMap=hasBase?toKeyedMap(baseArr):new Map();
+  var lMap=toKeyedMap(localArr);
+  var sMap=toKeyedMap(serverArr);
+  var order=[],seenK={};
+  lMap.forEach(function(_,k){if(!seenK[k]){seenK[k]=1;order.push(k);}});
+  sMap.forEach(function(_,k){if(!seenK[k]){seenK[k]=1;order.push(k);}});
+  var res=[];
+  order.forEach(function(k){
+    var inB=hasBase&&bMap.has(k),inL=lMap.has(k),inS=sMap.has(k);
+    var b=bMap.get(k),l=lMap.get(k),s=sMap.get(k);
+    if(inL&&inS){
+      var lStr=JSON.stringify(l),sStr=JSON.stringify(s),bStr=inB?JSON.stringify(b):'';
+      if(lStr===sStr){res.push(cloneSnapObj(l));return;}
+      if(inB&&lStr===bStr){res.push(cloneSnapObj(s));return;}
+      if(inB&&sStr===bStr){res.push(cloneSnapObj(l));return;}
+      res.push(mergeBothFn?mergeBothFn(b,l,s):cloneSnapObj(l));
+    }else if(inL&&!inS){
+      if(!inB){res.push(cloneSnapObj(l));return;}
+      if(JSON.stringify(l)!==JSON.stringify(b))res.push(cloneSnapObj(l));
+    }else if(!inL&&inS){
+      if(!inB){res.push(cloneSnapObj(s));return;}
+      if(JSON.stringify(s)!==JSON.stringify(b))res.push(cloneSnapObj(s));
+    }
+  });
+  return res;
+}
+function smartMergeCloudState(srv){
+  try{
+    if(!srv||!Array.isArray(srv.D)||srv.D.length!==8)return {ok:false};
+    var base=(CLOUD_BASE_SNAP&&CLOUD_BASE_SNAP.rev===getCloudBaseRev())?CLOUD_BASE_SNAP:null;
+    var mergedD=[];
+    for(var di=0;di<8;di++){
+      var ldDay=D[di]||{d:'',t:'',stops:[]};
+      var svDay=srv.D[di]||{d:ldDay.d,t:ldDay.t,stops:[]};
+      var bsStops=(base&&base.D&&base.D[di])?base.D[di].stops:null;
+      var mStops=mergeArray3Way(bsStops,ldDay.stops,svDay.stops,
+        function(st){return normMergeKey(st.n)+'|'+normMergeKey(st.q||st.n);},
+        function(b,l,s){
+          var o=cloneSnapObj(l)||{};
+          o.done=!!(l.done||s.done);
+          if(!o.tm&&s.tm)o.tm=s.tm;
+          if(!o.note&&s.note)o.note=s.note;
+          if(!o.hop&&s.hop)o.hop=s.hop;
+          var imgs=unionImgs(l.imgs,s.imgs);
+          if(imgs.length)o.imgs=imgs;
+          return o;
+        }
+      );
+      mergedD.push({d:ldDay.d||svDay.d,t:ldDay.t||svDay.t,stops:mStops});
+    }
+    var mBuy=mergeArray3Way(base?base.BUY:null,BUY,srv.BUY,
+      function(x){return normMergeKey(x.n)+'|'+normMergeKey(x.shop);},
+      function(b,l,s){
+        var o=cloneSnapObj(l)||{};
+        o.d=!!(l.d||s.d);
+        if(!o.p&&s.p)o.p=s.p;
+        if(!o.m&&s.m)o.m=s.m;
+        o.imgs=unionImgs(l.imgs,s.imgs);
+        return o;
+      }
+    );
+    var mWish=mergeArray3Way(base?base.WISH:null,WISH,srv.WISH,
+      function(x){return normMergeKey(x.n)+'|'+normMergeKey(x.a);},
+      function(b,l,s){
+        var o=cloneSnapObj(l)||{};
+        if(!o.m&&s.m)o.m=s.m;
+        if(!o.lat&&s.lat){o.lat=s.lat;o.lng=s.lng;}
+        if(!o.rating&&s.rating){o.rating=s.rating;o.reviewCount=s.reviewCount;}
+        if(!o.tabelogRating&&s.tabelogRating)o.tabelogRating=s.tabelogRating;
+        o.imgs=unionImgs(l.imgs,s.imgs);
+        return o;
+      }
+    );
+    var mTx=mergeArray3Way(base?base.TX:null,TX,srv.TX,
+      function(x){return normMergeKey(x.t);},
+      function(b,l,s){
+        var o=cloneSnapObj(l)||{};
+        if(String(o.d||'').indexOf('查詢編號已存於私人雲端')>=0&&s.d&&String(s.d).indexOf('查詢編號已存於私人雲端')===-1)o.d=s.d;
+        o.imgs=unionImgs(l.imgs,s.imgs);
+        return o;
+      }
+    );
+    var bEx=(base&&base.EX)?base.EX.items:null;
+    var lEx=(EX&&Array.isArray(EX.items))?EX.items:[];
+    var sEx=(srv.EX&&Array.isArray(srv.EX.items))?srv.EX.items:[];
+    var mExItems=mergeArray3Way(bEx,lEx,sEx,
+      function(x){return normMergeKey(x.n)+'|'+Number(x.a||0)+'|'+(x.c||'TWD');},
+      function(b,l,s){
+        var o=cloneSnapObj(l)||{};
+        if(!o.note&&s.note)o.note=s.note;
+        o.imgs=unionImgs(l.imgs,s.imgs);
+        return o;
+      }
+    );
+    var mCk=mergeArray3Way(base?base.CK:null,CK,srv.CK,
+      function(x){return normMergeKey(x.t);},
+      function(b,l,s){return {t:l.t||s.t,d:!!(l.d||s.d)};}
+    );
+    var mCoupons=mergeArray3Way(base?base.COUPONS:null,COUPONS,srv.COUPONS,
+      function(x){return normMergeKey(x.shop)+'|'+normMergeKey(x.title||x.note);},
+      function(b,l,s){var o=cloneSnapObj(l)||{};o.imgs=unionImgs(l.imgs,s.imgs);return o;}
+    );
+    var mLocker=mergeArray3Way(base?base.LOCKER:null,LOCKER,srv.LOCKER,
+      function(x){return normMergeKey(x.place||x.station)+'|'+normMergeKey(x.no||x.code);},
+      function(b,l,s){var o=cloneSnapObj(l)||{};o.imgs=unionImgs(l.imgs,s.imgs);return o;}
+    );
+    var mSeats={
+      out:(SEATS&&SEATS.out)||(srv.SEATS&&srv.SEATS.out)||'',
+      back:(SEATS&&SEATS.back)||(srv.SEATS&&srv.SEATS.back)||''
+    };
+    var mCover=COVER||srv.COVER||'';
+    if(base&&COVER===base.COVER&&srv.COVER!==base.COVER)mCover=srv.COVER||'';
+    return {
+      ok:true,
+      merged:{
+        v:11,D:mergedD,CK:mCk,TX:mTx,
+        EX:{rate:(EX&&EX.rate)||(srv.EX&&srv.EX.rate)||0.205,people:3,items:mExItems},
+        WISH:mWish,BUY:mBuy,SEATS:mSeats,COVER:mCover,LOCKER:mLocker,COUPONS:mCoupons
+      }
+    };
+  }catch(_){return {ok:false};}
+}
+function applyPayloadToLocalState(p,srvRev){
+  var keepFreshFx=(AUTO_FX&&FX_DATE===todayStamp()&&EX&&EX.rate>0)?EX.rate:null;
+  D=p.D;
+  if(Array.isArray(p.CK))CK=p.CK;
+  if(Array.isArray(p.TX))TX=p.TX;
+  if(p.EX&&Array.isArray(p.EX.items)){EX=p.EX;if(keepFreshFx)EX.rate=keepFreshFx;}
+  if(Array.isArray(p.WISH))WISH=p.WISH;
+  if(Array.isArray(p.BUY))BUY=p.BUY;
+  if(p.SEATS)SEATS=p.SEATS;
+  if(typeof p.COVER==='string')COVER=p.COVER;
+  if(Array.isArray(p.LOCKER))LOCKER=p.LOCKER;
+  if(Array.isArray(p.COUPONS))COUPONS=p.COUPONS;
+  normalizeAllState();
+  svLocal('cover',COVER);renderHeroCover();
+  svLocal('locker',LOCKER);svLocal('coupons',COUPONS);
+  svLocal('itin',D);svLocal('chk2',CK);svLocal('tix',TX);svLocal('exp',EX);svLocal('wish',WISH);svLocal('buy',BUY);svLocal('seats',SEATS);
+  if(typeof srvRev==='number')setCloudBaseRev(srvRev);
+  if(typeof EST_CACHE==='object'&&EST_CACHE)EST_CACHE={};
+  if(typeof renderLockerUi==='function')renderLockerUi();
+  if(typeof renderCoupons==='function')renderCoupons();
+  if($('seatOut'))$('seatOut').value=SEATS.out||'';
+  if($('seatBack'))$('seatBack').value=SEATS.back||'';
+  if(EDIT_K<0){buildDayTabs();syncDayTabActive();renderDay();}
+  if(typeof renderTodayCard==='function')renderTodayCard();
+  if(CUR_VIEW==='itin')refreshItinMap();
+  if(EDIT_WISH<0)rw(false);
+  rk();
+  if(EDIT_TX<0)rt();
+  if(EDIT_EX<0)re();
+  if(EDIT_BUY<0)rb();
+}
+
+async function cloudPush(silent,force,mergeDepth){
   if(!GAS_URL)return false;
   if(CLOUD_BUSY){
     PENDING_PUSH=true;
@@ -6755,6 +7009,7 @@ async function cloudPush(silent,force){
     return false;
   }
   clearTimeout(AUTO_PUSH_TIMER);AUTO_PUSH_TIMER=null;
+  clearTimeout(RETRY_PUSH_TIMER);RETRY_PUSH_TIMER=null;
   PENDING_PUSH=false;
   CLOUD_BUSY=true;
   var startRev=LOCAL_REV;
@@ -6806,12 +7061,13 @@ async function cloudPush(silent,force){
     }
     var saveRes=await gasPost({action:'save',payload:savePayload,baseRev:getCloudBaseRev(),force:!!force},45000);
     if(saveRes&&typeof saveRes.serverRev==='number')setCloudBaseRev(saveRes.serverRev);
-    if(LOCAL_REV===startRev)clearCloudDirty();
+    if(LOCAL_REV===startRev){clearCloudDirty();captureCloudBaseSnap();}
     else PENDING_PUSH=true;
     var tStr=new Date().toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
     CLOUD_BUSY=false;
-    updateCloudUi('已同步至 Google 雲端（'+tStr+'）',true);
-    if(!silent)toast('☁️ 已上傳並同步到雲端！');
+    updateCloudUi((mergeDepth?'已智慧合併旅伴修改並同步（':'已同步至 Google 雲端（')+tStr+'）',true);
+    if(mergeDepth)toast('已自動合併旅伴與本機修改並同步！');
+    else if(!silent)toast('☁️ 已上傳並同步到雲端！');
     if(PENDING_PUSH){PENDING_PUSH=false;scheduleAutoPush();}
     return true;
   }catch(e){
@@ -6822,11 +7078,19 @@ async function cloudPush(silent,force){
     CLOUD_BUSY=false;
     if(e&&e.conflict){
       PENDING_PUSH=false;
+      if(e.serverPayload&&(!mergeDepth||mergeDepth<1)){
+        var mRes=smartMergeCloudState(e.serverPayload);
+        if(mRes&&mRes.ok){
+          applyPayloadToLocalState(mRes.merged,typeof e.serverRev==='number'?e.serverRev:getCloudBaseRev());
+          markCloudDirty();
+          return cloudPush(silent,false,(mergeDepth||0)+1);
+        }
+      }
       var svTime=e.savedAt?new Date(e.savedAt).toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'}):'剛剛';
       updateCloudUi('⚠️ 雲端有旅伴更新的新資料（'+svTime+'），尚未覆蓋！請先「⬇️ 重新拉取」或「⬆️ 立即上傳」決定',false);
       if(!silent){
         if(confirm('⚠️ 雲端偵測到旅伴剛更新的新資料（'+svTime+'）。\n\n按「確定」→ 用這支手機目前的資料覆蓋雲端\n按「取消」→ 暫不上傳（建議改按「⬇️ 重新拉取」先看最新版）')){
-          return cloudPush(false,true);
+          return cloudPush(false,true,1);
         }
         toast('已取消覆蓋，建議先點「⬇️ 重新拉取」');
       }else{
@@ -6837,6 +7101,10 @@ async function cloudPush(silent,force){
     updateCloudUi('上傳失敗：'+e.message,false);
     if(!silent)toast('上傳失敗：'+e.message);
     if(PENDING_PUSH){PENDING_PUSH=false;scheduleAutoPush();}
+    else if(isCloudDirty()&&navigator.onLine){
+      clearTimeout(RETRY_PUSH_TIMER);
+      RETRY_PUSH_TIMER=setTimeout(function(){RETRY_PUSH_TIMER=null;if(navigator.onLine&&!CLOUD_BUSY&&isCloudDirty())cloudPush(true);},22000);
+    }
     return false;
   }
 }
@@ -6905,6 +7173,7 @@ async function cloudPull(silent){
     var srvRev=(typeof json.serverRev==='number')?json.serverRev:(typeof p.serverRev==='number'?p.serverRev:0);
     setCloudBaseRev(srvRev);
     clearCloudDirty();
+    captureCloudBaseSnap();
     PENDING_PUSH=false;
     clearEditDraftImgs();
     if(typeof EST_CACHE==='object'&&EST_CACHE)EST_CACHE={};
@@ -7844,11 +8113,112 @@ document.addEventListener('click',function(ev){
   }
 });
 
+var IMG_VIEW_LIST=[],IMG_VIEW_IDX=0,IMG_SCALE=1,IMG_TX=0,IMG_TY=0;
+function clampImgPan(s,tx,ty){
+  if(s<=1.01)return {x:0,y:0};
+  var pic=$('imgModalPic');
+  var bw=(pic&&pic.clientWidth)||320,bh=(pic&&pic.clientHeight)||320;
+  var maxX=Math.max(40,(bw*(s-1))/2),maxY=Math.max(40,(bh*(s-1))/2);
+  return {x:Math.max(-maxX,Math.min(maxX,tx)),y:Math.max(-maxY,Math.min(maxY,ty))};
+}
+function applyImgTransform(animate){
+  var pic=$('imgModalPic'),rst=$('imgZoomReset');
+  if(!pic)return;
+  var p=clampImgPan(IMG_SCALE,IMG_TX,IMG_TY);
+  IMG_TX=p.x;IMG_TY=p.y;
+  pic.classList.toggle('is-anim',!!animate);
+  pic.classList.toggle('is-interacting',!animate&&(IMG_SCALE!==1||IMG_TX!==0||IMG_TY!==0));
+  pic.style.transform=(IMG_SCALE===1&&IMG_TX===0&&IMG_TY===0)?'':'translate3d('+IMG_TX.toFixed(1)+'px,'+IMG_TY.toFixed(1)+'px,0) scale('+IMG_SCALE.toFixed(3)+')';
+  if(rst)rst.textContent=Math.round(IMG_SCALE*100)+'%';
+}
+function setImgZoom(nextScale,cx,cy,animate){
+  var prev=IMG_SCALE;
+  var s=Math.max(1,Math.min(4,nextScale));
+  if(s<=1.02){IMG_SCALE=1;IMG_TX=0;IMG_TY=0;applyImgTransform(animate);return;}
+  if(typeof cx==='number'&&typeof cy==='number'&&prev>0){
+    var st=$('imgModalStage');
+    if(st){
+      var r=st.getBoundingClientRect();
+      var ox=cx-(r.left+r.width/2),oy=cy-(r.top+r.height/2);
+      var ratio=s/prev;
+      IMG_TX=ox-(ox-IMG_TX)*ratio;
+      IMG_TY=oy-(oy-IMG_TY)*ratio;
+    }
+  }
+  IMG_SCALE=s;
+  applyImgTransform(animate);
+}
+function renderImgViewerIdx(){
+  var item=IMG_VIEW_LIST[IMG_VIEW_IDX];if(!item)return;
+  var m=$('imgModal'),pic=$('imgModalPic'),cap=$('imgModalCap'),cnt=$('imgModalCount'),prevB=$('imgModalPrev'),nextB=$('imgModalNext');
+  IMG_SCALE=1;IMG_TX=0;IMG_TY=0;
+  if(pic){
+    pic.classList.remove('is-anim','is-interacting');
+    pic.style.transform='';
+    pic.src=item.src;
+  }
+  if($('imgZoomReset'))$('imgZoomReset').textContent='100%';
+  if(m)m.classList.toggle('barcode-mode',!!item.barcode);
+  if(cap){cap.textContent=item.cap||'';cap.hidden=!item.cap;}
+  var multi=IMG_VIEW_LIST.length>1;
+  if(cnt){cnt.hidden=!multi;if(multi)cnt.textContent=(IMG_VIEW_IDX+1)+' / '+IMG_VIEW_LIST.length;}
+  if(prevB)prevB.hidden=!multi;
+  if(nextB)nextB.hidden=!multi;
+}
+function openImgViewer(list,startIdx,opts){
+  if(!Array.isArray(list)||!list.length)return;
+  IMG_VIEW_LIST=list;
+  IMG_VIEW_IDX=Math.max(0,Math.min(list.length-1,startIdx||0));
+  var m=$('imgModal'),cp=$('imgModalCopy');
+  if(cp){
+    var code=opts&&opts.code;
+    if(code){cp.dataset.code=code;cp.textContent='複製代號 '+code;cp.hidden=false;}
+    else{cp.hidden=true;cp.textContent='';delete cp.dataset.code;}
+  }
+  renderImgViewerIdx();
+  if(m)m.hidden=false;
+}
+function stepImgViewer(dir){
+  if(IMG_VIEW_LIST.length<=1)return;
+  IMG_VIEW_IDX=(IMG_VIEW_IDX+dir+IMG_VIEW_LIST.length)%IMG_VIEW_LIST.length;
+  if(typeof window.__haptic==='function')window.__haptic(5);
+  renderImgViewerIdx();
+}
 function closeImgModal(){
-  var m=$('imgModal'),cap=$('imgModalCap'),cp=$('imgModalCopy');
+  var m=$('imgModal'),cap=$('imgModalCap'),cp=$('imgModalCopy'),pic=$('imgModalPic');
+  IMG_VIEW_LIST=[];IMG_VIEW_IDX=0;IMG_SCALE=1;IMG_TX=0;IMG_TY=0;
+  if(pic){pic.classList.remove('is-anim','is-interacting');pic.style.transform='';}
   if(m){m.hidden=true;m.classList.remove('barcode-mode');}
   if(cap){cap.hidden=true;cap.textContent='';}
   if(cp){cp.hidden=true;cp.textContent='';delete cp.dataset.code;}
+}
+async function downloadCurrentModalImg(){
+  var item=IMG_VIEW_LIST[IMG_VIEW_IDX];
+  var src=(item&&item.src)||($('imgModalPic')&&$('imgModalPic').src)||'';
+  if(!src)return;
+  var ext='jpg';
+  var mm=/^data:image\/([a-z0-9+.-]+);/i.exec(src);
+  if(mm){ext=mm[1].toLowerCase()==='webp'?'webp':(mm[1].toLowerCase()==='png'?'png':'jpg');}
+  var fname='osaka-2027-'+(IMG_VIEW_IDX+1)+'.'+ext;
+  function trigDl(href){
+    var a=document.createElement('a');a.href=href;a.download=fname;a.rel='noopener';
+    document.body.appendChild(a);a.click();a.remove();
+  }
+  if(src.indexOf('data:')===0){trigDl(src);toast('已儲存原圖');return;}
+  try{
+    var r=await fetch(src);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    var blob=await r.blob();
+    if(blob.type==='image/webp')fname='osaka-2027-'+(IMG_VIEW_IDX+1)+'.webp';
+    else if(blob.type==='image/png')fname='osaka-2027-'+(IMG_VIEW_IDX+1)+'.png';
+    var objUrl=URL.createObjectURL(blob);
+    trigDl(objUrl);
+    setTimeout(function(){URL.revokeObjectURL(objUrl);},8000);
+    toast('已儲存原圖');
+  }catch(_){
+    window.open(src,'_blank','noopener');
+    toast('已開啟原圖，長按圖片即可儲存');
+  }
 }
 document.addEventListener('click',function(ev){
   if(ev.target.id==='imgModalCopy'){
@@ -7859,19 +8229,123 @@ document.addEventListener('click',function(ev){
   var img=ev.target.closest&&ev.target.closest('.item-img');
   if(img){
     ev.preventDefault();
-    var m=$('imgModal'),cap=$('imgModalCap'),cp=$('imgModalCopy');
-    $('imgModalPic').src=img.src;
-    var isBc=img.getAttribute('data-barcode')==='1';
-    if(m){m.classList.toggle('barcode-mode',isBc);m.hidden=false;}
-    var capTxt=img.getAttribute('data-cap')||'';
-    if(cap){cap.textContent=capTxt;cap.hidden=!capTxt;}
-    if(cp){cp.hidden=true;cp.textContent='';delete cp.dataset.code;}
+    var gal=img.closest('.img-gal');
+    var nodes=gal?Array.prototype.slice.call(gal.querySelectorAll('.item-img')):[img];
+    var idx=Math.max(0,nodes.indexOf(img));
+    var list=nodes.map(function(n){
+      return {src:n.src,cap:n.getAttribute('data-cap')||'',barcode:n.getAttribute('data-barcode')==='1'};
+    });
+    openImgViewer(list,idx,{});
     return;
   }
-  if(ev.target.id==='imgModal'||ev.target.id==='imgModalPic'||ev.target.id==='imgModalClose')closeImgModal();
+  if(ev.target.id==='imgModal'||ev.target.id==='imgModalStage'||ev.target.id==='imgModalClose')closeImgModal();
 });
+if($('imgModalPrev'))$('imgModalPrev').onclick=function(ev){ev.stopPropagation();stepImgViewer(-1);};
+if($('imgModalNext'))$('imgModalNext').onclick=function(ev){ev.stopPropagation();stepImgViewer(1);};
+if($('imgZoomIn'))$('imgZoomIn').onclick=function(ev){ev.stopPropagation();setImgZoom(IMG_SCALE+0.6,null,null,true);};
+if($('imgZoomOut'))$('imgZoomOut').onclick=function(ev){ev.stopPropagation();setImgZoom(IMG_SCALE-0.6,null,null,true);};
+if($('imgZoomReset'))$('imgZoomReset').onclick=function(ev){ev.stopPropagation();setImgZoom(1,null,null,true);};
+if($('imgSaveBtn'))$('imgSaveBtn').onclick=function(ev){ev.stopPropagation();downloadCurrentModalImg();};
+(function initImgModalGestures(){
+  var stage=$('imgModalStage'),pic=$('imgModalPic');
+  if(!stage||!pic)return;
+  var mode='',startDist=0,startScale=1,startX=0,startY=0,baseTx=0,baseTy=0,midX=0,midY=0;
+  var lastTapTs=0,lastTapX=0,lastTapY=0,moved=false;
+  function dist(t0,t1){var dx=t0.clientX-t1.clientX,dy=t0.clientY-t1.clientY;return Math.sqrt(dx*dx+dy*dy);}
+  stage.addEventListener('touchstart',function(ev){
+    if(ev.target&&ev.target.closest&&ev.target.closest('.img-nav'))return;
+    if(ev.touches.length===2){
+      mode='pinch';moved=true;
+      startDist=Math.max(10,dist(ev.touches[0],ev.touches[1]));
+      startScale=IMG_SCALE;
+      midX=(ev.touches[0].clientX+ev.touches[1].clientX)/2;
+      midY=(ev.touches[0].clientY+ev.touches[1].clientY)/2;
+      baseTx=IMG_TX;baseTy=IMG_TY;
+    }else if(ev.touches.length===1){
+      mode=IMG_SCALE>1.02?'pan':'swipe';
+      moved=false;
+      startX=ev.touches[0].clientX;startY=ev.touches[0].clientY;
+      baseTx=IMG_TX;baseTy=IMG_TY;
+    }
+  },{passive:true});
+  stage.addEventListener('touchmove',function(ev){
+    if(mode==='pinch'&&ev.touches.length===2){
+      ev.preventDefault();
+      var d=dist(ev.touches[0],ev.touches[1]);
+      var nextS=Math.max(1,Math.min(4,startScale*(d/startDist)));
+      var curMidX=(ev.touches[0].clientX+ev.touches[1].clientX)/2;
+      var curMidY=(ev.touches[0].clientY+ev.touches[1].clientY)/2;
+      IMG_SCALE=nextS;
+      IMG_TX=baseTx+(curMidX-midX);
+      IMG_TY=baseTy+(curMidY-midY);
+      applyImgTransform(false);
+    }else if(mode==='pan'&&ev.touches.length===1){
+      var dx=ev.touches[0].clientX-startX,dy=ev.touches[0].clientY-startY;
+      if(Math.abs(dx)>4||Math.abs(dy)>4)moved=true;
+      ev.preventDefault();
+      IMG_TX=baseTx+dx;IMG_TY=baseTy+dy;
+      applyImgTransform(false);
+    }else if(mode==='swipe'&&ev.touches.length===1){
+      var sdx=ev.touches[0].clientX-startX,sdy=ev.touches[0].clientY-startY;
+      if(Math.abs(sdx)>8||Math.abs(sdy)>8)moved=true;
+    }
+  },{passive:false});
+  stage.addEventListener('touchend',function(ev){
+    if(mode==='swipe'&&ev.changedTouches.length===1&&IMG_SCALE<=1.02){
+      var t=ev.changedTouches[0];
+      var dx=t.clientX-startX,dy=t.clientY-startY;
+      if(IMG_VIEW_LIST.length>1&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25){
+        stepImgViewer(dx<0?1:-1);
+        mode='';return;
+      }
+    }
+    if(!moved&&ev.changedTouches.length===1&&ev.target===pic){
+      var now=Date.now(),ct=ev.changedTouches[0];
+      if(now-lastTapTs<280&&Math.abs(ct.clientX-lastTapX)<24&&Math.abs(ct.clientY-lastTapY)<24){
+        lastTapTs=0;
+        setImgZoom(IMG_SCALE>1.2?1:2.5,ct.clientX,ct.clientY,true);
+      }else{
+        lastTapTs=now;lastTapX=ct.clientX;lastTapY=ct.clientY;
+      }
+    }
+    if(ev.touches.length===0){
+      if(IMG_SCALE<=1.02){IMG_SCALE=1;IMG_TX=0;IMG_TY=0;applyImgTransform(true);}
+      mode='';
+    }else if(ev.touches.length===1&&IMG_SCALE>1.02){
+      mode='pan';startX=ev.touches[0].clientX;startY=ev.touches[0].clientY;baseTx=IMG_TX;baseTy=IMG_TY;
+    }
+  },{passive:true});
+  pic.addEventListener('dblclick',function(ev){
+    ev.preventDefault();ev.stopPropagation();
+    setImgZoom(IMG_SCALE>1.2?1:2.5,ev.clientX,ev.clientY,true);
+  });
+  stage.addEventListener('wheel',function(ev){
+    if($('imgModal')&&$('imgModal').hidden)return;
+    ev.preventDefault();
+    var delta=ev.deltaY<0?0.32:-0.32;
+    setImgZoom(IMG_SCALE+delta,ev.clientX,ev.clientY,false);
+  },{passive:false});
+  var mDown=false,mx0=0,my0=0,mtx0=0,mty0=0;
+  pic.addEventListener('mousedown',function(ev){
+    if(IMG_SCALE<=1.02)return;
+    ev.preventDefault();mDown=true;mx0=ev.clientX;my0=ev.clientY;mtx0=IMG_TX;mty0=IMG_TY;
+  });
+  window.addEventListener('mousemove',function(ev){
+    if(!mDown)return;
+    IMG_TX=mtx0+(ev.clientX-mx0);IMG_TY=mty0+(ev.clientY-my0);
+    applyImgTransform(false);
+  });
+  window.addEventListener('mouseup',function(){mDown=false;});
+})();
 
 document.addEventListener('keydown',function(ev){
+  if($('imgModal')&&!$('imgModal').hidden){
+    if(ev.key==='ArrowLeft'){ev.preventDefault();stepImgViewer(-1);return;}
+    if(ev.key==='ArrowRight'){ev.preventDefault();stepImgViewer(1);return;}
+    if(ev.key==='+'||ev.key==='='){ev.preventDefault();setImgZoom(IMG_SCALE+0.5,null,null,true);return;}
+    if(ev.key==='-'){ev.preventDefault();setImgZoom(IMG_SCALE-0.5,null,null,true);return;}
+    if(ev.key==='0'){ev.preventDefault();setImgZoom(1,null,null,true);return;}
+  }
   if(ev.key==='Escape'){
     if($('imgModal')&&!$('imgModal').hidden){closeImgModal();return;}
     if($('jpBigModal')&&!$('jpBigModal').hidden){closeJpBigModal();return;}
@@ -11209,12 +11683,19 @@ try{fetchKansaiWeather(false);}catch(e){}
   });
 })();
 
-/* 切回前景自動拉取旅伴更新（節流 45 秒，且不打擾編輯中狀態） */
+/* 切回前景自動補同步本機離線修改，或拉取旅伴更新（節流保護，且不打擾編輯中狀態） */
+var LAST_VIS_PUSH_TS=0;
 document.addEventListener('visibilitychange',function(){
   if(document.visibilityState!=='visible')return;
-  if(!GAS_URL||!navigator.onLine||CLOUD_BUSY||isCloudDirty())return;
+  if(!GAS_URL||!navigator.onLine||CLOUD_BUSY)return;
   if(EDIT_K>=0||EDIT_WISH>=0||EDIT_TX>=0||EDIT_EX>=0||EDIT_BUY>=0)return;
   var now=Date.now();
+  if(isCloudDirty()){
+    if(now-LAST_VIS_PUSH_TS<20000)return;
+    LAST_VIS_PUSH_TS=now;
+    try{cloudPush(true);}catch(_){}
+    return;
+  }
   if(now-LAST_VIS_PULL_TS<45000)return;
   LAST_VIS_PULL_TS=now;
   try{cloudPull(true);}catch(_){}
@@ -11560,14 +12041,14 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     }catch(_){}
     var lsKb=(lsBytes/1024).toFixed(0);
     var pct=Math.min(100,Math.round((lsBytes/(5*1024*1024))*100));
-    var cacheImgs=0,cacheCdn=0,swVer='未啟用';
+    var cacheImgs=0,cacheTiles=0,swVer='未啟用';
     if(window.caches){
       try{
         var keys=await caches.keys();
         var appK=keys.find(function(x){return x.indexOf('osaka-2027-')===0;});
         if(appK)swVer=appK.replace('osaka-2027-','');
         if(keys.indexOf('osaka-img-v1')>=0)cacheImgs=(await (await caches.open('osaka-img-v1')).keys()).length;
-        if(keys.indexOf('osaka-cdn-v1')>=0)cacheCdn=(await (await caches.open('osaka-cdn-v1')).keys()).length;
+        if(keys.indexOf('osaka-tiles-v1')>=0)cacheTiles=(await (await caches.open('osaka-tiles-v1')).keys()).length;
       }catch(_){}
     }
     var persisted='標準';
@@ -11576,7 +12057,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     }
     g.innerHTML=''
       +'<div class="health-stat"><small>離線快取版本</small><b>'+E(swVer)+'</b></div>'
-      +'<div class="health-stat"><small>離線圖片 / 字型</small><b>'+cacheImgs+' 張 / '+cacheCdn+' 檔</b></div>'
+      +'<div class="health-stat"><small>離線圖片 / 地圖磚</small><b>'+cacheImgs+' 張 / '+cacheTiles+' 塊</b></div>'
       +'<div class="health-stat"><small>本機空間（'+lsKeys+' 筆）</small><b>'+lsKb+' KB ('+pct+'%)</b></div>'
       +'<div class="health-stat"><small>瀏覽器保護狀態</small><b>'+E(persisted)+'</b></div>';
     if(bar)bar.style.width=pct+'%';
@@ -11836,6 +12317,62 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   });
   updateSprintCard();
   setInterval(updateSprintCard,60000);
+  if(!isCloudDirty())try{captureCloudBaseSnap();}catch(_){}
+
+  /* #5 雲端時光機：查看最近 5 版自動快照並一鍵還原 */
+  async function loadCloudBackups(){
+    var btn=$('btnLoadBackups'),box=$('cloudBackupList');
+    if(!box||!GAS_URL)return;
+    if(!navigator.onLine){toast('目前離線，查看雲端備份需連網');return;}
+    if(btn){btn.disabled=true;btn.textContent='讀取中…';}
+    box.hidden=false;
+    box.innerHTML='<p class="tk" style="margin:4px 0">正在讀取雲端時光機快照…</p>';
+    try{
+      var res=await gasPost({action:'listBackups'},25000);
+      var list=(res&&Array.isArray(res.backups))?res.backups:[];
+      if(!list.length){
+        box.innerHTML='<p class="tk" style="margin:4px 0">目前尚無歷史快照（下次同步修改或刪除項目時會自動建立）。</p>';
+      }else{
+        box.innerHTML=list.map(function(b){
+          var dt=b.savedAt?new Date(b.savedAt).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'未知時間';
+          return '<div class="bkp-row">'
+            +'<div class="bkp-meta"><b>'+E(dt)+'　Rev #'+(b.rev||0)+'（'+(b.sizeKb||1)+' KB）</b><small>'+E(b.summary||'自動備份快照')+'</small></div>'
+            +'<button class="btn-sm sec" type="button" data-restore-bkp="'+E(b.id)+'" data-restore-dt="'+E(dt)+'">還原此版</button>'
+            +'</div>';
+        }).join('');
+      }
+    }catch(err){
+      box.innerHTML='<p class="tk" style="color:var(--warn);margin:4px 0">讀取備份失敗：'+E((err&&err.message)||'請確認後端已更新')+'</p>';
+    }finally{
+      if(btn){btn.disabled=false;btn.textContent='重新整理備份';}
+    }
+  }
+  if($('btnLoadBackups'))$('btnLoadBackups').onclick=function(){haptic(6);loadCloudBackups();};
+  if($('cloudBackupList'))$('cloudBackupList').addEventListener('click',async function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('[data-restore-bkp]'):null;
+    if(!b||CLOUD_BUSY)return;
+    var fid=b.getAttribute('data-restore-bkp'),dt=b.getAttribute('data-restore-dt')||'該時間點';
+    if(!confirm('確定要還原到「'+dt+'」的雲端備份版本嗎？\n\n（系統會先自動把目前版本存成新快照，還原後仍可再切回來）'))return;
+    haptic(10);
+    b.disabled=true;b.textContent='還原中…';
+    CLOUD_BUSY=true;
+    try{
+      var res=await gasPost({action:'restoreBackup',fileId:fid},30000);
+      if(!res||!res.payload)throw new Error('未取得還原資料');
+      EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
+      applyPayloadToLocalState(res.payload,res.serverRev);
+      clearCloudDirty();
+      captureCloudBaseSnap();
+      CLOUD_BUSY=false;
+      updateCloudUi('已還原至 '+dt+' 備份版本（Rev #'+res.serverRev+'）',true);
+      toast('已還原至 '+dt+' 的備份版本！');
+      loadCloudBackups();
+    }catch(err){
+      CLOUD_BUSY=false;
+      b.disabled=false;b.textContent='還原此版';
+      toast('還原失敗：'+((err&&err.message)||'請稍後再試'));
+    }
+  });
 })();
 </script>
 </body>
