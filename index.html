@@ -2490,6 +2490,27 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
   border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
 }
 .sprint-acts button.pri{background:var(--acc);border-color:var(--acc);color:var(--btn-ink)}
+/* ===== v36 Hotel Nearby Essentials & Emergency Chips ===== */
+.hotel-near-bar{
+  flex:1 1 100%;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);
+}
+.hotel-near-lbl{
+  display:block;font-size:11px;font-weight:600;color:var(--mute);margin-bottom:7px;letter-spacing:.02em;
+}
+.hotel-near-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hotel-near-chips a{
+  display:inline-flex;align-items:center;gap:4px;text-decoration:none;
+  min-height:32px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+  font-size:12px;font-weight:600;white-space:nowrap;
+  transition:transform .14s ease,border-color .14s ease,background .14s ease;
+}
+.hotel-near-chips a:active{transform:scale(.96);background:var(--surface)}
+.hotel-near-chips a svg{width:13px;height:13px;color:var(--acc);flex:none}
+.hotel-near-chips a.sos{
+  border-color:rgba(184,96,52,.34);background:var(--warn-soft);color:var(--warn);
+}
+.hotel-near-chips a.sos svg{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -2743,6 +2764,17 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
       <div class="base-acts">
         <button id="btnCopyHotelHome" type="button"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> 複製地址</button>
         <a href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg> 導航回民宿</a>
+      </div>
+      <div class="hotel-near-bar">
+        <span class="hotel-near-lbl">民宿周邊快速搜尋（以 榮-和inn401 為中心）</span>
+        <div class="hotel-near-chips">
+          <a href="https://www.google.com/maps/search/?api=1&query=コンビニ+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3z"/><path d="M3 9l2-5h14l2 5"/><path d="M9 20v-6h6v6"/></svg>超商</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=スーパー+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>超市</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=ドラッグストア+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>藥局</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=コインロッカー+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>寄物櫃</a>
+          <a class="sos" href="https://www.google.com/maps/search/?api=1&query=病院+クリニック+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>醫院診所</a>
+          <a class="sos" href="https://www.google.com/maps/search/?api=1&query=交番+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg>派出所</a>
+        </div>
       </div>
     </div>
   </div>
@@ -3242,6 +3274,17 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
         <button id="btnDriverInfo" type="button">放大給司機看</button>
         <a href="https://www.google.com/maps/search/?api=1&query=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">Google 地圖</a>
         <a class="go" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener">大眾運輸導航</a>
+      </div>
+      <div class="hotel-near-bar" style="margin-top:12px">
+        <span class="hotel-near-lbl">周邊生活與急難設施（日本橋東 3-15-3 周邊）</span>
+        <div class="hotel-near-chips">
+          <a href="https://www.google.com/maps/search/?api=1&query=コンビニ+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3z"/><path d="M3 9l2-5h14l2 5"/><path d="M9 20v-6h6v6"/></svg>超商</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=スーパー+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>超市</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=ドラッグストア+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>藥局</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=コインロッカー+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>寄物櫃</a>
+          <a class="sos" href="https://www.google.com/maps/search/?api=1&query=病院+クリニック+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>醫院診所</a>
+          <a class="sos" href="https://www.google.com/maps/search/?api=1&query=交番+near+34.6550,135.5069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg>派出所</a>
+        </div>
       </div>
       <details style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
         <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);user-select:none">設施、規定與執照資訊</summary>
