@@ -2384,6 +2384,112 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
 :root[data-theme="dark"] .ink-ripple{
   background:radial-gradient(circle,rgba(224,190,134,.36) 0%,rgba(158,185,127,.16) 62%,transparent 75%);
 }
+/* ===== v35 Flagship Polish: Search, Tax Pre-check, Audit, SOS, Health, Sprint ===== */
+@media (max-width:410px){
+  .topbar{padding-left:10px;padding-right:10px;gap:4px}
+  .brand{font-size:14px;gap:4px}
+  .brand svg{width:16px;height:16px}
+  .hdr-acts{gap:4px}
+  .sync-pill{height:32px;padding:0 7px;font-size:11px;gap:3px}
+  .sync-pill svg{width:14px;height:14px}
+  .icon-btn{width:32px;height:32px}
+  .icon-btn svg{width:15px;height:15px}
+}
+.sync-pill.dirty{
+  border-color:rgba(184,96,52,.45)!important;
+  background:var(--warn-soft)!important;
+  color:var(--warn)!important;
+}
+.sync-pill.dirty::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--warn);flex:none;
+  animation:syncPulse 1.8s ease-in-out infinite;
+}
+.gsearch-input{
+  width:100%;padding:10px 14px;border-radius:13px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font:inherit;font-size:15px;outline:none;
+}
+.gsearch-input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.gsearch-list{display:flex;flex-direction:column;gap:7px;max-height:56vh;overflow-y:auto;margin-top:10px;-webkit-overflow-scrolling:touch}
+.gsearch-item{
+  width:100%;text-align:left;border:1px solid var(--line);border-radius:13px;padding:10px 12px;
+  background:var(--card);color:var(--ink);font:inherit;cursor:pointer;display:flex;align-items:center;gap:10px;
+}
+.gsearch-item:active{transform:scale(.988);background:var(--surface)}
+.gsearch-kind{
+  flex:none;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;
+  background:var(--acc-tint);color:var(--acc);white-space:nowrap;
+}
+.gsearch-kind.warn{background:var(--warn-soft);color:var(--warn)}
+.gsearch-kind.gold{background:var(--gold-soft);color:#7a5920}
+:root[data-theme="dark"] .gsearch-kind.gold{color:#e6c486}
+.gsearch-body{min-width:0;flex:1}
+.gsearch-body b{display:block;font-size:13.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsearch-body small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+@keyframes gsHighlight{
+  0%{box-shadow:0 0 0 0 rgba(178,138,79,.65)}
+  45%{box-shadow:0 0 0 6px rgba(178,138,79,.32)}
+  100%{box-shadow:0 0 0 0 rgba(178,138,79,0)}
+}
+.gs-flash{animation:gsHighlight 1.6s ease-out}
+.tax-prechk{
+  margin-top:10px;padding:10px 12px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--line);
+}
+.tax-prechk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.tax-prechk label{
+  display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:12.5px;line-height:1.45;cursor:pointer;
+  border-bottom:1px dashed var(--line);
+}
+.tax-prechk label:last-child{border-bottom:0;padding-bottom:0}
+.tax-prechk input[type="checkbox"]{margin-top:2px;width:16px;height:16px;accent-color:var(--acc);flex:none}
+.tax-prechk input:checked+span{color:var(--mute);text-decoration:line-through}
+.audit-item{
+  border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:12px;
+  padding:10px 12px;background:var(--card);margin-bottom:8px;
+}
+.audit-item.sev-ok{border-left-color:var(--acc);background:var(--surface)}
+.audit-item.sev-info{border-left-color:var(--gold)}
+.audit-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700}
+.audit-desc{font-size:12.4px;color:var(--mute);margin-top:4px;line-height:1.5}
+.audit-jump{
+  margin-top:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--acc);
+  border-radius:999px;padding:4px 11px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+}
+.health-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.health-stat{padding:9px 10px;border-radius:11px;background:var(--surface);border:1px solid var(--line)}
+.health-stat small{display:block;font-size:11px;color:var(--mute)}
+.health-stat b{display:block;font-family:var(--mono);font-size:13.5px;margin-top:2px;color:var(--ink)}
+.health-bar{height:6px;border-radius:999px;background:var(--chip);overflow:hidden;margin-top:9px}
+.health-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:999px;transition:width .35s ease}
+.empty-washi{
+  text-align:center;padding:24px 14px;border:1px dashed var(--line-strong);border-radius:16px;
+  background:var(--surface);margin:6px 0;
+}
+.empty-washi svg{width:54px;height:54px;margin:0 auto 8px;display:block;opacity:.86}
+.empty-washi p{margin:0;font-size:13px;color:var(--mute);line-height:1.55}
+.empty-washi button{
+  margin-top:10px;border:1px solid var(--line-strong);background:var(--card);color:var(--acc);
+  border-radius:999px;padding:6px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+}
+.sprint-card{
+  background:linear-gradient(128deg,var(--gold-soft) 0%,var(--card) 58%,var(--acc-tint) 100%);
+  border:1px solid rgba(178,138,79,.42);border-radius:16px;padding:12px 14px;margin:0 0 12px;
+  box-shadow:0 6px 18px rgba(43,48,33,.06);
+}
+:root[data-theme="dark"] .sprint-card{
+  background:linear-gradient(128deg,rgba(178,138,79,.16) 0%,#1d2219 58%,#20281c 100%);
+  border-color:rgba(224,190,134,.32);
+}
+.sprint-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sprint-head b{font-family:var(--serif);font-size:15px;color:var(--ink)}
+.sprint-time{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--gold);background:var(--card);padding:3px 9px;border-radius:999px;border:1px solid rgba(178,138,79,.32)}
+.sprint-sub{font-size:12.4px;color:var(--mute);margin:6px 0 9px;line-height:1.5}
+.sprint-acts{display:flex;gap:6px;flex-wrap:wrap}
+.sprint-acts button{
+  border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.sprint-acts button.pri{background:var(--acc);border-color:var(--acc);color:var(--btn-ink)}
 </style>
 </head>
 <body>
@@ -2396,6 +2502,7 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
   <div class="hdr-acts">
     <button class="sync-pill" id="topPullBtn" type="button" title="拉取雲端最新進度"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4.5-4.5M12 16l4.5-4.5M4 20h16"/></svg><span>拉取</span></button>
     <button class="sync-pill ok" id="topSyncBtn" type="button" title="上傳並同步至 Google 雲端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.26A7 7 0 1 0 4 14.5"/><path d="m9 15 2 2 4-4"/></svg><span id="topSyncTxt">同步</span></button>
+    <button class="icon-btn" id="btnGlobalSearch" type="button" aria-label="全域搜尋" title="跨分頁一鍵搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="icon-btn ai-pulse-btn" id="btnOpenAiChat" type="button" aria-label="隨身關西 AI 助理" title="隨身關西 AI 助理" style="background:var(--gold-soft);border-color:rgba(178,138,79,.36);color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切換深淺色" title="切換深淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
   </div>
@@ -2509,6 +2616,8 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
         </span>
       </button>
     </div>
+
+    <div id="sprintCard" class="sprint-card" hidden></div>
 
     <section class="soft-panel today-card" id="todayNextCard"></section>
 
@@ -2680,6 +2789,7 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
         <h2>
           <span id="itinTitle">Day 1｜出發 · 抵達大阪</span>
           <span style="display:inline-flex;gap:5px;flex:0 1 auto;max-width:100%;flex-wrap:wrap">
+            <button class="cp-btn" id="btnItinAudit" type="button" title="掃描 8 天行程時間衝突、訂票缺口與回程緩衝"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg>行程健檢</button>
             <button class="cp-btn" id="btnItinIcs" type="button" title="將 8 日行程匯出為手機行事曆 (.ics)"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>匯出行事曆</button>
             <button class="cp-btn" id="btnEstTimes" type="button"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>AI 估時間</button>
             <button class="cp-btn" id="btnOpenSort" type="button">⇅ 排序</button>
@@ -2702,14 +2812,16 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
     </div>
     <div id="day8TaxBanner" hidden style="margin-bottom:12px">
       <details class="tax-cheat" open>
-        <summary><span><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l3-2 4 2 4-2 3 2V3l-3 2-4-2-4 2zM9 9h6M9 13h6"/></svg> 關西機場 T1 退稅懶人 3 步驟</span><span class="tc-chev">▼</span></summary>
+        <summary><span><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l3-2 4 2 4-2 3 2V3l-3 2-4-2-4 2zM9 9h6M9 13h6"/></svg> 關西機場 T1 退稅實戰全攻略（2026/11 新制）</span><span class="tc-chev">▼</span></summary>
         <div class="tax-cheat-body">
-          <div class="tax-rule-alert"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></svg> 鐵律：還沒掛行李前，先在 T1 4 樓完成海關確認！</div>
+          <div class="tax-rule-alert"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></svg> 鐵律：掛行李前先於 T1 4F 完成海關確認！&gt;100ml 液體也先裝箱上層、驗完再託運。</div>
           <ol class="tax-steps">
-            <li><span class="tax-step-n">1</span><span><b>先刷護照或開 VJW：</b>抵達 T1 4 樓出發大廳，找 B/E 櫃檯附近退稅確認機（或連機場免稅專用 Wi-Fi 開 Visit Japan Web）。</span></li>
-            <li><span class="tax-step-n">2</span><span><b>看燈號：</b><span class="status-dot ok" aria-hidden="true"></span> 綠燈直接去華航報到掛行李；<span class="status-dot err" aria-hidden="true"></span> 紅燈提該筆商品＋護照＋收據去旁側海關人工查驗。</span></li>
-            <li><span class="tax-step-n">3</span><span><b>打包提醒：</b>免稅品先放行李箱最上層、勿拆封食用；選退同一張本人信用卡最省事（管制區內 KIX DUTY FREE 免跑此流程）。</span></li>
+            <li><span class="tax-step-n">1</span><span><b>16:30–17:00 抵達 T1 4F（託運前）：</b>連 <b>A–H 島免稅專用 Wi-Fi</b> 開 Visit Japan Web 線上確認，或至 <b>入口側 B／E 島前 Kiosk 機台（24H）</b> 刷護照。</span></li>
+            <li><span class="tax-step-n">2</span><span><b>看燈號：</b><span class="status-dot ok" aria-hidden="true"></span> 綠燈直接去華航報到託運；<span class="status-dot err" aria-hidden="true"></span> 紅燈帶護照＋該筆完整商品＋收據至旁側人工查驗處。</span></li>
+            <li><span class="tax-step-n">3</span><span><b>領退款：</b>綁<b>護照本人信用卡（JPY）</b>回家等退刷最省時；選現金須過出境審查至 <b>T1 3F 管制區內</b> 現金還付機／櫃檯（機台不發錢，各家扣少許手續費）。</span></li>
+            <li><span class="tax-step-n">4</span><span><b>關鍵規則：</b>已取消密封袋與 ¥50 萬上限，但 90 天內離境前勿拆封消耗（抽查少一件<b>整張收據失效</b>）；別送品已廢止。管制區 KIX DUTY FREE 免跑此流程。</span></li>
           </ol>
+          <div class="tax-prechk" data-tax-prechk></div>
           <div class="tax-acts">
             <a class="primary" href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> 開啟 Visit Japan Web</a>
             <button type="button" id="btnTaxJpDay8"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6z"/></svg> 結帳退稅日語卡</button>
@@ -3095,15 +3207,17 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
       </div>
       <div class="hop-pill" style="margin-top:12px;display:flex;border-radius:14px;padding:9px 13px;background:var(--warn-soft);border-color:var(--warn);color:var(--warn)"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></svg> 建議 16:30–17:00 抵達關西機場 T1（先於 4F 辦退稅海關確認，再掛行李！）</div>
       <details class="tax-cheat">
-        <summary><span><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l3-2 4 2 4-2 3 2V3l-3 2-4-2-4 2zM9 9h6M9 13h6"/></svg> 2026 退稅新制｜懶人 3 步驟小抄</span><span class="tc-chev">▼</span></summary>
+        <summary><span><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l3-2 4 2 4-2 3 2V3l-3 2-4-2-4 2zM9 9h6M9 13h6"/></svg> 2026/11 退稅新制｜完整實戰攻略＋自檢清單</span><span class="tc-chev">▼</span></summary>
         <div class="tax-cheat-body">
-          <div class="tax-rule-alert"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></svg> 2026/11 起改「先付含稅、機場確認後退稅」，切記先確認再託運行李！</div>
+          <div class="tax-rule-alert"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></svg> 2026/11/1 起改「先付含稅、機場確認後退稅」，切記先確認再託運行李！</div>
           <ol class="tax-steps">
-            <li><span class="tax-step-n">1</span><span><b>買東西：</b>同店同日未稅滿 ¥5,000（10% 含稅 ¥5,500／食品 8% 含稅 ¥5,400）。馬上要吃／用的<b>分開結帳</b>，其他一律退<b>護照本人同一張信用卡</b>（選 JPY 結算）最省事。</span></li>
-            <li><span class="tax-step-n">2</span><span><b>收行李：</b>已取消紅膠帶密封袋，但確認前仍<b>不可拆封食用</b>；集中放行李箱最上層，收據全放同袋（三人湊單須跟刷護照者一起帶齊）。</span></li>
-            <li><span class="tax-step-n">3</span><span><b>到機場 T1 4F：</b>掛行李前掃確認機（或連機場免稅專用 Wi-Fi 開 VJW），<span class="status-dot ok" aria-hidden="true"></span> 綠燈直接去託運、<span class="status-dot err" aria-hidden="true"></span> 紅燈帶商品走人工查驗。</span></li>
+            <li><span class="tax-step-n">1</span><span><b>市區購物：</b>同店同日未稅滿 ¥5,000（10% 含稅 ¥5,500／食品 8% 含稅 ¥5,400），已取消一般品／消耗品分類與 ¥50 萬上限。馬上要吃／用的<b>分開結帳</b>；三人湊單須以<b>刷護照本人</b>為準並集中放好。</span></li>
+            <li><span class="tax-step-n">2</span><span><b>綁定與打包：</b>結帳後掃 QR 綁<b>護照本人信用卡（JPY 結算）</b>避開匯差。已取消密封袋，但 90 天離境確認前<b>不可拆封消耗</b>（缺一件整單失效）；&gt;100ml 液體也放行李箱上層、驗完再託運。</span></li>
+            <li><span class="tax-step-n">3</span><span><b>T1 4F 海關確認：</b>建議 16:30–17:00 抵達，連 <b>A–H 島免稅 Wi-Fi</b> 開 VJW 或至 <b>入口側 B／E 島前 Kiosk（24H）</b> 刷護照。<span class="status-dot ok" aria-hidden="true"></span> 綠燈直接託運；<span class="status-dot err" aria-hidden="true"></span> 紅燈帶商品＋收據人工查驗。</span></li>
+            <li><span class="tax-step-n">4</span><span><b>退款入帳：</b>信用卡／電子支付自動退刷；選現金須過出境審查至 <b>T1 3F 管制區內</b> 現金還付機／櫃檯領取（4F 機台不發錢）。</span></li>
           </ol>
-          <div class="tax-foot-note"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg> 平台手續費約 0–3%；自行郵寄別送品已廢止。管制區內 KIX DUTY FREE 本來就是免稅價，不用跑此流程。</div>
+          <div class="tax-prechk" data-tax-prechk></div>
+          <div class="tax-foot-note"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg> 代辦平台通常會扣少許手續費；別送品／自行郵寄退稅已廢止。過海關後的 KIX DUTY FREE 免稅店免跑此流程。</div>
           <div class="tax-acts">
             <a class="primary" href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> 開啟 Visit Japan Web</a>
             <button type="button" id="btnTaxJpInfo"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6z"/></svg> 結帳退稅日語卡</button>
@@ -3160,6 +3274,15 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
         <button class="btn-sm sec" id="btnExportJson" type="button" style="flex:1">匯出備份</button>
         <button class="btn-sm sec" id="btnExportIcs" type="button" style="flex:1">行事曆 .ics</button>
         <button class="btn-sm sec" id="btnPrintBooklet" type="button" style="flex:1">列印手冊</button>
+      </div>
+      <div id="offlineHealthBox" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <b style="font-size:12.5px;color:var(--ink)">離線與儲存體檢</b>
+          <button class="cp-btn" id="btnHealthRefresh" type="button">重新檢查</button>
+        </div>
+        <div class="health-grid" id="offlineHealthGrid"></div>
+        <div class="health-bar"><i id="offlineHealthBar" style="width:0%"></i></div>
+        <p class="tk" id="offlineHealthHint" style="margin-top:6px"></p>
       </div>
       <details id="advSettingsBox" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
         <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);user-select:none"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21h-2.8v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3v-2.8h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3h2.8v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21v2.8h-.2a1.6 1.6 0 0 0-1.4.9z"/></svg> 進階設定與還原（平常不需調整）</summary>
@@ -3499,6 +3622,27 @@ details[open]>:not(summary){animation:detailsReveal .24s cubic-bezier(.22,1,.36,
   <button type="button" class="sw-reload-btn" id="btnSwReload">立即更新</button>
   <button type="button" class="sw-dismiss-btn" id="btnSwDismiss" aria-label="稍後更新">×</button>
 </div>
+<div id="globalSearchModal" class="modal-bg sheet-bg" hidden role="dialog" aria-modal="true" aria-label="全域搜尋">
+  <div class="jp-sheet">
+    <div class="jp-sheet-head">
+      <h3><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> 跨分頁全域搜尋</h3>
+      <button class="cp-btn" id="gsClose" type="button">× 關閉</button>
+    </div>
+    <input class="gsearch-input" id="gsInput" type="search" placeholder="搜尋景點、票券、想去、想買、費用或日語句…" aria-label="全域搜尋關鍵字">
+    <div class="gsearch-list" id="gsResults"></div>
+  </div>
+</div>
+
+<div id="itinAuditModal" class="modal-bg sheet-bg" hidden role="dialog" aria-modal="true" aria-label="行程健檢">
+  <div class="jp-sheet">
+    <div class="jp-sheet-head">
+      <h3><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg> 8 天行程衝突與風險健檢</h3>
+      <button class="cp-btn" id="auditClose" type="button">× 關閉</button>
+    </div>
+    <div class="sheet-scroll" id="auditList" style="overflow-y:auto;max-height:62vh;padding-top:4px"></div>
+  </div>
+</div>
+
 <div id="printBooklet" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
@@ -3554,8 +3698,8 @@ function ld(k,d){
 }
 var SYNC_KEYS={itin:1,chk2:1,tix:1,exp:1,wish:1,buy:1,seats:1,cover:1,locker:1};
 var CLOUD_BUSY=false,PENDING_PUSH=false,AUTO_PUSH_TIMER=null,QUOTA_WARNED=false,LOCAL_REV=0,LAST_VIS_PULL_TS=0;
-function markCloudDirty(){try{localStorage.setItem('cloud_dirty_at',String(Date.now()));}catch(_){}}
-function clearCloudDirty(){try{localStorage.removeItem('cloud_dirty_at');}catch(_){}}
+function markCloudDirty(){try{localStorage.setItem('cloud_dirty_at',String(Date.now()));}catch(_){}if(typeof window.__syncDirtyUi==='function')window.__syncDirtyUi();}
+function clearCloudDirty(){try{localStorage.removeItem('cloud_dirty_at');}catch(_){}if(typeof window.__syncDirtyUi==='function')window.__syncDirtyUi();}
 function isCloudDirty(){try{return!!localStorage.getItem('cloud_dirty_at');}catch(_){return false;}}
 function getCloudBaseRev(){try{var v=Number(localStorage.getItem('cloud_base_rev'));return(isFinite(v)&&v>=0)?v:0;}catch(_){return 0;}}
 function setCloudBaseRev(r){try{if(typeof r==='number'&&isFinite(r)&&r>=0)localStorage.setItem('cloud_base_rev',String(Math.floor(r)));}catch(_){}}
@@ -4350,6 +4494,7 @@ function switchView(v,keepHash){
     dayTabs.style.display=(v==='itin')?'flex':'none';
   }
   if(prevV!==v&&typeof window.__cascadeView==='function')window.__cascadeView(v);
+  if(prevV!==v&&typeof window.__haptic==='function')window.__haptic(5);
   var FAB_CFG={
     home:{lbl:'記一筆',title:'快速記一筆旅費支出',fold:'costManualFold',inp:'an',goTab:'cost'},
     itin:{lbl:'加景點',title:'新增景點到當日行程',fold:'itinManualFold',inp:'in'},
@@ -5257,7 +5402,7 @@ function rw(autoFit){
   var isFiltering=WISH_AREA!=='全部'||WISH_CAT!=='全部'||!!WISH_Q;
   $('wishCount').textContent=isFiltering?('符合 '+filtered.length+' / 共 '+WISH.length+' 處'):('共 '+filtered.length+' 處');
   if(!filtered.length){
-    $('wishList').innerHTML='<p class="tk">找不到符合條件的想去地點。</p>';
+    $('wishList').innerHTML=window.__emptyWashi?window.__emptyWashi('找不到符合條件的想去地點','wish'):'<p class="tk">找不到符合條件的想去地點。</p>';
     refreshWishMap(autoFit);return;
   }
   $('wishList').innerHTML=filtered.map(function(w){
@@ -6035,7 +6180,7 @@ function rb(){
     return a.i-c.i;
   });
   if(!rows.length){
-    listEl.innerHTML='<p class="tk" style="text-align:center;padding:18px 8px">'+(BUY.length?'找不到符合條件的想買項目，試試切換篩選或清空搜尋。':'還沒有想買的商品～把藥妝、伴手禮或代購清單加進來，附圖給店員看超方便！')+'</p>';
+    listEl.innerHTML=window.__emptyWashi?window.__emptyWashi(BUY.length?'找不到符合條件的想買項目':'還沒有想買的商品，把截圖或品名加進來吧',BUY.length?'buy':''):'<p class="tk" style="text-align:center;padding:18px 8px">'+(BUY.length?'找不到符合條件的想買項目，試試切換篩選或清空搜尋。':'還沒有想買的商品～把藥妝、伴手禮或代購清單加進來，附圖給店員看超方便！')+'</p>';
   }else{
     listEl.innerHTML=rows.map(function(r){
       var b=r.b,i=r.i,qty=Math.max(1,Math.round(+b.q)||1),unit=Math.max(0,+b.p||0),tot=unit*qty;
@@ -7586,14 +7731,37 @@ document.addEventListener('click',function(ev){
       });
     }else openJpBigModal(JP_PHRASES[1]);
   }
+  else if(t.id==='btnProdShowBig'){
+    if(CUR_PROD&&CUR_PROD.jpName){
+      openJpBigModal({
+        zh:CUR_PROD.name+(CUR_PROD.consumable?'（消耗品・現吃請分開結帳）':''),
+        jp:CUR_PROD.jpName,
+        kana:'',romaji:'',isOrder:false
+      });
+    }else if(CUR_PROD){
+      openJpBigModal({zh:'藥妝商品',jp:CUR_PROD.name,kana:'',romaji:'',isOrder:false});
+    }
+  }
+  else if(t.id==='btnProdSpeak'){
+    if(CUR_PROD&&(CUR_PROD.jpName||CUR_PROD.name))speakJpText(CUR_PROD.jpName||CUR_PROD.name,{btn:t});
+  }
+  else if(t.id==='btnSignShowBig'){
+    if(CUR_SIGN){
+      openJpBigModal({
+        zh:CUR_SIGN.kind||'告示重點結論',
+        jp:CUR_SIGN.headline+(CUR_SIGN.action?('\n'+CUR_SIGN.action):''),
+        kana:'',romaji:'',isOrder:false
+      });
+    }
+  }
   else if(t.id==='btnProdAddBuy'){
     if(!CUR_PROD)return;
     var catGuess=/零食|伴手禮|餅乾|點心|飲/.test(CUR_PROD.category||'')?'零食伴手禮':(/電器|家電/.test(CUR_PROD.category||'')?'電器':(/服|鞋|包/.test(CUR_PROD.category||'')?'服飾鞋包':'藥妝'));
     var fullN=CUR_PROD.name+(CUR_PROD.jpName&&CUR_PROD.jpName!==CUR_PROD.name&&CUR_PROD.jpName.length<=26?('（'+CUR_PROD.jpName+'）'):'');
-    var noteStr=[CUR_PROD.summary,CUR_PROD.usage?('用法：'+CUR_PROD.usage):''].filter(Boolean).join('｜');
+    var noteStr=[CUR_PROD.consumable?'現吃請分開結帳':'',CUR_PROD.summary,CUR_PROD.usage?('用法：'+CUR_PROD.usage):''].filter(Boolean).join('｜');
     BUY.push({n:fullN,c:catGuess,who:'',q:1,p:0,shop:'',m:noteStr,d:false,imgs:CUR_PROD_IMG?[CUR_PROD_IMG]:[]});
     sv('buy',BUY);rb();
-    toast('🛍️ 已加入想買清單：'+CUR_PROD.name);
+    toast('🛍️ 已加入想買清單：'+CUR_PROD.name+(CUR_PROD.consumable?'（已標註現吃分開結帳）':''));
   }
   else if(d.jpopen!==undefined){
     var parts=d.jpopen.split('_'),idx=+parts[1];
@@ -7806,7 +7974,8 @@ var JP_CATS=[
   {id:'sign',lb:'🪧 拍告示/抽籤'},
   {id:'shop',lb:'🛍️ 購物退稅'},
   {id:'food',lb:'🍜 餐廳點餐'},
-  {id:'move',lb:'🚃 交通問路'}
+  {id:'move',lb:'🚃 交通問路'},
+  {id:'sos',lb:'急救・遺失・過敏'}
 ];
 var JP_PHRASES=[
   {cat:'shop',zh:'請問可以辦免稅嗎？',jp:'すみません、免税（Tax-Free）できますか？',kana:'すみません、めんぜい できますか？',romaji:'Sumimasen, menzei dekimasu ka?'},
@@ -7824,7 +7993,16 @@ var JP_PHRASES=[
   {cat:'move',zh:'請問寄物櫃在哪裡？',jp:'すみません、コインロッカーはどこですか？',kana:'すみません、こいんろっかー は どこですか？',romaji:'Sumimasen, koin rokkaa wa doko desu ka?'},
   {cat:'move',zh:'請問洗手間在哪裡？',jp:'すみません、トイレはどこですか？',kana:'すみません、といれ は どこですか？',romaji:'Sumimasen, toire wa doko desu ka?'},
   {cat:'move',zh:'不好意思，可以幫我們拍張合照嗎？',jp:'すみません、写真を撮っていただけますか？',kana:'すみません、しゃしん を とって いただけますか？',romaji:'Sumimasen, shashin o totte itadakemasu ka?'},
-  {cat:'move',zh:'請問這班車有停這站嗎？',jp:'すみません、この電車はこの駅に停まりますか？',kana:'すみません、この でんしゃ は この えき に とまりますか？',romaji:'Sumimasen, kono densha wa kono eki ni tomarimasu ka?'}
+  {cat:'move',zh:'請問這班車有停這站嗎？',jp:'すみません、この電車はこの駅に停まりますか？',kana:'すみません、この でんしゃ は この えき に とまりますか？',romaji:'Sumimasen, kono densha wa kono eki ni tomarimasu ka?'},
+  {cat:'sos',zh:'不好意思，我身體不舒服／發燒了',jp:'すみません、具合が悪いです。熱があります。',kana:'すみません、ぐあい が わるいです。ねつ が あります。',romaji:'Sumimasen, guai ga warui desu. Netsu ga arimasu.'},
+  {cat:'sos',zh:'請問附近有醫院或診所嗎？',jp:'近くに病院かクリニックはありますか？',kana:'ちかく に びょういん か くりにっく は ありますか？',romaji:'Chikaku ni byouin ka kurinikku wa arimasu ka?'},
+  {cat:'sos',zh:'請幫我叫救護車／報警',jp:'救急車（119）／警察（110）を呼んでください。',kana:'きゅうきゅうしゃ／けいさつ を よんで ください。',romaji:'Kyuukyuusha / Keisatsu o yonde kudasai.'},
+  {cat:'sos',zh:'我的護照遺失了，請問警察局在哪？',jp:'パスポートをなくしました。交番はどこですか？',kana:'ぱすぽーと を なくしました。こうばん は どこですか？',romaji:'Pasupooto o nakushimashita. Kouban wa doko desu ka?'},
+  {cat:'sos',zh:'我的東西忘在電車／店裡了',jp:'電車／お店に忘れ物をしました。',kana:'でんしゃ／おみせ に わすれもの を しました。',romaji:'Densha / Omise ni wasuremono o shimashita.'},
+  {cat:'sos',zh:'我有藥物過敏（請告知藥師／醫師）',jp:'薬のアレルギーがあります。',kana:'くすり の あれるぎー が あります。',romaji:'Kusuri no arerugii ga arimasu.'},
+  {cat:'sos',zh:'食物過敏：不吃蝦蟹／花生／蛋／奶／小麥',jp:'アレルギーがあります。えび・かに・ピーナッツ・卵・乳・小麦は食べられません。',kana:'あれるぎー が あります。えび・かに・ぴーなっつ・たまご・にゅう・こむぎ は たべられません。',romaji:'Arerugii ga arimasu. Ebi, kani, piinattsu, tamago, nyuu, komugi wa taberaremasen.'},
+  {cat:'sos',zh:'飲食禁忌：請不要加牛肉／豬肉／酒精',jp:'牛肉・豚肉・アルコールは入れないでください。',kana:'ぎゅうにく・ぶたにく・あるこーる は いれないで ください。',romaji:'Gyuuniku, butaniku, arukooru wa irenaide kudasai.'},
+  {cat:'sos',zh:'請帶我回住宿地點（日本橋東 3-15-3）',jp:'〒556-0006 大阪市浪速区日本橋東3丁目15番3号 榮-和inn401',kana:'にっぽんばしひがし さんちょうめ じゅうごばん さんごう',romaji:'Nipponbashihigashi 3-15-3, Naniwa-ku, Osaka',note:'電話 +81-90-2072-8632'}
 ];
 var JP_CAT='voice';
 var VOICE_LOG=ld('jp_voice_v1',null);if(!Array.isArray(VOICE_LOG))VOICE_LOG=[];
@@ -8342,8 +8520,10 @@ function renderJpModal(){
       +(p.usage?'<div class="prod-sec"><b>💊 用法用量／怎麼吃</b>'+E(p.usage)+'</div>':'')
       +(p.caution?'<div class="prod-sec" style="color:var(--warn)"><b style="color:var(--warn)">⚠️ 注意事項／過敏原</b>'+E(p.caution)+'</div>':'')
       +'<div class="scan-acts" style="margin-top:12px">'
-      +'<button class="btn-sm sec" id="btnProdAskClerk" type="button">🗣️ 問店員有貨嗎</button>'
-      +'<button class="btn-sm" id="btnProdAddBuy" type="button">🛍️ 加入想買清單</button>'
+      +'<button class="btn-sm sec" id="btnProdShowBig" type="button">放大品名</button>'
+      +'<button class="btn-sm sec" id="btnProdSpeak" type="button">朗讀日文</button>'
+      +'<button class="btn-sm sec" id="btnProdAskClerk" type="button">問店員有貨嗎</button>'
+      +'<button class="btn-sm" id="btnProdAddBuy" type="button">加入想買清單</button>'
       +'</div></div>';
     return;
   }
@@ -8365,6 +8545,7 @@ function renderJpModal(){
       +(sg.action?'<div class="prod-sec"><b>👉 下一步建議／怎麼操作</b>'+E(sg.action).replace(/\n/g,'<br>')+'</div>':'')
       +(sg.translation?'<div class="prod-sec"><b>📖 重點翻譯／白話解說</b>'+E(sg.translation).replace(/\n/g,'<br>')+'</div>':'')
       +(sg.caution?'<div class="prod-sec" style="color:var(--warn)"><b style="color:var(--warn)">⚠️ 特別注意</b>'+E(sg.caution)+'</div>':'')
+      +'<div class="scan-acts" style="margin-top:10px"><button class="btn-sm sec" id="btnSignShowBig" type="button">放大顯示結論</button></div>'
       +'</div>';
     return;
   }
@@ -10263,6 +10444,18 @@ function applyHeroSky(id,persist){
   var item=HERO_SKIES.find(function(x){return x.id===id})||HERO_SKIES[0];
   if(hero)hero.setAttribute('data-sky',item.id);
   if(btn)btn.innerHTML=(item.ic||'')+'<span>'+item.lbl+'</span>';
+  var meta=$('themeColor');
+  if(meta){
+    var dark=(THEME==='dark');
+    var SKY_TC={
+      dawn:dark?'#181e15':'#e5ebd9',
+      day:dark?'#171c15':'#eef1e7',
+      dusk:dark?'#1e1915':'#efe2cd',
+      night:dark?'#121611':'#1e241b',
+      snow:dark?'#161b1e':'#edf1f4'
+    };
+    meta.content=SKY_TC[item.id]||(dark?'#141712':'#f8f4ec');
+  }
   if(persist)try{localStorage.setItem('osaka_hero_sky',item.id);}catch(_){}
 }
 (function initHeroSky(){
@@ -11258,6 +11451,348 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     },{passive:true});
   }
   _updProg();
+  /* ===== v35: Global Search, Tax Pre-Check, Itinerary Audit, Health, Haptics, Empty Washi, Sprint Card ===== */
+  function haptic(ms){try{if(navigator.vibrate)navigator.vibrate(ms||8);}catch(_){}}
+  window.__haptic=haptic;
+
+  /* #8 極簡和紙空狀態插畫 */
+  window.__emptyWashi=function(msg,kind){
+    var btnHtml='';
+    if(kind==='wish')btnHtml='<button type="button" data-empty-clear="wish">清除篩選條件</button>';
+    else if(kind==='buy')btnHtml='<button type="button" data-empty-clear="buy">清除篩選條件</button>';
+    return '<div class="empty-washi">'
+      +'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">'
+      +'<rect x="8" y="12" width="48" height="40" rx="8" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.5"/>'
+      +'<path d="M16 40 Q26 28 34 36 T48 30" stroke="var(--acc)" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>'
+      +'<circle cx="44" cy="22" r="4" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.4"/>'
+      +'<path d="M22 45h20" stroke="var(--line-strong)" stroke-width="1.4" stroke-linecap="round"/>'
+      +'</svg><p>'+E(msg)+'</p>'+btnHtml+'</div>';
+  };
+  document.addEventListener('click',function(ev){
+    var c=ev.target&&ev.target.closest?ev.target.closest('[data-empty-clear]'):null;
+    if(!c)return;
+    haptic(6);
+    var k=c.getAttribute('data-empty-clear');
+    if(k==='wish'){
+      if($('wishSearch'))$('wishSearch').value='';
+      if(typeof WISH_Q!=='undefined')WISH_Q='';
+      if(typeof WISH_AREA!=='undefined')WISH_AREA='全部';
+      if(typeof WISH_CAT!=='undefined')WISH_CAT='全部';
+      if($('wishSearchClr'))$('wishSearchClr').hidden=true;
+      if(typeof rw==='function')rw();
+    }else if(k==='buy'){
+      if($('buySearch'))$('buySearch').value='';
+      if(typeof BUY_Q!=='undefined')BUY_Q='';
+      if(typeof BUY_STAT!=='undefined')BUY_STAT='全部';
+      if(typeof BUY_CAT!=='undefined')BUY_CAT='全部';
+      if($('buySearchClr'))$('buySearchClr').hidden=true;
+      if(typeof rb==='function')rb();
+    }
+  });
+
+  /* #6 同步未上傳狀態燈 + 永久儲存請求 + 離線儲存體檢 */
+  window.__syncDirtyUi=function(){
+    var b=$('topSyncBtn'),tx=$('topSyncTxt');
+    var dirty=(typeof isCloudDirty==='function')&&isCloudDirty();
+    if(b){
+      b.classList.toggle('dirty',!!dirty);
+      b.classList.toggle('ok',!dirty);
+      b.title=dirty?'有尚未上傳至雲端的修改，點擊立即同步':'已與 Google 雲端同步';
+    }
+    if(tx&&!CLOUD_BUSY)tx.textContent=dirty?'未同步':'同步';
+  };
+  window.__syncDirtyUi();
+  if(navigator.storage&&navigator.storage.persist){
+    navigator.storage.persist().catch(function(){});
+  }
+  async function renderOfflineHealth(){
+    var g=$('offlineHealthGrid'),bar=$('offlineHealthBar'),hint=$('offlineHealthHint');
+    if(!g)return;
+    var lsBytes=0,lsKeys=0;
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i),val=localStorage.getItem(k)||'';
+        lsBytes+=(k.length+val.length)*2;lsKeys++;
+      }
+    }catch(_){}
+    var lsKb=(lsBytes/1024).toFixed(0);
+    var pct=Math.min(100,Math.round((lsBytes/(5*1024*1024))*100));
+    var cacheImgs=0,cacheCdn=0,swVer='未啟用';
+    if(window.caches){
+      try{
+        var keys=await caches.keys();
+        var appK=keys.find(function(x){return x.indexOf('osaka-2027-')===0;});
+        if(appK)swVer=appK.replace('osaka-2027-','');
+        if(keys.indexOf('osaka-img-v1')>=0)cacheImgs=(await (await caches.open('osaka-img-v1')).keys()).length;
+        if(keys.indexOf('osaka-cdn-v1')>=0)cacheCdn=(await (await caches.open('osaka-cdn-v1')).keys()).length;
+      }catch(_){}
+    }
+    var persisted='標準';
+    if(navigator.storage&&navigator.storage.persisted){
+      try{persisted=(await navigator.storage.persisted())?'已鎖定防清除':'標準';}catch(_){}
+    }
+    g.innerHTML=''
+      +'<div class="health-stat"><small>離線快取版本</small><b>'+E(swVer)+'</b></div>'
+      +'<div class="health-stat"><small>離線圖片 / 字型</small><b>'+cacheImgs+' 張 / '+cacheCdn+' 檔</b></div>'
+      +'<div class="health-stat"><small>本機空間（'+lsKeys+' 筆）</small><b>'+lsKb+' KB ('+pct+'%)</b></div>'
+      +'<div class="health-stat"><small>瀏覽器保護狀態</small><b>'+E(persisted)+'</b></div>';
+    if(bar)bar.style.width=pct+'%';
+    if(hint){
+      var dirty=(typeof isCloudDirty==='function')&&isCloudDirty();
+      hint.textContent=(pct>=75?'注意：本機空間偏高，建議匯出備份或減少未同步截圖。':(dirty?'提醒：目前有尚未同步的本機修改，連網後請點「立即上傳」。':'狀態良好！離線可安心查看行程、票券、住宿與急救日語卡。'));
+    }
+  }
+  if($('btnHealthRefresh'))$('btnHealthRefresh').onclick=function(){haptic(6);renderOfflineHealth();toast('已完成離線與空間體檢');};
+  setTimeout(renderOfflineHealth,1200);
+
+  /* #2 退稅託運前 5 項自檢清單（Day 8 與資訊頁雙向同步） */
+  var TAX_PRECHK_ITEMS=[
+    '確認全部退稅品都在行李箱最上層或手提（含 >100ml 液體）',
+    '確認同筆收據商品未拆封、未在日本境內消耗',
+    '備妥對應護照、紙本收據與退稅綁定 QR Code',
+    '確認退稅綁定「護照本人信用卡」並選 JPY 結算',
+    '已完成 T1 4F 海關確認（綠燈或紅燈驗完）再去託運'
+  ];
+  var TAX_PRECHK=ld('tax_prechk_v1',null);
+  if(!Array.isArray(TAX_PRECHK)||TAX_PRECHK.length!==TAX_PRECHK_ITEMS.length)TAX_PRECHK=TAX_PRECHK_ITEMS.map(function(){return false;});
+  function renderTaxPrechk(){
+    var doneCnt=TAX_PRECHK.filter(Boolean).length;
+    var html='<div class="tax-prechk-head"><span>託運前 5 項自檢</span><span class="prog">'+doneCnt+' / '+TAX_PRECHK_ITEMS.length+'</span></div>'
+      +TAX_PRECHK_ITEMS.map(function(txt,i){
+        return '<label><input type="checkbox" data-taxchk="'+i+'"'+(TAX_PRECHK[i]?' checked':'')+'><span>'+E(txt)+'</span></label>';
+      }).join('');
+    document.querySelectorAll('[data-tax-prechk]').forEach(function(box){box.innerHTML=html;});
+  }
+  renderTaxPrechk();
+  document.addEventListener('change',function(ev){
+    var inp=ev.target;
+    if(!inp||!inp.hasAttribute||!inp.hasAttribute('data-taxchk'))return;
+    var i=+inp.getAttribute('data-taxchk');
+    TAX_PRECHK[i]=!!inp.checked;
+    svLocal('tax_prechk_v1',TAX_PRECHK);
+    haptic(8);
+    renderTaxPrechk();
+    if(TAX_PRECHK.every(Boolean))toast('太好了！託運前 5 項自檢全部完成');
+  });
+
+  /* #1 跨分頁全域搜尋 */
+  function openGlobalSearch(){
+    var m=$('globalSearchModal');if(!m)return;
+    haptic(6);
+    m.hidden=false;
+    renderGlobalSearch(($('gsInput')&&$('gsInput').value)||'');
+    setTimeout(function(){if($('gsInput'))$('gsInput').focus();},80);
+  }
+  function closeGlobalSearch(){if($('globalSearchModal'))$('globalSearchModal').hidden=true;}
+  function renderGlobalSearch(rawQ){
+    var box=$('gsResults');if(!box)return;
+    var q=String(rawQ||'').trim().toLowerCase();
+    var hits=[];
+    function add(kind,cls,title,sub,act){hits.push({kind:kind,cls:cls,title:title,sub:sub,act:act});}
+    if(!q){
+      add('快捷','gold','榮-和inn401 住宿資訊','1/3 16:00 起入住｜1/10 10:00 前退房｜+81-90-2072-8632',{tab:'info'});
+      add('快捷','warn','2026/11 退稅新制與 T1 4F 檢核','B/E 島機台、>100ml 液體先驗後託運',{tab:'day',day:D.length-1});
+      add('快捷','','急救・遺失・過敏日語大字卡','離線可用・一鍵全螢幕＋語音',{tab:'jp',cat:'sos'});
+      add('快捷','','8 天行程衝突與風險健檢','掃描退房時間、機場緩衝與訂票缺口',{tab:'audit'});
+    }else{
+      D.forEach(function(day,di){
+        (day.stops||[]).forEach(function(st,si){
+          var hay=((st.n||'')+' '+(st.note||'')+' '+(st.tm||'')+' '+(st.hop||'')+' '+day.t).toLowerCase();
+          if(hay.indexOf(q)>=0)add('D'+(di+1),'',st.n,(st.tm?st.tm+' · ':'')+(st.note||day.t),{tab:'day',day:di,idx:si});
+        });
+      });
+      TX.forEach(function(t){
+        var hay=((t.t||'')+' '+(t.g||'')+' '+(t.d||'')).toLowerCase();
+        if(hay.indexOf(q)>=0)add('票券','gold',t.t,(t.g||'')+(t.d?' · '+String(t.d).split('\n')[0]:''),{tab:'tix'});
+      });
+      WISH.forEach(function(w){
+        var hay=((w.n||'')+' '+(w.a||'')+' '+(w.c||'')+' '+(w.m||'')).toLowerCase();
+        if(hay.indexOf(q)>=0)add('想去','',w.n,(w.a||'')+(w.c?' · '+w.c:''),{tab:'wish',q:w.n});
+      });
+      BUY.forEach(function(b){
+        var hay=((b.n||'')+' '+(b.shop||'')+' '+(b.c||'')+' '+(b.m||'')).toLowerCase();
+        if(hay.indexOf(q)>=0)add('想買','gold',b.n,(b.shop||b.c||'')+(b.d?' · 已買':''),{tab:'buy',q:b.n});
+      });
+      if(EX&&Array.isArray(EX.items)){
+        EX.items.forEach(function(it){
+          var hay=((it.n||'')+' '+(it.note||'')).toLowerCase();
+          if(hay.indexOf(q)>=0)add('費用','',it.n,(it.c==='JPY'?'¥':'NT$')+Number(it.a||0).toLocaleString()+(it.note?' · '+it.note:''),{tab:'cost'});
+        });
+      }
+      JP_PHRASES.forEach(function(p){
+        var hay=((p.zh||'')+' '+(p.jp||'')+' '+(p.romaji||'')+' '+(p.note||'')).toLowerCase();
+        if(hay.indexOf(q)>=0)add('日語',p.cat==='sos'?'warn':'',p.zh,p.jp,{tab:'jpCard',item:p});
+      });
+      if('榮-和inn401 住宿 退房 入住 電話 556-0006 10:00 16:00 ci176 ci177 航班 退稅 機場'.indexOf(q)>=0||'住宿'.indexOf(q)>=0||'航班'.indexOf(q)>=0){
+        add('資訊','gold','住宿・航班・退稅資訊','榮-和inn401／CI176／CI177／2026 退稅攻略',{tab:'info'});
+      }
+    }
+    if(!hits.length){
+      box.innerHTML=window.__emptyWashi('找不到「'+rawQ+'」相關資料','');
+      return;
+    }
+    window.__gsHits=hits.slice(0,30);
+    box.innerHTML=window.__gsHits.map(function(h,i){
+      return '<button class="gsearch-item" type="button" data-gshit="'+i+'">'
+        +'<span class="gsearch-kind '+(h.cls||'')+'">'+E(h.kind)+'</span>'
+        +'<span class="gsearch-body"><b>'+E(h.title)+'</b><small>'+E(h.sub||'')+'</small></span>'
+        +'</button>';
+    }).join('');
+  }
+  if($('btnGlobalSearch'))$('btnGlobalSearch').onclick=openGlobalSearch;
+  if($('gsClose'))$('gsClose').onclick=closeGlobalSearch;
+  if($('globalSearchModal'))$('globalSearchModal').addEventListener('click',function(ev){if(ev.target.id==='globalSearchModal')closeGlobalSearch();});
+  if($('gsInput'))$('gsInput').addEventListener('input',function(){renderGlobalSearch(this.value);});
+  if($('gsResults'))$('gsResults').addEventListener('click',function(ev){
+    var btn=ev.target&&ev.target.closest?ev.target.closest('[data-gshit]'):null;
+    if(!btn)return;
+    var h=window.__gsHits&&window.__gsHits[+btn.getAttribute('data-gshit')];
+    if(!h||!h.act)return;
+    haptic(8);
+    closeGlobalSearch();
+    var a=h.act;
+    if(a.tab==='day'){
+      showDay(a.day);
+      if(typeof a.idx==='number'){
+        setTimeout(function(){
+          var nodes=document.querySelectorAll('#day .stop-card,#day .tl-item');
+          var target=nodes[a.idx];
+          if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('gs-flash');setTimeout(function(){target.classList.remove('gs-flash');},1700);}
+        },220);
+      }
+    }else if(a.tab==='wish'){
+      switchView('wish',false);
+      if(typeof WISH_AREA!=='undefined')WISH_AREA='全部';
+      if(typeof WISH_CAT!=='undefined')WISH_CAT='全部';
+      if($('wishSearch')){$('wishSearch').value=a.q||'';$('wishSearch').dispatchEvent(new Event('input'));}
+    }else if(a.tab==='buy'){
+      switchView('buy',false);
+      if(typeof BUY_STAT!=='undefined')BUY_STAT='全部';
+      if(typeof BUY_CAT!=='undefined')BUY_CAT='全部';
+      if($('buySearch')){$('buySearch').value=a.q||'';$('buySearch').dispatchEvent(new Event('input'));}
+    }else if(a.tab==='jp'){
+      openJpModal(a.cat||'sos');
+    }else if(a.tab==='jpCard'){
+      openJpBigModal(a.item);
+    }else if(a.tab==='audit'){
+      openItinAudit();
+    }else{
+      switchView(a.tab,false);
+    }
+  });
+
+  /* #3 8 天行程硬衝突與風險健檢（純本地零 API） */
+  function openItinAudit(){
+    var m=$('itinAuditModal'),list=$('auditList');if(!m||!list)return;
+    haptic(6);
+    var issues=[];
+    function pushIssue(sev,title,desc,day){issues.push({sev:sev,title:title,desc:desc,day:day});}
+    // 1. 檢查 Day 1 抵達與入住
+    if(D[0]){
+      var d1Txt=(D[0].stops||[]).map(function(s){return (s.n||'')+' '+(s.tm||'')+' '+(s.note||'');}).join(' ');
+      if(/19:10/.test(d1Txt)&&/16:00/.test(d1Txt)){
+        pushIssue('info','Day 1 晚班抵達入住提醒','CI176 預計 19:10 抵關西機場，抵達榮-和inn401 約 21:00–21:30，建議先向房東確認自助入住／取鑰匙流程。',0);
+      }
+    }
+    // 2. 檢查 Day 8 退房 10:00 vs 拿行李 13:07
+    var d8=D[D.length-1];
+    if(d8&&Array.isArray(d8.stops)){
+      var d8Txt=d8.stops.map(function(s){return (s.n||'')+' '+(s.tm||'')+' '+(s.note||'');}).join(' ');
+      if(/10:00/.test(d8Txt)&&/拿行李/.test(d8Txt)){
+        pushIssue('warn','Day 8 退房與拿行李時間衝突','退房時間為 10:00 前，但行程排在 13:07 才回住宿拿行李。請先向民宿確認是否可寄放行李，或改放惠美須町／難波車站寄物櫃。',D.length-1);
+      }
+      if(!/16:30|17:00/.test(d8Txt)){
+        pushIssue('warn','Day 8 機場報到緩衝提醒','2026/11 退稅新制需先於 T1 4F 辦海關確認再掛行李，建議 16:30–17:00 抵達機場。',D.length-1);
+      }
+    }
+    // 3. 檢查每天密度與未填時間
+    D.forEach(function(day,di){
+      var st=day.stops||[];
+      if(st.length>=7){
+        pushIssue('info','Day '+(di+1)+' 行程站點偏多（'+st.length+' 站）','冬日日落早（約 17:00），建議視體力保留彈性或用「AI 估時間」確認節奏。',di);
+      }
+      var untimed=st.filter(function(s){return !String(s.tm||'').trim()&&!/返回|出發/.test(s.n||'');}).length;
+      if(untimed>=4){
+        pushIssue('info','Day '+(di+1)+' 有 '+untimed+' 站未填時間','可點「AI 估時間」快速產生建議停留與交通時間。',di);
+      }
+    });
+    // 4. 檢查尚未標記已訂的關鍵票券
+    var pendingTx=TX.filter(function(t){return /待訂|待購/.test((t.g||'')+' '+(t.d||''));});
+    if(pendingTx.length){
+      pushIssue('warn','尚有 '+pendingTx.length+' 項待訂／待準備項目',pendingTx.map(function(t){return t.t;}).join('、'),-1);
+    }
+    // 5. 檢查退稅自檢
+    if(TAX_PRECHK.filter(Boolean).length<TAX_PRECHK_ITEMS.length){
+      pushIssue('info','退稅託運前自檢尚未勾滿（'+TAX_PRECHK.filter(Boolean).length+'/'+TAX_PRECHK_ITEMS.length+'）','建議回程前到 Day 8 或資訊頁逐項核對，避免先託運導致退稅失效。',D.length-1);
+    }
+    if(!issues.length){
+      list.innerHTML='<div class="audit-item sev-ok"><div class="audit-head">行程狀態完美，未發現明顯衝突</div><div class="audit-desc">所有主要時間、退房、機場緩衝與票券項目都已就緒。</div></div>';
+    }else{
+      list.innerHTML=issues.map(function(it){
+        var jBtn=it.day>=0?('<button class="audit-jump" type="button" data-audit-day="'+it.day+'">前往 Day '+(it.day+1)+' 查看 →</button>'):'<button class="audit-jump" type="button" data-audit-tix="1">前往票券分頁 →</button>';
+        return '<div class="audit-item sev-'+it.sev+'">'
+          +'<div class="audit-head">'+E(it.title)+'</div>'
+          +'<div class="audit-desc">'+E(it.desc)+'</div>'+jBtn+'</div>';
+      }).join('');
+    }
+    m.hidden=false;
+  }
+  if($('btnItinAudit'))$('btnItinAudit').onclick=openItinAudit;
+  if($('auditClose'))$('auditClose').onclick=function(){if($('itinAuditModal'))$('itinAuditModal').hidden=true;};
+  if($('itinAuditModal'))$('itinAuditModal').addEventListener('click',function(ev){if(ev.target.id==='itinAuditModal')$('itinAuditModal').hidden=true;});
+  if($('auditList'))$('auditList').addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('[data-audit-day],[data-audit-tix]'):null;
+    if(!b)return;
+    haptic(6);
+    if($('itinAuditModal'))$('itinAuditModal').hidden=true;
+    if(b.hasAttribute('data-audit-tix'))switchView('tix',false);
+    else showDay(+b.getAttribute('data-audit-day'));
+  });
+
+  /* #9 出發前 7 天／最後一天動態衝刺小卡 */
+  function updateSprintCard(){
+    var card=$('sprintCard');if(!card)return;
+    var now=new Date(),diff=getTripDayToday();
+    if(diff<0&&diff>=-7){
+      var depMs=new Date(2027,0,3,15,25,0).getTime()-now.getTime();
+      var hrs=Math.max(0,Math.floor(depMs/3600000));
+      var mins=Math.max(0,Math.floor((depMs%3600000)/60000));
+      var badge=hrs<=72?(hrs+' 小時 '+mins+' 分'):((-diff)+' 天後起飛');
+      card.hidden=false;
+      card.innerHTML='<div class="sprint-head"><b>出發前衝刺提醒</b><span class="sprint-time">'+E(badge)+'</span></div>'
+        +'<div class="sprint-sub">華航 CI176（1/3 15:25 KHH → 19:10 KIX）｜核對護照、Visit Japan Web、eSIM 與行動電源。</div>'
+        +'<div class="sprint-acts">'
+        +'<button class="pri" type="button" data-sprint="audit">行程健檢</button>'
+        +'<button type="button" data-sprint="tix">看票券</button>'
+        +'<button type="button" data-sprint="info">航班與住宿</button>'
+        +'</div>';
+    }else if(diff===7){
+      var arrMs=new Date(2027,0,10,16,30,0).getTime()-now.getTime();
+      var rh=Math.max(0,Math.floor(arrMs/3600000));
+      var rm=Math.max(0,Math.floor((arrMs%3600000)/60000));
+      var rBadge=arrMs>0?('距目標抵機場 '+rh+'h '+rm+'m'):'請立即前往報到與海關確認';
+      card.hidden=false;
+      card.innerHTML='<div class="sprint-head"><b>回程日｜10:00 前退房・T1 退稅</b><span class="sprint-time">'+E(rBadge)+'</span></div>'
+        +'<div class="sprint-sub">CI177 20:10 起飛｜掛行李前先至 <b>T1 4F</b> 辦退稅海關確認（&gt;100ml 液體也驗完再託運）。</div>'
+        +'<div class="sprint-acts">'
+        +'<button class="pri" type="button" data-sprint="day8">看 Day 8 退稅清單</button>'
+        +'<button type="button" data-sprint="info">登機證資訊</button>'
+        +'</div>';
+    }else{
+      card.hidden=true;
+    }
+  }
+  if($('sprintCard'))$('sprintCard').addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('[data-sprint]'):null;
+    if(!b)return;
+    haptic(6);
+    var act=b.getAttribute('data-sprint');
+    if(act==='audit')openItinAudit();
+    else if(act==='day8')showDay(D.length-1);
+    else switchView(act,false);
+  });
+  updateSprintCard();
+  setInterval(updateSprintCard,60000);
 })();
 </script>
 </body>
