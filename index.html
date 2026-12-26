@@ -11631,6 +11631,19 @@ function renderWxOutfit(cityIdx,dayIdx){
   var strip=$('wxFcStrip');
   if(strip)strip.querySelectorAll('.wx-fc-day').forEach(function(card,ci){card.classList.toggle('sel',ci===i);});
 }
+function resolveDailyDisplayWmo(code,pop){
+  var c=Number(code)||0;
+  var p=(pop!==null&&pop!==undefined&&isFinite(Number(pop)))?Number(pop):null;
+  if(p!==null&&p<20){
+    if((c>=51&&c<=67)||(c>=80&&c<=82))return{code:p>=10?3:2,note:'（偶有零星微雨訊號 · '+Math.round(p)+'%）'};
+    if(c>=95)return{code:3,note:'（偶有局部對流訊號 · '+Math.round(p)+'%）'};
+  }
+  if(p!==null&&p<15&&((c>=71&&c<=77)||c===85||c===86)){
+    return{code:p>=10?3:2,note:'（偶有零星雪訊 · '+Math.round(p)+'%）'};
+  }
+  return{code:c,note:''};
+}
+window.__resolveDailyDisplayWmo=resolveDailyDisplayWmo;
 function renderWxHourly(cityIdx){
   var wrap=$('wxHourlyWrap'),strip=$('wxHourlyStrip'),lbl=$('wxHourlyCity'),cities=['大阪','京都','奈良'];
   if(!wrap||!strip)return;
@@ -11640,11 +11653,13 @@ function renderWxHourly(cityIdx){
   wrap.hidden=false;
   if(lbl)lbl.textContent=cities[cityIdx]||'大阪';
   strip.innerHTML=slots.map(function(s){
-    var wc=s.wcode||0;
-    var m=wmoMeta(wc);
+    var hhNum=parseInt(String(s.hh||'12').slice(0,2),10);
+    var isNight=isFinite(hhNum)&&(hhNum<6||hhNum>=18);
+    var disp=resolveDailyDisplayWmo(s.wcode||0,s.pop);
+    var m=wmoMeta(disp.code);
     return '<div class="wx-hr-item">'
       +'<div class="hr-t">'+E(s.hh)+'</div>'
-      +'<div class="hr-i" title="'+E(m.tx)+'">'+wmoAnimSvg(wc)+'</div>'
+      +'<div class="hr-i" title="'+E((isNight&&disp.code===0?'夜間晴朗':m.tx)+disp.note)+'">'+wmoAnimSvg(disp.code,isNight)+'</div>'
       +'<div class="hr-deg">'+Math.round(s.temp)+'°</div>'
       +(s.pop!==null&&s.pop>0?'<div class="hr-pop">'+Math.round(s.pop)+'%</div>':'')
       +'</div>';
@@ -11675,15 +11690,16 @@ function renderWxForecast(cityIdx){
     var parts=iso.split('-'),md=Number(parts[1])+'/'+Number(parts[2]);
     var wd=WEEK_ZH[new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2])).getDay()];
     var wc=(dl.weather_code&&dl.weather_code[i])||0;
-    var m=wmoMeta(wc);
     var mn=Math.round((dl.temperature_2m_min&&dl.temperature_2m_min[i])||0);
     var mx=Math.round((dl.temperature_2m_max&&dl.temperature_2m_max[i])||0);
     var pop=dl.precipitation_probability_max&&dl.precipitation_probability_max[i]!=null?Math.round(dl.precipitation_probability_max[i]):null;
+    var disp=resolveDailyDisplayWmo(wc,pop);
+    var m=wmoMeta(disp.code);
     var tripLbl=TRIP_DATES[iso]||'';
     return '<div class="wx-fc-day'+(tripLbl?' trip':'')+(i===defDay?' sel':'')+'" data-wxday="'+i+'" role="button" tabindex="0" title="點此查看該日穿搭建議">'
       +'<div class="wd">'+md+' ('+wd+')</div>'
       +(tripLbl?'<span class="wtag">'+tripLbl+'</span>':'')
-      +'<div class="wi" title="'+E(m.tx)+'">'+wmoAnimSvg(wc)+'</div>'
+      +'<div class="wi" title="'+E(m.tx+disp.note)+'">'+wmoAnimSvg(disp.code,false)+'</div>'
       +'<div class="wt">'+mn+'°–'+mx+'°</div>'
       +(pop!==null?'<div class="wr">'+pop+'%</div>':'')
       +'</div>';
@@ -11705,16 +11721,18 @@ function wmoMeta(code){
   if(code>=95)return{ic:'⛈️',tx:'雷雨'};
   return{ic:'⛅',tx:'多雲'};
 }
-function wmoAnimSvg(code){
+function wmoAnimSvg(code,isNight){
   var sunFull='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><g class="wx-sun-rays" stroke="#d9a13b" stroke-width="1.8" stroke-linecap="round"><line x1="14" y1="2.5" x2="14" y2="5.2"/><line x1="14" y1="22.8" x2="14" y2="25.5"/><line x1="2.5" y1="14" x2="5.2" y2="14"/><line x1="22.8" y1="14" x2="25.5" y2="14"/><line x1="5.8" y1="5.8" x2="7.7" y2="7.7"/><line x1="20.3" y1="20.3" x2="22.2" y2="22.2"/><line x1="22.2" y1="5.8" x2="20.3" y2="7.7"/><line x1="7.7" y1="20.3" x2="5.8" y2="22.2"/></g><circle cx="14" cy="14" r="5.4" fill="#e5b352"/></svg>';
   var sunCloud='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><g class="wx-sun-rays-sm" stroke="#d9a13b" stroke-width="1.5" stroke-linecap="round"><line x1="10" y1="2" x2="10" y2="4.2"/><line x1="10" y1="15.8" x2="10" y2="18"/><line x1="2" y1="10" x2="4.2" y2="10"/><line x1="15.8" y1="10" x2="18" y2="10"/><line x1="4.4" y1="4.4" x2="5.9" y2="5.9"/><line x1="14.1" y1="4.4" x2="15.6" y2="5.9"/></g><circle cx="10" cy="10" r="3.8" fill="#e5b352"/><path class="wx-cloud" d="M9.5 21.5h11a4 4 0 0 0 .4-7.98A5.2 5.2 0 0 0 11 12.2a4.3 4.3 0 0 0-1.5 9.3z" fill="#b4c0ab" stroke="#5d7049" stroke-width="1.1"/></svg>';
+  var moonFull='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path d="M18.8 17.6A7.2 7.2 0 0 1 11 6.7a7.2 7.2 0 1 0 7.8 10.9Z" fill="#d9b45b" stroke="#b58d35" stroke-width="1"/><circle cx="19.5" cy="7.5" r="1" fill="#e8cd82"/><circle cx="22" cy="11.5" r="0.8" fill="#e8cd82"/></svg>';
+  var moonCloud='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path d="M14.2 12.6A5.2 5.2 0 0 1 8.6 5.2a5.2 5.2 0 1 0 5.6 7.4Z" fill="#d9b45b" stroke="#b58d35" stroke-width="0.9"/><path class="wx-cloud" d="M9.5 21.8h11a4 4 0 0 0 .4-7.98A5.2 5.2 0 0 0 11 12.5a4.3 4.3 0 0 0-1.5 9.3z" fill="#b4c0ab" stroke="#5d7049" stroke-width="1.1"/></svg>';
   var cloudOnly='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path class="wx-cloud-b" d="M10.5 16.5h9a3.2 3.2 0 0 0 .3-6.38A4.2 4.2 0 0 0 11.7 9a3.5 3.5 0 0 0-1.2 7.5z" fill="#c7cebe" opacity=".75"/><path class="wx-cloud" d="M7.5 22h12a4.2 4.2 0 0 0 .4-8.38A5.4 5.4 0 0 0 9.5 12.3a4.4 4.4 0 0 0-2 9.7z" fill="#a8b59e" stroke="#5d7049" stroke-width="1.1"/></svg>';
   var rain='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path class="wx-cloud" d="M7.5 17.5h12a3.8 3.8 0 0 0 .4-7.58A5 5 0 0 0 10.2 8.7a4.1 4.1 0 0 0-2.7 8.8z" fill="#9fb0a8" stroke="#56707c" stroke-width="1.1"/><g stroke="#56707c" stroke-width="1.6" stroke-linecap="round"><line class="wx-drop-1" x1="10" y1="19.5" x2="8.8" y2="23"/><line class="wx-drop-2" x1="14.5" y1="19.5" x2="13.3" y2="23"/><line class="wx-drop-3" x1="19" y1="19.5" x2="17.8" y2="23"/></g></svg>';
   var snow='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path class="wx-cloud" d="M7.5 16.4h12a3.7 3.7 0 0 0 .4-7.38A4.9 4.9 0 0 0 10.2 7.8a4 4 0 0 0-2.7 8.6z" fill="#dbe6ec" stroke="#5b7b8f" stroke-width="1.1"/><g stroke="#5a92b5" stroke-width="1.25" stroke-linecap="round"><g class="wx-flake-1" transform="translate(9.5,21.5)"><line x1="0" y1="-2.4" x2="0" y2="2.4"/><line x1="-2.1" y1="-1.2" x2="2.1" y2="1.2"/><line x1="2.1" y1="-1.2" x2="-2.1" y2="1.2"/></g><g class="wx-flake-2" transform="translate(14.5,23.2)"><line x1="0" y1="-2.6" x2="0" y2="2.6"/><line x1="-2.25" y1="-1.3" x2="2.25" y2="1.3"/><line x1="2.25" y1="-1.3" x2="-2.25" y2="1.3"/></g><g class="wx-flake-3" transform="translate(19.5,21.2)"><line x1="0" y1="-2.2" x2="0" y2="2.2"/><line x1="-1.9" y1="-1.1" x2="1.9" y2="1.1"/><line x1="1.9" y1="-1.1" x2="-1.9" y2="1.1"/></g></g></svg>';
   var storm='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path class="wx-cloud" d="M7.5 17.2h12a3.8 3.8 0 0 0 .4-7.58A5 5 0 0 0 10.2 8.4a4.1 4.1 0 0 0-2.7 8.8z" fill="#89988d" stroke="#475548" stroke-width="1.1"/><polygon class="wx-bolt" points="14.5,16.5 11.2,21.4 13.8,21.4 12.6,25.5 17.2,20 14.6,20" fill="#d9a13b"/></svg>';
   var fog='<svg class="wx-svg" viewBox="0 0 28 28" aria-hidden="true"><path class="wx-cloud" d="M8 14.5h11.5a3.4 3.4 0 0 0 .3-6.78A4.6 4.6 0 0 0 11 6.7a3.7 3.7 0 0 0-3 7.8z" fill="#c7cebe" stroke="#5d7049" stroke-width="1.1"/><g stroke="#7d8f82" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="18.2" x2="22" y2="18.2"/><line x1="8" y1="21.4" x2="20" y2="21.4"/><line x1="10.5" y1="24.5" x2="17.5" y2="24.5"/></g></svg>';
-  if(code===0)return sunFull;
-  if(code<=2)return sunCloud;
+  if(code===0)return isNight?moonFull:sunFull;
+  if(code<=2)return isNight?moonCloud:sunCloud;
   if(code===3)return cloudOnly;
   if(code<=48)return fog;
   if(code<=67||(code>=80&&code<=82))return rain;
