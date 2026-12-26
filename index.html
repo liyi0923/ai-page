@@ -1812,7 +1812,6 @@ input[type="checkbox"]:checked{animation:checkPop .28s cubic-bezier(.22,1,.36,1)
   .flight-plane,.ai-pulse-btn::after,.crane-svg,.typing-dots i,.bnav button[aria-selected="true"] .ic svg,
   .fx-swap,.prog-fill::after,.an-daruma,.an-ferris,.an-deer,.an-lantern,.an-shrine-ltn,.an-wave,.an-star,.an-star-2,.an-pin,.an-radar,.an-coin,.an-tix,.an-bag,.an-plane-arc,
   .tl-item.is-next .tl-node::after,.an-compass,.an-shutter,.an-taxi-bob,.an-taxi-drive,.an-eq1,.an-eq2,.an-eq3,.an-chk-draw,.an-luggage,.an-sync-spin,.an-bot-bob,.an-bot-eye,.ky-pg-glow,.ky-pg-glow-2,.ky-sun-halo,.hero-petals i,.eq-bars i,.sp-burst i,
-  .bp-card::after,.ky-firefly,.ky-firefly-2,.hero-tap-petal,.is-speaking,.view,.sheet,.scan-res,.voice-btn.listening,.hero-snow i,.hero-rain i,.buy-card.just-stamped .buy-stamp,.washi-confetti i,main>div.slide-l,main>div.slide-r,#day.day-flip-l,#day.day-flip-r,#imgModal:not([hidden]),#imgModal:not([hidden]) img,.modal-bg:not([hidden]),.modal-bg:not([hidden]) .driver-card,.modal-bg.sheet-bg:not([hidden]) .jp-sheet,
   .fd-hanko,.tab-banner .tb-drift,.tab-banner .tb-drift-2,.tab-banner .tb-train,.tab-banner .tb-noren,.tab-banner .tb-ripple,.tab-banner .tb-dot,.tab-banner .tb-plane,.tab-banner .tb-mote,.base-card .ic-badge::before,.flight-track::after,.bp-barcode .bp-bars::after,.sec-head h2::after,.sync-pill.ok::before,.ink-ripple,.card-cascade,details[open]>:not(summary){animation:none !important}
   .bnav-slider{transition:none !important}
 }
@@ -2172,31 +2171,6 @@ main>div.slide-r{animation:viewSlideR .2s cubic-bezier(.22,1,.36,1)}
 :root .home-hero[data-sky="snow"] .hero-scene .ky-bm{stroke:#4e6360}
 :root .home-hero[data-sky="snow"] .hero-scene .ky-mist-1{fill:#fff;opacity:.54}
 :root .home-hero[data-sky="snow"] .hero-scene .ky-mist-2{fill:#f0f5f7;opacity:.42}
-.hero-snow,.hero-rain{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;opacity:0;transition:opacity .7s ease}
-.home-hero[data-sky="snow"] .hero-snow,.home-hero[data-wx-fx="snow"] .hero-snow{opacity:1}
-.home-hero[data-wx-fx="rain"] .hero-rain{opacity:.55}
-.hero-snow i{position:absolute;top:-12px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 6px rgba(255,255,255,.7);animation:heroSnowFall 7.5s linear infinite}
-.hero-snow i:nth-child(1){left:6%;width:4px;height:4px;animation-duration:7.8s;animation-delay:-1.2s}
-.hero-snow i:nth-child(2){left:15%;width:6px;height:6px;animation-duration:6.6s;animation-delay:-3.4s}
-.hero-snow i:nth-child(3){left:25%;width:4.5px;height:4.5px;animation-duration:8.4s;animation-delay:-.8s}
-.hero-snow i:nth-child(4){left:36%;width:5.5px;height:5.5px;animation-duration:7.1s;animation-delay:-5.1s}
-.hero-snow i:nth-child(5){left:47%;width:3.8px;height:3.8px;animation-duration:8.8s;animation-delay:-2.3s}
-.hero-snow i:nth-child(6){left:58%;width:5.5px;height:5.5px;animation-duration:6.9s;animation-delay:-4.2s}
-.hero-snow i:nth-child(7){left:68%;width:4.2px;height:4.2px;animation-duration:7.9s;animation-delay:-.4s}
-.hero-snow i:nth-child(8){left:77%;width:6px;height:6px;animation-duration:7.3s;animation-delay:-3.8s}
-.hero-snow i:nth-child(9){left:86%;width:4px;height:4px;animation-duration:8.6s;animation-delay:-6.1s}
-.hero-snow i:nth-child(10){left:94%;width:5px;height:5px;animation-duration:7.0s;animation-delay:-1.9s}
-@keyframes heroSnowFall{0%{transform:translate3d(0,-10px,0);opacity:0}12%{opacity:.92}88%{opacity:.78}100%{transform:translate3d(18px,235px,0);opacity:0}}
-.hero-rain i{position:absolute;top:-18px;width:1.2px;height:14px;border-radius:2px;background:rgba(255,255,255,.68);transform:rotate(14deg);animation:heroRainFall 1.35s linear infinite}
-.hero-rain i:nth-child(1){left:10%;animation-delay:-.2s}
-.hero-rain i:nth-child(2){left:22%;animation-delay:-.9s}
-.hero-rain i:nth-child(3){left:34%;animation-delay:-.4s}
-.hero-rain i:nth-child(4){left:46%;animation-delay:-1.1s}
-.hero-rain i:nth-child(5){left:58%;animation-delay:-.6s}
-.hero-rain i:nth-child(6){left:70%;animation-delay:-.1s}
-.hero-rain i:nth-child(7){left:82%;animation-delay:-.75s}
-.hero-rain i:nth-child(8){left:92%;animation-delay:-1.2s}
-@keyframes heroRainFall{0%{transform:translate3d(10px,-16px,0) rotate(14deg);opacity:0}18%{opacity:.85}100%{transform:translate3d(-24px,235px,0) rotate(14deg);opacity:0}}
 .buy-card{position:relative}
 .buy-stamp{
   position:absolute;right:82px;top:9px;width:30px;height:30px;border-radius:50%;
@@ -3063,6 +3037,67 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
  #checkTix,#delayFold summary,.rescue49 button,#bagSave{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.is-anim,.day-flip-l,.day-flip-r{animation:none!important;transition:none!important}}
+#homeHero:not(.has-cover){
+  container-type:inline-size;
+  padding:0;
+  gap:0;
+  background:#e6eeea;
+}
+#homeHero:not(.has-cover)::after,#homeHero:not(.has-cover)>.hero-scene,
+#homeHero.has-cover .winterPrint,#homeHero.has-cover::after{display:none}
+#homeHero .winterPrint{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#homeHero .winterArt{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.15s ease-in-out}
+#homeHero .winterNight{opacity:0}
+#homeHero[data-sky="night"] .winterNight{opacity:1}
+#homeHero[data-sky="night"] .winterDay{opacity:0}
+#homeHero:not(.has-cover) .hero-top-bar{margin:13px 14px 0;flex-wrap:wrap;gap:4px}
+#homeHero:not(.has-cover) :is(.hero-kicker,.hero-cover-btn){color:#2d4846;background:#f8fbf3eb;border-color:#405f552b;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
+#homeHero:not(.has-cover) .hero-cover-btn{min-height:32px;padding:5px 10px}
+#homeHero[data-sky="night"]:not(.has-cover) :is(.hero-kicker,.hero-cover-btn){color:#fff0d5;background:#172b3cee;border-color:#e7c69766}
+#homeHero:not(.has-cover) .hero-glass-panel{
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:clamp(208px,67cqw,330px);gap:44px;
+  padding:0 16px 15px;background:transparent;border:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;animation:none;
+}
+#homeHero:not(.has-cover) .hero-title-row{margin:clamp(12px,4cqw,32px) 0 0 2%;justify-content:flex-start;gap:8px}
+#homeHero:not(.has-cover) .hero-title{font:600 clamp(23px,7.8cqw,39px)/1.4 var(--serif,serif);color:#203c38;letter-spacing:.08em;text-shadow:0 1px 8px #fff;animation:none}
+#homeHero:not(.has-cover) .hero-sub{color:#274744;font-size:clamp(11px,3.25cqw,15px);font-weight:600;text-shadow:0 1px 6px #fff}
+#homeHero:not(.has-cover) .fd-hanko{margin:2px 0;padding:3px 4px;align-self:flex-start;font-size:12px;line-height:1.18;color:#a23d2c;border:1px solid currentColor;border-radius:3px;transform:rotate(-5deg);background:transparent;box-shadow:none}
+#homeHero[data-sky="night"]:not(.has-cover) .hero-title-row{flex-direction:row-reverse;margin-right:1.5%;text-align:right}
+#homeHero[data-sky="night"]:not(.has-cover) :is(.hero-sub,.hero-title){color:#fff3d9;text-shadow:0 1px 5px #102435,0 1px 12px #102435}
+#homeHero[data-sky="night"]:not(.has-cover) .fd-hanko{color:#ffc08b;background:#12243999}
+#homeHero:not(.has-cover) .hero-pills{display:flex;flex-wrap:wrap;margin:0;gap:5px;justify-content:flex-start}
+#homeHero:not(.has-cover) .hero-pills .meta-pill{color:#233d37;background:#f7f6ebf5;border:1px solid #43584130;font-size:11px;min-height:28px;padding:4px 8px;backdrop-filter:none}
+#homeHero[data-sky="night"]:not(.has-cover) .hero-pills .meta-pill{color:#fff0d7;background:#122635f5;border-color:#fdd8a655}
+#homeHero:not(.has-cover) .hero-pills .acc{background:#385447;color:#fffbec}
+#homeHero[data-sky="night"]:not(.has-cover) .hero-pills .acc{background:#f8d9a6;color:#332417}
+#homeHero .fineFlakes{position:absolute;inset:0;overflow:hidden}
+#homeHero .fineFlakes i{position:absolute;top:-6%;left:var(--x);width:var(--sz);height:var(--sz);border-radius:50%;background:#fffefa;animation:fallKyoto var(--dur) linear var(--lag) infinite}
+#homeHero .winterFog{animation:mistKyoto 15s ease-in-out alternate infinite}
+#homeHero .machiyaLight{transform-origin:219px 90px;animation:lampKyoto 4.7s ease-in-out infinite alternate}
+#homeHero[data-sky="snow"] .machiyaLight,#homeHero[data-sky="night"] .winterFog,#homeHero.snowPaused :is(.fineFlakes i,.machiyaLight,.winterFog){animation-play-state:paused}
+@keyframes lampKyoto{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes mistKyoto{to{transform:translateX(25px)}}
+@keyframes fallKyoto{0%{transform:translate(0,0);opacity:0}12%,85%{opacity:var(--strength)}100%{transform:translate(-23px,460px);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #homeHero .winterArt{transition:none}
+  #homeHero :is(.fineFlakes i,.machiyaLight,.winterFog){animation:none;top:var(--pos)}
+}
+
+#homeHero.outOfView :is(.fineFlakes i,.machiyaLight,.winterFog){animation-play-state:paused}
+#homeHero:not(.has-cover) .hero-glass-panel::before,#homeHero:not(.has-cover) .hero-glass-panel::after{display:none}
+#homeHero:not(.has-cover) .hero-title-row{transition:none}
+#homeHero.has-cover #btnResetHeroCover{min-height:32px}
+@container (min-width:470px){
+  #homeHero:not(.has-cover) .hero-title-row{margin-top:5cqw}
+  #homeHero:not(.has-cover) .hero-glass-panel{min-height:70cqw}
+}
+@container (max-width:325px){
+  #homeHero:not(.has-cover) .hero-cover-btn{font-size:10px;padding-inline:6px}
+  #homeHero:not(.has-cover) .hero-kicker{font-size:10px;padding-inline:6px}
+  #homeHero:not(.has-cover) .hero-glass-panel{padding-inline:12px}
+}
 </style>
 </head>
 <body>
@@ -3153,18 +3188,75 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
         </g>
       </svg>
       <img id="heroCoverImg" class="hero-cover-img" alt="關西八日行自訂封面" decoding="async">
-      <div class="hero-sun-beam" aria-hidden="true"></div>
-      <div class="hero-ambient-mist" aria-hidden="true"></div>
-      <div class="hero-motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="hero-winter-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="hero-petals" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="hero-snow" id="heroSnow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="hero-rain" id="heroRain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="winterPrint" aria-hidden="true">
+<svg class="winterArt winterDay" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 320" width="100%" aria-hidden="true">
+<defs>
+<linearGradient id="ky0" x2=".7" y2="1"><stop stop-color="#f6f4e9"/><stop offset=".58" stop-color="#e0eae7"/><stop offset="1" stop-color="#a6bbb9"/></linearGradient>
+<radialGradient id="lightk"><stop stop-color="#fff9d4"/><stop offset="1" stop-color="#f8e7a0" stop-opacity="0"/></radialGradient>
+<g id="pagt"><path d="M-19 2h38v24h-38z" fill="#815039"/><path d="M-15 4h30v15h-30z" fill="#c4945a"/><path d="M-13 2v20m6-20v20M0 2v20M7 2v20M14 2v20" stroke="#482f27" stroke-width="3"/><path d="M-36 1Q-13 -1 0 -14Q13 -1 36 1L28 6H-28Z" fill="#263e39"/><path d="M-35 0Q-14 -2 0 -14Q14 -2 35 0" fill="none" stroke="#768879" stroke-width="2"/></g>
+<g id="kyPine"><path d="M0 0 Q-5 -25 4 -43L0 -65 M-1 -21L-20 -34M1 -36L16 -51" fill="none" stroke="currentColor" stroke-width="3"/><path fill="currentColor" d="M-34 -34q4 -7 10 -6q3 -6 10 -4q9 -4 17 7l-6 4l-17 2ZM-20 -53q1 -6 11 -6q10 -14 22 -4l12 10l-17 4ZM-6 -28q17 -20 26 -12q8 -1 14 10l-22 4Z"/></g>
+<pattern id="kylath" width="5" height="24" patternUnits="userSpaceOnUse"><rect width="5" height="24" fill="#815d39"/><rect width="2.5" height="24" fill="#392e22"/></pattern>
+<path id="roofFrost" d="M-34 -1 Q-14 -3 0 -15 Q14 -3 34 -1" stroke="#fbfcf8" stroke-width="3" stroke-linecap="round" fill="none"/>
+</defs>
+<rect width="400" height="320" fill="url(#ky0)"/>
+<circle cx="278" cy="65" r="96" fill="url(#lightk)"/><circle cx="278" cy="65" r="26" fill="#efb78c"/>
+<path fill="#b4c5b2" d="M0 192L108 165 135 166 170 139 197 128 220 107 232 109 252 94 262 92 291 111 356 91 400 102V246H0Z"/>
+<path fill="#839f91" d="M0 211L158 180 182 162 205 157 254 129 272 136 292 128 354 140 400 107V254H0Z"/>
+<g transform="translate(319 85)"><path stroke="#4c5545" stroke-width="2" d="M0 0V-58m-4 34h8m-8 -5h8m-8 -5h8m-7 -5h6m-6 -5h6"/><circle cy="-51" r="3" fill="#55533d"/><use href="#pagt" transform="scale(.72)"/><use href="#pagt" transform="translate(0 16) scale(.83)"/><use href="#pagt" transform="translate(0 34) scale(.94)"/><use href="#pagt" transform="translate(0 54) scale(1.07)"/><use href="#pagt" transform="translate(0 77) scale(1.25)"/></g>
+<g fill="#fcffff" class="winterFog"><path opacity=".75" d="M100 174Q240 136 391 168Q247 158 179 193Z"/><path opacity=".58" d="M134 121Q230 100 322 113L208 118Z"/></g>
+<g color="#49675a"><use href="#kyPine" transform="translate(240 217) scale(1.2)"/><use href="#kyPine" x="276" y="204"/><use href="#kyPine" x="362" y="187"/></g>
+<path d="M0 230Q138 190 255 200L400 201V320H0" fill="#b4c1b4"/>
+<path fill="#dee5e2" d="M0 320Q243 234 227 214L257 211Q223 249 332 320Z"/>
+<path stroke="#6d806e" fill="none" stroke-width="2" d="M74 290L287 289M129 267L262 265M177 246L249 245M210 229L244 228M147 320L208 268 225 245M246 320L235 290 240 266"/>
+<path stroke="#e9dfc4" stroke-width="3" opacity=".8" d="M164 279h54m-27 -18h27m-107 46h100m4 -65h21"/>
+<path fill="#42392a" d="M400 104L257 207V246L400 317Z"/><path d="M400 136L264 210V242L400 291Z" fill="url(#kylath)"/>
+<path d="M400 69L235 202 282 197 400 126Z" fill="#425459"/><path d="M400 64L234 201M400 149L246 212M400 290L259 243" fill="none" stroke="#71827b" stroke-width="4"/>
+<g fill="#253e35"><path d="M400 305Q364 295 342 301Q319 273 287 289Q259 293 265 320H400ZM0 268Q46 230 68 244Q100 211 136 231Q158 255 111 276L0 320Z"/><use href="#kyPine" transform="translate(46 289) scale(1.38)"/></g>
+<g fill="#dce7dd"><ellipse cx="26" cy="269" rx="52" ry="15"/><ellipse cx="106" cy="244" rx="37" ry="11"/><ellipse cx="298" cy="301" rx="29" ry="11"/></g>
+<path d="M347 0q-10 23-52 30m29-13l-26-5m55-13q-14 36-1 54m-7-29l27 14" fill="none" stroke="#354831" stroke-width="2"/>
+<g fill="#61713d"><path d="M295 28l-19-4 14 10-8 15 14-11 16 6-9-12 4-10Z M353 49l-16-9 9 15-7 9 16-5 13 8-7-15 4-8ZM370 33l11-11-4 14 19 6-15 3-3 10-9-12-15 2Z"/></g>
+
+<g fill="none" stroke="#f8fbf8" stroke-linecap="round">
+<path d="M400 66L237 200 281 195 400 125" stroke-width="5"/>
+<path d="M87 242q23-14 49 0M1 270q27-19 62-5M276 298q25-14 47 0" stroke-width="7"/>
+<path d="M300 32l-9 -3m50 18l11 8m22 -18l12 4" stroke-width="3"/>
+</g>
+<g transform="translate(319 85)">
+<use href="#roofFrost" transform="scale(.72)"/><use href="#roofFrost" transform="translate(0 16) scale(.83)"/>
+<use href="#roofFrost" transform="translate(0 34) scale(.94)"/><use href="#roofFrost" transform="translate(0 54) scale(1.07)"/>
+<use href="#roofFrost" transform="translate(0 77) scale(1.25)"/>
+</g></svg>
+<svg class="winterArt winterNight" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 320" width="100%" aria-hidden="true">
+<defs>
+<linearGradient id="kwsky" x2="0" y2="1"><stop stop-color="#102334"/><stop offset="1" stop-color="#758086"/></linearGradient>
+<radialGradient id="kwlamp"><stop stop-color="#ffbe62" stop-opacity=".8"/><stop offset="1" stop-color="#ed872a" stop-opacity="0"/></radialGradient>
+<pattern id="kwbar" width="8" height="24" patternUnits="userSpaceOnUse"><path stroke="#312420" stroke-width="3" d="M3 0V24M0 18H8"/></pattern>
+<g id="kwHouse"><path d="M0 10H142V149H0" fill="#463630"/><path d="M10 16H130V67H10Z" fill="#d18c45"/><path d="M10 16H130V67H10Z" fill="url(#kwbar)"/><path d="M0 66H142V76H0" fill="#211c1e"/><path d="M-9 85L4 65H136L152 85Z" fill="#192732"/><path d="M-8 84H152" stroke="#acb7ba" stroke-width="4"/><path d="M9 91H136V141H9Z" fill="#dd954c"/><path d="M9 91H136V141H9Z" fill="url(#kwbar)"/><path fill="#1b2329" d="M46 88H86V149H46Z"/><path fill="#28414b" d="M42 90h22v26H42zM66 90h22v26H66z"/><path d="M-14 13L9 -17H132L154 13Z" fill="#1a2a37"/><path d="M-13 10L8 -17H132L151 10M-14 11H153" stroke="#dbe0db" stroke-width="5" fill="none"/></g>
+</defs>
+<rect width="400" height="320" fill="url(#kwsky)"/>
+<circle cx="85" cy="101" r="90" fill="url(#kwlamp)" opacity=".25"/><circle cx="85" cy="101" r="24" fill="#ffebc1"/>
+<path d="M0 120L72 89 97 99 140 83 226 142 315 107 400 142V235H0Z" fill="#293f4c"/>
+<path d="M0 144Q60 103 143 111L274 168V232H0Z" fill="#213441"/>
+<path d="M0 226H400V320H0Z" fill="#75828a"/><path d="M0 300L186 226H212L400 305V320H0Z" fill="#354453"/>
+<use href="#kwHouse" transform="translate(150 183) scale(.31)"/>
+<use href="#kwHouse" transform="translate(204 182) scale(.45)"/>
+<use href="#kwHouse" transform="translate(285 168) scale(1.07)"/>
+<use href="#kwHouse" transform="translate(148 165) scale(-.55 .55)"/>
+<use href="#kwHouse" transform="translate(57 108) scale(-1.21 1.21)"/>
+<path d="M286 280L211 236 243 286 365 320H397Z M145 244L60 320H22Z" fill="#e4a85f" opacity=".22"/>
+<path d="M185 248h42m-19 26h51m-131 16h79m53 16h60m-132-48h75" stroke="#b3a68b" opacity=".5"/>
+<path d="M0 279L149 240 0 294M400 293L234 243 400 309" fill="#e0e5e0"/>
+<g transform="translate(-72 24)"><path d="M366 140V81H219V98" stroke="#221c1c" stroke-width="4" fill="none"/>
+<g class="machiyaLight"><circle cx="219" cy="132" r="82" fill="url(#kwlamp)"/><rect x="209" y="94" width="20" height="70" fill="#382425"/><rect x="202" y="99" width="34" height="60" rx="15" fill="#ffae53"/><rect x="208" y="101" width="22" height="55" rx="11" fill="#ffdc93"/><path d="M205 106h28m-30 7h32m-33 8h34m-34 8h34m-34 8h34m-33 8h32m-30 7h28" stroke="#ab531c" opacity=".5"/></g>
+
+</g></svg>
+        <div class="fineFlakes"></div>
+      </div>
       <div class="hero-top-bar">
         <p class="hero-kicker tnum">2027.01.03 — 01.10</p>
         <div class="hero-cover-acts">
-          <button class="hero-cover-btn" id="btnHeroSky" type="button" title="切換京都光影時辰（朝霧／晴日／暮霞／月夜／冬雪）">朝霧</button>
-          <button class="hero-cover-btn" id="btnResetHeroCover" type="button" hidden title="恢復京都晨霧畫報">↺ 畫報</button>
+          <button class="hero-cover-btn" id="btnHeroSky" type="button" title="依京都日出與日落自動換景，點擊預覽另一款">自動</button>
+          <button class="hero-cover-btn" id="btnResetHeroCover" type="button" hidden title="恢復京都雪景">雪景</button>
           <label class="hero-cover-btn" title="換成你們自己的封面照片（自動同步三人）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>換封面<input id="heroCoverInput" type="file" accept="image/*"></label>
         </div>
       </div>
@@ -5002,11 +5094,9 @@ applyTheme(THEME);
 $('themeBtn').onclick=function(){
   THEME=(THEME==='dark')?'light':'dark';
   svLocal('theme_v2',THEME);
-  try{localStorage.removeItem('osaka_hero_sky');}catch(_){}
+
   applyTheme(THEME);
-  if(typeof applyHeroSky==='function'){
-    applyHeroSky(THEME==='dark'?'night':getAutoSkyId(),false);
-  }
+  syncWinterCover();
   toast(THEME==='dark'?'已切換為深松夜色模式':'已切換為京都靜謐苔綠風格');
 };
 
@@ -12615,17 +12705,7 @@ function renderWxList(list,cacheStamp){
   if($('wxPanel'))$('wxPanel').classList.toggle('wx-alert-frame',anyWxAlert);
   if($('wxAlertBadge'))$('wxAlertBadge').hidden=!anyWxAlert;
   if(typeof renderItinSunsetBar==='function'&&typeof D!=='undefined'&&Array.isArray(D)&&D[CUR])renderItinSunsetBar(CUR,D[CUR]);
-  var hero=$('homeHero');
-  if(hero&&WX_CACHE.length){
-    var wxSample=WX_CACHE[destinationCity()]||{};
-    var wc=Number(wxSample.current&&wxSample.current.weather_code)||0;
-    var temp=Number(wxSample.current&&wxSample.current.temperature_2m);
-    var isSnowWx=(wc>=71&&wc<=77)||wc===85||wc===86||(isFinite(temp)&&temp<=3);
-    var isRainWx=(wc>=51&&wc<=67)||(wc>=80&&wc<=82)||wc>=95;
-    if(isSnowWx)hero.setAttribute('data-wx-fx','snow');
-    else if(isRainWx)hero.setAttribute('data-wx-fx','rain');
-    else hero.removeAttribute('data-wx-fx');
-  }
+
 }
 function fetchJsonTimeout(url,ms){
   var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
@@ -12809,52 +12889,54 @@ if($('heroSfxPill'))$('heroSfxPill').onclick=function(ev){
 syncSfxPill();
 
 /* 🌅☀️🌇🌙 京都四季時辰光影引擎 ＋ 點擊畫報灑冬櫻互動 */
-var HERO_SKIES=[
-  {id:'dawn',lbl:'朝霧',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2m6.4 1.6-1.4 1.4M5 12H3m3.6-5.4L5.2 5.2M7 16a5 5 0 0 1 10 0M3 20h18"/></svg>'},
-  {id:'day',lbl:'晴日',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2"/></svg>'},
-  {id:'dusk',lbl:'暮霞',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 10v2m6.4-2.4-1.4 1.4M6.6 11 5.2 9.6M7 17a5 5 0 0 1 10 0M3 20h18"/></svg>'},
-  {id:'night',lbl:'月夜',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'},
-  {id:'snow',lbl:'冬雪',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/></svg>'}
-];
-function getAutoSkyId(){
-  var hr=new Date().getHours();
-  if(hr>=5&&hr<10)return 'dawn';
-  if(hr>=10&&hr<16)return 'day';
-  if(hr>=16&&hr<19)return 'dusk';
-  return 'night';
+var skyPreview=null;
+function getAutoSkyId(at=new Date()){
+  const local=new Date(at.getTime()+9*3600000);
+  const times=calcKansaiSunTimes(local.getUTCFullYear(),local.getUTCMonth()+1,local.getUTCDate(),35.0116,135.7681);
+  const minute=local.getUTCHours()*60+local.getUTCMinutes();
+  return minute>=clockToMin(times.sunrise)&&minute<clockToMin(times.sunset)?'snow':'night';
 }
-function applyHeroSky(id,persist){
-  var hero=$('homeHero'),btn=$('btnHeroSky');
-  var item=HERO_SKIES.find(function(x){return x.id===id})||HERO_SKIES[0];
-  if(hero)hero.setAttribute('data-sky',item.id);
-  if(btn)btn.innerHTML=(item.ic||'')+'<span>'+item.lbl+'</span>';
-  var meta=$('themeColor');
-  if(meta){
-    var dark=(THEME==='dark');
-    var SKY_TC={
-      dawn:dark?'#181e15':'#e5ebd9',
-      day:dark?'#171c15':'#eef1e7',
-      dusk:dark?'#1e1915':'#efe2cd',
-      night:dark?'#121611':'#1e241b',
-      snow:dark?'#161b1e':'#edf1f4'
-    };
-    meta.content=SKY_TC[item.id]||(dark?'#141712':'#f8f4ec');
-  }
-  if(persist)try{localStorage.setItem('osaka_hero_sky',item.id);}catch(_){}
+function syncWinterCover(){
+  const hero=$('homeHero'),button=$('btnHeroSky');
+  if(!hero||!button)return;
+  const sky=skyPreview||getAutoSkyId();
+  const label=sky==='night'?'冬夜町家':'薄雪京都';
+  const tip=skyPreview?'回到京都日出日落自動切換':'預覽'+(sky==='night'?'薄雪京都':'冬夜町家');
+  if(hero.dataset.sky!==sky)hero.dataset.sky=sky;
+  const text=skyPreview?'回到自動':'自動 · '+label;
+  if(button.textContent!==text)button.textContent=text;
+  button.title=tip;button.setAttribute('aria-label',text+'，'+tip);
 }
 (function initHeroSky(){
-  var saved='';
-  try{saved=localStorage.getItem('osaka_hero_sky')||'';}catch(_){}
-  applyHeroSky(saved||(THEME==='dark'?'night':getAutoSkyId()),false);
-  if($('btnHeroSky'))$('btnHeroSky').onclick=function(ev){
+  const hero=$('homeHero');
+  if(!hero)return;
+  const snow=hero.querySelector('.fineFlakes');
+  for(let i=0;i<58;i++){
+    const flake=document.createElement('i');
+    flake.style.setProperty('--x',(i*37.73%108)+'%');
+    flake.style.setProperty('--pos',(i*53.9%100)+'%');
+    flake.style.setProperty('--strength',.5+(i%6)*.09);
+    flake.style.setProperty('--sz',(1.4+(i%5)*.55)+'px');
+    flake.style.setProperty('--dur',(9+i%8)+'s');
+    flake.style.setProperty('--lag',-(i*3.71%(9+i%8))+'s');
+    snow.append(flake);
+  }
+  if(window.IntersectionObserver)new IntersectionObserver(entries=>{
+    hero.classList.toggle('outOfView',!entries[0].isIntersecting);
+  }).observe(hero);
+  function resumeSky(){
+    hero.classList.toggle('snowPaused',document.hidden);
+    if(!document.hidden)syncWinterCover();
+  }
+  window.addEventListener('pageshow',resumeSky);
+  document.addEventListener('visibilitychange',resumeSky);
+  resumeSky();
+  $('btnHeroSky').onclick=function(ev){
     ev.stopPropagation();
-    var hero=$('homeHero');
-    var cur=(hero&&hero.getAttribute('data-sky'))||'dawn';
-    var idx=HERO_SKIES.findIndex(function(x){return x.id===cur});
-    var next=HERO_SKIES[(idx+1)%HERO_SKIES.length];
-    applyHeroSky(next.id,true);
+    skyPreview=skyPreview?null:getAutoSkyId()==='night'?'snow':'night';
+    syncWinterCover();
     sfxSky();
-    toast('京都畫報已切換：'+next.lbl);
+    toast(skyPreview?'預覽中 · '+(skyPreview==='snow'?'薄雪京都':'冬夜町家'):'已依京都日出與日落自動切換');
   };
   if($('homeHero'))$('homeHero').addEventListener('click',function(ev){
     if(ev.target&&ev.target.closest('button,label,input,a'))return;
@@ -12867,7 +12949,7 @@ function applyHeroSky(id,persist){
       var cols=(sky==='night')?['#ffe694','#fff4cf','#e0be86','#b4c998']:(sky==='snow'?['#ffffff','#e8f3f8','#cfe4ee','#d9e4d8']:['#f6cbb9','#ffe8c2','#fff7ea','#e2b87a']);
       for(var i=0;i<7;i++){
         var p=document.createElement('span');
-        p.className='hero-tap-petal';
+        p.className='hero-tap-petal';p.style.borderRadius='50%';
         p.style.left=x+'px';p.style.top=y+'px';
         p.style.setProperty('--dx',((Math.random()*96-48).toFixed(1))+'px');
         p.style.setProperty('--dy',((28+Math.random()*58).toFixed(1))+'px');
