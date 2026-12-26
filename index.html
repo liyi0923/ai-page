@@ -11089,24 +11089,43 @@ syncAiModeBtn();
 
 /* 🧳 個人冬季行李打包清單（純本機儲存，不覆蓋別人） */
 function DEF_PACK(){return[
-  '🪪 護照正本（效期 6 個月以上）',
-  '💴 日幣現金＋海外回饋信用卡',
-  '💳 ICOCA／手機 Suica（勝尾寺巴士無現金必備）',
-  '🔋 行動電源＋充電線（請放隨身行李）',
-  '🧥 發熱衣＋保暖中層（京都清晨 0–2°C）',
-  '🧣 防風厚外套、圍巾、手套、毛帽',
-  '🔥 暖暖包（貼式＋手握式）',
-  '👟 好走防滑的球鞋＋厚襪',
-  '🛍️ 摺疊大型購物袋（免稅裝戰利品）',
-  '💊 個人常備藥、腸胃藥、止痛藥、OK 繃',
-  '🧴 護唇膏＋高保濕乳液（日本冬天非常乾）',
-  '☂️ 輕便摺疊傘',
-  '👓 隱形眼鏡、保養液、盥洗用品',
-  '👝 零錢包＋夾鏈袋（裝退稅收據與小硬幣）',
-  '⚖️ 輕便行李秤／衣物壓縮袋',
-  '📱 手機掛繩（環球影城／逛街拍照防掉）'
+  '護照正本（效期 6 個月以上）',
+  '日幣現金＋海外回饋信用卡',
+  'ICOCA／手機 Suica（勝尾寺巴士無現金必備）',
+  '行動電源＋充電線（請放隨身行李）',
+  '發熱衣＋保暖中層（京都清晨 0–2°C）',
+  '防風厚外套、圍巾、手套、毛帽',
+  '暖暖包（貼式＋手握式）',
+  '好走防滑的球鞋＋厚襪',
+  '摺疊大型購物袋（免稅裝戰利品）',
+  '個人常備藥、腸胃藥、止痛藥、OK 繃',
+  '護唇膏＋高保濕乳液（日本冬天非常乾）',
+  '輕便摺疊傘',
+  '隱形眼鏡、保養液、盥洗用品',
+  '零錢包＋夾鏈袋（裝退稅收據與小硬幣）',
+  '輕便行李秤／衣物壓縮袋',
+  '手機掛繩（環球影城／逛街拍照防掉）'
 ].map(function(t){return{t:t,d:false}})}
-var PACK=ld('pack_v1',null);if(!Array.isArray(PACK))PACK=DEF_PACK();
+function stripPackEmoji(t){
+  return String(t||'').replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*/gu,'').trim();
+}
+function detectPackTag(t){
+  var s=String(t||'');
+  if(/行動電源|鋰電池|電池|無線耳機|耳機|airpods|筆電|平板|相機|離子夾|刮鬍刀/i.test(s))return 'carry';
+  if(/保養液|乳液|化妝水|卸妝|洗髮|護髮|噴霧|盥洗|剪刀|指甲剪/i.test(s))return 'check';
+  return '';
+}
+var PACK=ld('pack_v1',null);
+if(!Array.isArray(PACK))PACK=DEF_PACK();
+else{
+  var _pkDirty=false;
+  PACK=PACK.map(function(c){
+    var nt=stripPackEmoji(c&&c.t);
+    if(c&&nt!==c.t)_pkDirty=true;
+    return{t:nt||String(c&&c.t||''),d:!!(c&&c.d)};
+  });
+  if(_pkDirty)svLocal('pack_v1',PACK);
+}
 function rpack(){
   var el=$('packList'),pg=$('packProg'),bar=$('packBar');
   if(!el)return;
@@ -11114,8 +11133,10 @@ function rpack(){
   if(pg)pg.textContent='已收 '+dn+' / '+PACK.length;
   if(bar)bar.style.width=(PACK.length?Math.round(dn/PACK.length*100):0)+'%';
   el.innerHTML=PACK.map(function(c,i){
+    var pkTag=detectPackTag(c.t);
+    var pkBadge=pkTag==='carry'?'<span class="bag-tag carry" style="cursor:default;flex:none">'+uiIc('bag')+'手提</span>':(pkTag==='check'?'<span class="bag-tag check" style="cursor:default;flex:none">'+uiIc('luggage')+'託運</span>':'');
     return '<div class="chk"><input type="checkbox" data-pk="'+i+'" aria-label="'+E(c.t||'必帶物品')+'"'+(c.d?' checked':'')+'>'
-      +'<span style="flex:1">'+E(c.t)+'</span>'
+      +'<span style="flex:1">'+E(c.t)+'</span>'+pkBadge
       +'<button class="x" data-pkx="'+i+'" type="button" title="刪除">×</button></div>';
   }).join('');
   if(typeof syncHomeTripHierarchy==='function')syncHomeTripHierarchy();
