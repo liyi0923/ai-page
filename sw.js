@@ -1,4 +1,4 @@
-const CACHE_NAME = 'osaka-2027-v48';
+const CACHE_NAME = 'osaka-2027-v49';
 const IMG_CACHE = 'osaka-img-v1';
 const CDN_CACHE = 'osaka-cdn-v1';
 const TILE_CACHE = 'osaka-tiles-v1';
@@ -133,18 +133,19 @@ self.addEventListener('fetch', function (event) {
           ? cache.match('./index.html').then(function (h) { return h || cache.match('./'); })
           : cache.match(req);
         const netReqUrl = isNav ? './index.html' : req.url;
-        const revalidate = fetchWithTimeout(netReqUrl, { cache: 'no-cache', credentials: 'same-origin' }, 8000)
+        return lookup.then(function (cached) {
+          if (cached && !isNav && STATIC_ASSETS.some(asset => new URL(asset, self.location.href).href === req.url)) return cached;
+          const revalidate = fetchWithTimeout(netReqUrl, { cache: 'no-cache', credentials: 'same-origin' }, 8000)
           .then(function (res) {
             if (!res || res.status !== 200) return res;
             if (isNav) {
               const c1 = res.clone();
               const c2 = res.clone();
-              return Promise.all([cache.put('./', c1), cache.put('./index.html', c2)]).then(function () { return res; });
+              return Promise.all([cache.put('./', c1), cache.put('./index.html', c2)]).catch(function () {}).then(function () { return res; });
             }
             const c1 = res.clone();
-            return cache.put(req, c1).then(function () { return res; });
+            return cache.put(req, c1).catch(function () {}).then(function () { return res; });
           });
-        return lookup.then(function (cached) {
           if (cached) {
             event.waitUntil(revalidate.catch(function () {}));
             return cached;
