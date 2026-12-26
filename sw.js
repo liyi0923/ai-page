@@ -1,4 +1,4 @@
-const CACHE_NAME = 'osaka-2027-v46';
+const CACHE_NAME = 'osaka-2027-v47';
 const IMG_CACHE = 'osaka-img-v1';
 const CDN_CACHE = 'osaka-cdn-v1';
 const TILE_CACHE = 'osaka-tiles-v1';
@@ -57,7 +57,7 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (keys) {
       return Promise.all(
         keys
-          .filter(function (k) { return k !== CACHE_NAME && k !== IMG_CACHE && k !== CDN_CACHE && k !== TILE_CACHE; })
+          .filter(function (k) { return /^osaka-2027-v\d+$/.test(k) && k !== CACHE_NAME; })
           .map(function (k) { return caches.delete(k); })
       );
     }).then(function () {

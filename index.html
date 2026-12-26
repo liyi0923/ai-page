@@ -3024,9 +3024,24 @@ header.topbar.is-scrolled .brand{opacity:.88}
   ::view-transition-old(root),::view-transition-new(root){animation:none !important}
   .map-sheet-wrap #itinMap,header.topbar,.quiet-sync-dot{transition:none !important}
 }
+#tripDialog{width:min(88vw,360px);box-sizing:border-box;background:var(--paper,#f9f6ed);color:var(--ink);padding:22px;border:1px solid var(--line);border-radius:19px;line-height:1.7}
+#tripDialog::backdrop{background:rgba(20,36,30,.55)}
+#tripKey{width:100%;box-sizing:border-box;font-size:16px;padding:12px}
+#tripDialog h3{margin:0}#tripErr{color:var(--warn)}
+#tripAccess[hidden],#forgetTrip[hidden]{display:none}
+img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
 </style>
 </head>
 <body>
+<dialog id="tripDialog" aria-labelledby="tripTitle">
+<form id="tripForm">
+<h3 id="tripTitle">旅伴專用雲端</h3>
+<p>輸入共用通行碼即可同步行程與票券。這台裝置會記住通行碼，請使用自己的手機。</p>
+<input id="tripKey" type="password" aria-label="旅伴通行碼" autocomplete="current-password" placeholder="旅伴通行碼" required>
+<p role="alert" id="tripErr"></p>
+<button type="button" id="tripCancel" class="btn-sm sec">先用本機</button>
+<button id="tripSubmit" class="btn-sm">解鎖並同步</button>
+</form></dialog>
 
 <header class="topbar">
   <div class="brand">
@@ -3877,7 +3892,10 @@ header.topbar.is-scrolled .brand{opacity:.88}
 
     <section class="box">
       <h2><svg class="title-ic" viewBox="0 0 24 24" aria-hidden="true"><path class="an-wave" d="M6 15.5h11.5a3.2 3.2 0 0 0 .4-6.3A4.8 4.8 0 0 0 8.5 7.8a3.8 3.8 0 0 0-2.5 7.7z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.4"/><g class="an-sync-spin"><path d="M9.5 15a2.5 2.5 0 0 1 4.4-1.6M14.5 15a2.5 2.5 0 0 1-4.4 1.6" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/></g></svg>三人雲端同步與備份</h2>
-      <p class="tk" id="cloudStatus" style="margin-top:0">已綁定三人共用 Google 雲端，修改內容會自動同步。</p>
+      <p id="tripHint" class="tk"></p>
+<button class="btn-sm" id="tripAccess">解鎖私人雲端</button>
+<button class="btn-sm sec" id="forgetTrip" hidden>忘記通行碼</button>
+<p class="tk" id="cloudStatus" style="margin-top:0">已綁定三人共用 Google 雲端，修改內容會自動同步。</p>
       <div class="add" style="margin-top:8px">
         <button class="btn-sm" id="btnCloudPush" type="button" style="flex:1">立即上傳</button>
         <button class="btn-sm sec" id="btnCloudPull" type="button" style="flex:1">重新拉取</button>
@@ -3897,9 +3915,7 @@ header.topbar.is-scrolled .brand{opacity:.88}
       <details id="advSettingsBox" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
         <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);user-select:none"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21h-2.8v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3v-2.8h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3h2.8v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21v2.8h-.2a1.6 1.6 0 0 0-1.4.9z"/></svg> 進階設定與還原（平常不需調整）</summary>
         <div class="add" style="margin-top:10px">
-          <input class="w" id="gasUrl" type="url" placeholder="Google Apps Script /exec 網址" aria-label="Google Apps Script 網址">
-          <button class="btn-sm sec" id="btnSaveGas" type="button"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 4v5h6V4M9 20v-6h6v6"/></svg> 儲存網址</button>
-          <button class="btn-sm sec" id="btnResetGas" type="button">↺ 恢復預設</button>
+          <input id="gasUrl" hidden><button hidden id="btnSaveGas"></button><button hidden id="btnResetGas"></button>
           <label class="btn-sm sec" style="display:inline-flex;align-items:center;gap:4px"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg> 匯入備份檔<input id="importJsonInput" type="file" accept="application/json,.json" style="display:none"></label>
           <button class="btn-sm sec" id="btnApplyDefItin" type="button"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11A8 8 0 1 0 6.3 17M20 4v7h-7"/></svg> 套用新版內建行程（含圖片）</button>
         </div>
@@ -4331,7 +4347,119 @@ function safeHref(u,fallback){
   var s=String(u||'').trim();
   return /^https?:\/\//i.test(s)?s:(fallback||'#');
 }
+var tripPass='', photoJobs=new Map(), photoQueue=[], activePhotos=0;
+try{tripPass=localStorage.getItem('osaka.credential')||'';}catch(_){}
+function requestTrip(body,timeout,pass){
+  if(GAS_URL!==DEF_GAS_URL||!pass)return Promise.reject(Error('請先至資訊頁解鎖私人雲端'));
+  var ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),timeout||45000);
+  return fetch(DEF_GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(Object.assign({},body,{pass:pass})),signal:ctrl.signal,cache:'no-store'})
+    .then(parseGasResponse).catch(function(e){
+      if(e.locked&&pass===tripPass){tripPass='';try{localStorage.removeItem('osaka.credential');}catch(_){}showTripLock();}
+      if(e.name==='AbortError')throw Error('雲端回應逾時，請再試一次');
+      throw e;
+    }).finally(()=>clearTimeout(tm));
+}
+function gasPost(body,timeout){return requestTrip(body,timeout,tripPass);}
+function showTripLock(){
+  $('tripAccess').hidden=!!tripPass;
+  $('forgetTrip').hidden=!tripPass;
+  $('tripHint').textContent=tripPass?'已解鎖私人雲端':'尚未解鎖，僅使用本機資料';
+}
+function openTripLock(){
+  $('tripDialog').showModal();$('tripKey').focus();
+}
+function setupTripLock(){
+  showTripLock();
+  $('tripAccess').onclick=openTripLock;
+  $('forgetTrip').onclick=function(){
+    if(!confirm('忘記此裝置的通行碼？已下載的行程與照片仍會留在本機。'))return;
+    localStorage.removeItem('osaka.credential');tripPass='';showTripLock();updateCloudUi();
+  };
+  $('tripCancel').onclick=()=>$('tripDialog').close();
+  $('tripDialog').onclose=()=>{$('tripKey').value='';};
+  $('tripForm').onsubmit=async function(e){
+    e.preventDefault();
+    var pass=$('tripKey').value.trim();
+    $('tripSubmit').disabled=true;
+    try{
+      var r=await requestTrip({action:'unlock'},25000,pass);
+      if(r.version!==47)throw Error('雲端尚未更新');
+      localStorage.setItem('osaka.credential',pass);tripPass=pass;
+      $('tripDialog').close();showTripLock();retryPhotos();
+      if(isCloudDirty())await cloudPush(true);else await cloudPull(true);
+    }catch(err){$('tripErr').textContent=err.locked?'通行碼不正確':err.message;}
+    finally{$('tripSubmit').disabled=false;}
+  };
+  if(!tripPass&&navigator.onLine&&GAS_URL===DEF_GAS_URL)setTimeout(function(){
+    if(!tripPass&&!$('tripDialog').open)openTripLock();
+  },600);
+}
+function photoId(u){
+  var m=/^https:\/\/lh3\.googleusercontent\.com\/d\/([\w-]+)$/.exec(u);
+  return m&&m[1];
+}
+function photoStore(key,val){
+  return new Promise(function(resolve,reject){
+    var req=indexedDB.open('osaka-photos',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('photos');
+    req.onerror=()=>reject(req.error);
+    req.onsuccess=function(){
+      var db=req.result,tx=db.transaction('photos',val?'readwrite':'readonly'),store=tx.objectStore('photos');
+      var job=val?store.put(val,key):store.get(key);
+      tx.oncomplete=()=>{db.close();resolve(job.result);};
+      tx.onabort=()=>{db.close();reject(tx.error);};
+    };
+  });
+}
+function pumpPhotos(){
+  while(activePhotos<3&&photoQueue.length){activePhotos++;photoQueue.shift()();}
+}
+function privatePhoto(id){
+  if(photoJobs.has(id))return photoJobs.get(id);
+  var task=new Promise(function(resolve,reject){
+    photoQueue.push(async function(){
+      try{
+        var data=await photoStore(id).catch(()=>null);
+        if(!data){
+          if(!navigator.onLine)throw Error('尚未離線保存');
+          data=(await gasPost({action:'privateImage',id:id},45000)).data;
+          if(!/^data:image\/(png|jpeg|webp|gif|heic|heif);base64,/.test(data))throw Error('圖片格式錯誤');
+          await photoStore(id,data).catch(()=>{});
+        }
+        resolve(data);
+      }catch(e){reject(e);}
+      finally{activePhotos--;photoJobs.delete(id);pumpPhotos();}
+    });
+    pumpPhotos();
+  });
+  photoJobs.set(id,task);return task;
+}
+var photoMark='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=#osaka-';
+function hydratePhoto(el){
+  var src=el.getAttribute('src')||'';
+  if(!src.startsWith(photoMark))return;
+  privatePhoto(src.slice(photoMark.length)).then(function(data){
+    if(el.getAttribute('src')===src){el.src=data;el.removeAttribute('data-waiting');}
+  }).catch(function(){
+    if(el.getAttribute('src')===src){el.dataset.waiting='1';el.alt='圖片未載入，請解鎖或連網重試';}
+  });
+}
+function retryPhotos(){document.querySelectorAll('img[data-waiting]').forEach(hydratePhoto);}
+window.addEventListener('online',retryPhotos);
+new MutationObserver(function(records){
+  records.forEach(function(r){
+    if(r.type==='attributes'){if(r.target.tagName==='IMG')hydratePhoto(r.target);return;}
+    r.addedNodes.forEach(function(n){
+      if(n.nodeType!==1)return;
+      if(n.tagName==='IMG')hydratePhoto(n);
+      else n.querySelectorAll('img').forEach(hydratePhoto);
+    });
+  });
+}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+
 function safeImgSrc(u){
+  var id=photoId(u);if(id)return photoMark+id;
   var s=String(u||'').trim();
   return /^(?:data:image\/[a-z0-9.+-]+;base64,|https?:\/\/)/i.test(s)?s:'';
 }
@@ -4354,7 +4482,7 @@ function ld(k,d){
   }catch(e){}
   return(k in MEM_STORE)?MEM_STORE[k]:d;
 }
-var SYNC_KEYS={itin:1,chk2:1,tix:1,exp:1,wish:1,buy:1,seats:1,cover:1,locker:1};
+var SYNC_KEYS={itin:1,chk2:1,tix:1,exp:1,wish:1,buy:1,seats:1,cover:1,coupons:1,locker:1};
 var CLOUD_BUSY=false,PENDING_PUSH=false,AUTO_PUSH_TIMER=null,QUOTA_WARNED=false,LOCAL_REV=0,LAST_VIS_PULL_TS=0;
 function markCloudDirty(){try{localStorage.setItem('cloud_dirty_at',String(Date.now()));}catch(_){}if(typeof window.__syncDirtyUi==='function')window.__syncDirtyUi();}
 function clearCloudDirty(){try{localStorage.removeItem('cloud_dirty_at');}catch(_){}if(typeof window.__syncDirtyUi==='function')window.__syncDirtyUi();}
@@ -4978,17 +5106,21 @@ var D=ld('itin',null);if(!Array.isArray(D)||D.length!==8||!D.every(function(d){r
 var CK=ld('chk2',null);if(!Array.isArray(CK))CK=DEF_CK();
 var TX=ld('tix',null);if(!Array.isArray(TX))TX=DEF_TX();
 var EX=ld('exp',null);if(!EX||!Array.isArray(EX.items))EX=DEF_EX();
+function expenseIds(arr){
+  (arr||[]).forEach(function(x,i){if(x&&!x.id)x.id='legacy-exp-'+i;});
+}
 function sanitizeEx(){
   if(!EX||typeof EX!=='object')EX=DEF_EX();
   if(!(EX.rate>0&&isFinite(EX.rate)))EX.rate=0.205;
   EX.people=Math.max(1,Math.round(EX.people)||3);
   if('members' in EX)delete EX.members;
   if(!Array.isArray(EX.items))EX.items=[];
+  expenseIds(EX.items);
   EX.items=EX.items.filter(function(it){return it&&typeof it==='object';}).map(function(it){
     var amt=Number(it.a);if(!isFinite(amt)||amt<0)amt=0;
     var cur=(it.c==='JPY'||it.c==='TWD')?it.c:'JPY';
     var st=parseInt(it.s,10);if(st!==0&&st!==1&&st!==2)st=0;
-    var out={n:String(it.n||'未命名支出'),a:amt,c:cur,s:st,note:String(it.note||'')};
+    var out={id:it.id,n:String(it.n||'未命名支出'),a:amt,c:cur,s:st,note:String(it.note||'')};
     if(Array.isArray(it.imgs)&&it.imgs.length)out.imgs=it.imgs.filter(function(u){return typeof u==='string'&&u;});
     else if(typeof it.img==='string'&&it.img)out.imgs=[it.img];
     return out;
@@ -6934,7 +7066,7 @@ $('ab').onclick=function(){
   var n=$('an').value.trim();if(!n)return;
   var amt=Math.max(0,+$('aa').value||0);
   var note=$('anote')?$('anote').value.trim():'';
-  EX.items.push({n:n,a:amt,c:$('ac').value,s:+$('as').value,note:note,imgs:DRAFT_IMGS.cost.slice()});
+  EX.items.push({id:crypto.randomUUID(),n:n,a:amt,c:$('ac').value,s:+$('as').value,note:note,imgs:DRAFT_IMGS.cost.slice()});
   DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');
   $('an').value=$('aa').value='';
   if($('anote'))$('anote').value='';
@@ -7687,13 +7819,14 @@ $('cpAddr').onclick=function(){copyText($('hotelAddr').textContent.trim(),'已�
 
 /* Google 雲端同步 */
 var DEF_GAS_URL='https://script.google.com/macros/s/AKfycbx73dgWZC7fCk-xbWT4X60pBNhOqqtiq6xXSwI1Y18mMw2nYoiBjiYh-h1yPRH9KjIO/exec';
-var GAS_URL=ld('gas_url','')||DEF_GAS_URL;
+var GAS_URL=DEF_GAS_URL;setupTripLock();
 
 function updateCloudUi(msg,isOk){
   var topBtn=$('topSyncBtn');
   var topTxt=$('topSyncTxt');
   var pullBtn=$('topPullBtn');
   var st=$('cloudStatus');
+  if(!tripPass){if(topTxt)topTxt.textContent='解鎖';if(st)st.textContent='離線資料會保留在本機';return;}
   if(!GAS_URL){
     if(topBtn){if(topTxt)topTxt.textContent='未綁定';else topBtn.textContent='未綁定';topBtn.classList.remove('ok','busy')}
     if(pullBtn){pullBtn.classList.remove('busy')}
@@ -7753,6 +7886,7 @@ function parseGasResponse(res){
     catch(e){throw new Error('雲端回應格式異常（HTTP '+res.status+'），請確認 Apps Script 已部署權限');}
     if(!res.ok||!json||json.ok===false){
       var gErr=new Error((json&&json.error)||('雲端連線失敗（HTTP '+res.status+'）'));
+      if(json&&json.locked)gErr.locked=true;
       if(json&&json.conflict){
         gErr.conflict=true;
         gErr.serverRev=json.serverRev;
@@ -7763,20 +7897,6 @@ function parseGasResponse(res){
     }
     return json;
   });
-}
-
-function gasPost(bodyObj,timeoutMs){
-  var ctrl=(timeoutMs&&typeof AbortController!=='undefined')?new AbortController():null;
-  var tm=ctrl?setTimeout(function(){ctrl.abort()},timeoutMs):null;
-  return fetch(GAS_URL,{
-    method:'POST',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify(bodyObj),
-    signal:ctrl?ctrl.signal:undefined
-  }).then(parseGasResponse).catch(function(e){
-    if(e&&e.name==='AbortError')throw new Error('雲端回應逾時，請再試一次');
-    throw e;
-  }).finally(function(){if(tm)clearTimeout(tm);});
 }
 
 function replaceImgRefSafe(ref,url){
@@ -7799,10 +7919,12 @@ function refreshAfterImgUpload(){
   if(EDIT_WISH<0)rw(false);
 }
 
-var CLOUD_BASE_SNAP=null,RETRY_PUSH_TIMER=null;
+var CLOUD_BASE_SNAP=ld('osaka.base',null),RETRY_PUSH_TIMER=null;
 function cloneSnapObj(x){try{return JSON.parse(JSON.stringify(x));}catch(_){return null;}}
 function captureCloudBaseSnap(){
   CLOUD_BASE_SNAP=cloneSnapObj({rev:getCloudBaseRev(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER,COUPONS:COUPONS});
+  try{localStorage.setItem('osaka.base',JSON.stringify(CLOUD_BASE_SNAP));}
+  catch(_){try{localStorage.removeItem('osaka.base');}catch(e){}}
 }
 function normMergeKey(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ');}
 function unionImgs(a,b){
@@ -7816,7 +7938,21 @@ function unionImgs(a,b){
   });
   return out;
 }
-function mergeArray3Way(baseArr,localArr,serverArr,rawKeyFn,mergeBothFn){
+function mergeValue(b,l,s,label){
+  var eq=(a,c)=>JSON.stringify(a)===JSON.stringify(c);
+  if(eq(l,s)||eq(b,s))return l;
+  if(eq(b,l))return s;
+  throw Error(label+'有兩份修改');
+}
+function mergeFields(b,l,s){
+  var result={};
+  Object.keys(Object.assign({},b,l,s)).forEach(function(k){
+    if(k==='imgs')result[k]=unionImgs(l[k],s[k]);
+    else result[k]=mergeValue(b&&b[k],l[k],s[k],l.n||l.t||'資料');
+  });
+  return result;
+}
+function mergeArray3Way(baseArr,localArr,serverArr,rawKeyFn){
   var hasBase=Array.isArray(baseArr);
   function toKeyedMap(arr){
     var m=new Map(),counts={};
@@ -7844,7 +7980,7 @@ function mergeArray3Way(baseArr,localArr,serverArr,rawKeyFn,mergeBothFn){
       if(lStr===sStr){res.push(cloneSnapObj(l));return;}
       if(inB&&lStr===bStr){res.push(cloneSnapObj(s));return;}
       if(inB&&sStr===bStr){res.push(cloneSnapObj(l));return;}
-      res.push(mergeBothFn?mergeBothFn(b,l,s):cloneSnapObj(l));
+      res.push(mergeFields(b,l,s));
     }else if(inL&&!inS){
       if(!inB){res.push(cloneSnapObj(l));return;}
       if(JSON.stringify(l)!==JSON.stringify(b))res.push(cloneSnapObj(l));
@@ -7859,94 +7995,44 @@ function smartMergeCloudState(srv){
   try{
     if(!srv||!Array.isArray(srv.D)||srv.D.length!==8)return {ok:false};
     var base=(CLOUD_BASE_SNAP&&CLOUD_BASE_SNAP.rev===getCloudBaseRev())?CLOUD_BASE_SNAP:null;
+    if(!base||!base.rev)return {ok:false};
+    expenseIds(srv.EX&&srv.EX.items);
     var mergedD=[];
     for(var di=0;di<8;di++){
       var ldDay=D[di]||{d:'',t:'',stops:[]};
       var svDay=srv.D[di]||{d:ldDay.d,t:ldDay.t,stops:[]};
       var bsStops=(base&&base.D&&base.D[di])?base.D[di].stops:null;
       var mStops=mergeArray3Way(bsStops,ldDay.stops,svDay.stops,
-        function(st){return normMergeKey(st.n)+'|'+normMergeKey(st.q||st.n);},
-        function(b,l,s){
-          var o=cloneSnapObj(l)||{};
-          o.done=!!(l.done||s.done);
-          if(!o.tm&&s.tm)o.tm=s.tm;
-          if(!o.note&&s.note)o.note=s.note;
-          if(!o.hop&&s.hop)o.hop=s.hop;
-          if(!o.pay&&s.pay)o.pay=s.pay;
-          if(typeof o.hard!=='boolean'&&typeof s.hard==='boolean')o.hard=s.hard;
-          var imgs=unionImgs(l.imgs,s.imgs);
-          if(imgs.length)o.imgs=imgs;
-          return o;
-        }
-      );
+        function(st){return normMergeKey(st.n)+'|'+normMergeKey(st.q||st.n);}
+    );
       mergedD.push({d:ldDay.d||svDay.d,t:ldDay.t||svDay.t,stops:mStops});
     }
     var mBuy=mergeArray3Way(base?base.BUY:null,BUY,srv.BUY,
-      function(x){return normMergeKey(x.n)+'|'+normMergeKey(x.shop);},
-      function(b,l,s){
-        var o=cloneSnapObj(l)||{};
-        o.d=!!(l.d||s.d);
-        if(!o.p&&s.p)o.p=s.p;
-        if(!o.m&&s.m)o.m=s.m;
-        if(!o.bag&&s.bag)o.bag=s.bag;
-        o.imgs=unionImgs(l.imgs,s.imgs);
-        return o;
-      }
+      function(x){return normMergeKey(x.n)+'|'+normMergeKey(x.shop);}
     );
     var mWish=mergeArray3Way(base?base.WISH:null,WISH,srv.WISH,
-      function(x){return normMergeKey(x.n)+'|'+normMergeKey(x.a);},
-      function(b,l,s){
-        var o=cloneSnapObj(l)||{};
-        if(!o.m&&s.m)o.m=s.m;
-        if(!o.pay&&s.pay)o.pay=s.pay;
-        if(!o.lat&&s.lat){o.lat=s.lat;o.lng=s.lng;}
-        if(!o.rating&&s.rating){o.rating=s.rating;o.reviewCount=s.reviewCount;}
-        if(!o.tabelogRating&&s.tabelogRating)o.tabelogRating=s.tabelogRating;
-        o.imgs=unionImgs(l.imgs,s.imgs);
-        return o;
-      }
+      function(x){return normMergeKey(x.n)+'|'+normMergeKey(x.a);}
     );
     var mTx=mergeArray3Way(base?base.TX:null,TX,srv.TX,
-      function(x){return normMergeKey(x.t);},
-      function(b,l,s){
-        var o=cloneSnapObj(l)||{};
-        if(String(o.d||'').indexOf('查詢編號已存於私人雲端')>=0&&s.d&&String(s.d).indexOf('查詢編號已存於私人雲端')===-1)o.d=s.d;
-        if(!o.slotDay&&s.slotDay){o.slotDay=s.slotDay;o.slotTime=o.slotTime||s.slotTime;o.slotEnd=o.slotEnd||s.slotEnd;}
-        if(l.used||s.used)o.used=true;
-        o.imgs=unionImgs(l.imgs,s.imgs);
-        return o;
-      }
+      function(x){return normMergeKey(x.t);}
     );
     var bEx=(base&&base.EX)?base.EX.items:null;
     var lEx=(EX&&Array.isArray(EX.items))?EX.items:[];
     var sEx=(srv.EX&&Array.isArray(srv.EX.items))?srv.EX.items:[];
     var mExItems=mergeArray3Way(bEx,lEx,sEx,
-      function(x){return normMergeKey(x.n)+'|'+Number(x.a||0)+'|'+(x.c||'TWD');},
-      function(b,l,s){
-        var o=cloneSnapObj(l)||{};
-        if(!o.note&&s.note)o.note=s.note;
-        o.imgs=unionImgs(l.imgs,s.imgs);
-        return o;
-      }
+      function(x){return x.id;}
     );
     var mCk=mergeArray3Way(base?base.CK:null,CK,srv.CK,
-      function(x){return normMergeKey(x.t);},
-      function(b,l,s){return {t:l.t||s.t,d:!!(l.d||s.d)};}
+      function(x){return normMergeKey(x.t);}
     );
     var mCoupons=mergeArray3Way(base?base.COUPONS:null,COUPONS,srv.COUPONS,
-      function(x){return normMergeKey(x.shop)+'|'+normMergeKey(x.title||x.note);},
-      function(b,l,s){var o=cloneSnapObj(l)||{};o.imgs=unionImgs(l.imgs,s.imgs);return o;}
+      function(x){return x.id;}
     );
     var mLocker=mergeArray3Way(base?base.LOCKER:null,LOCKER,srv.LOCKER,
-      function(x){return normMergeKey(x.place||x.station)+'|'+normMergeKey(x.no||x.code);},
-      function(b,l,s){var o=cloneSnapObj(l)||{};o.imgs=unionImgs(l.imgs,s.imgs);return o;}
+      function(x){return x.id;}
     );
-    var mSeats={
-      out:(SEATS&&SEATS.out)||(srv.SEATS&&srv.SEATS.out)||'',
-      back:(SEATS&&SEATS.back)||(srv.SEATS&&srv.SEATS.back)||''
-    };
-    var mCover=COVER||srv.COVER||'';
-    if(base&&COVER===base.COVER&&srv.COVER!==base.COVER)mCover=srv.COVER||'';
+    var mSeats=mergeFields(base.SEATS||{},SEATS||{},srv.SEATS||{});
+    var mCover=mergeValue(base.COVER,COVER,srv.COVER||'','封面');
     return {
       ok:true,
       merged:{
@@ -7989,7 +8075,8 @@ function applyPayloadToLocalState(p,srvRev){
   if(EDIT_BUY<0)rb();
 }
 
-async function cloudPush(silent,force,mergeDepth){
+async function cloudPush(silent,force,mergeDepth,confirmedRev){
+  if(!tripPass){if(!silent&&!$('tripDialog').open)openTripLock();return false;}
   if(!GAS_URL)return false;
   if(CLOUD_BUSY){
     PENDING_PUSH=true;
@@ -8023,6 +8110,7 @@ async function cloudPush(silent,force,mergeDepth){
         var ext=(mimeM&&mimeM[1].toLowerCase()==='png')?'.png':((mimeM&&mimeM[1].toLowerCase()==='webp')?'.webp':'.jpg');
         var up=await gasPost({action:'uploadImage',dataUrl:ref.dataUrl,name:'osaka_'+Date.now()+'_'+i+ext},45000);
         if(!up||!up.url)throw new Error('圖片上傳未回傳有效網址');
+        if(photoId(up.url))await photoStore(photoId(up.url),ref.dataUrl).catch(()=>{});
         uploadedUrlCache[ref.dataUrl]=up.url;
         replaceImgRefSafe(ref,up.url);
         uploadedAny=true;
@@ -8047,7 +8135,7 @@ async function cloudPush(silent,force,mergeDepth){
         throw new Error('偵測到剛新增的圖片尚未上傳，即將自動補傳');
       }
     }
-    var saveRes=await gasPost({action:'save',payload:savePayload,baseRev:getCloudBaseRev(),force:!!force},45000);
+    var saveRes=await gasPost({action:'save',payload:savePayload,baseRev:force?confirmedRev:getCloudBaseRev(),force:!!force},45000);
     if(saveRes&&typeof saveRes.serverRev==='number')setCloudBaseRev(saveRes.serverRev);
     if(LOCAL_REV===startRev){clearCloudDirty();captureCloudBaseSnap();}
     else PENDING_PUSH=true;
@@ -8079,7 +8167,7 @@ async function cloudPush(silent,force,mergeDepth){
       updateCloudUi('⚠️ 雲端有旅伴更新的新資料（'+svTime+'），尚未覆蓋！請先「⬇️ 重新拉取」或「⬆️ 立即上傳」決定',false);
       if(!silent){
         if(confirm('⚠️ 雲端偵測到旅伴剛更新的新資料（'+svTime+'）。\n\n按「確定」→ 用這支手機目前的資料覆蓋雲端\n按「取消」→ 暫不上傳（建議改按「⬇️ 重新拉取」先看最新版）')){
-          return cloudPush(false,true,1);
+          return cloudPush(false,true,1,e.serverRev);
         }
         toast('已取消覆蓋，建議先點「⬇️ 重新拉取」');
       }else{
@@ -8099,6 +8187,7 @@ async function cloudPush(silent,force,mergeDepth){
 }
 
 async function cloudPull(silent){
+  if(!tripPass){if(!silent&&!$('tripDialog').open)openTripLock();return false;}
   if(!GAS_URL)return false;
   if(CLOUD_BUSY){
     if(!silent)toast('⏳ 雲端同步進行中，請稍候…');
@@ -8117,12 +8206,9 @@ async function cloudPull(silent){
   CLOUD_BUSY=true;
   var pullRev=LOCAL_REV;
   updateCloudUi('正在從 Google 雲端讀取最新資料…',true);
-  var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
-  var tm=ctrl?setTimeout(function(){ctrl.abort()},25000):null;
+  var tm=null;
   try{
-    var sep=GAS_URL.indexOf('?')>=0?'&':'?';
-    var res=await fetch(GAS_URL+sep+'action=load&_t='+Date.now(),{signal:ctrl?ctrl.signal:undefined});
-    var json=await parseGasResponse(res);
+    var json=await gasPost({action:'load'},25000);
     var tStr=new Date().toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
     if(json.empty||!json.payload){
       setCloudBaseRev(0);
@@ -8200,13 +8286,7 @@ $('gasUrl').value=GAS_URL;
 updateCloudUi();
 updateAiReceiptStatus();
 $('btnSaveGas').onclick=function(){
-  var u=$('gasUrl').value.trim();
-  if(!u){toast('請輸入雲端網址');return}
-  if(!/^https:\/\//i.test(u)){toast('網址格式需以 https:// 開頭');return}
-  GAS_URL=u;
-  if(u===DEF_GAS_URL){try{localStorage.removeItem('gas_url');}catch(_){}}
-  else svLocal('gas_url',GAS_URL);
-  updateAiReceiptStatus();toast('已儲存雲端網址');cloudPull(false);
+  toast('私人同步只允許本旅程的固定後端');
 };
 if($('btnResetGas'))$('btnResetGas').onclick=function(){
   try{localStorage.removeItem('gas_url');}catch(_){}
@@ -8827,7 +8907,7 @@ document.addEventListener('click',function(ev){
       var label=bItem.n+(qty>1?' ×'+qty:'');
       var noteParts=[bItem.who?('買家：'+bItem.who):'',bItem.shop||'',bItem.m||''].filter(Boolean);
       if(tot>0){
-        EX.items.push({n:label,a:tot,c:'JPY',s:0,note:noteParts.join('｜'),imgs:getImgs(bItem).slice()});
+        EX.items.push({id:crypto.randomUUID(),n:label,a:tot,c:'JPY',s:0,note:noteParts.join('｜'),imgs:getImgs(bItem).slice()});
         bItem.d=true;
         svLocal('buy',BUY);sv('exp',EX);re();rb();
         toast('💸 已記到費用（'+jp(tot)+'）並標記已買！');
@@ -8907,7 +8987,7 @@ document.addEventListener('click',function(ev){
   else if(d.ecancel!==undefined){EDIT_EX=-1;DRAFT_IMGS.costEdit=[];re()}
   else if(d.esave!==undefined){
     var ei=+d.esave,en=$('een')?$('een').value.trim():'';if(!en)return;
-    EX.items[ei]={
+    EX.items[ei]={id:EX.items[ei].id,
       n:en,
       a:Math.max(0,+($('eea')&&$('eea').value)||0),
       c:$('eec')?$('eec').value:'TWD',
@@ -9231,6 +9311,7 @@ async function downloadCurrentModalImg(){
   var item=IMG_VIEW_LIST[IMG_VIEW_IDX];
   var src=(item&&item.src)||($('imgModalPic')&&$('imgModalPic').src)||'';
   if(!src)return;
+  if(src.startsWith(photoMark)){try{src=await privatePhoto(src.slice(photoMark.length));}catch(e){toast(e.message);return;}}
   var ext='jpg';
   var mm=/^data:image\/([a-z0-9+.-]+);/i.exec(src);
   if(mm){ext=mm[1].toLowerCase()==='webp'?'webp':(mm[1].toLowerCase()==='png'?'png':'jpg');}
@@ -10742,7 +10823,7 @@ function renderAiChatChips(){
   }).join('');
 }
 
-function buildTripContextText(){
+function buildTripContextText(q){
   var lines=[];
   var nowJst=new Date(Date.now()+9*3600000);
   var jstStr=nowJst.getUTCFullYear()+'/'+String(nowJst.getUTCMonth()+1).padStart(2,'0')+'/'+String(nowJst.getUTCDate()).padStart(2,'0')+' '+String(nowJst.getUTCHours()).padStart(2,'0')+':'+String(nowJst.getUTCMinutes()).padStart(2,'0')+' JST';
@@ -10750,7 +10831,6 @@ function buildTripContextText(){
   lines.push('同行人數：共 3 人（注意：勿在回覆中強調個人名字，勿提分帳）');
   lines.push('日期：2027/01/03 (日) ～ 2027/01/10 (日)，關西八日遊');
   lines.push('航班：去程 1/3 CI176（KHH 15:25→KIX T1 19:10）｜回程 1/10 CI177（KIX T1 20:10→KHH 22:45，建議 16:30–17:00 抵達 T1 4F 先辦退稅確認再掛行李）');
-  lines.push('住宿：榮-和inn401（〒556-0006 大阪市浪速區日本橋東 3-15-3｜電話 +81-90-2072-8632｜雙臥室公寓 7 晚不含餐・免費 Wi-Fi・無停車・有廚房與洗衣機｜1/3 16:00 起入住，1/10 10:00 前退房｜約 TWD 18,433，不可退款・禁聚會派對，近地鐵惠美須町站／南海難波站）');
   var diff=getTripDayToday();
   if(diff>=0&&diff<D.length)lines.push('目前狀態：旅途進行中，今天是 Day '+(diff+1)+'（'+D[diff].d+'）');
   else if(diff<0)lines.push('目前狀態：出發前（倒數 '+(-diff)+' 天）');
@@ -10758,9 +10838,7 @@ function buildTripContextText(){
   if(typeof calcKansaiSunset==='function'){
     lines.push('Day '+(CUR+1)+' 關西日落約：'+calcKansaiSunset(2027,1,3+CUR,34.6937,135.5023)+' JST');
   }
-  if(USER_POS)lines.push('使用者目前 GPS：'+USER_POS[0].toFixed(4)+', '+USER_POS[1].toFixed(4));
-
-  if(Array.isArray(WX_CACHE)&&WX_CACHE.length){
+  if(/天氣|溫度|降雨|穿搭|穿什麼/.test(q)&&Array.isArray(WX_CACHE)&&WX_CACHE.length){
     var wxNames=['大阪','京都','奈良'];
     lines.push('\n【即時 JMA 天氣與預報】');
     WX_CACHE.forEach(function(c,i){
@@ -10778,59 +10856,15 @@ function buildTripContextText(){
     lines.push('Day '+(di+1)+' ('+day.d+') '+day.t+'：');
     (day.stops||[]).forEach(function(s,si){
       var seg=(s.done?'✓':'○')+' '+(si+1)+'.'+(s.tm?(s.tm+' '):'')+s.n;
-      if(s.note)seg+='（'+String(s.note).slice(0,48)+'）';
-      if(s.hop)seg+=' → '+String(s.hop).slice(0,36);
+
+
       lines.push('  '+seg);
     });
   });
 
-  if(typeof EX==='object'&&EX&&Array.isArray(EX.items)){
-    var paidTwd=0,bookedTwd=0,planTwd=0,rate=+EX.rate||0.205;
-    EX.items.forEach(function(it){
-      var twd=it.c==='JPY'?Math.round((+it.a||0)*rate):Math.round(+it.a||0);
-      if(+it.s===0)paidTwd+=twd;else if(+it.s===1)bookedTwd+=twd;else planTwd+=twd;
-    });
-    lines.push('\n【旅費摘要（匯率 ¥1 = NT$'+rate.toFixed(4)+'）】');
-    lines.push('已付 NT$'+paidTwd.toLocaleString()+'｜已訂待付 NT$'+bookedTwd.toLocaleString()+'｜預計 NT$'+planTwd.toLocaleString()+'｜總計 NT$'+(paidTwd+bookedTwd+planTwd).toLocaleString());
-    EX.items.slice(-8).forEach(function(it){
-      lines.push('- '+it.n+' '+(it.c==='JPY'?'¥':'NT$')+it.a+' ['+(['已付','已訂','預計'][+it.s]||'預計')+']');
-    });
-  }
-
-  if(WISH.length){
-    lines.push('\n【想去口袋名單（共 '+WISH.length+' 處）】');
-    WISH.slice(0,40).forEach(function(w){
-      lines.push('- '+w.n+' ['+w.a+'/'+w.c+']'+(w.m?('：'+String(w.m).slice(0,40)):''));
-    });
-  }
-  var unbought=BUY.filter(function(b){return!b.d;});
-  if(unbought.length){
-    lines.push('\n【想買清單（未買 '+unbought.length+' 項）】');
-    unbought.slice(0,30).forEach(function(b){
-      lines.push('- '+b.n+(b.q>1?(' ×'+b.q):'')+(b.p>0?(' ¥'+b.p):'')+(b.c?(' ['+b.c+']'):'')+(b.shop?(' @'+b.shop):''));
-    });
-  }
-  if(Array.isArray(COUPONS)&&COUPONS.length){
-    lines.push('\n【已存優惠券夾】');
-    COUPONS.slice(0,15).forEach(function(cp){
-      lines.push('- '+(cp.store||'優惠券')+(cp.note?('：'+String(cp.note).slice(0,36)):''));
-    });
-  }
-  if(Array.isArray(LOCKER)&&LOCKER.length){
-    lines.push('\n【寄物櫃與集合點定位】');
-    LOCKER.slice(0,10).forEach(function(lk){
-      lines.push('- '+(lk.title||'定位')+(lk.exit?(' @'+lk.exit):'')+(lk.code?('｜'+lk.code):'')+(lk.note?('（'+String(lk.note).slice(0,30)+'）'):''));
-    });
-  }
-  if(TX.length){
-    lines.push('\n【票券與預約】');
-    TX.forEach(function(x){lines.push('- '+x.t+' ['+x.g+']'+(x.d?('：'+String(x.d).slice(0,40)):''));});
-  }
-  var todoLeft=CK.filter(function(c){return!c.d;});
-  if(todoLeft.length){
-    lines.push('\n【未完成行前待辦】');
-    todoLeft.slice(0,15).forEach(function(c){lines.push('- '+c.t);});
-  }
+  if(/費用|花費|花了|總額/.test(q))lines.push('旅費合計（含預計，台幣）'+EX.items.reduce((a,x)=>a+Math.round(x.a*(x.c==='JPY'?EX.rate:1)),0));
+  if(/想去|推薦|美食/.test(q))lines.push(WISH.map(x=>x.n).join('、'));
+  if(/想買|購物/.test(q))lines.push(BUY.filter(x=>!x.d).map(x=>x.n).join('、'));
   return lines.join('\n');
 }
 window.__buildTripContextText=buildTripContextText;
@@ -10879,7 +10913,7 @@ function execAiAction(msgIdx,actIdx){
   }else if(type==='add_expense'){
     var cur=String(a.currency||'JPY').toUpperCase()==='TWD'?'TWD':'JPY';
     var ex={n:String(a.name||a.label||'旅費支出').trim(),a:Math.max(0,+a.price||0),c:cur,s:0,m:String(a.note||'').trim()};
-    EX.items.push(ex);var ei=EX.items.length-1;
+    ex.id=crypto.randomUUID();EX.items.push(ex);var ei=EX.items.length-1;
     sv('exp',EX);re();
     toastUndo('已記帳：'+ex.n+' '+(cur==='JPY'?'¥':'NT$')+ex.a,function(){EX.items.splice(ei,1);sv('exp',EX);re();});
   }else if(type==='open_map'){
@@ -10977,7 +11011,7 @@ async function sendAiChat(presetText){
   if($('btnAiChatSend'))$('btnAiChatSend').disabled=true;
   renderAiChat();
   try{
-    var ctx=buildTripContextText();
+    var ctx=buildTripContextText(q);
     var out=null;
     if(GEMINI_KEY){
       var cCtrl=typeof AbortController!=='undefined'?new AbortController():null;
@@ -13711,13 +13745,16 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   if($('cloudBackupList'))$('cloudBackupList').addEventListener('click',async function(ev){
     var b=ev.target&&ev.target.closest?ev.target.closest('[data-restore-bkp]'):null;
     if(!b||CLOUD_BUSY)return;
+    if(isCloudDirty()){toast('請先完成同步再還原');return;}
+    var restoreRev=LOCAL_REV;
     var fid=b.getAttribute('data-restore-bkp'),dt=b.getAttribute('data-restore-dt')||'該時間點';
     if(!confirm('確定要還原到「'+dt+'」的雲端備份版本嗎？\n\n（系統會先自動把目前版本存成新快照，還原後仍可再切回來）'))return;
     haptic(10);
     b.disabled=true;b.textContent='還原中…';
     CLOUD_BUSY=true;
     try{
-      var res=await gasPost({action:'restoreBackup',fileId:fid},30000);
+      var res=await gasPost({action:'restoreBackup',fileId:fid,baseRev:getCloudBaseRev()},30000);
+      if(LOCAL_REV!==restoreRev)throw Error('雲端已還原，本機另有修改，請確認後再同步');
       if(!res||!res.payload)throw new Error('未取得還原資料');
       EDIT_K=-1;EDIT_TX=-1;EDIT_EX=-1;EDIT_WISH=-1;EDIT_BUY=-1;
       applyPayloadToLocalState(res.payload,res.serverRev);
