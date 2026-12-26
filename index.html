@@ -3030,6 +3030,9 @@ header.topbar.is-scrolled .brand{opacity:.88}
 #tripDialog h3{margin:0}#tripErr{color:var(--warn)}
 #tripAccess[hidden],#forgetTrip[hidden]{display:none}
 img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+@media(max-width:410px){.topbar .icon-btn,.topbar .sync-pill{min-height:36px}#tripDialog button,#preparePhotos{min-height:44px}}
+#photoReport{line-height:1.8}#tripDialog{max-height:85dvh;overflow:auto}
 </style>
 </head>
 <body>
@@ -3293,7 +3296,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
     <div class="base-card">
       <div class="base-info">
         <span class="ic-badge" aria-hidden="true"><svg style="width:24px;height:24px;display:block" viewBox="0 0 30 30"><g class="an-lantern"><line x1="15" y1="2" x2="15" y2="6" stroke="#b28a4f" stroke-width="1.6"/><rect x="11" y="5.5" width="8" height="2.2" rx="1" fill="#485938"/><rect x="9" y="7.5" width="12" height="14" rx="5.5" fill="#e6b96d" stroke="#b28a4f" stroke-width="1.2"/><line x1="9.5" y1="12" x2="20.5" y2="12" stroke="rgba(140,86,36,.35)" stroke-width="1"/><line x1="9.5" y1="16.5" x2="20.5" y2="16.5" stroke="rgba(140,86,36,.35)" stroke-width="1"/><rect x="11" y="21.2" width="8" height="2" rx="1" fill="#485938"/><line x1="15" y1="23.2" x2="15" y2="27" stroke="#bc5d3c" stroke-width="1.5" stroke-linecap="round"/></g></svg></span>
-        <div><span class="cv" style="display:block;font-size:11.5px">住宿基地</span><b>榮-和inn401</b><br><span class="cv addr-tap" id="homeHotelHiBtn" role="button" tabindex="0" title="點此開啟白底黑字全螢幕地址大字卡">日本橋東 3-15-3（1/3 16:00 起 – 1/10 10:00 前）</span></div>
+        <div><span class="cv" style="display:block;font-size:11.5px">住宿基地</span><b>榮-和inn</b><br><span class="cv addr-tap" id="homeHotelHiBtn" role="button" tabindex="0" title="點此開啟白底黑字全螢幕地址大字卡">日本橋東 3-15-3（1/3 16:00 起 – 1/10 10:00 前）</span></div>
       </div>
       <div class="base-acts">
         <button id="btnHiHotelHome" type="button" title="純白底黑字全螢幕高對比大字卡"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> 大字卡</button>
@@ -3301,7 +3304,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
         <a href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=3-chome-15-3+Nipponbashihigashi+Naniwa+Ward+Osaka" target="_blank" rel="noopener"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg> 導航回民宿</a>
       </div>
       <div class="hotel-near-bar">
-        <span class="hotel-near-lbl">民宿周邊快速搜尋（以 榮-和inn401 為中心）</span>
+        <span class="hotel-near-lbl">民宿周邊快速搜尋（以 榮-和inn 為中心）</span>
         <div class="hotel-near-chips">
           <a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E6%9D%B13%E4%B8%81%E7%9B%AE%20%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8B" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3z"/><path d="M3 9l2-5h14l2 5"/><path d="M9 20v-6h6v6"/></svg>超商</a>
           <a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E6%9D%B13%E4%B8%81%E7%9B%AE%20%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>超市</a>
@@ -3436,6 +3439,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
         </div>
         <div class="scan-res" id="tixScanRes" hidden></div>
       </div>
+      <label class="tk"><input type="checkbox" id="sortTickets"> 未使用票券依入場時間排列</label>
       <div id="tl"></div>
       <details class="manual-fold" id="tixManualFold">
         <summary>＋ 手動新增票券／憑證</summary>
@@ -3508,6 +3512,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
       </div>
 
       <div id="costDonut" class="cost-donut-card"></div>
+      <details id="paidDays"><summary>每日已付摘要（依新增日期）</summary><div id="paidByDay"></div></details>
       <div id="el"></div>
       <div class="sum" id="sum"></div>
 
@@ -3691,6 +3696,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
         <input id="buySearch" type="search" placeholder="搜尋品名、店名、誰要買、備註" aria-label="搜尋想買清單">
         <button id="buySearchClr" type="button" hidden>清除</button>
       </div>
+      <label class="tk"><input type="checkbox" id="byStore"> 同店商品排在一起</label>
       <div class="pills" id="buyStatPills"></div>
       <div class="pills" id="buyCatPills"></div>
       <div class="pills" id="buyBagPills"></div>
@@ -3738,6 +3744,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
 
   <!-- 航班資訊與同步分頁 -->
   <div id="view-info" hidden>
+    <button id="quickSos" type="button" class="btn-sm sec" style="min-height:44px;margin-bottom:10px">SOS　急救・遺失・過敏日語卡</button>
     <div class="sec-head sec-head-row tab-banner tb-info">
       <svg class="tb-bg" viewBox="0 0 420 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <ellipse class="tb-drift" cx="150" cy="22" rx="52" ry="11" fill="var(--card)" opacity=".65"/>
@@ -3830,10 +3837,10 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
     <section class="box">
       <h2><svg class="title-ic" viewBox="0 0 30 30" aria-hidden="true"><g class="an-lantern"><line x1="15" y1="2" x2="15" y2="6" stroke="var(--gold)" stroke-width="1.6"/><rect x="11" y="5.5" width="8" height="2.2" rx="1" fill="var(--acc)"/><rect x="9" y="7.5" width="12" height="14" rx="5.5" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.4"/><line x1="9.5" y1="12" x2="20.5" y2="12" stroke="var(--gold)" stroke-width="1" opacity=".55"/><line x1="9.5" y1="16.5" x2="20.5" y2="16.5" stroke="var(--gold)" stroke-width="1" opacity=".55"/><rect x="11" y="21.2" width="8" height="2" rx="1" fill="var(--acc)"/><line x1="15" y1="23.2" x2="15" y2="27" stroke="#bc5d3c" stroke-width="1.5" stroke-linecap="round"/></g></svg>住宿資訊 <button class="cp-btn" id="cpAddr" type="button">複製地址</button></h2>
       <dl class="kv">
-        <dt>名稱</dt><dd>榮-和inn401</dd>
+        <dt>名稱</dt><dd id="stayName">榮-和inn</dd>
         <dt>房型</dt><dd>雙臥室公寓（1 間 7 晚・3 位成人・不含餐）</dd>
         <dt>地址</dt><dd id="hotelAddr" class="addr-tap" role="button" tabindex="0" title="點此開啟純白底黑字全螢幕地址大字卡">〒556-0006 大阪府大阪市浪速区日本橋東3丁目15番3号</dd>
-        <dt>電話</dt><dd><a class="tel" href="tel:+819020728632" style="display:inline-block">+81-90-2072-8632</a></dd>
+        <dt>電話</dt><dd id="stayTel">請同步私人住宿票券</dd>
         <dt>入住</dt><dd>1/3（日）16:00 起</dd>
         <dt>退房</dt><dd>1/10（日）10:00 前</dd>
         <dt>費用</dt><dd>約 TWD 18,433（房價 14,960＋加值稅 1,496＋服務費 748＋清潔費 ¥6,000／1,229）</dd>
@@ -3908,7 +3915,9 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
           <b style="font-size:12.5px;color:var(--ink)">離線與儲存體檢</b>
           <button class="cp-btn" id="btnHealthRefresh" type="button">重新檢查</button>
         </div>
-        <div class="health-grid" id="offlineHealthGrid"></div>
+        <button type="button" class="btn-sm sec" id="preparePhotos">下載並檢查旅程圖片</button>
+<p class="tk" role="status" id="photoReport">出發前請在各手機連上 Wi-Fi，解鎖同步後下載。圖片會留在本機。</p>
+<div class="health-grid" id="offlineHealthGrid"></div>
         <div class="health-bar"><i id="offlineHealthBar" style="width:0%"></i></div>
         <p class="tk" id="offlineHealthHint" style="margin-top:6px"></p>
       </div>
@@ -4001,7 +4010,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
     <p class="driver-jp-lead" id="driverLead">運転手さん、こちらまでお願いします</p>
     <p class="driver-zip" id="driverZip">〒556-0006</p>
     <p class="driver-addr" id="driverAddr">大阪府大阪市浪速区<br>日本橋東 3-15-3</p>
-    <div class="driver-name" id="driverName">榮-和inn 401</div>
+    <div class="driver-name" id="driverName">榮-和inn</div>
     <p class="driver-sub" id="driverSub">（日本橋・恵美須町・通天閣エリア）</p>
     <div class="driver-extra-acts">
       <button class="cp-btn" id="driverCopyBtn" type="button">複製目的地</button>
@@ -4101,7 +4110,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
       </div>
       <div class="transit-chips" id="jpTransitChips">
         <button type="button" data-tdest="__next__">自動帶入下一站</button>
-        <button type="button" data-tdest="日本橋（回榮-和inn401民宿）">回民宿</button>
+        <button type="button" data-tdest="日本橋（回榮-和inn民宿）">回民宿</button>
         <button type="button" data-tdest="關西機場 KIX">關西機場</button>
         <button type="button" data-tdest="京都／河原町">京都</button>
         <button type="button" data-tdest="近鐵奈良">奈良</button>
@@ -4367,7 +4376,7 @@ function showTripLock(){
   $('tripHint').textContent=tripPass?'已解鎖私人雲端':'尚未解鎖，僅使用本機資料';
 }
 function openTripLock(){
-  $('tripDialog').showModal();$('tripKey').focus();
+  $('tripErr').textContent='';$('tripDialog').showModal();$('tripKey').focus();
 }
 function setupTripLock(){
   showTripLock();
@@ -4384,6 +4393,7 @@ function setupTripLock(){
     $('tripSubmit').disabled=true;
     try{
       var r=await requestTrip({action:'unlock'},25000,pass);
+      if(!$('tripDialog').open||$('tripKey').value.trim()!==pass)return;
       if(r.version!==47)throw Error('雲端尚未更新');
       localStorage.setItem('osaka.credential',pass);tripPass=pass;
       $('tripDialog').close();showTripLock();retryPhotos();
@@ -4405,8 +4415,8 @@ function photoStore(key,val){
     req.onupgradeneeded=()=>req.result.createObjectStore('photos');
     req.onerror=()=>reject(req.error);
     req.onsuccess=function(){
-      var db=req.result,tx=db.transaction('photos',val?'readwrite':'readonly'),store=tx.objectStore('photos');
-      var job=val?store.put(val,key):store.get(key);
+      var db=req.result,tx=db.transaction('photos',val!==undefined?'readwrite':'readonly'),store=tx.objectStore('photos');
+      var job=val===null?store.delete(key):val?store.put(val,key):store.get(key);
       tx.oncomplete=()=>{db.close();resolve(job.result);};
       tx.onabort=()=>{db.close();reject(tx.error);};
     };
@@ -4436,13 +4446,20 @@ function privatePhoto(id){
   photoJobs.set(id,task);return task;
 }
 var photoMark='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=#osaka-';
+var photoObserver=window.IntersectionObserver&&new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){photoObserver.unobserve(e.target);e.target.dataset.seen='1';hydratePhoto(e.target);}});
+},{rootMargin:'320px'});
 function hydratePhoto(el){
   var src=el.getAttribute('src')||'';
   if(!src.startsWith(photoMark))return;
+  if(el.loading==='lazy'&&window.IntersectionObserver&&!el.dataset.seen){
+    photoObserver.observe(el);return;
+  }
   privatePhoto(src.slice(photoMark.length)).then(function(data){
     if(el.getAttribute('src')===src){el.src=data;el.removeAttribute('data-waiting');}
   }).catch(function(){
-    if(el.getAttribute('src')===src){el.dataset.waiting='1';el.alt='圖片未載入，請解鎖或連網重試';}
+    if(el.getAttribute('src')===src){el.dataset.waiting='1';
+    if(el.id==='imgModalPic')toast('圖片尚未保存，請解鎖或連網重試');el.alt='圖片未載入，請解鎖或連網重試';}
   });
 }
 function retryPhotos(){document.querySelectorAll('img[data-waiting]').forEach(hydratePhoto);}
@@ -4450,6 +4467,11 @@ window.addEventListener('online',retryPhotos);
 new MutationObserver(function(records){
   records.forEach(function(r){
     if(r.type==='attributes'){if(r.target.tagName==='IMG')hydratePhoto(r.target);return;}
+    if(photoObserver)r.removedNodes.forEach(function(n){
+      if(n.nodeType!==1)return;
+      if(n.tagName==='IMG')photoObserver.unobserve(n);
+      else n.querySelectorAll('img').forEach(el=>photoObserver.unobserve(el));
+    });
     r.addedNodes.forEach(function(n){
       if(n.nodeType!==1)return;
       if(n.tagName==='IMG')hydratePhoto(n);
@@ -4495,9 +4517,30 @@ function clearEditDraftImgs(){
 function svLocal(k,v){
   MEM_STORE[k]=v;
   try{
-    window.localStorage.setItem(k,JSON.stringify(v));
+    var raw=JSON.stringify(v);
+    try{window.localStorage.setItem(k,raw);}
+    catch(err){
+      if(!SYNC_KEYS[k])throw err;
+      window.localStorage.removeItem('osaka.base');
+      window.localStorage.setItem(k,raw);
+    }
+    if(SYNC_KEYS[k]){
+      var prev=localStorage.getItem('osaka.overflow.'+k);
+      localStorage.removeItem('osaka.overflow.'+k);
+      if(prev)photoStore('draft:'+prev,null).catch(()=>{});
+    }
     QUOTA_WARNED=false;
   }catch(e){
+    if(SYNC_KEYS[k]){
+      var tag=crypto.randomUUID();
+      try{
+        var previous=localStorage.getItem('osaka.overflow.'+k);
+        localStorage.setItem('osaka.overflow.'+k,tag);
+        photoStore('draft:'+tag,raw).then(function(){
+          if(previous)photoStore('draft:'+previous,null).catch(()=>{});
+        }).catch(()=>toast('離線儲存失敗，請勿關閉頁面，請先匯出備份'));
+      }catch(_){toast('儲存失敗，請勿關閉頁面，請先匯出備份');}
+    }
     if(!QUOTA_WARNED&&(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014))){
       QUOTA_WARNED=true;
       toast('⚠️ 裝置儲存空間不足，請先同步至雲端或減少圖片');
@@ -4535,7 +4578,7 @@ function withEditAnchor(triggerEl,attrName,idx,formId,renderFn){
   var rect=ef.getBoundingClientRect();
   var topSafe=72,botSafe=window.innerHeight-90;
   if(rect.top<topSafe||rect.bottom>botSafe){
-    ef.scrollIntoView({behavior:'smooth',block:'center'});
+    ef.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
   }
 }
 var toastT=null,UNDO_STATE=null,JUST_STAMPED_BUY=-1;
@@ -4786,7 +4829,7 @@ function openQuickPass(txIdx){
   setTimeout(function(){
     var card=document.querySelector('.tx-stub[data-txidx="'+txIdx+'"]');
     if(card){
-      card.scrollIntoView({behavior:'smooth',block:'center'});
+      card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
       card.classList.remove('flash-hi');
       void card.offsetWidth;
       card.classList.add('flash-hi');
@@ -4989,7 +5032,7 @@ function DEF_D(){return[
   S('包車前往高雄機場','高雄國際機場',{tm:'12:00',note:'車程約 1 小時；確認東西是否帶齊（★護照）'}),
   S('高雄國際機場','高雄國際機場',{tm:'約 13:00',note:'華航 CI176｜15:25 登機',hop:'飛行 2 小時 45 分'}),
   S('關西國際機場 第一航廈','關西國際機場 第一航廈',{tm:'19:10 抵達',note:'搭南海特急轉堺筋線至通天閣住宿（約 1 小時｜20:35–21:26 ¥1,860）',hop:'南海特急 → 堺筋線（52 分）',imgs:[DEF_IMGS.d1_transit]}),
-  S('通天閣住宿（榮-和inn401）','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{note:'16:00 起可辦理入住，吃晚餐（超商）'})]},
+  S('通天閣住宿（榮-和inn）','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{note:'16:00 起可辦理入住，吃晚餐（超商）'})]},
 {d:'1/4 一',t:'京都',stops:[
   S('住宿出發','3-chome-15-3 Nipponbashihigashi Naniwa Ward Osaka',{tm:'05:27',note:'05:32 惠美須町站（堺筋線 → 京阪本線 → 80 公車｜¥960）',hop:'電車＋公車 1 小時 44 分（07:10 抵達）',imgs:[DEF_IMGS.d2_transit]}),
   S('清水寺','清水寺 京都',{tm:'07:10',note:'現場買票（附京都散步參考路線圖）',hop:'走路',imgs:[DEF_IMGS.d2_kyoto_map]}),
@@ -5053,7 +5096,7 @@ function DEF_TX(){return[
 {t:'環球影城 1 Day Studio Pass 成人 ×3',g:'已訂',d:'1/6｜$6,600／人（含快通）\n查詢編號已存於私人雲端，同步後自動顯示'},
 {t:'Universal Express Pass 4 ×3',g:'已訂',d:'Flying Dinosaur & Mine Cart，全年齡\n查詢編號已存於私人雲端，同步後自動顯示'},
 {t:'機票 華航 CI176／CI177',g:'已訂',d:'$50,082（每人 $16,694）\n去程 1/3 15:25 KHH → 19:10 KIX\n回程 1/10 20:10 KIX → 22:45 KHH'},
-{t:'住宿 榮-和inn401（7 晚）',g:'已訂',d:'1/3 16:00 起入住｜1/10 10:00 前退房\n雙臥室公寓（3 人・不含餐）｜約 TWD 18,433（不可退款）\n電話：+81-90-2072-8632\n查詢編號已存於私人雲端，同步後自動顯示'},
+{t:'住宿 榮-和inn（7 晚）',g:'已訂',d:'1/3 16:00 起入住｜1/10 10:00 前退房\n雙臥室公寓（3 人・不含餐）｜約 TWD 18,433（不可退款）\n查詢編號已存於私人雲端，同步後自動顯示'},
 {t:'接送機包車',g:'已訂',d:'$2,900，現場付\n1/3 12:00 出發往高雄機場；1/10 抵達後回台南'},
 {t:'南海特急 Rapi:t（1/3 南海デジタルきっぷ）',g:'已訂',d:'入境領完行李選座位（每半小時會有一班）｜$871\n查詢編號已存於私人雲端，同步後自動顯示'},
 {t:'勝尾寺門票',g:'已訂',d:'1/8｜已購票（$312）\n憑證連結已存於私人雲端，同步後自動顯示'},
@@ -5064,7 +5107,7 @@ function DEF_TX(){return[
 function DEF_EX(){return{rate:0.205,people:3,items:[
 {n:'來回機票（3 人）',a:50082,c:'TWD',s:0,note:'每人 16,694'},
 {n:'環球門票＋快通 4（3 人）',a:19800,c:'TWD',s:0,note:'每人 6,600'},
-{n:'住宿 榮-和inn401',a:16971,c:'TWD',s:0,note:'已支付 16,971（Booking 參考總價約 18,433 含清潔費 ¥6,000）'},
+{n:'住宿 榮-和inn',a:16971,c:'TWD',s:0,note:'已支付 16,971（Booking 參考總價約 18,433 含清潔費 ¥6,000）'},
 {n:'接送機包車',a:2900,c:'TWD',s:1,note:'現場付'},
 {n:'南海特急 Rapi:t',a:871,c:'TWD',s:0,note:'南海デジタルきっぷ（1/3 入境領完行李選座位）'},
 {n:'勝尾寺',a:312,c:'TWD',s:0,note:'KKday 已購票'},
@@ -5120,7 +5163,7 @@ function sanitizeEx(){
     var amt=Number(it.a);if(!isFinite(amt)||amt<0)amt=0;
     var cur=(it.c==='JPY'||it.c==='TWD')?it.c:'JPY';
     var st=parseInt(it.s,10);if(st!==0&&st!==1&&st!==2)st=0;
-    var out={id:it.id,n:String(it.n||'未命名支出'),a:amt,c:cur,s:st,note:String(it.note||'')};
+    var out={id:it.id,entryDate:it.entryDate,n:String(it.n||'未命名支出'),a:amt,c:cur,s:st,note:String(it.note||'')};
     if(Array.isArray(it.imgs)&&it.imgs.length)out.imgs=it.imgs.filter(function(u){return typeof u==='string'&&u;});
     else if(typeof it.img==='string'&&it.img)out.imgs=[it.img];
     return out;
@@ -5188,7 +5231,7 @@ function normalizeAllState(){
     var ct=VALID_WCATS.indexOf(w.c)>=0?w.c:'景點';
     var la=(typeof w.lat==='number'&&isFinite(w.lat))?w.lat:null;
     var ln=(typeof w.lng==='number'&&isFinite(w.lng))?w.lng:null;
-    var o={n:nm,a:ar,c:ct,m:String(w.m||''),q:String(w.q||nm),mapUrl:String(w.mapUrl||''),lat:la,lng:ln};
+    var o={visited:!!w.visited,n:nm,a:ar,c:ct,m:String(w.m||''),q:String(w.q||nm),mapUrl:String(w.mapUrl||''),lat:la,lng:ln};
     if(VALID_PAY_MODES.indexOf(w.pay)>=0)o.pay=w.pay;
     if(w.rating)o.rating=String(w.rating).slice(0,8);
     if(w.reviewCount)o.reviewCount=String(w.reviewCount).slice(0,16);
@@ -5268,7 +5311,7 @@ function syncDayTabActive(smooth){
   if(tabs[CUR]){
     var target=Math.max(0,tabs[CUR].offsetLeft-(dayTabs.clientWidth-tabs[CUR].offsetWidth)/2);
     if(smooth&&typeof dayTabs.scrollTo==='function'){
-      try{dayTabs.scrollTo({left:target,behavior:'smooth'});}catch(_){dayTabs.scrollLeft=target;}
+      try{dayTabs.scrollTo({left:target,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}catch(_){dayTabs.scrollLeft=target;}
     }else{
       dayTabs.scrollLeft=target;
     }
@@ -5304,8 +5347,10 @@ function moveBnavSlider(v,instant){
 window.addEventListener('resize',function(){moveBnavSlider(CUR_VIEW,true);});
 window.addEventListener('orientationchange',function(){setTimeout(function(){moveBnavSlider(CUR_VIEW,true);},120);});
 
-function switchView(v,keepHash){
+var scrollByTab={};
+function switchView(v,keepHash,remember){
   if(VIEWS.indexOf(v)<0)v='home';
+  if(CUR_VIEW!==v)scrollByTab[CUR_VIEW]=window.scrollY;
   var prevV=CUR_VIEW,pi=VIEWS.indexOf(prevV),ni=VIEWS.indexOf(v);
   var _rmVt=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   CUR_VIEW=v;
@@ -5327,6 +5372,7 @@ function switchView(v,keepHash){
       if(btn)btn.setAttribute('aria-selected',k===v?'true':'false');
     }
     moveBnavSlider(v,!BNAV_READY);
+    if(remember&&prevV!==v)window.scrollTo(0,scrollByTab[v]||0);
     if(dayTabs){
       dayTabs.hidden=(v!=='itin');
       dayTabs.style.display=(v==='itin')?'flex':'none';
@@ -5383,7 +5429,7 @@ function switchView(v,keepHash){
   if(!keepHash){
     var h=(v==='home')?'#home':(v==='itin'?('#day'+(CUR+1)):('#tab-'+v));
     try{if(location.hash!==h)history.replaceState(null,'',h);}catch(e){}
-    try{window.scrollTo(0,0);}catch(e){}
+    if(!remember||prevV===v)try{window.scrollTo(0,0);}catch(e){}
   }
 }
 window.__goTab=switchView;
@@ -5392,7 +5438,7 @@ VIEWS.forEach(function(k){
   if(btn){
     btn.onclick=function(ev){
       if(ev&&ev.preventDefault)ev.preventDefault();
-      switchView(k,false);
+      switchView(k,false,true);
     };
   }
 });
@@ -5413,7 +5459,7 @@ $('fabQuickAdd').onclick=function(){
     if(fold)fold.open=true;
     var inp=$(cfg.inp)||fold;
     if(inp){
-      inp.scrollIntoView({behavior:'smooth',block:'center'});
+      inp.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
       if(inp.tagName==='INPUT'||inp.tagName==='TEXTAREA'){
         try{inp.focus({preventScroll:true});}catch(e){inp.focus();}
       }
@@ -5640,7 +5686,7 @@ function renderPayBadgeHtml(obj){
 function extractPureJpCopy(obj){
   if(!obj)return '';
   var rawQ=String(obj.q||'').trim(),rawN=String(obj.n||'').trim();
-  if(/Nipponbashihigashi|榮-和inn401|通天閣住宿/.test(rawQ+' '+rawN)){
+  if(/Nipponbashihigashi|榮-和inn|通天閣住宿/.test(rawQ+' '+rawN)){
     return '〒556-0006 大阪府大阪市浪速区日本橋東3丁目15番3号';
   }
   var base=rawQ||rawN;
@@ -5834,7 +5880,7 @@ function refreshItinMap(instant){
   ITIN_MARKERS={};
   var pts=[],bounds=[];
   L.marker(HOTEL_POS,{icon:L.divIcon({className:'',html:'<div class="pin-hotel">🏨</div>',iconSize:[26,26],iconAnchor:[13,13]})})
-    .bindPopup('<b>🏨 住宿：榮-和inn401</b><br>日本橋東 3-15-3').addTo(ITIN_LAYER);
+    .bindPopup('<b>🏨 住宿：榮-和inn</b><br>日本橋東 3-15-3').addTo(ITIN_LAYER);
   var stops=(D[CUR]&&D[CUR].stops)||[];
   stops.forEach(function(s,idx){
     var c=resolveStopCoords(s);
@@ -5865,7 +5911,7 @@ window.addEventListener('resize',function(){
 });
 
 $('btnMapFit').onclick=function(){refreshItinMap();toast('已縮放至當日路線')};
-$('btnMapHotel').onclick=function(){if(ITIN_MAP){ITIN_MAP.setView(HOTEL_POS,16);toast('已聚焦住宿：榮-和inn401')}};
+$('btnMapHotel').onclick=function(){if(ITIN_MAP){ITIN_MAP.setView(HOTEL_POS,16);toast('已聚焦住宿：榮-和inn')}};
 
 /* 想去清單＋即時定位＋搜尋 */
 var WISH_MARKERS={},NEAR_MARKERS={},NEAR_PLACES=[],NEAR_TYPE='all',NEAR_BUSY=false,USER_POS=null,USER_ACC=50,LAST_USER_POS=null,LAST_GEO_UI_TS=0,USER_MARKER=null,USER_CIRCLE=null,WISH_WATCH_ID=null;
@@ -5922,7 +5968,7 @@ function refreshWishMap(autoFit){
   var bounds=[HOTEL_POS];
   var hDist=wishDistText(HOTEL_POS[0],HOTEL_POS[1]);
   L.marker(HOTEL_POS,{icon:L.divIcon({className:'',html:'<div class="pin-hotel">🏨</div>',iconSize:[26,26],iconAnchor:[13,13]})})
-    .bindPopup('<b>🏨 住宿：榮-和inn401</b><br>日本橋東 3-15-3'+(hDist?'<br><span style="color:#56707c">'+hDist+'</span>':'')).addTo(WISH_LAYER);
+    .bindPopup('<b>🏨 住宿：榮-和inn</b><br>日本橋東 3-15-3'+(hDist?'<br><span style="color:#56707c">'+hDist+'</span>':'')).addTo(WISH_LAYER);
   WISH.forEach(function(w,idx){
     if(!matchWish(w))return;
     if(typeof w.lat==='number'&&typeof w.lng==='number'){
@@ -6004,7 +6050,7 @@ function toggleWishLiveLocation(){
 
 $('btnWishLoc').onclick=toggleWishLiveLocation;
 $('btnWishFit').onclick=function(){refreshWishMap(true);toast('已顯示篩選地點')};
-$('btnWishHotel').onclick=function(){if(WISH_MAP){WISH_MAP.setView(HOTEL_POS,16);toast('已聚焦住宿：榮-和inn401')}};
+$('btnWishHotel').onclick=function(){if(WISH_MAP){WISH_MAP.setView(HOTEL_POS,16);toast('已聚焦住宿：榮-和inn')}};
 
 $('wishSearch').addEventListener('input',function(e){
   WISH_Q=e.target.value.trim().toLowerCase();
@@ -6438,6 +6484,7 @@ function rw(autoFit){
     if(dShort)metaParts.push('<span class="wish-dist-pill">'+uiIc('nav')+E(dShort)+'</span>');
     else if(dStr)metaParts.push('<span class="pm-dist">'+E(dStr)+'</span>');
     if(payHtml)metaParts.push(payHtml);
+    metaParts.push('<button type="button" class="pill'+(WISH[w.i].visited?' on':'')+'" data-wvisit="'+w.i+'" aria-pressed="'+!!WISH[w.i].visited+'">'+(WISH[w.i].visited?'已造訪':'標記造訪')+'</button>');
     var h='<div class="wcard">'
       +'<div class="wcard-top">'
       +'<div class="wcard-title-wrap"><span class="wcard-title">'+E(w.n)+'</span><span class="tag">'+E(w.c)+'</span></div>'
@@ -6660,8 +6707,20 @@ window.__evalTxSlot=evalTxSlot;
 window.__refreshTxSlotTimers=function(){
   if(CUR_VIEW==='tix'&&EDIT_TX<0)rt();
 };
+$('sortTickets').onchange=()=>rt();
 function rt(overrideMs){
-  $('tl').innerHTML=TX.map(function(t,i){
+  var stay=TX.find(x=>/住宿.*榮-和inn/.test(x.t));
+  var tel=stay&&String(stay.d).match(/(?:電話|TEL)[：: ]*([+]?[0-9-]{9,19})/i);
+  $('stayName').textContent=stay?(stay.t.match(/榮-和inn\s*\d+/)||['榮-和inn'])[0]:'榮-和inn';
+  $('stayTel').textContent='請查看私人住宿票券';
+  if(tel)$('stayTel').innerHTML='<a class="tel" href="tel:'+tel[1].replace(/-/g,'')+'">'+tel[1]+'</a>';
+  var order=TX.map((_,i)=>i);
+  if($('sortTickets').checked)order.sort(function(a,b){
+    var key=t=>(t.used?'1':'0')+(t.slotDay||'9999')+(t.slotTime||'99:99');
+    return key(TX[a]).localeCompare(key(TX[b]))||a-b;
+  });
+  $('tl').innerHTML=order.map(function(i){
+    var t=TX[i];
     var codes=extractCodes(t.d);
     var chips=codes.length?'<div class="code-chips">'+codes.map(function(c){return '<button class="code-chip" data-cp="'+E(c)+'" data-cpmsg="已複製代碼" type="button">📋 '+E(c)+'</button>'}).join('')+'</div>':'';
     var slotInfo=evalTxSlot(t,overrideMs);
@@ -6855,6 +6914,7 @@ var AUTO_FX=ld('auto_fx',true);
 var FX_DATE=ld('fx_date','');
 if($('homeAutoFx'))$('homeAutoFx').checked=!!AUTO_FX;
 
+function tripEntryDate(){return new Date(Date.now()+9*3600000).toISOString().slice(0,10);}
 function todayStamp(){
   var now=new Date();
   return now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
@@ -6947,6 +7007,12 @@ function re(){
     return h;
   }).join('');
   var sm=[0,1,2].map(function(k){return EX.items.filter(function(e){return e.s===k}).reduce(function(a,e){return a+tw(e)},0)});
+  var paidDays=new Map();
+  EX.items.filter(e=>e.s===0).forEach(function(e){
+    var date=e.entryDate||'未記錄新增日';
+    paidDays.set(date,(paidDays.get(date)||0)+tw(e));
+  });
+  $('paidByDay').textContent=Array.from(paidDays.keys()).sort().map(k=>k+'　'+nt(paidDays.get(k))).join('　／　')||'尚無已付紀錄';
   var all=sm[0]+sm[1]+sm[2];
   var L=function(n,v,b){return '<div class="row"><span>'+n+'</span><span>'+(b?'<b>':'')+nt(v)+' ≈ '+jp(v/EX.rate)+(b?'</b>':'')+'</span></div>'};
   $('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('總花費合計',all,1);
@@ -7066,12 +7132,16 @@ $('ab').onclick=function(){
   var n=$('an').value.trim();if(!n)return;
   var amt=Math.max(0,+$('aa').value||0);
   var note=$('anote')?$('anote').value.trim():'';
-  EX.items.push({id:crypto.randomUUID(),n:n,a:amt,c:$('ac').value,s:+$('as').value,note:note,imgs:DRAFT_IMGS.cost.slice()});
+  if(EX.items.some(x=>x.n===n&&x.a===amt&&x.c===$('ac').value)&&!confirm('已有同名、同幣別、同金額的支出，仍要新增嗎？'))return;
+  EX.items.push({entryDate:tripEntryDate(),id:crypto.randomUUID(),n:n,a:amt,c:$('ac').value,s:+$('as').value,note:note,imgs:DRAFT_IMGS.cost.slice()});
   DRAFT_IMGS.cost=[];syncStaticImgPrev('cost');
   $('an').value=$('aa').value='';
   if($('anote'))$('anote').value='';
   if($('receiptScanRes')){$('receiptScanRes').hidden=true;$('receiptScanRes').innerHTML='';}
-  sv('exp',EX);re();toast('已新增支出');
+  var savedId=EX.items[EX.items.length-1].id;
+  sv('exp',EX);re();toastUndo('已新增支出',function(){
+    EX.items=EX.items.filter(e=>e.id!==savedId);sv('exp',EX);re();
+  });
 };
 
 /* 拍收據 AI 自動記帳（支援 Google Apps Script 共用 / 本機 Gemini Key 直連） */
@@ -7217,7 +7287,7 @@ if($('receiptScanInput'))$('receiptScanInput').addEventListener('change',async f
         +(info.taxFree?'<span class="tag" style="background:var(--acc-tint);color:var(--acc)">免稅</span>':'')
         +'</div><span class="scan-amt">'+E(mainAmt)+'</span></div>'
         +'<div class="cv" style="margin-top:4px">約 '+E(subAmt)+(noteParts.length?' · '+E(noteParts.join('｜')):'')+'</div>'
-        +'<div class="tk" style="margin-top:4px">已自動填入下方欄位並附上收據圖片，可直接確認或微調。</div>'
+        +'<div class="tk" style="margin-top:4px">請對照收據實付總額、幣別與折扣，再確認記帳。</div>'
         +'<div class="scan-acts">'
         +'<button class="btn-sm" id="btnScanConfirm" type="button">✓ 一鍵確認記帳</button>'
         +'<button class="btn-sm sec" id="btnScanClear" type="button">✕ 清除</button>'
@@ -7285,6 +7355,7 @@ var BUY_BAG_META={
   check:{lb:'託運',ic:'luggage'},
   customs:{lb:'海關核驗',ic:'shield'}
 };
+$('byStore').onchange=function(){rb();};
 function matchBuy(b){
   if(BUY_STAT==='未買'&&b.d)return false;
   if(BUY_STAT==='已買'&&!b.d)return false;
@@ -7326,6 +7397,7 @@ function rb(){
   }
   var rows=BUY.map(function(b,i){return{b:b,i:i}}).filter(function(r){return matchBuy(r.b)});
   rows.sort(function(a,c){
+    if($('byStore').checked&&a.b.shop!==c.b.shop)return (a.b.shop||'未指定').localeCompare(c.b.shop||'未指定','zh-Hant');
     if(!!a.b.d!==!!c.b.d)return a.b.d?1:-1;
     return a.i-c.i;
   });
@@ -7810,7 +7882,7 @@ if($('btnNearGps'))$('btnNearGps').onclick=function(){
   },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
 };
 if($('btnNearHotel'))$('btnNearHotel').onclick=function(){
-  runNearbyRecommend(HOTEL_POS[0],HOTEL_POS[1],'榮-和inn401 住宿附近');
+  runNearbyRecommend(HOTEL_POS[0],HOTEL_POS[1],'榮-和inn 住宿附近');
 };
 
 $('seatOut').addEventListener('input',function(){SEATS.out=$('seatOut').value;sv('seats',SEATS)});
@@ -7996,6 +8068,7 @@ function smartMergeCloudState(srv){
     if(!srv||!Array.isArray(srv.D)||srv.D.length!==8)return {ok:false};
     var base=(CLOUD_BASE_SNAP&&CLOUD_BASE_SNAP.rev===getCloudBaseRev())?CLOUD_BASE_SNAP:null;
     if(!base||!base.rev)return {ok:false};
+    if((srv.EX&&srv.EX.items||[]).some(x=>!x.id)&&base.EX&&base.EX.items.length!==srv.EX.items.length)return {ok:false};
     expenseIds(srv.EX&&srv.EX.items);
     var mergedD=[];
     for(var di=0;di<8;di++){
@@ -8078,6 +8151,7 @@ function applyPayloadToLocalState(p,srvRev){
 async function cloudPush(silent,force,mergeDepth,confirmedRev){
   if(!tripPass){if(!silent&&!$('tripDialog').open)openTripLock();return false;}
   if(!GAS_URL)return false;
+  if(!getCloudBaseRev()&&!isCloudDirty()&&!PENDING_PUSH&&!AUTO_PUSH_TIMER&&!force&&!mergeDepth&&!CLOUD_BUSY)return cloudPull(silent);
   if(CLOUD_BUSY){
     PENDING_PUSH=true;
     if(!silent)toast('⏳ 雲端同步進行中，稍後自動接續上傳…');
@@ -8117,6 +8191,10 @@ async function cloudPush(silent,force,mergeDepth,confirmedRev){
       }
       if(typeof state.COVER==='string'&&COVER===origCover&&state.COVER!==origCover){COVER=state.COVER;svLocal('cover',COVER);renderHeroCover();}
       refreshAfterImgUpload();
+    }
+    if(TX.some(x=>/住宿.*榮-和inn/.test(x.t)&&String(x.d).includes('查詢編號已存於私人雲端'))&&getCloudBaseRev()>0){
+      var prevStay=CLOUD_BASE_SNAP&&CLOUD_BASE_SNAP.TX&&CLOUD_BASE_SNAP.TX.find(x=>/住宿.*榮-和inn/.test(x.t));
+      if(prevStay)TX.forEach(x=>{if(/住宿.*榮-和inn/.test(x.t)&&String(x.d).includes('查詢編號已存於私人雲端'))x.t=prevStay.t;});
     }
     var savePayload={v:11,updatedAt:Date.now(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER,COUPONS:COUPONS};
     var remImgs=collectAllImagesInState(savePayload);
@@ -8166,6 +8244,7 @@ async function cloudPush(silent,force,mergeDepth,confirmedRev){
       var svTime=e.savedAt?new Date(e.savedAt).toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'}):'剛剛';
       updateCloudUi('⚠️ 雲端有旅伴更新的新資料（'+svTime+'），尚未覆蓋！請先「⬇️ 重新拉取」或「⬆️ 立即上傳」決定',false);
       if(!silent){
+        if(!getCloudBaseRev()||!CLOUD_BASE_SNAP){toast('缺少同步基準，請先匯出本機備份，再拉取雲端版本');return false;}
         if(confirm('⚠️ 雲端偵測到旅伴剛更新的新資料（'+svTime+'）。\n\n按「確定」→ 用這支手機目前的資料覆蓋雲端\n按「取消」→ 暫不上傳（建議改按「⬇️ 重新拉取」先看最新版）')){
           return cloudPush(false,true,1,e.serverRev);
         }
@@ -8464,7 +8543,7 @@ document.addEventListener('click',function(ev){
   else if(d.pin!==undefined){
     var idx=+d.pin,s=D[CUR].stops[idx],c=resolveStopCoords(s);
     if(c&&ITIN_MAP){
-      $('itinMap').scrollIntoView({behavior:'smooth',block:'center'});
+      $('itinMap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
       ITIN_MAP.setView(c,16);
       if(ITIN_MARKERS[idx])ITIN_MARKERS[idx].openPopup();
     }else{
@@ -8690,10 +8769,14 @@ document.addEventListener('click',function(ev){
   else if(d.wpin!==undefined){
     var widx=+d.wpin,wobj=WISH[widx];
     if(wobj&&WISH_MAP&&typeof wobj.lat==='number'&&typeof wobj.lng==='number'&&isFinite(wobj.lat)&&isFinite(wobj.lng)){
-      $('wishMap').scrollIntoView({behavior:'smooth',block:'center'});
+      $('wishMap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
       WISH_MAP.setView([wobj.lat,wobj.lng],17);
       if(WISH_MARKERS[widx])WISH_MARKERS[widx].openPopup();
     }
+  }
+  else if(d.wvisit!==undefined){
+    var visitedItem=WISH[+d.wvisit];if(!visitedItem)return;
+    visitedItem.visited=!visitedItem.visited;sv('wish',WISH);rw(false);
   }
   else if(d.wed!==undefined){
     EDIT_WISH=(EDIT_WISH===+d.wed)?-1:+d.wed;
@@ -8760,7 +8843,7 @@ document.addEventListener('click',function(ev){
         var curIdx=WISH.indexOf(prevW);
         if(curIdx<0)curIdx=wi;
         var samePlace=finalN===prevW.n&&newQ===prevQ;
-        var updated={n:finalN,a:newA,c:newC,m:newM,q:newQ,mapUrl:mapUrl,lat:lat,lng:lng,imgs:snapImgs};
+        var updated={visited:!!prevW.visited,n:finalN,a:newA,c:newC,m:newM,q:newQ,mapUrl:mapUrl,lat:lat,lng:lng,imgs:snapImgs};
         if(VALID_PAY_MODES.indexOf(newWPay)>=0)updated.pay=newWPay;
         if(samePlace){
           if(prevW.rating)updated.rating=prevW.rating;
@@ -8801,7 +8884,7 @@ document.addEventListener('click',function(ev){
   else if(d.npin!==undefined){
     var ni=+d.npin,np=NEAR_PLACES[ni];
     if(np&&WISH_MAP&&typeof np.lat==='number'&&typeof np.lng==='number'&&isFinite(np.lat)&&isFinite(np.lng)){
-      $('wishMap').scrollIntoView({behavior:'smooth',block:'center'});
+      $('wishMap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
       WISH_MAP.setView([np.lat,np.lng],17);
       if(NEAR_MARKERS[ni])NEAR_MARKERS[ni].openPopup();
     }
@@ -8907,7 +8990,7 @@ document.addEventListener('click',function(ev){
       var label=bItem.n+(qty>1?' ×'+qty:'');
       var noteParts=[bItem.who?('買家：'+bItem.who):'',bItem.shop||'',bItem.m||''].filter(Boolean);
       if(tot>0){
-        EX.items.push({id:crypto.randomUUID(),n:label,a:tot,c:'JPY',s:0,note:noteParts.join('｜'),imgs:getImgs(bItem).slice()});
+        EX.items.push({entryDate:tripEntryDate(),id:crypto.randomUUID(),n:label,a:tot,c:'JPY',s:0,note:noteParts.join('｜'),imgs:getImgs(bItem).slice()});
         bItem.d=true;
         svLocal('buy',BUY);sv('exp',EX);re();rb();
         toast('💸 已記到費用（'+jp(tot)+'）並標記已買！');
@@ -8917,7 +9000,7 @@ document.addEventListener('click',function(ev){
         $('ac').value='JPY';$('as').value='0';
         if($('costManualFold'))$('costManualFold').open=true;
         switchView('cost',false);
-        setTimeout(function(){if($('aa')){$('aa').scrollIntoView({behavior:'smooth',block:'center'});$('aa').focus();}},120);
+        setTimeout(function(){if($('aa')){$('aa').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});$('aa').focus();}},120);
         toast('已帶入品名，請輸入實際金額後按「新增支出」');
       }
     }
@@ -8987,7 +9070,7 @@ document.addEventListener('click',function(ev){
   else if(d.ecancel!==undefined){EDIT_EX=-1;DRAFT_IMGS.costEdit=[];re()}
   else if(d.esave!==undefined){
     var ei=+d.esave,en=$('een')?$('een').value.trim():'';if(!en)return;
-    EX.items[ei]={id:EX.items[ei].id,
+    EX.items[ei]={entryDate:EX.items[ei].entryDate,id:EX.items[ei].id,
       n:en,
       a:Math.max(0,+($('eea')&&$('eea').value)||0),
       c:$('eec')?$('eec').value:'TWD',
@@ -9084,7 +9167,7 @@ document.addEventListener('click',function(ev){
     switchView('info',false);
     setTimeout(function(){
       var det=$('advSettingsBox');if(det)det.open=true;
-      var box=$('aiReceiptSettingsBox');if(box)box.scrollIntoView({behavior:'smooth',block:'center'});
+      var box=$('aiReceiptSettingsBox');if(box)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
     },100);
   }
   else if(d.htax!==undefined){
@@ -9564,7 +9647,7 @@ document.addEventListener('change',async function(ev){
 });
 
 /* 司機全螢幕放大卡（支援民宿與任一行程站點／口袋名單） */
-var CURRENT_DRIVER_COPY='〒556-0006 大阪府大阪市浪速区日本橋東 3-15-3 榮-和inn 401';
+var CURRENT_DRIVER_COPY='〒556-0006 大阪府大阪市浪速区日本橋東 3-15-3 榮-和inn';
 function openDriverModal(placeOpt){
   var m=$('driverModal');if(!m)return;
   var custom=placeOpt&&typeof placeOpt==='object'&&placeOpt.name;
@@ -9577,10 +9660,10 @@ function openDriverModal(placeOpt){
     if($('driverSub'))$('driverSub').textContent=placeOpt.sub||'';
     if($('driverResetHotel'))$('driverResetHotel').hidden=false;
   }else{
-    CURRENT_DRIVER_COPY='〒556-0006 大阪府大阪市浪速区日本橋東 3-15-3 榮-和inn 401';
+    CURRENT_DRIVER_COPY='〒556-0006 大阪府大阪市浪速区日本橋東 3-15-3 榮-和inn';
     if($('driverZip'))$('driverZip').textContent='〒556-0006';
     if($('driverAddr'))$('driverAddr').innerHTML='大阪府大阪市浪速区<br>日本橋東 3-15-3';
-    if($('driverName'))$('driverName').textContent='榮-和inn 401';
+    if($('driverName'))$('driverName').textContent='榮-和inn';
     if($('driverSub'))$('driverSub').textContent='（日本橋・恵美須町・通天閣エリア）';
     if($('driverResetHotel'))$('driverResetHotel').hidden=true;
   }
@@ -9596,7 +9679,7 @@ if($('driverModal'))$('driverModal').addEventListener('click',function(ev){if(ev
 if($('btnCopyHotelHome'))$('btnCopyHotelHome').onclick=function(){copyText($('hotelAddr').textContent.trim(),'已複製住宿地址')};
 if($('btnNearQuick'))$('btnNearQuick').onclick=function(){
   switchView('wish',false);
-  setTimeout(function(){var el=$('nearRecBox');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},140);
+  setTimeout(function(){var el=$('nearRecBox');if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});},140);
 };
 
 /* 純白底黑字極簡高對比全螢幕大字卡（住宿地址／寄物櫃紀錄＋螢幕常亮 Wake Lock） */
@@ -9629,11 +9712,11 @@ function closeHiContrastModal(){if($('hiContrastModal'))$('hiContrastModal').hid
 function openHotelHiCard(){
   openHiContrastModal({
     kicker:'ACCOMMODATION · 宿泊先住所',
-    title:'榮-和inn 401',
+    title:'榮-和inn',
     code:'〒556-0006',
     main:'大阪府大阪市浪速区\n日本橋東3丁目15番3号',
-    sub:'3-15-3 Nipponbashihigashi, Naniwa-ku, Osaka\n電話：+81-90-2072-8632｜入住 1/3 16:00・退房 1/10 10:00 前',
-    copy:'〒556-0006 大阪府大阪市浪速区日本橋東3丁目15番3号 榮-和inn401'
+    sub:'3-15-3 Nipponbashihigashi, Naniwa-ku, Osaka｜入住 1/3 16:00・退房 1/10 10:00 前',
+    copy:'〒556-0006 大阪府大阪市浪速区日本橋東3丁目15番3号 榮-和inn'
   });
 }
 function openLockerHiCard(idx){
@@ -9718,7 +9801,7 @@ var JP_PHRASES=[
   {cat:'sos',zh:'我有藥物過敏（請告知藥師／醫師）',jp:'薬のアレルギーがあります。',kana:'くすり の あれるぎー が あります。',romaji:'Kusuri no arerugii ga arimasu.'},
   {cat:'sos',zh:'食物過敏：不吃蝦蟹／花生／蛋／奶／小麥',jp:'アレルギーがあります。えび・かに・ピーナッツ・卵・乳・小麦は食べられません。',kana:'あれるぎー が あります。えび・かに・ぴーなっつ・たまご・にゅう・こむぎ は たべられません。',romaji:'Arerugii ga arimasu. Ebi, kani, piinattsu, tamago, nyuu, komugi wa taberaremasen.'},
   {cat:'sos',zh:'飲食禁忌：請不要加牛肉／豬肉／酒精',jp:'牛肉・豚肉・アルコールは入れないでください。',kana:'ぎゅうにく・ぶたにく・あるこーる は いれないで ください。',romaji:'Gyuuniku, butaniku, arukooru wa irenaide kudasai.'},
-  {cat:'sos',zh:'請帶我回住宿地點（日本橋東 3-15-3）',jp:'〒556-0006 大阪市浪速区日本橋東3丁目15番3号 榮-和inn401',kana:'にっぽんばしひがし さんちょうめ じゅうごばん さんごう',romaji:'Nipponbashihigashi 3-15-3, Naniwa-ku, Osaka',note:'電話 +81-90-2072-8632'},
+  {cat:'sos',zh:'請帶我回住宿地點（日本橋東 3-15-3）',jp:'〒556-0006 大阪市浪速区日本橋東3丁目15番3号 榮-和inn',kana:'にっぽんばしひがし さんちょうめ じゅうごばん さんごう',romaji:'Nipponbashihigashi 3-15-3, Naniwa-ku, Osaka',note:'聯絡資訊請查看私人住宿票券'},
   {cat:'fitwait',useSize:true,zh:'請問這雙有 __SZ__ cm 可以試穿嗎？',jp:'すみません、こちらの __SZ__ センチはありますか？試着してもいいですか？',kana:'すみません、こちらの __SZ__ せんち は ありますか？ しちゃく しても いいですか？',romaji:'Sumimasen, kochira no __SZ__ senchi wa arimasu ka? Shichaku shitemo ii desu ka?',note:'上方可一鍵切換鞋碼 cm'},
   {cat:'fitwait',zh:'請問有大半號（+0.5 cm）或小半號嗎？',jp:'ハーフサイズ上（+0.5cm）、または下（-0.5cm）はありますか？',kana:'はーふさいず うえ、または した は ありますか？',romaji:'Haafu saizu ue (+0.5cm), matawa shita (-0.5cm) wa arimasu ka?'},
   {cat:'fitwait',zh:'尺寸剛好，請問有全新的庫存嗎？',jp:'サイズぴったりです。新しい在庫を出していただけますか？',kana:'さいず ぴったり です。あたらしい ざいこ を だして いただけますか？',romaji:'Saizu pittari desu. Atarashii zaiko o dashite itadakemasu ka?'},
@@ -10330,6 +10413,7 @@ function renderJpModal(){
       +'</button>';
   }).join('');
 }
+$('quickSos').onclick=()=>openJpModal('sos');
 function openJpModal(catOpt){
   if(catOpt)JP_CAT=catOpt;
   renderJpModal();
@@ -10816,13 +10900,19 @@ function renderAiChatChips(){
     [inTrip?'今天接下來怎麼走':'健檢 8 天動線',inTrip?('今天是 Day '+dNum+'，結合現在日本時間與天氣，接下來怎麼排最順？'):'根據我們目前的 8 天行程，哪一天走起來最累？動線或順序可以怎麼微調更順？'],
     ['關西雨備方案','結合 JMA 天氣與我們的口袋名單，若遇到下雨天該怎麼改室內備案？'],
     ['順路採購與免稅','幫我整理目前未買商品，適合排在哪幾天買、哪些店家快達免稅 ¥5,500？'],
-    ['民宿周邊宵夜','我們住榮-和inn401（日本橋東），晚上回民宿前周邊有什麼宵夜、超市或交通提醒？']
+    ['民宿周邊宵夜','我們住榮-和inn（日本橋東），晚上回民宿前周邊有什麼宵夜、超市或交通提醒？']
   ];
   box.innerHTML=list.map(function(it){
     return '<button type="button" data-aiq="'+E(it[1])+'">'+E(it[0])+'</button>';
   }).join('');
 }
 
+function redactTripText(value){
+  var s=String(value||'');
+  if(tripPass)s=s.split(tripPass).join('[已隱藏]');
+  LOCKER.forEach(function(x){if(x.code&&x.code.length>=3)s=s.split(x.code).join('[已隱藏]');});
+  return s.replace(/榮-和inn\s*\d+/gi,'榮-和inn').replace(/(?:密碼|PIN|確認碼|訂單編號|券號|預約編號)\s*[:：#]?\s*[\w-]+/gi,'[已隱藏]').replace(/https?:\/\/[^\s]*kkday[^\s]*/gi,'[已隱藏]');
+}
 function buildTripContextText(q){
   var lines=[];
   var nowJst=new Date(Date.now()+9*3600000);
@@ -10865,7 +10955,7 @@ function buildTripContextText(q){
   if(/費用|花費|花了|總額/.test(q))lines.push('旅費合計（含預計，台幣）'+EX.items.reduce((a,x)=>a+Math.round(x.a*(x.c==='JPY'?EX.rate:1)),0));
   if(/想去|推薦|美食/.test(q))lines.push(WISH.map(x=>x.n).join('、'));
   if(/想買|購物/.test(q))lines.push(BUY.filter(x=>!x.d).map(x=>x.n).join('、'));
-  return lines.join('\n');
+  return redactTripText(lines.join('\n'));
 }
 window.__buildTripContextText=buildTripContextText;
 
@@ -10913,7 +11003,7 @@ function execAiAction(msgIdx,actIdx){
   }else if(type==='add_expense'){
     var cur=String(a.currency||'JPY').toUpperCase()==='TWD'?'TWD':'JPY';
     var ex={n:String(a.name||a.label||'旅費支出').trim(),a:Math.max(0,+a.price||0),c:cur,s:0,m:String(a.note||'').trim()};
-    ex.id=crypto.randomUUID();EX.items.push(ex);var ei=EX.items.length-1;
+    ex.entryDate=tripEntryDate();ex.id=crypto.randomUUID();EX.items.push(ex);var ei=EX.items.length-1;
     sv('exp',EX);re();
     toastUndo('已記帳：'+ex.n+' '+(cur==='JPY'?'¥':'NT$')+ex.a,function(){EX.items.splice(ei,1);sv('exp',EX);re();});
   }else if(type==='open_map'){
@@ -10999,10 +11089,10 @@ async function sendAiChat(presetText){
   var imgToSend=AI_CHAT_IMG||'';
   var qRaw=String(presetText!==undefined?presetText:(inp?inp.value:'')).trim();
   if(!qRaw&&!imgToSend)return;
-  var q=qRaw||'請看這張圖片，結合我的關西行程給我實用建議';
+  var q=redactTripText(qRaw)||'請看這張圖片，結合我的關西行程給我實用建議';
   if(inp&&presetText===undefined)inp.value='';
   if(imgToSend)clearAiChatImg();
-  var prevHist=AI_CHAT.slice(-6).map(function(m){return{role:m.role==='user'?'user':'model',text:m.text};});
+  var prevHist=AI_CHAT.slice(-6).map(function(m){return{role:m.role==='user'?'user':'model',text:redactTripText(m.text)};});
   while(prevHist.length&&prevHist[0].role!=='user')prevHist.shift();
   var mySeq=++AI_CHAT_SEQ;
   AI_CHAT.push({role:'user',text:q,hasImg:!!imgToSend});
@@ -11192,6 +11282,57 @@ if($('btnPackReset'))$('btnPackReset').onclick=function(){
 };
 
 /* ⚡ 首頁「今日下一站」快捷卡 */
+function essentialGroups(){
+  return [
+    ['票券',TX.flatMap(getImgs)],
+    ['交通與行程',D.flatMap(day=>day.stops.flatMap(getImgs))],
+    ['寄物櫃與優惠券',LOCKER.concat(COUPONS).flatMap(getImgs)]
+  ];
+}
+async function inspectTravelPhotos(download){
+  var btn=$('preparePhotos'),hint=$('photoReport');
+  if(btn.disabled)return;
+  btn.disabled=true;
+  var lines=[],bad=0,checked=new Map(),groups=essentialGroups();
+  try{
+    for(var [name,items] of groups){
+      var all=[...new Set(items.filter(Boolean))],ready=0;
+      for(var u of all){
+        if(!checked.has(u)){
+          var id=photoId(u),data=null;
+          try{
+            if(id){
+              if(download)await privatePhoto(id);
+              data=await photoStore(id);
+            }else if(/^data:image\//.test(u)){
+              var stored=['itin','tix','locker','coupons'].some(k=>(localStorage.getItem(k)||'').includes(u));
+              if(stored||Object.values(DEF_IMGS).includes(u))data=u;
+            }
+            if(!data)throw Error('missing');
+            var pic=new Image();pic.src=data;await pic.decode();
+            checked.set(u,pic.naturalWidth>0);
+          }catch(e){checked.set(u,false);}
+        }
+        if(checked.get(u))ready++;else bad++;
+        hint.textContent=name+' · 已確認 '+ready+' / '+all.length+' 張可讀';
+      }
+      lines.push(name+' '+(all.length?ready+' / '+all.length:'無附圖'));
+    }
+    hint.textContent=lines.join('　')+(bad?'。部分圖片未保存或無法開啟，請解鎖後連網重試。':'。僅核對本機現有清單，請確認每張入場券都已加入。');
+    retryPhotos();
+  }finally{btn.disabled=false;}
+}
+$('preparePhotos').onclick=()=>inspectTravelPhotos(true);
+function destinationCity(){var i=getTripDayToday();return i===1?1:i===2?2:0;}
+function nextTiming(stop,day,idx){
+  var t=extractFirstClock(stop.tm);
+  if(!t||/最晚|之前|退房|開賣|前$/.test(stop.tm))return '';
+  var taiwan=(day===0&&idx<2)||(day===7&&idx===D[7].stops.length-1);
+  var now=new Date(Date.now()+(taiwan?8:9)*3600000);
+  var delta=clockToMin(t)-now.getUTCHours()*60-now.getUTCMinutes();
+  return '<p class="tk">'+uiIc('clock')+(taiwan?'台灣':'日本')+'時間 · '+(delta>0?'距預定時間 '+delta+' 分鐘':delta<0?'已過預定時間 '+(-delta)+' 分鐘':'已到預定時間')+'</p>';
+}
+
 function renderTodayCard(){
   var card=$('todayNextCard');if(!card)return;
   var diff=getTripDayToday();
@@ -11228,15 +11369,15 @@ function renderTodayCard(){
     var stopHasPin=typeof s.lat==='number'&&typeof s.lng==='number';
     var navHref=E(stopHasPin?N(s.lat+','+s.lng):N(s.q||s.n));
     var wxSnap='';
-    if(isMorningFocus&&typeof WX_CACHE!=='undefined'&&Array.isArray(WX_CACHE)&&WX_CACHE[0]&&WX_CACHE[0].current){
-      var wt=Math.round(WX_CACHE[0].current.temperature_2m);
-      var wf=WX_CACHE[0].current.apparent_temperature!=null?Math.round(WX_CACHE[0].current.apparent_temperature):wt;
+    if(isMorningFocus&&typeof WX_CACHE!=='undefined'&&Array.isArray(WX_CACHE)&&WX_CACHE[destinationCity()]&&WX_CACHE[destinationCity()].current){
+      var wt=Math.round(WX_CACHE[destinationCity()].current.temperature_2m);
+      var wf=WX_CACHE[destinationCity()].current.apparent_temperature!=null?Math.round(WX_CACHE[destinationCity()].current.apparent_temperature):wt;
       wxSnap='<p class="tk" style="margin-top:3px;color:var(--gold);font-weight:600">晨間氣溫 '+wt+'°C（體感 '+wf+'°C），記得備好保暖外套與 IC 卡</p>';
     }
     h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
       +'<div class="today-stop-name">'+(nextIdx+1)+'. '+E(s.n)+'</div>'
       +(s.tm?'<span class="pill-badge">'+E(s.tm)+'</span>':'')+'</div>'
-      +wxSnap
+      +(inTrip?nextTiming(s,dayIdx,nextIdx):'')+wxSnap
       +(s.note?'<p class="tk" style="margin-top:3px">'+E(s.note)+'</p>':'')
       +(s.hop?'<p class="tk" style="margin-top:3px;color:var(--acc);font-weight:600">'+uiIc('train')+' 往下一站：'+E(s.hop)+'</p>':'')
       +'<div class="today-acts">'
@@ -11283,7 +11424,7 @@ function openSortModal(focusIdx){
   if($('sortModal'))$('sortModal').hidden=false;
   if(typeof focusIdx==='number'&&focusIdx>=0){
     var targetRow=list.children[focusIdx];
-    if(targetRow&&targetRow.scrollIntoView)setTimeout(function(){targetRow.scrollIntoView({block:'center',behavior:'smooth'});},40);
+    if(targetRow&&targetRow.scrollIntoView)setTimeout(function(){targetRow.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});},40);
   }
 }
 var SORT_DRAG_CLEANUP=null;
@@ -11591,7 +11732,7 @@ async function runEstTimes(forceRefresh){
       var eCtrl=typeof AbortController!=='undefined'?new AbortController():null;
       var eTm=eCtrl?setTimeout(function(){eCtrl.abort()},35000):null;
       try{
-        var ep='你是日本關西自由行時間與交通估算師（住宿榮-和inn401 日本橋東）。依各站與 distToNextKm（-1代表未知）估算每站 stayMin(建議停留分鐘)、toNextMin(到下一站交通+步行分鐘，最後一站0)、toNextMode(簡短繁中交通方式與時間如「🚇 御堂筋線＋步行約 22 分」，最後一站空字串)、tip(簡短提醒最多22字，無則空字串)及整體 summary(最多42字)。日期：'+day.d+' '+day.t+'，出發：'+startClock+'。清單：'+JSON.stringify(payloadStops);
+        var ep='你是日本關西自由行時間與交通估算師（住宿榮-和inn 日本橋東）。依各站與 distToNextKm（-1代表未知）估算每站 stayMin(建議停留分鐘)、toNextMin(到下一站交通+步行分鐘，最後一站0)、toNextMode(簡短繁中交通方式與時間如「🚇 御堂筋線＋步行約 22 分」，最後一站空字串)、tip(簡短提醒最多22字，無則空字串)及整體 summary(最多42字)。日期：'+day.d+' '+day.t+'，出發：'+startClock+'。清單：'+JSON.stringify(payloadStops);
         var es={type:'OBJECT',properties:{summary:{type:'STRING'},items:{type:'ARRAY',items:{type:'OBJECT',properties:{index:{type:'INTEGER'},stayMin:{type:'INTEGER'},toNextMin:{type:'INTEGER'},toNextMode:{type:'STRING'},tip:{type:'STRING'}},required:['index','stayMin','toNextMin','toNextMode','tip']}}},required:['summary','items']};
         var gResp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent',{
           method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_KEY},
@@ -11712,10 +11853,7 @@ if($('planModal'))$('planModal').addEventListener('click',function(ev){
 
 /* 出發倒數 */
 function getTripDayToday(){
-  var now=new Date();
-  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  var start=new Date(2027,0,3);
-  return Math.round((today-start)/86400000);
+  return Math.floor((Date.now()+9*3600000-Date.UTC(2027,0,3))/86400000);
 }
 function updateCountdown(){
   var el=$('tripCountdown');if(!el)return;
@@ -11732,7 +11870,7 @@ function updateCountdown(){
 }
 
 /* 關西三城混合天氣系統（JMA 日本氣象廳 5km 無縫模式＋官方府縣預報＋16 日延伸） */
-var WX_CACHE=[],WX_FC_CITY=0,WX_OUTFIT_DAY=0;
+var WX_CACHE=[],WX_FC_CITY=destinationCity(),WX_OUTFIT_DAY=0;
 var JMA_AREA_CODES=['270000','260000','290000'];
 var TRIP_DATES={'2027-01-03':'Day 1','2027-01-04':'Day 2','2027-01-05':'Day 3','2027-01-06':'Day 4','2027-01-07':'Day 5','2027-01-08':'Day 6','2027-01-09':'Day 7','2027-01-10':'Day 8'};
 var WEEK_ZH=['日','一','二','三','四','五','六'];
@@ -11978,13 +12116,13 @@ function mergeJmaWeather(jmaArr,bmArr,bosaiArr){
     var bSlots=pickHourlySlots(b&&b.hourly);
     var hourlySlots=jSlots.length>=4?jSlots:(bSlots.length?bSlots:jSlots);
     var off=parseJmaBosai(Array.isArray(bosaiArr)?bosaiArr[i]:null);
-    out.push({
+    out[i]={
       current:cur,
       daily:daily,
       hourlySlots:hourlySlots,
       jmaOfficial:off,
       source:j&&j.current?(off?'jma+bosai':'jma'):'open-meteo'
-    });
+    };
   }
   return out;
 }
@@ -11994,7 +12132,9 @@ function renderWxList(list,cacheStamp){
   if(!wl||!Array.isArray(list)||!list.length)return;
   var valid=list.slice(0,3).filter(function(c){return c&&c.current&&c.daily&&Array.isArray(c.daily.temperature_2m_min)&&Array.isArray(c.daily.temperature_2m_max);});
   if(!valid.length)return;
-  WX_CACHE=valid;
+  WX_CACHE=Array.from({length:3},(_,i)=>valid.includes(list[i])?list[i]:null);
+  if(!WX_CACHE[WX_FC_CITY])WX_FC_CITY=WX_CACHE.findIndex(Boolean);
+  document.querySelectorAll('[data-wxcity]').forEach(b=>b.disabled=!WX_CACHE[+b.dataset.wxcity]);
   var srcLbl=$('wxSourceLbl');
   if(srcLbl){
     var s=valid[0].source||'jma';
@@ -12006,6 +12146,7 @@ function renderWxList(list,cacheStamp){
     stampTxt=isFinite(dt.getTime())?(' · 快取 '+(dt.getMonth()+1)+'/'+dt.getDate()+' '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0')):' · 快取';
   }
   wl.innerHTML=WX_CACHE.map(function(c,idx){
+    if(!c)return '<div class="wx-row">'+cities[idx]+' · 暫無資料</div>';
     var now=Math.round(c.current.temperature_2m);
     var feel=c.current.apparent_temperature!=null?Math.round(c.current.apparent_temperature):null;
     var wind=c.current.wind_speed_10m!=null?Math.round(c.current.wind_speed_10m):null;
@@ -12024,7 +12165,7 @@ function renderWxList(list,cacheStamp){
   if(typeof renderItinSunsetBar==='function'&&typeof D!=='undefined'&&Array.isArray(D)&&D[CUR])renderItinSunsetBar(CUR,D[CUR]);
   var hero=$('homeHero');
   if(hero&&WX_CACHE.length){
-    var wxSample=WX_CACHE[0];
+    var wxSample=WX_CACHE[destinationCity()]||{};
     var wc=Number(wxSample.current&&wxSample.current.weather_code)||0;
     var temp=Number(wxSample.current&&wxSample.current.temperature_2m);
     var isSnowWx=(wc>=71&&wc<=77)||wc===85||wc===86||(isFinite(temp)&&temp<=3);
@@ -12047,12 +12188,13 @@ function fetchKansaiWeather(manual){
   if(!wl)return;
   var cities=['大阪','京都','奈良'];
   var cachedWx=null;
-  try{cachedWx=JSON.parse(localStorage.getItem('osaka_wx_v3')||localStorage.getItem('osaka_wx_v2')||localStorage.getItem('osaka_wx_v1')||'null');}catch(_){}
+  try{cachedWx=JSON.parse(localStorage.getItem('osaka_wx_v4')||'null');}catch(_){}
   var hasSunArr=!!(cachedWx&&Array.isArray(cachedWx.list)&&cachedWx.list[0]&&cachedWx.list[0].daily&&Array.isArray(cachedWx.list[0].daily.sunrise)&&cachedWx.list[0].daily.sunrise.some(Boolean));
-  var wxFresh=cachedWx&&Array.isArray(cachedWx.list)&&cachedWx.list[0]&&cachedWx.list[0].current;
+  var wxFresh=cachedWx&&Array.isArray(cachedWx.list)&&cachedWx.list.some(x=>x&&x.current);
   var wxAge=(cachedWx&&cachedWx.savedAt)?(Date.now()-Number(cachedWx.savedAt)):Infinity;
   if(!manual&&wxFresh&&(!navigator.onLine||(hasSunArr&&wxAge<86400000))){
     renderWxList(cachedWx.list,cachedWx.savedAt||1);
+    if(wxAge<600000)return;
   }
   if(!navigator.onLine){
     if(!Array.isArray(WX_CACHE)||!WX_CACHE.length){
@@ -12079,9 +12221,9 @@ function fetchKansaiWeather(manual){
     var bosaiRaw=res[2]||[];
     var merged=mergeJmaWeather(jmaRaw,bmRaw,bosaiRaw);
     if(!merged.length)throw new Error('no weather');
-    try{localStorage.setItem('osaka_wx_v3',JSON.stringify({list:merged,savedAt:Date.now()}));}catch(_){}
-    renderWxList(merged,0);
-    if(manual)toast(merged[0].source==='jma+bosai'?'已更新 JMA 日本氣象廳 5km＋官方預報':'已更新關西即時天氣與 16 日預報');
+    try{localStorage.setItem('osaka_wx_v4',JSON.stringify({list:merged,savedAt:Date.now()}));}catch(_){}
+    renderWxList(merged,0);renderTodayCard();
+    if(manual)toast(merged[0]&&merged[0].source==='jma+bosai'?'已更新 JMA 日本氣象廳 5km＋官方預報':'已更新關西即時天氣與 16 日預報');
   }).catch(function(){
     if(!Array.isArray(WX_CACHE)||!WX_CACHE.length){
       if(wxFresh)renderWxList(cachedWx.list,cachedWx.savedAt||1);
@@ -12922,7 +13064,7 @@ if($('btnShareMyLoc'))$('btnShareMyLoc').onclick=function(){
     var la=+pos.coords.latitude.toFixed(6),ln=+pos.coords.longitude.toFixed(6);
     var distM=Math.round(distMeters(la,ln,HOTEL_POS[0],HOTEL_POS[1]));
     var dTxt=distM<1000?(distM+' 公尺'):((distM/1000).toFixed(1)+' 公里');
-    var msg='📍 我現在在這裡（點連結導航會合）：\nhttps://www.google.com/maps?q='+la+','+ln+'\n（距離 榮-和inn401 約 '+dTxt+'）';
+    var msg='📍 我現在在這裡（點連結導航會合）：\nhttps://www.google.com/maps?q='+la+','+ln+'\n（距離 榮-和inn 約 '+dTxt+'）';
     copyText(msg,'📍 已複製精準定位連結，快貼到 LINE 群組會合！');
     sfxPop(true);
   },function(){
@@ -12944,8 +13086,23 @@ try{rt();}catch(e){}
 try{re();}catch(e){}
 try{route();}catch(e){try{switchView('home',true);}catch(_){}}
 try{requestAnimationFrame(function(){moveBnavSlider(CUR_VIEW,true);});}catch(e){}
-if(GAS_URL)try{cloudPull(true).finally(function(){try{fetchFX(false);}catch(e){}});}catch(e){try{fetchFX(false);}catch(_){}}
-else try{fetchFX(false);}catch(e){}
+async function resumeTrip(){
+  var keys={itin:'D',chk2:'CK',tix:'TX',exp:'EX',wish:'WISH',buy:'BUY',seats:'SEATS',cover:'COVER',coupons:'COUPONS',locker:'LOCKER'};
+  var state={D,CK,TX,EX,WISH,BUY,SEATS,COVER,COUPONS,LOCKER},found=false,start=LOCAL_REV;
+  try{
+    for(var k of Object.keys(keys)){
+      var tag=localStorage.getItem('osaka.overflow.'+k);
+      if(!tag)continue;
+      var raw=await photoStore('draft:'+tag);
+      if(!raw||start!==LOCAL_REV)throw Error('本機暫存不完整，請先匯出備份');
+      state[keys[k]]=JSON.parse(raw);found=true;
+    }
+    if(found){applyPayloadToLocalState(state,getCloudBaseRev());markCloudDirty();}
+    if(GAS_URL)await cloudPull(true);
+  }catch(e){toast(e.message);}
+  finally{try{fetchFX(false);}catch(_){}}
+}
+resumeTrip();
 window.addEventListener('hashchange',function(){try{route();}catch(e){}});
 try{fetchKansaiWeather(false);}catch(e){}
 (function bindAsyncLeaflet(){
@@ -13169,13 +13326,13 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   if(tb){
     tb.addEventListener('click',function(ev){
       if(ev.target&&ev.target.closest&&ev.target.closest('button,a,input,label'))return;
-      window.scrollTo({top:0,behavior:'smooth'});
+      window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     });
   }
   function buildPrintBooklet(){
     var root=$('printBooklet');if(!root)return;
     var h='<h1>2027 關西大阪八日行｜旅帖手冊</h1>'
-      +'<p class="pb-meta">2027/01/03（日）– 2027/01/10（日）｜航班 CI176（15:25→19:10）／ CI177（20:10→22:45）｜住宿：榮-和inn401（〒556-0006 大阪市浪速區日本橋東 3-15-3｜1/3 16:00 起入住・1/10 10:00 前退房｜+81-90-2072-8632）</p>';
+      +'<p class="pb-meta">2027/01/03（日）– 2027/01/10（日）｜航班 CI176（15:25→19:10）／ CI177（20:10→22:45）｜住宿：榮-和inn（〒556-0006 大阪市浪速區日本橋東 3-15-3｜1/3 16:00 起入住・1/10 10:00 前退房）</p>';
     D.forEach(function(day,di){
       h+='<section class="pb-sec"><h2>Day '+(di+1)+'｜'+E(cleanDayTitle(day.t))+'（2027/'+E(day.d)+'）</h2>';
       (day.stops||[]).forEach(function(s,si){
@@ -13327,10 +13484,10 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     var dirty=(typeof isCloudDirty==='function')&&isCloudDirty();
     if(b){
       b.classList.toggle('dirty',!!dirty);
-      b.classList.toggle('ok',!dirty);
-      b.title=dirty?'有尚未上傳至雲端的修改，點擊立即同步':'已與 Google 雲端同步';
+      b.classList.toggle('ok',!!tripPass&&!dirty);
+      b.title=!tripPass?'解鎖私人雲端':dirty?'有尚未上傳至雲端的修改，點擊立即同步':'已與 Google 雲端同步';
     }
-    if(tx&&!CLOUD_BUSY)tx.textContent=dirty?'未同步':'同步';
+    if(tx&&!CLOUD_BUSY)tx.textContent=!tripPass?'解鎖':dirty?'未同步':'同步';
     if(qDot&&!qDot.classList.contains('ok-flash')){
       qDot.classList.toggle('amber',!!dirty&&!navigator.onLine);
     }
@@ -13369,20 +13526,20 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     }
     var persisted='標準';
     if(navigator.storage&&navigator.storage.persisted){
-      try{persisted=(await navigator.storage.persisted())?'已鎖定防清除':'標準';}catch(_){}
+      try{persisted=(await navigator.storage.persisted())?'已啟用持久儲存':'標準';}catch(_){}
     }
     g.innerHTML=''
       +'<div class="health-stat"><small>離線快取版本</small><b>'+E(swVer)+'</b></div>'
-      +'<div class="health-stat"><small>離線圖片 / 地圖磚</small><b>'+cacheImgs+' 張 / '+cacheTiles+' 塊</b></div>'
+      +'<div class="health-stat"><small>一般圖片 / 地圖磚</small><b>'+cacheImgs+' 張 / '+cacheTiles+' 塊</b></div>'
       +'<div class="health-stat"><small>本機空間（'+lsKeys+' 筆）</small><b>'+lsKb+' KB ('+pct+'%)</b></div>'
       +'<div class="health-stat"><small>瀏覽器保護狀態</small><b>'+E(persisted)+'</b></div>';
     if(bar)bar.style.width=pct+'%';
     if(hint){
       var dirty=(typeof isCloudDirty==='function')&&isCloudDirty();
-      hint.textContent=(pct>=75?'注意：本機空間偏高，建議匯出備份或減少未同步截圖。':(dirty?'提醒：目前有尚未同步的本機修改，連網後請點「立即上傳」。':'狀態良好！離線可安心查看行程、票券、住宿與急救日語卡。'));
+      hint.textContent=(pct>=75?'注意：本機空間偏高，建議匯出備份或減少未同步截圖。':(dirty?'提醒：目前有尚未同步的本機修改，連網後請點「立即上傳」。':'本機用量為估算值。請另行確認上方圖片及離線版本。'));
     }
   }
-  if($('btnHealthRefresh'))$('btnHealthRefresh').onclick=function(){haptic(6);renderOfflineHealth();toast('已完成離線與空間體檢');};
+  if($('btnHealthRefresh'))$('btnHealthRefresh').onclick=function(){haptic(6);renderOfflineHealth();inspectTravelPhotos(false);};
   setTimeout(renderOfflineHealth,1200);
 
   /* #2 退稅託運前 5 項自檢清單（Day 8 與資訊頁雙向同步） */
@@ -13430,7 +13587,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     var hits=[];
     function add(kind,cls,title,sub,act){hits.push({kind:kind,cls:cls,title:title,sub:sub,act:act});}
     if(!q){
-      add('快捷','gold','榮-和inn401 住宿資訊','1/3 16:00 起入住｜1/10 10:00 前退房｜+81-90-2072-8632',{tab:'info'});
+      add('快捷','gold','榮-和inn 住宿資訊','1/3 16:00 起入住｜1/10 10:00 前退房',{tab:'info'});
       add('快捷','warn','2026/11 退稅新制與 T1 4F 檢核','B/E 島機台、>100ml 液體先驗後託運',{tab:'day',day:D.length-1});
       add('快捷','','急救・遺失・過敏日語大字卡','離線可用・一鍵全螢幕＋語音',{tab:'jp',cat:'sos'});
       add('快捷','','8 天行程衝突與風險健檢','掃描退房時間、機場緩衝與訂票缺口',{tab:'audit'});
@@ -13463,8 +13620,8 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
         var hay=((p.zh||'')+' '+(p.jp||'')+' '+(p.romaji||'')+' '+(p.note||'')).toLowerCase();
         if(hay.indexOf(q)>=0)add('日語',p.cat==='sos'?'warn':'',p.zh,p.jp,{tab:'jpCard',item:p});
       });
-      if('榮-和inn401 住宿 退房 入住 電話 556-0006 10:00 16:00 ci176 ci177 航班 退稅 機場'.indexOf(q)>=0||'住宿'.indexOf(q)>=0||'航班'.indexOf(q)>=0){
-        add('資訊','gold','住宿・航班・退稅資訊','榮-和inn401／CI176／CI177／2026 退稅攻略',{tab:'info'});
+      if('榮-和inn 住宿 退房 入住 電話 556-0006 10:00 16:00 ci176 ci177 航班 退稅 機場'.indexOf(q)>=0||'住宿'.indexOf(q)>=0||'航班'.indexOf(q)>=0){
+        add('資訊','gold','住宿・航班・退稅資訊','榮-和inn／CI176／CI177／2026 退稅攻略',{tab:'info'});
       }
     }
     if(!hits.length){
@@ -13497,7 +13654,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
         setTimeout(function(){
           var nodes=document.querySelectorAll('#day .stop-card,#day .tl-item');
           var target=nodes[a.idx];
-          if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('gs-flash');setTimeout(function(){target.classList.remove('gs-flash');},1700);}
+          if(target){target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});target.classList.add('gs-flash');setTimeout(function(){target.classList.remove('gs-flash');},1700);}
         },220);
       }
     }else if(a.tab==='wish'){
@@ -13532,15 +13689,15 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     if(D[0]){
       var d1Txt=(D[0].stops||[]).map(function(s){return (s.n||'')+' '+(s.tm||'')+' '+(s.note||'');}).join(' ');
       if(/19:10/.test(d1Txt)&&/16:00/.test(d1Txt)){
-        pushIssue('info','Day 1 晚班抵達入住提醒','CI176 預計 19:10 抵關西機場，抵達榮-和inn401 約 21:00–21:30，建議先向房東確認自助入住／取鑰匙流程。',0);
+        pushIssue('info','Day 1 晚班抵達入住提醒','CI176 預計 19:10 抵關西機場，抵達榮-和inn 約 21:00–21:30，建議先向房東確認自助入住／取鑰匙流程。',0);
       }
     }
     // 2. 檢查 Day 8 退房 10:00 vs 拿行李 13:07
     var d8=D[D.length-1];
     if(d8&&Array.isArray(d8.stops)){
       var d8Txt=d8.stops.map(function(s){return (s.n||'')+' '+(s.tm||'')+' '+(s.note||'');}).join(' ');
-      if(/10:00/.test(d8Txt)&&/拿行李/.test(d8Txt)){
-        pushIssue('warn','Day 8 退房與拿行李時間衝突','退房時間為 10:00 前，但行程排在 13:07 才回住宿拿行李。請先向民宿確認是否可寄放行李，或改放惠美須町／難波車站寄物櫃。',D.length-1);
+      if(/10:00/.test(d8Txt)&&/拿行李/.test(d8Txt)&&!/已確認可寄放|已安排寄物櫃/.test(d8Txt)){
+        pushIssue('warn','Day 8 退房與拿行李時間衝突','退房時間為 10:00 前，但行程排在 13:07 才回住宿拿行李。確認後請在該站備註填寫「已確認可寄放」或「已安排寄物櫃」。',D.length-1);
       }
       if(!/16:30|17:00/.test(d8Txt)){
         pushIssue('warn','Day 8 機場報到緩衝提醒','2026/11 退稅新制需先於 T1 4F 辦海關確認再掛行李，建議 16:30–17:00 抵達機場。',D.length-1);
@@ -13633,8 +13790,12 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     else switchView(act,false);
   });
   updateSprintCard();
-  setInterval(updateSprintCard,60000);
-  if(!isCloudDirty())try{captureCloudBaseSnap();}catch(_){}
+  setInterval(function(){
+    if(document.hidden)return;
+    updateSprintCard();
+    if(CUR_VIEW==='home'&&!$('todayNextCard').contains(document.activeElement))renderTodayCard();
+  },60000);
+  try{if(!isCloudDirty()&&!Object.keys(SYNC_KEYS).some(k=>localStorage.getItem('osaka.overflow.'+k)))captureCloudBaseSnap();}catch(_){}
 
   /* #13 首頁「每日出門」自動重置快檢條（依日本時間過午夜自動歸零） */
   var DAILY_OUT_ITEMS=[
@@ -13731,7 +13892,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
           var dt=b.savedAt?new Date(b.savedAt).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'未知時間';
           return '<div class="bkp-row">'
             +'<div class="bkp-meta"><b>'+E(dt)+'　Rev #'+(b.rev||0)+'（'+(b.sizeKb||1)+' KB）</b><small>'+E(b.summary||'自動備份快照')+'</small></div>'
-            +'<button class="btn-sm sec" type="button" data-restore-bkp="'+E(b.id)+'" data-restore-dt="'+E(dt)+'">還原此版</button>'
+            +'<button class="btn-sm sec" type="button" data-restore-bkp="'+E(b.id)+'" data-restore-summary="'+E(b.summary||'')+'" data-restore-dt="'+E(dt)+'">還原此版</button>'
             +'</div>';
         }).join('');
       }
@@ -13748,7 +13909,8 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     if(isCloudDirty()){toast('請先完成同步再還原');return;}
     var restoreRev=LOCAL_REV;
     var fid=b.getAttribute('data-restore-bkp'),dt=b.getAttribute('data-restore-dt')||'該時間點';
-    if(!confirm('確定要還原到「'+dt+'」的雲端備份版本嗎？\n\n（系統會先自動把目前版本存成新快照，還原後仍可再切回來）'))return;
+    var compare='目前有 '+D.reduce((n,d)=>n+d.stops.length,0)+' 站、'+TX.length+' 張票券、'+EX.items.length+' 筆支出。\n備份內容 '+b.dataset.restoreSummary+'\n';
+    if(!confirm(compare+'確定要還原到「'+dt+'」的雲端備份版本嗎？\n\n（系統會先自動把目前版本存成新快照，還原後仍可再切回來）'))return;
     haptic(10);
     b.disabled=true;b.textContent='還原中…';
     CLOUD_BUSY=true;
@@ -13857,7 +14019,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
         var labelMap={rain:'突然下雨',queue:'排隊太久',tired:'腳痠想休息'};
         var jstNow=new Date(Date.now()+9*3600000);
         var hhmm=String(jstNow.getUTCHours()).padStart(2,'0')+':'+String(jstNow.getUTCMinutes()).padStart(2,'0');
-        var wxTxt=(typeof WX_CACHE!=='undefined'&&Array.isArray(WX_CACHE)&&WX_CACHE[0]&&WX_CACHE[0].jmaOfficial)?(WX_CACHE[0].jmaOfficial.weather+(WX_CACHE[0].jmaOfficial.hasAlert?'（JMA 警報）':'')):'冬季常態';
+        var wxTxt=(typeof WX_CACHE!=='undefined'&&Array.isArray(WX_CACHE)&&WX_CACHE[destinationCity()]&&WX_CACHE[destinationCity()].jmaOfficial)?(WX_CACHE[destinationCity()].jmaOfficial.weather+(WX_CACHE[destinationCity()].jmaOfficial.hasAlert?'（JMA 警報）':'')):'冬季常態';
         var curStops=((D[CUR]&&D[CUR].stops)||[]).map(function(s){return (s.tm?s.tm+' ':'')+s.n;}).join(' → ');
         var wishSample=(WISH||[]).slice(0,10).map(function(w){return w.n+'('+w.a+'/'+w.c+')';}).join('、');
         var prompt='【一鍵救場：'+(labelMap[kind]||kind)+'】目前日本時間 '+hhmm+'，天氣：'+wxTxt+'。今日 Day '+(CUR+1)+' 原訂：'+curStops+'。口袋名單參考：'+wishSample+'。\n請直接給我：1) 下半天替換走法（優先室內／省力／免排隊），2) 1 句給店員看的自然日文（附中文）。';
