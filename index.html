@@ -5574,6 +5574,7 @@ function renderQuickPassesHtml(dayIdx){
   }).join('')+'</div>';
 }
 function openQuickPass(txIdx){
+  if(window.groupPass55&&window.groupPass55(txIdx))return;
   var tx=TX[txIdx];if(!tx)return;
   var imgs=getImgs(tx).map(safeImgSrc).filter(Boolean);
   var codes=extractCodes(tx.d);
@@ -5946,13 +5947,23 @@ function normalizeAllState(){
         var nm=String(st.n||'未命名景點');
         var o={n:nm,q:String(st.q||nm),tm:String(st.tm||''),note:String(st.note||'').replace(/20:10\s*登機/g,'20:10 起飛'),hop:String(st.hop||''),mapUrl:String(st.mapUrl||''),lat:la,lng:ln,done:!!st.done};
         if(typeof st.hard==='boolean')o.hard=st.hard;
+        if(typeof st.original55==='string')o.original55=st.original55;
+        if(Number.isFinite(st.arrival55))o.arrival55=st.arrival55;
+        if(st.skip55)o.skip55=true;
+        if(typeof st.wasDone55==='boolean')o.wasDone55=st.wasDone55;
         for(const k of ['storagePlace','storageDetail','pickupTime'])if(typeof st[k]==='string')o[k]=st[k];
         if(VALID_PAY_MODES.indexOf(st.pay)>=0)o.pay=st.pay;
         if(Array.isArray(st.imgs)&&st.imgs.length)o.imgs=st.imgs.filter(function(u){return typeof u==='string'&&u;});
         else if(typeof st.img==='string'&&st.img)o.imgs=[st.img];
         return o;
       });
-      return{d:String(day.d||fb.d),t:String(day.t||fb.t),stops:stops};
+      const result={d:String(day.d||fb.d),t:String(day.t||fb.t),stops:stops};
+      const m=day.meeting55;
+      if(m&&typeof m.place==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(m.time)&&Array.isArray(m.seen)){
+        result.meeting55={...m,seen:m.seen.filter(i=>[0,1,2].includes(i))};
+      }
+      if(day.shift55&&Array.isArray(day.shift55.arrival)&&day.shift55.arrival.length===stops.length)result.shift55=day.shift55;
+      return result;
     });
   }
   if(!Array.isArray(CK))CK=DEF_CK();
@@ -5967,6 +5978,8 @@ function normalizeAllState(){
   else TX=TX.filter(function(t){return t&&typeof t==='object';}).map(function(t){
     var o={t:fixLegacyName(t.t||'未命名票券'),g:String(t.g||'待訂'),d:fixLegacyName(t.d||'')};
     if(t.used)o.used=true;
+    if(typeof t.bundle55==='string')o.bundle55=t.bundle55.slice(0,48);
+    if(/^[012]$/.test(String(t.owner55)))o.owner55=String(t.owner55);
     if(/^2027-01-(?:0[3-9]|10)$/.test(String(t.slotDay||'')))o.slotDay=String(t.slotDay);
     if(/^\d{2}:\d{2}$/.test(String(t.slotTime||'')))o.slotTime=String(t.slotTime);
     if(/^\d{2}:\d{2}$/.test(String(t.slotEnd||'')))o.slotEnd=String(t.slotEnd);
@@ -6350,6 +6363,7 @@ function getJstNowParts(overrideMs){
 window.__getJstNowParts=getJstNowParts;
 
 function parseStopStartMin(s){
+  if(s&&Number.isFinite(s.arrival55))return s.arrival55;
   var raw=String((s&&s.tm)||'').replace(/：/g,':');
   var m=/(\d{1,2}):(\d{2})/.exec(raw);
   if(m)return parseInt(m[1],10)*60+parseInt(m[2],10);
@@ -6483,6 +6497,7 @@ function dayPanel51(){
   panel.hidden=false;
 }
 function renderDay(opts){
+  if(window.drawJourney55)window.drawJourney55();
   dayPanel51();
   var x=D[CUR];
   renderBagPlan();
@@ -6508,7 +6523,7 @@ function renderDay(opts){
   const jump=$('next52');
   if(jump){
     jump.hidden=!focusStop;
-    jump.textContent=focusStop?'下一站　'+(focusStop.tm||'')+'　'+focusStop.n:'';
+    jump.textContent=focusStop?'下一站　'+(Number.isFinite(focusStop.arrival55)?minToClock(focusStop.arrival55):focusStop.tm||'')+'　'+focusStop.n:'';
     jump.onclick=()=>document.querySelector('#day [data-stopidx="'+firstTodoIdx+'"]')?.scrollIntoView({block:'center'});
   }
   if($('itinSub'))$('itinSub').textContent='2027/'+x.d+'｜已完成 '+doneCnt+'/'+x.stops.length+' 站　點「已訪」可打勾記錄';
@@ -6529,7 +6544,7 @@ function renderDay(opts){
     var skipStopCopy=/^住宿出發$|^住宿拿行李$|^包車前往高雄機場$/.test(String(s.n||'').trim());
     var tlCls='tl-item'+(isDone?' visited':'')+(isPast?' tl-past':'')+(isNow?' tl-now':(k===firstTodoIdx?' is-next':''))+(doAnim?' tl-enter':'')+(popIdx===k?' just-popped':'');
     var tlSty=doAnim?(' style="--i:'+Math.min(k,7)+'"'):'';
-    var tmLabel=s.tm||(isHard?'嚴守時段':'');
+    var tmLabel=s.skip55?"略過 · "+s.n:Number.isFinite(s.arrival55)?minToClock(s.arrival55):s.tm||(isHard?'嚴守時段':'');
     var tmBadge=tmLabel?('<span class="pill-badge'+(isHard?' hard-tm':'')+'"'+(isHard?' title="硬時間節點，請勿延誤"':'')+'>'+(isHard?uiIc('clock'):'')+E(tmLabel)+'</span>'):'';
     var vSealTxt=isDone?'已訪':(isNow?'進行':(isHard?'必守':('第'+(k+1)+'站')));
     var vSealHtml='<span class="v-seal'+(isHard&&!isDone?' warn':(isNow?' live':''))+'" aria-hidden="true">'+vSealTxt+'</span>';
@@ -7489,6 +7504,7 @@ window.__refreshTxSlotTimers=function(){
 };
 $('sortTickets').onchange=()=>rt();
 function rt(overrideMs){
+  if(window.drawTickets55)window.drawTickets55();
   $('checkTix').onclick=openMissing;
   var stay=TX.find(x=>/住宿.*榮-和inn/.test(x.t));
   var tel=stay&&String(stay.d).match(/(?:電話|TEL)[：: ]*([+]?[0-9-]{9,19})/i);
@@ -8286,6 +8302,7 @@ function matchBuy(b){
   return true;
 }
 function rb(){
+  if(window.drawShops55)window.drawShops55();
   var listEl=$('buyList'),progEl=$('buyProg'),barEl=$('buyBar'),sumEl=$('buySum');
   if(!listEl)return;
   var doneCnt=BUY.filter(function(b){return!!b.d}).length;
@@ -9000,10 +9017,19 @@ function smartMergeCloudState(srv){
       var mStops=mergeArray3Way(bsStops,ldDay.stops,svDay.stops,
         function(st){return normMergeKey(st.n)+'|'+normMergeKey(st.q||st.n);}
     );
-      mergedD.push({d:ldDay.d||svDay.d,t:ldDay.t||svDay.t,stops:mStops});
+      const baseDay=base.D[di];
+      const mergedDay={...svDay,d:ldDay.d||svDay.d,t:ldDay.t||svDay.t,stops:mStops};
+      mergedDay.shift55=mergeValue(baseDay.shift55,ldDay.shift55,svDay.shift55,'延誤');
+      const local=ldDay.meeting55,remote=svDay.meeting55;
+      if(local&&remote&&local.version===remote.version){
+        mergedDay.meeting55={...remote,seen:[...new Set([...local.seen,...remote.seen])]};
+      }else if(local?.version===baseDay.meeting55?.version)mergedDay.meeting55=remote;
+      else if(remote?.version===baseDay.meeting55?.version)mergedDay.meeting55=local;
+      else throw Error('集合資訊有兩份修改');
+      mergedD.push(mergedDay);
     }
     var mBuy=mergeArray3Way(base?base.BUY:null,BUY,srv.BUY,
-      function(x){return normMergeKey(x.n)+'|'+normMergeKey(x.shop);}
+      function(x){return normMergeKey(x.n)+'|'+normMergeKey(x.shop)+'|'+normMergeKey(x.who);}
     );
     var mWish=mergeArray3Way(base?base.WISH:null,WISH,srv.WISH,
       function(x){return normMergeKey(x.n)+'|'+normMergeKey(x.a);}
@@ -15673,5 +15699,370 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     daily.animate([{boxShadow:'inset 0 0 0 2px var(--gold)',backgroundColor:'var(--gold-soft)'},{boxShadow:'none',backgroundColor:'var(--card)'}],620);
   },true);
 })();
-</script></body>
+</script><style>
+.journey55{margin:12px auto;padding:12px 14px;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}
+.journey55 summary{cursor:pointer;font-weight:600}
+.journey55 :is(button,input,select){max-width:100%;min-height:44px;margin:4px 2px;white-space:normal;box-sizing:border-box}
+.journey55 button{height:auto}
+.journey55 p{margin:6px 0;line-height:1.6}
+</style>
+<script>
+(function journeyTools(){
+  const make=(tag,label='')=>{
+    const element=document.createElement(tag);
+    element.textContent=label;
+    return element;
+  };
+  function button(label,action){
+    const element=make('button',label);
+    element.type='button';
+    element.className='btn-sm sec';
+    element.onclick=action;
+    return element;
+  }
+  function panel(anchor,title){
+    const box=make('details');
+    box.className='panel journey55';
+    box.append(make('summary',title));
+    anchor.before(box);
+    return box;
+  }
+  const meeting=panel($('homeHero'),'集合資訊');
+  $('homeHero').after(meeting);
+  const agenda=panel($('delayResult').closest('details'),'今日調整與集合');
+  const passes=panel($('tixManualFold'),'三人快速亮票');
+  const shopping=panel($('buySearch').parentElement,'店家清單與優惠券');
+  const people=['旅伴一','旅伴二','旅伴三'];
+  let me=Number(localStorage.getItem('tripSlot55')??-1);
+  const identity=make('select');
+  identity.ariaLabel='這支手機的旅伴';
+  identity.add(new Option('選擇本人','-1'));
+  people.forEach((name,i)=>identity.add(new Option(name,i)));
+  identity.value=me;
+  identity.onchange=()=>{
+    me=Number(identity.value);
+    localStorage.setItem('tripSlot55',me);
+    refresh();
+  };
+  const passList=make('div');
+  passes.append('這支手機 ',identity,passList);
+  function saveDay(day){
+    sv('itin',D);
+    renderDay();renderTodayCard();
+    refresh();
+  }
+  function drawDay(){
+    const day=D[CUR],m=day.meeting55;
+    agenda.replaceChildren(make('summary','今日調整與集合'));
+    const place=make('input'),time=make('input');
+    place.placeholder='集合地標與出口';
+    place.value=m?.place||'';
+    time.type='time';
+    time.value=m?.time||'';
+    const landmark=make('select');
+    landmark.add(new Option('選擇行程或寄物櫃照片',''));
+    for(const item of [...day.stops,...LOCKER]){
+      const img=getImgs(item)[0];
+      if(img&&photoId(img))landmark.add(new Option(item.n||item.title||'寄物櫃',img));
+    }
+    if(m?.image)landmark.value=m.image;
+    landmark.onchange=()=>{if(landmark.value)place.value=landmark.selectedOptions[0].text};
+    agenda.append(place,time,landmark,button('設定集合',()=>{
+      if(!place.value.trim()||!time.value)return toast('請填寫地點與時間');
+      if(m?.place===place.value.trim()&&m.time===time.value&&(m.image||'')===landmark.value)return;
+      day.meeting55={place:place.value.trim(),time:time.value,seen:[],image:landmark.value,changed:Date.now(),version:crypto.randomUUID()};
+      saveDay(day);
+    }));
+    const now=Date.now()+9*3600000;
+    const next=D.findIndex((d,i)=>d.meeting55&&Date.parse('2027-01-'+String(i+3).padStart(2,'0')+'T'+d.meeting55.time+':00Z')>now);
+    meeting.hidden=next<0;
+    meeting.replaceChildren();
+    function card(box,d,i){
+      const info=d.meeting55;
+      box.append(make('p','1/'+(i+3)+' '+info.time+'　'+info.place),make('p',people.map((n,k)=>n+(info.seen.includes(k)?' 已看到':' 待確認')).join(' · ')));
+      const photo=info.image;
+      if(photo)box.append(button('地標照片',()=>openImgViewer([{src:safeImgSrc(photo),cap:info.place}],0)));
+      box.append(make('p',isCloudDirty()?'本機待同步':'已儲存 · '+new Date(info.changed||Date.now()).toLocaleTimeString('zh-TW',{timeZone:'Asia/Tokyo'})));
+      if(me<0){
+        for(const [k,name] of people.entries())box.append(button('我是'+name,()=>{
+          identity.value=k;identity.onchange();
+        }));
+        return;
+      }
+      if(!info.seen.includes(me))box.append(button(people[me]+' 已看到',()=>{
+        if(D[i].meeting55?.version!==info.version)return refresh();
+        info.seen.push(me);
+        saveDay(d);
+      }));
+    }
+    if(next>=0){
+      meeting.append(make('summary','下次集合'));
+      meeting.open=true;
+      card(meeting,D[next],next);
+    }
+    if(m)card(agenda,day,CUR);
+    const first=day.stops.findIndex(s=>!s.done&&parseStopStartMin(s)!=null);
+    showShift(day);
+    const fixedStop=day.stops.find(s=>!s.done&&isHardTimeStop(CUR,s)&&parseStopStartMin(s)!=null);
+    if(fixedStop){
+      const idx=day.stops.indexOf(fixedStop);
+      const prev=day.stops[idx-1];
+      const hop=String(prev?.hop||'').match(/(?:(\d+)\s*小時)?\s*(\d+)\s*分/);
+      const travel=CUR_EST?.dayIdx===CUR?CUR_EST.items[idx-1]?.toNextMin:null;
+      const mins=travel??(hop?60*Number(hop[1]||0)+Number(hop[2]):null);
+      agenda.append(make('p',fixedStop.n+' · '+(mins==null?'交通時間待確認':'最晚 '+minToClock(parseStopStartMin(fixedStop)-mins-10)+' 從前站出發（含 10 分緩衝）')));
+    }
+    if(first<0)return;
+    agenda.append(button('回報延誤並同步',()=>{
+      const late=Math.min(720,Math.max(0,Math.round(Number($('delayMin').value)||0)));
+      if(!Number.isFinite(late)||!late)return toast('請先輸入延誤分鐘');
+      if(day!==D[CUR])return refresh();
+      applyShift(day,recover(day,late,first));
+      $('delayMin').value=0;
+    }));
+  }
+  function recover(day,late,first,skip=-1){
+    const stops=day.stops;
+    const target=day.meeting55&&clockToMin(day.meeting55.time)>parseStopStartMin(stops[first])?clockToMin(day.meeting55.time):Infinity;
+    const original=stops.map(s=>parseStopStartMin({...s,arrival55:null,tm:s.original55??s.tm}));
+    const fixed=stops.findIndex((s,i)=>i>=first&&original[i]!=null&&(isHardTimeStop(CUR,s)||/預約|指定時間|入場時段/.test(s.n+' '+s.note)));
+    const deadline=Math.min(fixed<0?Infinity:original[fixed],target);
+    const est=CUR_EST?.dayIdx===CUR?CUR_EST.items:null;
+    const prior=day.shift55;
+    const cuts={...prior?.cuts};
+    const skipped=[...(prior?.skipped||[])];
+    if(skip>=0&&!skipped.includes(skip))skipped.push(skip);
+    const stays=stops.map((s,i)=>{
+      const range=String(s.original55??s.tm).match(/(\d?\d:\d\d)\s*[-~～至–]\s*(\d?\d:\d\d)/);
+      return prior?.stays?.[i]??(range?Math.max(0,clockToMin(range[2])-clockToMin(range[1])):Number(est?.[i]?.stayMin)||0);
+    });
+    const arrival=original.slice();
+    const flexible=[];
+    let delay=late+(prior?.offsets?.[first]||0);
+    let needed=0,anchor=-1;
+    for(let i=first;i<stops.length;i++){
+      const start=original[i];
+      if(start==null)continue;
+      if(start>=deadline){anchor=i;needed=Math.max(0,start+delay-deadline);break}
+      arrival[i]=start+delay;
+      const s=stops[i];
+      if(skipped.includes(i))delay=Math.max(0,delay-stays[i]);
+      else{
+        delay=Math.max(0,delay-(cuts[i]||0));
+        if(/逛街|自由購物|散步|自由逛/.test(s.n)&&!/轉乘|轉車|用餐|步行至|預約/.test(s.n)&&stays[i])flexible.push(i);
+      }
+    }
+    if(anchor<0&&Number.isFinite(deadline)){
+      const i=arrival.findLastIndex(v=>v!=null);
+      if(i>=first)needed=Math.max(0,arrival[i]+stays[i]-(cuts[i]||0)-deadline);
+    }
+    for(const i of flexible){
+      if(!needed)break;
+      const cut=Math.min(needed,Math.max(0,Math.floor(stays[i]/3)-(cuts[i]||0)));
+      cuts[i]=(cuts[i]||0)+cut;
+      needed-=cut;
+      for(let k=i+1;k<(anchor<0?stops.length:anchor);k++)if(arrival[k]!=null)arrival[k]=Math.max(original[k],arrival[k]-cut);
+    }
+    const offsets=arrival.map((v,i)=>v==null?0:v-original[i]);
+    return {first,late,cuts,stays,skipped,offsets,arrival,needed,deadline:Number.isFinite(deadline)?deadline:null,flexible};
+  }
+  function applyShift(day,shift){
+    day.shift55=shift;
+    day.stops.forEach((s,i)=>{
+      if(i<shift.first||shift.arrival[i]==null)return;
+      s.original55??=s.tm;
+      s.wasDone55??=!!s.done;
+      if(shift.skipped.includes(i)){s.skip55=true;s.done=true;return}
+      s.arrival55=shift.arrival[i];
+      const start=minToClock(s.arrival55);
+      s.tm=String(s.original55||'').replace(/\d?\d[:：]\d\d(?:\s*[-~～至–]\s*\d?\d[:：]\d\d)?/,v=>v.length>5?start+'–'+minToClock(s.arrival55+shift.stays[i]-(shift.cuts[i]||0)):start);
+    });
+    saveDay(day);
+  }
+  function showShift(day){
+    const shift=day.shift55;
+    if(!shift)return;
+    for(let i=shift.first;i<day.stops.length;i++){
+      const s=day.stops[i];
+      const cut=shift.cuts[i];
+      agenda.append(make('p',(s.skip55?'略過':shift.arrival[i]==null?'時間待確認':minToClock(shift.arrival[i]))+' '+s.n+(cut?' · 縮短 '+cut+' 分':'')));
+    }
+    if(shift.needed){
+      agenda.append(make('p','預計晚 '+shift.needed+' 分 · 選擇略過一站（交通按原估時）'));
+      for(const i of shift.flexible){
+        const trial=recover({...day,shift55:{...shift,offsets:[]}},shift.late,shift.first,i);
+        agenda.append(button(day.stops[i].n+' · 省 '+(shift.needed-trial.needed)+' 分 · '+minToClock(shift.deadline+trial.needed)+(trial.needed?' 晚 '+trial.needed+' 分':' 可趕上'),()=>{
+          if(D[CUR]!==day||day.shift55!==shift)return refresh();
+          applyShift(day,trial);
+        }));
+      }
+    }
+    agenda.append(button('復原原訂時間',()=>{
+      for(const s of day.stops){
+        if(s.original55!==undefined)s.tm=s.original55;
+        if(s.skip55)s.done=s.wasDone55;
+        delete s.original55;delete s.arrival55;delete s.skip55;delete s.wasDone55;
+      }
+      delete day.shift55;
+      saveDay(day);
+    }));
+  }
+  function tickets(){
+    passList.replaceChildren();
+    TX.forEach((ticket,i)=>{
+      const row=make('div');
+      const bundle=make('input');
+      bundle.placeholder='同組票名（例如 入園）';
+      bundle.ariaLabel='同組票名';
+      bundle.value=ticket.bundle55||'';
+      bundle.onchange=()=>{ticket.bundle55=bundle.value.trim().slice(0,48);sv('tix',TX)};
+      const owner=make('select');
+      owner.add(new Option('選擇持票人',''));
+      people.forEach((name,k)=>owner.add(new Option(name,k)));
+      owner.value=ticket.owner55??'';
+      owner.onchange=()=>{ticket.owner55=owner.value;sv('tix',TX);tickets()};
+      row.append(owner,bundle,button(ticket.t,()=>openQuickPass(i)));
+      if(String(ticket.owner55)===String(me))passList.prepend(row);
+      else passList.append(row);
+    });
+    if(!TX.some(t=>String(t.owner55)===String(me)))passList.prepend(make('p','尚未指定本人的票券'));
+  }
+  let shop='',all=false;
+  function shops(){
+    shopping.replaceChildren(make('summary','店家清單與優惠券'));
+    const select=make('select');
+    select.ariaLabel='店家';
+    for(const name of new Set(BUY.map(b=>b.shop||'未指定')))select.add(new Option(name,name));
+    if([...select.options].some(o=>o.value===shop))select.value=shop;
+    shop=select.value;
+    select.onchange=()=>{shop=select.value;shops()};
+    shopping.append(select,button(all?'看本人':'看三人',()=>{all=!all;shops()}));
+    const today=new Date(Date.now()+32400000).toISOString().slice(0,10);
+    const history=make('details');
+    history.append(make('summary','已過期'));
+    for(const c of COUPONS.filter(c=>c.store&&c.store.trim()===shop.trim())){
+      const expiry=(c.note||'').match(/(?:到期|有效至|期限|截止)\s*[:：]?\s*(20\d\d)[./-](\d{1,2})[./-](\d{1,2})/);
+      const date=expiry?[expiry[1],expiry[2].padStart(2,'0'),expiry[3].padStart(2,'0')].join('-'):'';
+      if(date&&date<today){history.append(make('p',c.store+' '+c.note));continue}
+      shopping.append(make('p',(date?'到期 '+date:'期限請核對票面')+' · '+(/滿|門檻/.test(c.note||'')?c.note:'門檻請核對票面')));
+      shopping.append(button('亮券 · '+c.store+' '+(c.note||''),()=>openImgViewer([{src:safeImgSrc(c.img),cap:c.store,barcode:true}],0)));
+    }
+    if(history.children.length>1)shopping.append(history);
+    const names=[...new Set(BUY.map(b=>b.who||'未指定'))];
+    const mine=localStorage.getItem('buyOwner55')||names[me]||names[0];
+    const who=make('select');
+    who.ariaLabel='我的清單';
+    names.forEach(n=>who.add(new Option(n,n)));
+    who.value=mine||'';
+    who.onchange=()=>{localStorage.setItem('buyOwner55',who.value);shops()};
+    if(!all)shopping.append(' 本人 ',who);
+    for(const name of names){
+      if(!all&&name!==mine)continue;
+      const items=BUY.filter(b=>(b.shop||'未指定')===shop&&(b.who||'未指定')===name);
+      if(!items.length)continue;
+      shopping.append(make('h4',name));
+      for(const b of items){
+        const row=make('div');
+        row.append(button((b.d?'已買 ':'待買 ')+b.n+' × '+(b.q||1),()=>{
+          if(!BUY.includes(b))return shops();
+          b.d=true;sv('buy',BUY);rb();shops();
+        }));
+        if(b.d)row.append(button('順手記帳',()=>{
+          if($('an').value&&!confirm('取代目前的記帳草稿？'))return;
+          switchView('cost');
+          $('costManualFold').open=true;
+          const picked=BUY.filter(item=>item.d&&item.shop===b.shop&&item!==b);
+          const group=picked.length&&confirm('同店已買商品一起記帳？共 '+(picked.length+1)+' 項')?[b,...picked]:[b];
+          $('an').value=group.length>1?b.shop||'購物':[b.shop,b.n].filter(Boolean).join(' ');
+          $('anote').value=group.map(item=>item.n+' × '+(item.q||1)).join('、');
+          if(EX.items.some(e=>e.n===$('an').value)&&!confirm('費用中有同名項目，仍要另記一筆嗎？'))return;
+          $('aa').value='';
+          $('ac').value='JPY';
+          $('as').value='0';
+          $('aa').focus();
+          let scan=$('scanShop55');
+          if(!scan){
+            scan=button('掃描收據',()=>$('receiptScanInput').click());
+            scan.id='scanShop55';
+            $('an').before(scan);
+          }
+        }));
+        shopping.append(row);
+      }
+    }
+  }
+  function refresh(){drawDay();tickets();shops()}
+  let signature='';
+  function check(){
+    const state=JSON.stringify([CUR,D.map(d=>[d.meeting55,d.shift55]),TX.map(t=>[t.t,t.owner55]),BUY.map(b=>[b.shop,b.who,b.n,b.d,b.q]),COUPONS.map(c=>[c.store,c.note]),Math.floor(Date.now()/60000)]);
+    if(signature!==state){
+      if(agenda.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+      signature=state;refresh();
+    }
+  }
+  window.drawJourney55=drawDay;
+  window.drawShops55=shops;
+  window.drawTickets55=tickets;
+  check();
+  setInterval(()=>{if(!document.hidden)check()},2000);
+  let last='';
+  async function prepare(){
+    if(!tripPass||!navigator.onLine||document.hidden)return;
+    const urls=[...TX.flatMap(t=>getImgs(t)),...D.map(d=>d.meeting55?.image)].filter(photoId);
+    const key=urls.join('|');
+    if(!key||last===key)return;
+    last=key;
+    for(const url of new Set(urls)){
+      if(!await photoReady(url,true))last='';
+    }
+    inspectTravelPhotos(false);
+  }
+  window.addEventListener('online',prepare);
+  setInterval(prepare,60000);
+  window.addEventListener('online',()=>{
+    if(tripPass&&isCloudDirty())scheduleAutoPush();
+  });
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();prepare()}});
+  window.groupPass55=i=>{
+    const ticket=TX[i];
+    if(me<0||!ticket||ticket.owner55==null||ticket.owner55==='')return false;
+    const images=[];
+    const ticketCodes=extractCodes(ticket.d||'');
+    let start=0;
+    for(const person of [me,(me+1)%3,(me+2)%3]){
+      for(const t of TX){
+        if(String(t.owner55)!==String(person)||t.slotDay!==ticket.slotDay||(t.bundle55||'')!==(ticket.bundle55||'')||t.used&&t!==ticket)continue;
+        if(t===ticket)start=images.length;
+        for(const url of getImgs(t)){
+          const src=safeImgSrc(url);
+          if(src)images.push({src,cap:people[person]+' · '+t.t,barcode:true});
+        }
+      }
+    }
+    if(!getImgs(ticket).length)return false;
+    if(images.length)openImgViewer(images,start,{code:images.length===1?ticketCodes[0]:''});
+    return !!images.length;
+  };
+  setTimeout(prepare,3500);
+  passes.append(button('檢查這支手機的離線票券',async()=>{
+    const report=make('div');
+    $('report55')?.remove();
+    report.id='report55';
+    passes.append(report);
+    for(const ticket of TX){
+      const urls=getImgs(ticket);
+      const row=make('p',ticket.t+' · 檢查中');
+      report.append(row);
+      const ready=await Promise.all(urls.map(u=>photoReady(u,false)));
+      const dynamic=/動態條碼|動態票|需連網|限官方/.test(ticket.t+' '+ticket.d);
+      row.textContent=(people[ticket.owner55]||'未指定')+' · '+ticket.t+' · '+(dynamic?'需連網驗票':!urls.length?'缺少票面':ready.every(Boolean)?'圖片已離線保存':'新票待下載');
+      if(ready.includes(false))row.append(button('重試',async()=>{
+        last='';await prepare();toast('請再檢查票面');
+      }));
+    }
+  }));
+})();
+
+</script>
+</body>
 </html>
