@@ -3616,6 +3616,13 @@ html.background52 *,html.background52 *::before,html.background52 *::after{anima
  #view-home #homeHero .winterPrint .winterArt{height:100%;width:100%;mask-image:none}
 }
 </style>
+<style>
+main section.box .compact53,main .scan-card.compact53{padding:0!important;background:none!important;border:0!important;margin:10px 0!important}
+.compact53 .scan-head>div:first-child{display:none}
+.compact53 .scan-head .scan-btn{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px}
+.compact53 .scan-btn svg{width:20px;height:20px}
+#view-cost #sum{margin:8px 0 12px}
+</style>
 </head>
 <body>
 <dialog id="tripDialog" aria-labelledby="tripTitle">
@@ -15316,10 +15323,11 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     const offline=$('homeOffline');
     const base=find('#view-home .base-card');
     const fx=$('homeRate').closest('section');
-    const order=day<0?[sprint,fast,offline,...prep,next,weather,...tools,fx,base]:
-      day>=8?[next,fx,fast,...prep,offline,base,weather,...tools,sprint]:
-      [sprint,next,fast,...tools,weather,base,...prep,offline,fx];
-    if(day===7)order.splice(2,0,base);
+    const first=[next,...tools,fast];
+    const order=day<0?[...first,sprint,offline,...prep,weather,fx,base]:
+      day>=8?[...first,fx,...prep,offline,base,weather,sprint]:
+      [...first,sprint,weather,base,...prep,offline,fx];
+    if(day===7)order.splice(first.length+1,0,base);
     let anchor=hero;
     for(const element of new Set(order)){
       if(anchor.nextElementSibling!==element)anchor.after(element);
@@ -15370,12 +15378,12 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   const ticketControls=$('sortTickets').closest('label');
   tickets.before(ticketControls,$('checkTix'));
   const scanWish=$('wishScanBtn').closest('.scan-card');
-  $('wishList').after(scanWish);
+  $('wishSearch').parentElement.after(scanWish);
   const costScan=$('receiptScanBtn').closest('.scan-card');
   costScan.before($('costManualFold'));
-  $('el').after($('costDonut'),$('paidDays'),$('sum'));
+  $('el').after($('costDonut'),$('paidDays'));
   const costTitle=find('#view-cost .box h2');
-  costTitle.after($('costManualFold'),costScan,$('daily52'));
+  costTitle.after($('sum'),$('daily52'),$('costManualFold'),costScan);
   const wishBox=$('wishSearch').closest('section');
   const wishMap=$('wishMap').parentElement;
   wishMap.before(wishBox);
@@ -15397,7 +15405,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   const summaryNote=$('view-cost').querySelector('.tab-banner p');
   summaryNote.textContent='依消費日彙整已付金額';
   const buyScan=$('buyScanBtn').closest('.scan-card');
-  $('buyList').after($('couponBox'),buyScan);
+  $('buySearch').closest('section').before($('couponBox'),buyScan);
   const info=$('view-info');
   const flight=info.querySelector('section');
   const stay=$('stayName').closest('section');
@@ -15449,12 +15457,17 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     }
   },true);
   const coupon=$('couponBox');
-  const couponJump=document.createElement('button');
-  couponJump.type='button';
-  couponJump.className='cp-btn';
-  couponJump.textContent='開優惠券';
-  couponJump.onclick=()=>coupon.scrollIntoView({block:'center'});
-  $('buyStatPills').before(couponJump);
+  for(const scan of [scanWish,buyScan]){
+    scan.classList.add('compact53');
+    const label=scan.querySelector('label.scan-btn');
+    const input=label.querySelector('input');
+    label.replaceChildren(uiNode53(),document.createTextNode('AI 截圖匯入'),input);
+    function uiNode53(){
+      const holder=document.createElement('span');
+      holder.innerHTML=uiIc('cam');
+      return holder.firstElementChild;
+    }
+  }
   const portrait=$('homeHero');
   const sceneObserver=new MutationObserver(()=>{
     const scene=portrait.querySelector('.scene51:not([hidden])');
