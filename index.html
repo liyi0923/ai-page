@@ -10571,13 +10571,17 @@ document.addEventListener('click',function(ev){
     if(!tt)return;
     var nextTx={t:tt,g:$('etg').value,d:$('etd').value.trim(),imgs:DRAFT_IMGS.tixEdit.slice()};
     if(TX[ti]&&TX[ti].used)nextTx.used=true;
+    if(TX[ti]?.owner55!=null)nextTx.owner55=TX[ti].owner55;
+    if(TX[ti]?.bundle55)nextTx.bundle55=TX[ti].bundle55;
     var eSd=$('etslotDay')?$('etslotDay').value:'';
     var eSt=$('etslotStart')?$('etslotStart').value:'';
     var eEn=$('etslotEnd')?$('etslotEnd').value:'';
     if(eSd&&eSt){nextTx.slotDay=eSd;nextTx.slotTime=eSt;if(eEn)nextTx.slotEnd=eEn;}
     TX[ti]=nextTx;
     EDIT_TX=-1;DRAFT_IMGS.tixEdit=[];
-    sv('tix',TX);rt();toast('已更新票券');
+    sv('tix',TX);rt();renderTodayCard();
+    if($('itinQuickPasses'))$('itinQuickPasses').innerHTML=renderQuickPassesHtml(CUR);
+    toast('已更新票券');
   }
   else if(d.tx!==undefined){
     var ti=+d.tx,x=TX[ti];
@@ -16343,6 +16347,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   const shopping=panel($('buySearch').parentElement,'店家清單與優惠券');
   const people=['旅伴一','旅伴二','旅伴三'];
   let me=Number(localStorage.getItem('tripSlot55')??-1);
+  if(![0,1,2].includes(me))me=-1;
   const identity=make('select');
   identity.ariaLabel='這支手機的旅伴';
   identity.add(new Option('選擇本人','-1'));
@@ -16360,8 +16365,11 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     renderDay();renderTodayCard();
     refresh();
   }
+  const journeyDrafts60=new Map();
   function drawDay(){
     const day=D[CUR],m=day.meeting55;
+    const activeDay=CUR;
+    const draft=journeyDrafts60.get(activeDay);
     agenda.replaceChildren(make('summary','今日調整與集合'));
     const place=make('input'),time=make('input');
     place.placeholder='集合地標與出口';
@@ -16375,9 +16383,34 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
       if(img&&photoId(img))landmark.add(new Option(item.n||item.title||'寄物櫃',img));
     }
     if(m?.image)landmark.value=m.image;
-    landmark.onchange=()=>{if(landmark.value)place.value=landmark.selectedOptions[0].text};
+    const version=m?.version||'';
+    const stale=!!draft&&draft.version!==version;
+    if(draft){
+      place.value=draft.place;
+      time.value=draft.time;
+      if(draft.image&&!Array.from(landmark.options).some(o=>o.value===draft.image)){
+        landmark.add(new Option('原集合照片',draft.image));
+      }
+      landmark.value=draft.image;
+    }
+    const initialVersion=draft?.version??version;
+    function remember(){
+      journeyDrafts60.set(activeDay,{version:initialVersion,place:place.value,time:time.value,image:landmark.value});
+    }
+    for(const field of [place,time,landmark]){
+      field.addEventListener('input',remember);
+      field.addEventListener('change',remember);
+    }
+    if(stale){
+      agenda.append(make('p','旅伴已更改集合資訊。草稿已保留，請核對最新內容。'),
+        button('改用最新集合資料',()=>{journeyDrafts60.delete(activeDay);drawDay()}));
+    }
+    landmark.onchange=()=>{if(landmark.value)place.value=landmark.selectedOptions[0].text;remember()};
     agenda.append(place,time,landmark,button('設定集合',()=>{
+      if(activeDay!==CUR||day!==D[CUR]||version!==(day.meeting55?.version||'')){remember();drawDay();return}
       if(!place.value.trim()||!time.value)return toast('請填寫地點與時間');
+      if(stale&&!confirm('目前集合為 '+(m?m.time+' '+m.place:'未設定')+'。要用這份草稿更新並請三人重新確認嗎？'))return;
+      journeyDrafts60.delete(activeDay);
       if(m?.place===place.value.trim()&&m.time===time.value&&(m.image||'')===landmark.value)return;
       day.meeting55={place:place.value.trim(),time:time.value,seen:[],image:landmark.value,changed:Date.now(),version:crypto.randomUUID()};
       saveDay(day);
@@ -16400,13 +16433,18 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
       }
       if(!info.seen.includes(me))box.append(button(people[me]+' 已看到',()=>{
         if(D[i].meeting55?.version!==info.version)return refresh();
-        info.seen.push(me);
+        const current=D[i].meeting55;
+        if(current.seen.includes(me))return drawDay();
+        current.seen.push(me);
         saveDay(d);
       }));
     }
     if(next>=0){
       meeting.append(make('summary','下次集合'));
-      meeting.open=true;
+      if(meeting.dataset.version!==D[next].meeting55.version){
+        meeting.dataset.version=D[next].meeting55.version;
+        meeting.open=true;
+      }
       card(meeting,D[next],next);
     }
     if(m)card(agenda,day,CUR);
@@ -16518,10 +16556,12 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   }
   function tickets(){
     passList.replaceChildren();
+    passList.append(make('p','三人請填相同的組名和日期，才能左右切票。未分組的票只顯示本張。'));
     TX.forEach((ticket,i)=>{
       const row=make('div');
       const bundle=make('input');
-      bundle.placeholder='同組票名（例如 入園）';
+      bundle.placeholder='同組票名（如入園）';
+      bundle.maxLength=48;
       bundle.ariaLabel='同組票名';
       bundle.value=ticket.bundle55||'';
       bundle.onchange=()=>{ticket.bundle55=bundle.value.trim().slice(0,48);sv('tix',TX)};
@@ -16601,11 +16641,17 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     }
   }
   function refresh(){drawDay();tickets();shops()}
-  let signature='';
+  let signature='',minute60=Math.floor(Date.now()/60000);
   function check(){
-    const state=JSON.stringify([CUR,D.map(d=>[d.meeting55,d.shift55]),TX.map(t=>[t.t,t.owner55]),BUY.map(b=>[b.shop,b.who,b.n,b.d,b.q]),COUPONS.map(c=>[c.store,c.note]),Math.floor(Date.now()/60000)]);
+    const minute=Math.floor(Date.now()/60000);
+    if(minute!==minute60){
+      minute60=minute;
+      if(agenda.contains(document.activeElement))minute60=-1;
+      else drawDay();
+    }
+    const state=JSON.stringify([CUR,D.map(d=>[d.meeting55,d.shift55]),TX.map(t=>[t.t,t.owner55,t.bundle55]),BUY.map(b=>[b.shop,b.who,b.n,b.d,b.q]),COUPONS.map(c=>[c.store,c.note]),isCloudDirty()]);
     if(signature!==state){
-      if(agenda.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+      if([agenda,passList,shopping].some(box=>box.contains(document.activeElement)&&document.activeElement.matches('input,select,textarea')))return;
       signature=state;refresh();
     }
   }
@@ -16619,14 +16665,15 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     if(!tripPass||!navigator.onLine||document.hidden)return;
     const urls=[...TX.flatMap(t=>getImgs(t)),...D.map(d=>d.meeting55?.image)].filter(photoId);
     const key=urls.join('|');
-    if(!key||last===key)return;
+    if(!key){last='';return}
+    if(last===key)return;
     last=key;
     for(const url of new Set(urls)){
       if(!await photoReady(url,true))last='';
     }
     inspectTravelPhotos(false);
   }
-  window.addEventListener('online',prepare);
+  window.addEventListener('online',()=>{last='';prepare()});
   setInterval(prepare,60000);
   window.addEventListener('online',()=>{
     if(tripPass&&isCloudDirty())scheduleAutoPush();
@@ -16634,21 +16681,24 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();prepare()}});
   window.groupPass55=i=>{
     const ticket=TX[i];
-    if(me<0||!ticket||ticket.owner55==null||ticket.owner55==='')return false;
+    if(me<0||!ticket||ticket.owner55==null||ticket.owner55===''||!ticket.bundle55||ticket.used)return false;
+    if(!getImgs(ticket).length)return false;
     const images=[];
     const ticketCodes=extractCodes(ticket.d||'');
-    let start=0;
+    let start=-1;
     for(const person of [me,(me+1)%3,(me+2)%3]){
       for(const t of TX){
         if(String(t.owner55)!==String(person)||t.slotDay!==ticket.slotDay||(t.bundle55||'')!==(ticket.bundle55||'')||t.used&&t!==ticket)continue;
-        if(t===ticket)start=images.length;
+
         for(const url of getImgs(t)){
           const src=safeImgSrc(url);
-          if(src)images.push({src,cap:people[person]+' · '+t.t,barcode:true});
+          if(!src)continue;
+          if(t===ticket&&start<0)start=images.length;
+          images.push({src,cap:people[person]+' · '+t.t,barcode:true});
         }
       }
     }
-    if(!getImgs(ticket).length)return false;
+    if(start<0)return false;
     if(images.length)openImgViewer(images,start,{code:images.length===1?ticketCodes[0]:''});
     return !!images.length;
   };
