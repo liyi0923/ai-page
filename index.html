@@ -3623,7 +3623,77 @@ main section.box .compact53,main .scan-card.compact53{padding:0!important;backgr
 .compact53 .scan-btn svg{width:20px;height:20px}
 #view-cost #sum{margin:8px 0 12px}
 </style>
-</head>
+<style>#view-home #homeHero{
+  --depth52:0px;
+  border-radius:3px;
+}
+#view-home #homeHero .winterPrint{translate:none}
+#view-home #homeHero .winterPrint .scene51{translate:0 var(--depth52)}
+#homeHero #foreground54{
+ position:absolute;bottom:0;left:50%;width:max(100%,72cqh);height:auto;aspect-ratio:5/4;
+ translate:-50% 0;pointer-events:none
+}
+#foreground54>g{display:none}
+#homeHero:is([data-day="1"],[data-day="3"]) .street54,
+#homeHero:is([data-day="0"],[data-day="4"],[data-day="7"]) .river54,
+#homeHero:is([data-day="2"],[data-day="5"]) .ridge54,
+#homeHero[data-day="0"] .train54{display:block}
+#homeHero[data-sky=snow] #foreground54{opacity:.8}
+#view-home #homeHero .hero-glass-panel .hero-title-row .hero-title{font:600 clamp(26px,var(--title-size),52px)/1.6 var(--serif)}
+#view-home #homeHero:is([data-day="1"],[data-day="5"]) .hero-glass-panel .hero-title-row{
+ margin:2svh 0 0 13%;align-items:flex-end;gap:9px;flex-direction:row;align-self:flex-start
+}
+#view-home #homeHero:is([data-day="1"],[data-day="5"]) .hero-title-row .hero-title{
+ writing-mode:vertical-rl;font-size:clamp(22px,4.45cqh,36px);letter-spacing:.12em;line-height:1.25
+}
+#view-home #homeHero:is([data-day="1"],[data-day="5"]) #chapter52{margin:8px auto 0 9%;font-size:12px}
+#view-home #homeHero .hero-title-row .fd-hanko{background:#9e3728;color:#fff2d8;border:1px solid #ffd6a7;border-radius:2px;outline:1px solid #a63728}
+#view-home #homeHero[data-day="2"] .hero-glass-panel .hero-title-row{margin-right:auto;margin-left:6%}
+#view-home #homeHero[data-day="6"] .winterArt{translate:5% 0;scale:1.12;transform-origin:center bottom}
+#view-home #homeHero[data-day="6"] .winterPrint{background:var(--sky52)}
+.topbar .brand .mini54{display:none}
+body[data-tab=home].fold54 header .brand span:not(.mini54){display:none}
+body[data-tab=home].fold54 header .brand .mini54{display:inline;font:600 14px var(--serif);letter-spacing:0}
+#view-home :is(.fast52,.quick-tools,.concierge-row,#dailyOutCard){
+ background:linear-gradient(110deg,var(--card),var(--bg));border:0;border-bottom:1px solid var(--line-strong);border-radius:0;box-shadow:none;margin:0;padding:12px 0
+}
+#view-home .fast52 button:not(:last-child),#view-home .quick-tools button:not(:last-child){border-right:1px solid var(--line)}
+#view-home #dailyOutCard{margin-bottom:18px}
+#view-home #dailyOutCard .dout-chip{border-radius:3px;border:0;border-bottom:1px solid var(--line);min-height:44px}
+#view-home .locker-bar{border-radius:4px;background:none;box-shadow:none;border:0}
+#view-home #todayNextCard{border:0;border-top:2px solid var(--gold);border-radius:0;padding:15px 12px}
+#view-home #todayNextCard .today-stop-name{font:600 20px/1.55 var(--serif);flex:1;min-width:0}
+#view-home #todayNextCard .today-stop-name+span{order:-1;font:600 19px/1.6 var(--mono);background:none;padding:0 10px 0 0;border:0;border-right:1px solid var(--line-strong);border-radius:0;color:var(--acc)}
+#view-home #todayNextCard .today-acts a.go{width:100%;justify-content:center}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes ember54{from{opacity:.84}to{opacity:1}}
+ @keyframes steam54{from{opacity:0;transform:translateY(12px)}40%{opacity:.25}to{opacity:0;transform:translate(8px,-19px)}}
+ @keyframes curtain54{to{transform:skewX(-7deg)}}
+ @keyframes ripple54{from{opacity:.15;transform:translateX(-4px) scaleX(.7)}to{opacity:.95;transform:translateX(6px) scaleX(1.15)}}
+ @keyframes train54{from{transform:translate(-110px,-17px)}to{transform:translate(280px,42px)}}
+ @keyframes ink54{from{clip-path:circle(0% at 26% 50%)}to{clip-path:circle(110% at 26% 50%)}}
+ #foreground54 .lantern54{animation:ember54 3s alternate infinite}
+ #foreground54 .steam54{animation:steam54 6s infinite}
+ #foreground54 .cloth54{transform-origin:top;transform-box:fill-box;animation:curtain54 5s ease-in-out infinite alternate}
+ #foreground54 .river54 path{transform-origin:center;transform-box:fill-box;animation:ripple54 2.5s ease-in-out infinite alternate}
+ #foreground54 .river54{animation:sail51 17s ease-out both}
+ #foreground54 .train54{animation:train54 11s linear both}
+ #homeHero:is(.outOfView,.snowPaused) #foreground54 *{animation-play-state:paused!important}
+ #view-home #dailyOutCard .dout-chip.done span{animation:ink54 .48s ease-out}
+ .fold54 .mini54{animation:paperTurn .32s ease-out}
+}
+@media(min-width:650px){#homeHero #foreground54{width:100%;height:100%;aspect-ratio:auto}}
+#homeHero[data-day="1"] .winterNight g:has(>.machiyaLight){display:none}
+#view-home #homeHero .hero-pills #tripCountdown{justify-content:center;text-align:center}
+
+#view-home #homeHero .hero-title-row .hero-title{color:#fff3dc}
+#view-home #homeHero:not(.has-cover)[data-sky=snow] .hero-title-row .hero-title{color:#162e3d}
+#view-home #homeHero .winterPrint #foreground54{pointer-events:none}
+#view-home #homeHero .hero-glass-panel #chapter52{letter-spacing:.27em}
+#view-home #homeHero .hero-pills :is(#jpClockPill,#weather52){font-variant-numeric:tabular-nums}
+body[data-tab=home].fold54 .brand .mini54{white-space:nowrap}
+@media(max-width:360px){body[data-tab=home].fold54 .brand svg{display:none}}
+</style></head>
 <body>
 <dialog id="tripDialog" aria-labelledby="tripTitle">
 <form id="tripForm">
@@ -15239,8 +15309,8 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     const root=$('view-'+view);
     root.classList.remove('slide-l','slide-r');
     animateJournal(root,[
-      {opacity:.24,transform:'translateX('+(forward?25:-25)+'px)'},
-      {opacity:1,transform:'none'}
+      {opacity:.24,clipPath:forward?'inset(0 0 0 8%)':'inset(0 8% 0 0)'},
+      {opacity:1,clipPath:'inset(0 0 0 0)'}
     ],320);
   };
   window.turnScene=function(){
@@ -15540,5 +15610,68 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   }).observe($('daily52'),{childList:true});
 })();
 </script>
-</body>
+<script>(function winterDetails(){
+  const hero=$('homeHero');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const titles=['大阪','京都','奈良','大阪','道頓堀','勝尾寺','梅田','大阪'];
+  const dateLabel=document.createElement('span');
+  dateLabel.className='mini54';
+  document.querySelector('header .brand').append(dateLabel);
+  function setTitle(){
+    const day=Number(hero.dataset.day);
+    dateLabel.textContent=titles[day]+'　1/'+(day+3);
+    const title=hero.querySelector('h1');
+    title.textContent=titles[day]+'・冬之旅';
+    title.style.setProperty('--title-size',titles[day].length>2?'8.2cqw':'9.5cqw');
+  }
+  new MutationObserver(setTitle).observe(hero,{attributes:true,attributeFilter:['data-day']});
+  setTitle();
+  const active=new IntersectionObserver(([entry])=>{
+    document.body.classList.toggle('fold54',!entry.isIntersecting&&entry.boundingClientRect.top<0);
+  });
+  active.observe(hero);
+  const lamp='<g class="lantern54"><circle r="48" fill="url(#halo54)"/><path d="M0 -45V-16" stroke="#291f21" stroke-width="2"/><rect x="-10" y="-16" width="20" height="32" rx="10" fill="url(#paper54)"/><path d="M-7 -16H7M-7 16H7" stroke="#3c2d2c" stroke-width="4"/><path d="M-9 -10H9M-10 -6H10M-10 -2H10M-10 2H10M-10 6H10M-9 10H9" stroke="#9e3d1f" stroke-opacity=".4"/><path d="M0 18v9" stroke="#b34727" stroke-width="3"/></g>';
+  const weatherLayer=hero.querySelector('.winterPrint');
+  const frame=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  frame.id='foreground54';
+  frame.setAttribute('viewBox','0 0 400 320');
+  frame.innerHTML=`<defs>
+    <radialGradient id="halo54"><stop stop-color="#ffc775" stop-opacity=".6"/><stop offset="1" stop-color="#f58f32" stop-opacity="0"/></radialGradient>
+    <linearGradient id="paper54"><stop stop-color="#cb5928"/><stop offset=".45" stop-color="#ffda89"/><stop offset="1" stop-color="#d57936"/></linearGradient>
+  </defs>
+  <g class="street54">
+    <path fill="#102133" d="M0 30L51 111L50 119L26 116V295H0Z"/>
+    <path d="M0 30L52 110L26 107" fill="none" stroke="#e5eff0" stroke-width="6"/>
+    <path d="M22 120V263M14 115V276M6 111V278" stroke="#564239" stroke-width="5"/>
+    <path d="M18 136H57" stroke="#382728" stroke-width="4"/>
+    <g transform="translate(55 176)">${lamp}</g>
+    <ellipse cx="63" cy="272" rx="72" ry="11" fill="url(#halo54)" opacity=".42"/>
+    <g class="steam54" fill="none" stroke="#faf7dd" stroke-width="4" opacity=".3">
+      <path d="M23 240Q40 226 26 213T34 184M32 244Q48 236 39 222T45 197"/>
+    </g>
+    <path class="cloth54" d="M0 173L21 177V203L12 202V181L10 202L0 201Z" fill="#963e30"/>
+  </g>
+  <g class="river54">
+   ${Array.from({length:38},(_,i)=>`<path d="M${(i*71)%384} ${215+i*13%65}h${6+i%25}" stroke="${['#ffd187','#fc9870','#89cbd2'][i%3]}" stroke-width="${1+i%3*.6}" stroke-linecap="round" style="animation-delay:-${i*.41}s"/>`).join('')}
+   <path d="M190 265q48 12 124 6m-100 7q40 4 80 0" stroke="#f8edd5" stroke-width="1.8" fill="none" opacity=".7"/>
+  </g>
+  <g class="train54" fill="#ffd991"><path d="M0 154l99 15v5L0 159Z"/><path d="M10 154v8m14-7v10m14-7v9m14-6v9m14-7v9m14-6v8" stroke="#132334" stroke-width="3"/></g>
+  <g class="ridge54">
+    <path d="M-4 286Q35 226 80 251T183 260Q245 238 290 252T410 246V320H0Z" fill="#dae7ed" opacity=".22"/>
+    <path d="M4 282L40 178 78 282Z" fill="#132e39"/>
+    <path d="M16 246l26-11 21 10m-39-21 16-10 14 9m-21-22 7-6 8 6" fill="none" stroke="#dce8e9" stroke-width="4"/>
+  </g>`;
+  weatherLayer.append(frame);
+  const title=hero.querySelector('.hero-title-row');
+  hero.addEventListener('click',event=>{
+    if(motion.matches||event.target.closest('button,label,input'))return;
+    title.animate([{opacity:.42,translate:'0 10px'},{opacity:1,translate:'0'}],650);
+  });
+  const daily=$('dailyOutCard');
+  daily.addEventListener('change',event=>{
+    if(!event.target.matches('[data-dout]')||!event.target.checked||motion.matches)return;
+    daily.animate([{boxShadow:'inset 0 0 0 2px var(--gold)',backgroundColor:'var(--gold-soft)'},{boxShadow:'none',backgroundColor:'var(--card)'}],620);
+  },true);
+})();
+</script></body>
 </html>
