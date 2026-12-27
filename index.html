@@ -3132,6 +3132,490 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
 #postcard51 svg{width:100%;height:100%;display:block}
 #postcard51 b{position:absolute;left:12px;bottom:12px;background:#162936ed;color:#ffebc8;border-radius:5px;letter-spacing:.15em;padding:5px 10px;font:600 15px var(--serif,serif)}
 </style>
+<style>
+/* Winter journal */
+:root[data-theme]{
+ --bg:#f4f3ec;--card:#fffef9;--surface:#fdfcf7;--ink:#172e38;--mute:#4c6167;--mute-soft:#526970;
+ --panel:#e6eeec;--card-sub:#edf1ef;--panel-hi:#d7e5e4;--chip:#e9efec;
+ --acc:#245952;--acc-mid:#3b716a;--acc2:#21504f;--btn-bg:#215551;--btn-ink:#fffcf2;
+ --gold:#92602c;--gold-soft:#b181391c;--nav-bg:#fafaf5f5;--glass:#f9faf5e8;--glass-strong:#fafbf8f7;
+ --line:#26485426;--line-strong:#26485452;--acc-tint:#32625810;--acc-soft:#32625819;
+ --shadow:0 6px 22px #142f4210;--glass-shd:var(--shadow);
+}
+:root[data-theme=dark]{
+ --bg:#0e1c2d;--surface:#16293e;--card:#182d43;--card-sub:#14253a;--panel:#1b3249;--panel-hi:#233f55;
+ --ink:#fff6e6;--mute:#c4d3df;--mute-soft:#a7bfd1;--chip:#20374d;
+ --acc:#ffda9c;--acc-mid:#d2b88f;--gold:#edbd7f;--acc2:#ffdfaf;--gold-soft:#f5be751a;
+ --acc-soft:#edc0871e;--acc-tint:#b5d6f010;--btn-bg:#ffd99e;--btn-ink:#15273a;
+ --nav-bg:#112338f5;--glass:#172a40ec;--glass-strong:#152a40f7;--glass-bdr:#b3d4ee29;
+ --line:#bddaf123;--line-strong:#b4dcfa4d;--glass-shd:0 6px 26px #06121e24;--shadow:var(--glass-shd);
+ --ok:#99dec7;--warn:#ffac93;--info:#abdaff;
+}
+html[data-theme] body{
+ background:repeating-linear-gradient(115deg,transparent 0 3px,#859caf07 3px 4px),var(--bg);
+ color:var(--ink);
+}
+html body header.topbar,html body nav.bnav{
+ background:var(--nav-bg);border-color:var(--line);box-shadow:none;
+}
+header.topbar .brand{font:700 17px var(--serif);letter-spacing:.08em}
+header.topbar .hdr-acts{gap:2px}
+header.topbar .hdr-acts button{border:none;background:transparent;box-shadow:none;min-height:44px;min-width:44px;color:var(--ink);animation:none}
+header.topbar #topSyncBtn.dirty{color:var(--warn)}
+#bnav{border:0;border-radius:0;background:none;box-shadow:none;padding-inline:0;gap:0}
+#bnav button{min-height:52px;color:var(--mute);background:none;box-shadow:none}
+#bnav button[aria-selected=true]{color:var(--acc);font-weight:700}
+#bnavSlider{border:none;box-shadow:none;border-radius:0;background:linear-gradient(var(--gold),var(--gold)) center top/26px 2px no-repeat,linear-gradient(var(--gold-soft),transparent)}
+#bnav .lb{font-size:12px}
+html body main :is(.box,.soft-panel,.todo-panel,.base-card,.daily-out-card,.map-card,.locker-bar,.scan-card){
+ border-radius:12px;box-shadow:none;background:var(--card);border:1px solid var(--line)
+}
+main .box h2,main .panel-title,.tab-banner h2{font-family:var(--serif);letter-spacing:.04em}
+main .box h2,main .panel-title{font-size:18px}
+main .tab-banner{background:var(--panel);padding:16px;border-radius:8px;border:none;border-bottom:1px solid var(--line-strong);box-shadow:none}
+main .tab-banner h2{font-size:23px}
+main .tab-banner .sec-anim-ic{background:none;border:0;box-shadow:none}
+main .tab-banner p{color:var(--mute)}
+#view-home #homeHero{
+ --sky52:#e4edec;position:relative;isolation:isolate;display:flex;flex-direction:column;
+ height:74vh;height:74svh;min-height:480px;max-height:900px;overflow:hidden;
+ background:var(--sky52);border:0;padding:0;margin:0 0 20px;gap:0;
+ border-radius:4px;box-shadow:0 8px 18px #102a4020;
+}
+#view-home #homeHero[data-sky=night]{--sky52:#102336;background:radial-gradient(ellipse at 80% 32%,#294866,#102336 63%)}
+#view-home #homeHero::before{display:none}
+#view-home #homeHero .winterPrint{background:linear-gradient(155deg,transparent 12%,#7ba4c648 54%,transparent 78%)}
+#view-home #homeHero .winterArt{
+ top:auto;bottom:0;left:50%;width:max(100%,76cqh);height:auto;aspect-ratio:5/4;
+ transform:translateX(-50%);mask-image:linear-gradient(transparent,#000 24%);
+}
+#homeHero{container-type:size!important}
+#homeHero .winterPrint{translate:0 var(--depth52,0px)}
+#view-home #homeHero .hero-top-bar{margin:16px 15px 0;align-items:center;justify-content:space-between;z-index:4}
+#view-home #homeHero .hero-kicker{background:none;border:0;box-shadow:none;letter-spacing:.07em;font-size:11px;padding:0}
+#view-home #homeHero .hero-glass-panel{
+ position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;
+ background:linear-gradient(transparent 65%,#071729ed);margin:0;border:0;border-radius:0;
+ padding:0 18px 20px;min-height:0;box-shadow:none;backdrop-filter:none;z-index:2;pointer-events:none
+}
+#view-home #homeHero .hero-title-row{
+ margin:clamp(12px,5svh,56px) auto 0;padding:0;display:flex;gap:9px;flex-direction:row;
+ justify-content:center;align-items:center;background:transparent;border:0;box-shadow:none;text-align:center;
+}
+#view-home #homeHero .hero-title{
+ font:600 clamp(30px,9.6cqw,56px)/1.5 var(--serif);letter-spacing:.11em;
+ color:#18364a;text-shadow:0 1px 6px #ffffffbd;white-space:nowrap
+}
+#view-home #homeHero .hero-sub{font:500 13px/1.8 var(--serif);letter-spacing:.26em;color:#243e4c}
+#view-home #homeHero:is(.has-cover,[data-sky=night]) :is(.hero-sub,.hero-title,.hero-kicker){
+ color:#fff4d8;text-shadow:0 1px 6px #061b31,0 0 18px #132637
+}
+#view-home #homeHero .hero-pills{pointer-events:auto;display:flex;gap:5px 10px;margin:0;justify-content:center;flex-wrap:wrap}
+#view-home #homeHero .hero-pills .meta-pill{color:#fff8e6;background:none;border:0;padding:0;font:500 12px/1.6 var(--sans);box-shadow:none;text-shadow:0 1px 3px #102139}
+#view-home #homeHero #tripCountdown{width:100%;font:600 16px/1.6 var(--serif);color:#ffdfa4;justify-content:center;letter-spacing:.06em}
+#view-home #homeHero .hero-cover-btn{font-size:11px;border-radius:5px;min-height:36px}
+#homeHero .fineFlakes{z-index:1}
+#view-home #homeHero .fineFlakes i{opacity:.85}
+@keyframes fallKyoto{0%{transform:translate(0,0);opacity:0}12%,85%{opacity:var(--alpha,.8)}100%{transform:translate(-23px,110cqh);opacity:0}}
+#view-home .quick-tools{gap:0;background:var(--panel);border-radius:10px;margin-block:14px}
+#view-home .quick-tools button{background:none;border:0;border-radius:0;box-shadow:none}
+#view-home .qt-ic{background:none;border:0;box-shadow:none}
+#view-home #todayNextCard{border-left:3px solid var(--gold);background:var(--surface);padding:16px}
+#todayNextCard .today-stop-name{font:700 23px/1.5 var(--serif)}
+#todayNextCard .today-acts{display:flex;flex-wrap:wrap;gap:6px}
+#todayNextCard .today-acts .go{order:-1}
+#todayNextCard .today-acts>*{min-height:44px}
+#view-itin .itin-hero-head{background:var(--panel);color:var(--ink);padding:14px;border-radius:8px}
+#view-itin .itin-hero-head>.hero-scene,#view-itin .itin-hero-head:before,#view-itin .itin-hero-head:after{display:none}
+#view-itin :is(#itinTitle,#itinSub){color:var(--ink);text-shadow:none}
+#view-itin .itin-hero-head button{background:var(--card);color:var(--acc);border:1px solid var(--line);text-shadow:none}
+#map52,#delayFold{margin-bottom:12px}
+#map52 summary,#wishTools52 summary,#tools52 summary{padding:13px 8px;color:var(--acc);font-weight:600;cursor:pointer}
+#view-itin .tl-item{border-radius:8px;box-shadow:none}
+#view-tix .tcard{background:transparent;padding:0;border:0}
+#view-tix .tx-stub{background:var(--card);border:1px solid var(--line-strong);border-radius:5px;box-shadow:var(--shadow);border-left:3px solid var(--gold)}
+#view-tix .tx-active{border-color:var(--acc)}
+#view-cost #daily52{font:600 22px/1.6 var(--serif);margin:12px 0}
+#view-cost #el>*,#view-buy .buy-card{background:transparent;box-shadow:none;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;padding:14px 0}
+#view-buy .bought{opacity:.76}
+#view-wish #wishList img{border-radius:5px}
+#view-info #quickSos{width:100%;color:var(--warn);border:1px solid currentColor;background:var(--warn-soft);font-weight:700}
+#view-info .box>h2{border-bottom:1px solid var(--line);padding-bottom:10px}
+#view-info #hotelAddr{font:600 17px/1.7 var(--serif)}
+#settings52{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(88vw,360px);padding:20px}
+#settings52::backdrop{background:#07182891}
+#settings52 button{min-height:44px;flex:1}
+#settings52>div{display:flex;gap:8px;margin:12px 0}
+#settings52 #themeBtn{width:100%;background:var(--panel);color:var(--ink)}
+#settings52 #themeBtn::after{content:attr(title)}
+#settings52 #heroSfxPill{color:var(--ink);background:var(--panel)}
+@media(max-width:374px){
+ header.topbar .brand{font-size:14px;letter-spacing:0}
+ header.topbar .hdr-acts{gap:0}
+ header.topbar .hdr-acts button{min-width:39px;padding-inline:5px}
+ #view-home #homeHero .hero-top-bar{margin:10px 10px 0}
+ #view-home #homeHero .hero-title-row{margin-top:14px}
+}
+@media(min-width:650px){
+ #view-home #homeHero .winterArt{height:100%;width:100%;mask-image:none}
+ #view-home #homeHero .hero-title-row{background:#142839ba;padding:12px 18px;margin-top:24px}
+ #view-home #homeHero .hero-title-row :is(.hero-title,.hero-sub){color:#fff9e4;text-shadow:0 1px 5px #16273c}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes winterOpen{from{opacity:.24;transform:scale(1.09)}to{opacity:1;transform:scale(1)}}
+ @keyframes titleOpen{from{opacity:0;transform:translateY(18px);letter-spacing:.22em}to{opacity:1;transform:none}}
+ @keyframes paperTurn{from{opacity:.15;transform:perspective(800px) rotateX(-16deg) translateY(22px)}to{opacity:1;transform:none}}
+ @keyframes frostIn{from{opacity:.3;filter:brightness(1.6)}to{opacity:1;filter:none}}
+ @keyframes ink52{from{background:var(--gold-soft);box-shadow:inset 0 0 0 2px var(--gold)}}
+ @keyframes lights52{to{opacity:.42}}
+ #view-home #homeHero .winterPrint{animation:winterOpen 1.2s ease-out}
+ #view-home #homeHero .hero-title-row{animation:titleOpen 1.1s ease-out}
+ #homeHero .scene51:not([hidden]),#postcard51.turn52{animation:frostIn .6s ease-out}
+ #homeHero .scene51:not([hidden]) :is(.winterDay,.winterNight) .lit51{animation-duration:3s}
+ #homeHero[data-day="0"] .winterNight circle:nth-of-type(2n),#homeHero[data-day="7"] .winterNight circle:nth-of-type(2n){animation:lights52 3s ease-in-out infinite alternate}
+ #imgModal:not([hidden]) #imgModalCap,.sheet-bg:not([hidden])>.jp-sheet{animation:paperTurn .36s ease-out}
+ #imgModal:not([hidden]){animation:frostIn .24s ease-out;backdrop-filter:blur(6px)}
+ #view-tix .tx-stub:active,#wishList button:active{scale:.98}
+ .tl-item.visited,.buy-card.just-stamped,#daily52.paid52{animation:ink52 .56s ease-out}
+ #bnavSlider{transition:transform .32s cubic-bezier(.2,.75,.18,1)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+header.topbar #topPullBtn{display:none!important}
+.fast52{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 16px;border-block:1px solid var(--line);padding:6px 0}
+.fast52 button{display:grid;justify-items:center;gap:6px;color:var(--ink);background:none;border:0;box-shadow:none;padding:10px 0;font-size:13px}
+.fast52 .ui-ic{width:24px;height:24px;color:var(--acc)}
+#view-home #homeHero .hero-glass-panel{pointer-events:auto}
+#view-home #homeHero .hero-title-row{backdrop-filter:none}
+#view-home #homeHero .hero-title-row .fd-hanko{align-self:center}
+#view-home #homeHero .hero-pill-btn{cursor:pointer}
+#view-home #homeHero #weather52[hidden]{display:none}
+#settingsCover .hero-cover-btn{color:var(--ink);background:var(--panel);padding:10px}
+#settingsCover input{max-width:100%}
+#settingsCover label{position:relative;overflow:hidden}
+#map52,#tools52,#delayFold{margin:0 0 10px}
+#view-itin #postcard51{height:72px}
+#view-home[data-stage="7"] #sprintCard{border-left:3px solid var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+ #homeHero .fineFlakes i{animation-name:fallKyoto}
+ #homeHero:is(.outOfView,.snowPaused,.has-cover) *{animation-play-state:paused!important}
+ #imgModal:not([hidden]) .img-nav,#imgModal:not([hidden]) #imgModalClose{animation:paperTurn .38s ease-out}
+ #view-buy .buy-card.just-stamped{animation:ink52 .45s ease-out}
+ #view-home #homeHero .winterPrint{transform-origin:center bottom}
+}
+html[data-theme] #tripDialog{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+#tripDialog input{background:var(--panel);color:var(--ink)}
+#tripDialog input::placeholder{color:var(--mute)}
+html[data-theme] body main :is(.box,.soft-panel,.stop-card,.base-card,.todo-panel,.daily-out-card,.scan-card,.today-card,.wcard,.tx-stub,.buy-card,.tcard,.quick-tools button,.fx-field,.cp-btn,.manual-fold,.pill,.rate,.today-acts button,.flight-track,.itin-hero-head,.tab-banner,.tcard .ex){background-color:var(--card);background-image:none;color:var(--ink);box-shadow:none}
+html[data-theme] body main :is(.box,.soft-panel,.stop-card,.base-card,.todo-panel,.daily-out-card,.wcard,.scan-card,.buy-card){border-radius:9px;border-color:var(--line)}
+html[data-theme] body main :is(.pill.on,.btn-sm:not(.sec),.today-acts .go){background:var(--btn-bg);color:var(--btn-ink)}
+html[data-theme] body main .quick-tools button{background:transparent}
+html[data-theme] body main .tab-banner:is(.tab-banner){background:linear-gradient(100deg,var(--panel),var(--bg));border-left:0;border-radius:0;margin-bottom:16px}
+main .tab-banner p{display:none}
+main .tab-banner .tab-bg{opacity:.54}
+html[data-theme] #view-itin #itinSub{font-size:12px}
+#view-itin #tools52{display:block}
+#view-itin #tools52[open] span{display:flex}
+#view-itin #tools52:not([open])>span{display:none!important}
+#view-itin .itin-hero-inner h2{margin:0}
+#view-itin .itin-hero-inner{display:block}
+#view-itin .itin-hero-head{min-height:0}
+#view-itin #itinDayEmblem{display:none}
+#view-itin #postcard51[hidden]{display:none}
+#view-home #todayNextCard .today-acts .go{background:var(--btn-bg);color:var(--btn-ink)}
+#view-home #todayNextCard :is(.today-acts,.qpass-row){margin:10px 0}
+#view-home .quick-tools:has(#btnOpenMenuHome[hidden]) #btnNearQuick{grid-column:1/-1}
+#view-info .tab-banner{margin-top:20px}
+#view-home #homeHero .hero-glass-panel{pointer-events:auto}
+#view-home #homeHero .hero-pills{pointer-events:auto}
+#view-home #homeHero .winterPrint{mask-image:linear-gradient(transparent,#000 1%)}
+#view-home #homeHero .scene51 .winterArt{mask-image:linear-gradient(transparent,#000 22%)}
+#view-home #homeHero .hero-title-row .hero-title{background:none}
+#view-home #homeHero .hero-title-row .hero-sub{margin-top:3px}
+#view-home #homeHero .hero-title-row .hero-title::after{display:none}
+#view-home #homeHero .hero-title-row .fd-hanko{margin-top:-18px}
+#view-home #homeHero .hero-pills{padding-top:16px}
+#homeHero .winterPrint::before{
+ content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 9% at 20% 45%,#fff2ce1f,transparent),radial-gradient(ellipse 30% 12% at 94% 49%,#fff5b815,transparent)
+}
+#view-home #homeHero .hero-top-bar{pointer-events:auto}
+#view-home #homeHero .hero-glass-panel{background:linear-gradient(transparent 69%,#0c2032cb 90%,#0a2033 100%)}
+#view-home #homeHero .hero-glass-panel .hero-pills .meta-pill{background:transparent;border:none;color:white}
+#view-home #homeHero.has-cover .hero-glass-panel{background:linear-gradient(#06172887,transparent 56%,#061728e3)}
+#view-home #homeHero .hero-cover-img{height:100%;object-fit:cover}
+#view-home #homeHero .hero-cover-btn{font-weight:500}
+#view-home #homeHero .hero-kicker{padding:4px}
+#homeHero .winterPrint .scene51:not([hidden]){pointer-events:none}
+#view-home #homeHero .hero-glass-panel .hero-title-row{transform:none}
+#homeHero #weather52{min-height:34px}
+#view-tix .txGroup52{font:600 18px var(--serif);margin:12px 0}
+#settings52 #themeBtn{display:flex;align-items:center;justify-content:center;gap:6px;border:0;padding:0}
+#settings52 #themeBtn svg{width:20px;height:20px}
+#settingsCover .hero-cover-btn svg{width:18px;height:18px}
+#settings52 .hero-cover-btn[hidden]{display:none}
+#settings52 #settingsCover label{display:flex;align-items:center;justify-content:center;gap:6px}
+#settings52 #settingsCover input{position:absolute;inset:0;opacity:0}
+#settings52 h2{font:600 21px var(--serif)}
+#settings52 #close52{width:100%}
+#view-cost #costManualFold{margin:6px 0 12px}
+#view-wish #wishTools52{margin-bottom:12px}
+#view-info #quickSos{margin-bottom:18px}
+@media(prefers-reduced-motion:no-preference){
+ #homeHero .scene51:not([hidden]) .winterNight .bulb51{animation-duration:1.6s}
+ #homeHero:is(.outOfView,.snowPaused,.has-cover) *{animation-play-state:paused!important}
+ #homeHero .winterPrint::before{animation:lights52 6s ease-in-out infinite alternate}
+ #homeHero .fineFlakes i{animation-name:journalSnow}
+ @keyframes journalSnow{0%{transform:translate(0,0);opacity:0}12%,85%{opacity:var(--strength)}100%{transform:translate(-23px,110cqh);opacity:0}}
+}
+#chapter52{text-align:center;font:500 12px/1.6 var(--serif);color:#fff9eb;letter-spacing:.19em;order:1}
+#view-home #homeHero .hero-pills{margin-top:auto}
+html[data-theme] .tab-banner:is(.tb-tix,.tb-cost,.tb-wish,.tb-buy,.tb-info){background:var(--panel)!important;border:0;border-radius:6px}
+#view-home .fast52 #btnOpenMenuHome{display:grid!important;font-size:13px;padding:10px 0}
+#heroSfxPill>svg{width:17px;height:17px}
+#settings52 #heroSfxPill{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+html[data-theme] #tripDialog{background:var(--surface);color:var(--ink)}
+html[data-theme] :is(#tripTitle,#tripForm p,.tab-banner h2){color:var(--ink)}
+html[data-theme] #tripErr{color:var(--warn)}
+#next52:not([hidden]){display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px;white-space:normal;line-height:1.7;height:auto}
+#view-itin .itin-hero-head{padding:0!important;border:0;overflow:hidden}
+#view-itin .itin-hero-inner{padding:10px 14px}
+#view-itin #itinSunsetBar{background:none;border:0;margin:0;padding:4px 0;line-height:1.5}
+#view-itin #itinSunsetBar>*:last-child:not(:first-child){display:none}
+#view-itin .itin-hero-inner #itinSub{margin:4px 0}
+#view-itin #tools52{font-size:13px;line-height:1.5}
+#view-itin #tools52 summary{padding:9px 0}
+#view-itin #postcard51{margin:0;border-radius:0;overflow:hidden;position:relative}
+#view-itin #postcard51 svg{position:absolute;inset:0}
+#view-itin #postcard51 b{z-index:2}
+html[data-theme] header.topbar .hdr-acts button{background:transparent;border:0;box-shadow:none;color:var(--ink)}
+html[data-theme] #bnav .bnav-slider{background:linear-gradient(var(--gold),var(--gold)) center top/24px 2px no-repeat,linear-gradient(var(--gold-soft),transparent);box-shadow:none;border:0}
+html[data-theme] #bnav button[aria-selected=true]{background:none!important;color:var(--acc)!important}
+html[data-theme] .topbar .brand{text-shadow:none;white-space:nowrap}
+html[data-theme] body #homeHero .hero-title-row .hero-sub{letter-spacing:.3em}
+html[data-theme] .hdr-acts #btnOpenAiChat::before,html[data-theme] .hdr-acts #btnOpenAiChat::after{display:none}
+#homeHero .winterPrint{transform:scale(1.01)}
+#homeHero .winterPrint::after{
+  content:'';position:absolute;inset:0;background:linear-gradient(160deg,transparent 43%,#ffcf8810 55%,transparent 61%),
+  repeating-linear-gradient(24deg,#fff1ce05,transparent 1px 3px);pointer-events:none
+}
+#homeHero[data-sky=night]:not(.has-cover) .hero-title-row .hero-title{font-weight:500}
+#homeHero .hero-title-row .hero-sub{font-size:14px}
+#view-home #homeHero .hero-glass-panel #chapter52{margin-top:6px}
+#view-home #homeHero .hero-cover-btn{background:var(--glass-strong);color:var(--ink)}
+#homeHero[data-sky=night] .winterPrint::before{
+ background:radial-gradient(ellipse 45% 9% at 12% 58%,#feb4661a,transparent),radial-gradient(ellipse 50% 18% at 75% 60%,#f5914e1c,transparent);
+}
+#view-home #homeHero .hero-pills #tripCountdown{display:block}
+#view-home #homeHero .hero-pills :is(#jpClockPill,#weather52){font-size:13px}
+#homeHero .hero-pills #offlineMeta{color:#ffe2a8!important}
+#view-home #homeHero .hero-glass-panel .hero-title-row{min-height:auto}
+#view-home #homeHero:is(.has-cover,[data-sky=night]) .hero-title-row{background:none}
+#view-home #homeHero .hero-top-bar{flex-wrap:nowrap}
+#homeHero .winterPrint .scene51:not([hidden]) svg{will-change:auto}
+@media(max-width:374px){
+ #view-home #homeHero .hero-glass-panel{padding:0 10px 10px}
+ #view-home #homeHero .hero-title-row{margin:12px auto 0}
+ #view-home #homeHero .hero-pills #tripCountdown{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #homeHero .fineFlakes i{animation-name:journalSnow}
+ #homeHero:is(.outOfView,.snowPaused,.has-cover) .winterPrint::before{animation-play-state:paused}
+}
+/* Portrait cover and navigation */
+:root[data-theme] #view-home #homeHero .hero-glass-panel{
+ justify-content:flex-start;gap:0;padding-bottom:18px;
+ background:linear-gradient(transparent 76%,#081c3185 81%,#071b30ef 88%,#071b30);
+}
+#view-home #homeHero .hero-glass-panel #chapter52{
+ order:0;margin:8px auto 0;color:#375554;letter-spacing:.32em;font:600 13px/1.8 var(--serif)
+}
+#view-home #homeHero:is(.has-cover,[data-sky=night]) .hero-glass-panel #chapter52{color:#ffdfac;text-shadow:0 1px 5px #172b40}
+#view-home #homeHero .hero-glass-panel .hero-sub{display:none}
+#view-home #homeHero .hero-glass-panel .hero-pills{margin-top:auto;gap:4px 14px;padding-top:0;min-height:56px}
+#view-home #homeHero .hero-pills #tripCountdown{text-shadow:0 2px 4px #071929}
+#view-home #homeHero .hero-glass-panel .hero-title-row{margin:clamp(12px,6svh,75px) auto 0;align-items:center}
+#view-home #homeHero .hero-title-row .fd-hanko{margin:0;align-self:center}
+html[data-theme] #view-home #homeHero .hero-cover-btn{min-height:40px}
+#view-home #homeHero .hero-kicker{font:500 11px/1.7 var(--mono);color:#173348}
+#homeHero .hero-glass-panel .hero-pills{align-items:center}
+html[data-theme] #view-home #homeHero .hero-glass-panel .hero-pills .meta-pill{line-height:1.5;min-height:24px}
+#view-home #homeHero .hero-glass-panel .hero-pills button{cursor:pointer}
+html[data-theme] #homeHero.has-cover .hero-glass-panel{background:linear-gradient(#0d2235a6,transparent 57%,#071829 99%)}
+#settingsCover label.hero-cover-btn input{display:block;width:100%;height:100%;cursor:pointer}
+#settings52 #settingsCover label:focus-within{outline:2px solid var(--acc)}
+#settings52 button[hidden],#settings52 #btnResetHeroCover[hidden]{display:none!important}
+html[data-theme] #settings52 #themeBtn,html[data-theme] #settings52 #heroSfxPill{border-radius:8px;position:relative}
+#view-home .fast52 .ui-ic{color:var(--acc);display:block}
+#view-home .fast52 button{min-width:0;font-weight:600;font-size:13px;line-height:1.6}
+#view-home .fast52 button .ui-ic{width:24px;height:24px}
+html[data-theme] #homeHero :is(.hero-title,.hero-sub){animation-delay:0s}
+#view-home .sprint-card[hidden],#view-home .soft-panel[hidden]{display:none}
+#view-home .today-acts .go{order:-1}
+#view-home .today-acts>*{min-height:44px}
+#view-home #todayNextCard .today-acts button{padding:7px 9px}
+#view-home #todayNextCard .today-stop-name{font-size:21px}
+#view-home #todayNextCard .qpass-row{margin:10px 0}
+#view-home #todayNextCard .qpass-btn{min-height:44px}
+#view-home #todayNextCard .today-acts button:has(+a.go){order:2}
+html[data-theme] .stop-acts{min-width:0;max-width:100%;flex-wrap:wrap;gap:4px}
+#day .tl-item .stop-top{flex-wrap:wrap}
+#day .tl-item .stop-title{flex-basis:100%;line-height:1.5}
+#day .tl-item .stop-acts{flex:1 1 100%;margin:3px 0 0;justify-content:flex-start}
+#day .tl-item{scroll-margin-top:164px}
+#day .tl-item .v-seal,#view-tix .tx-stub .v-seal{font:600 12px/1.05 var(--serif);color:var(--gold);opacity:.86}
+#view-itin .itin-hero-head .itin-hero-inner{padding:12px 14px}
+#view-itin #itinSunsetBar{border:0;background:none;font-size:12px;line-height:1.6;margin:0;padding:0 0 6px}
+#view-itin #itinSunsetBar>*{display:initial}
+#view-itin #itinSunsetBar{display:flex;gap:5px;flex-wrap:wrap}
+#view-itin #itinSunsetBar[hidden]{display:none}
+#view-itin #itinSunsetBar>span:last-child{display:inline}
+#view-itin #itinSunsetBar .ui-ic{width:14px;height:14px}
+#view-itin #itinTitle{font-size:20px;line-height:1.55;letter-spacing:.04em}
+#view-itin #postcard51{height:86px}
+#view-itin #postcard51 svg{width:100%;height:100%}
+#view-itin #tools52{margin:0}
+#view-itin #tools52 summary{font-size:12px}
+#view-itin #day{margin-top:8px}
+#view-itin .day-flip-l,#view-itin .day-flip-r{animation:none}
+#view-itin #map52 .map-card{margin-top:10px}
+#map52 summary,#wishTools52 summary,#delayFold summary,#view-cost summary,#checkTix{min-height:44px;padding-block:12px;font-size:14px}
+#view-cost #el{margin-bottom:10px}
+#view-cost .box .rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#view-cost #costManualFold>summary{padding:11px 0}
+#view-cost #daily52{border-block:1px solid var(--line);padding-block:10px;color:var(--ink)}
+#view-cost .scan-card,#view-tix .scan-card,#view-buy .scan-card{border:none;border-left:2px solid var(--gold);border-radius:0;background:var(--panel)}
+#view-wish .wcard{border-top:1px solid var(--line);padding:14px 0}
+#view-wish #wishTools52{margin:4px 0}
+#view-wish .wcard .wcard-title{font:700 18px/1.6 var(--serif)}
+#view-wish .wcard .act-primary{font-weight:600;min-height:44px}
+#view-info .tax-cheat{margin-bottom:12px}
+#view-info #quickSos{border:1px solid var(--warn);border-radius:8px}
+html[data-theme] #view-tix .box.tcard{border:none;background:transparent;padding:0;box-shadow:none}
+#view-tix #tl .tx-stub{border-left:0;border-top:2px solid var(--gold);border-radius:6px;box-shadow:none}
+#view-tix #tl .tx-stub.tx-used{border-color:var(--line)}
+#view-tix #tl .tx-stub .code-chips{border-top:1px dashed var(--line-strong);padding:12px 0}
+#view-tix #tl .tx-stub button{min-height:36px}
+#view-tix #tl .tx-stub .tx-stub-perf{margin-top:10px}
+#view-tix #tl .tx-stub .stop-title{font-family:var(--serif)}
+#view-tix #tl .tx-stub .code-chip{padding:10px 12px}
+#view-tix #tl .txGroup52{margin:22px 0 10px;letter-spacing:.06em}
+#view-tix #tl .txGroup52:first-child{margin-top:14px}
+#view-tix .tcard>h2{display:none}
+#view-tix #checkTix{min-height:44px}
+#view-tix .tcard>label{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+html[data-theme] nav.bnav #bnavSlider{background:linear-gradient(var(--gold),var(--gold)) top center/22px 2px no-repeat,linear-gradient(var(--gold-soft),transparent);border:0}
+html[data-theme] nav.bnav #bnav button[role=tab]{min-height:54px;gap:4px}
+html[data-theme] header.topbar .hdr-acts .ai-pulse-btn{animation:none!important;box-shadow:none!important;background:none!important}
+html[data-theme] .topbar .hdr-acts .icon-btn{width:44px;min-height:44px;border:none;border-radius:0}
+html[data-theme] .brand svg{color:var(--gold)}
+html[data-theme] main .tab-banner .tb-bg{opacity:.75}
+html[data-theme] main .tab-banner p{display:none}
+html[data-theme] main .tab-banner .sec-anim-ic{color:var(--acc)}
+html[data-theme] main .tab-banner{border-bottom:1px solid var(--line);min-height:68px}
+html[data-theme] main .tab-banner:is(.tb-tix,.tb-cost,.tb-wish,.tb-buy,.tb-info){background:linear-gradient(115deg,var(--chip),var(--panel))!important}
+#view-buy #buyList .buy-card{border-top:1px solid var(--line);border-bottom:0;margin:0;padding:16px 0}
+#view-buy #buyList .buy-card.bought{background:var(--panel);border-radius:5px}
+#view-buy #buyList .buy-name{font:600 17px/1.5 var(--serif)}
+#view-buy #buyList .buy-card .buy-acts{gap:6px}
+#view-home .fast52 :is(button,svg){box-shadow:none}
+#view-home .fast52 button span{white-space:nowrap}
+#view-home #homeHero .winterPrint .scene51 .winterArt{max-width:none}
+#view-home #homeHero .winterPrint .scene51 .winterArt{mask-image:linear-gradient(transparent,#000 28%)}
+#homeHero .winterPrint{will-change:auto}
+#view-home #homeHero .winterPrint{translate:0 var(--depth52,0px)}
+#view-home #homeHero .winterPrint .winterArt{height:auto;max-height:none}
+#view-home #homeHero .winterPrint .winterArt.winterDay{background:none}
+@media(max-width:374px){
+ html[data-theme] .topbar .hdr-acts .icon-btn{width:40px;min-width:40px}
+ #view-home #homeHero .hero-top-bar{flex-wrap:wrap}
+ #view-home #homeHero .hero-top-bar .hero-kicker{letter-spacing:0}
+ #view-home #homeHero .hero-glass-panel .hero-pills{gap:2px 6px}
+ #view-home #homeHero .hero-glass-panel .hero-pills :is(#jpClockPill,#weather52){font-size:11px}
+ #view-home #homeHero .hero-glass-panel{padding-bottom:12px}
+ #view-home #homeHero .hero-glass-panel .hero-title-row{margin-top:10px}
+ #view-home .quick-tools{grid-template-columns:1fr}
+ #view-home #homeHero .hero-title{font-size:27px}
+ #view-itin .itin-hero-head .itin-hero-inner{padding:8px}
+ #view-home #homeHero .hero-title-row .hero-title{font-size:27px}
+ #view-home #homeHero .hero-glass-panel .hero-title-row .hero-sub{display:none}
+}
+@media(min-width:650px){
+ #view-home #homeHero .winterPrint .scene51 .winterArt{height:100%;mask-image:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #view-home #homeHero .scene51:not([hidden]) .winterArt{transition:opacity 1.5s ease-in-out}
+ #view-home #homeHero .scene51:not([hidden]) .winterNight .lamp51{animation-duration:2.8s}
+ #view-home #homeHero .fineFlakes i{animation-name:journalSnow}
+ #view-home #homeHero .fineFlakes i:nth-child(3n){filter:blur(.75px)}
+ #view-home #homeHero .fineFlakes i:nth-child(2n){opacity:.7}
+ #homeHero .scene51:not([hidden]) .winterNight .lit51{animation-duration:2.5s}
+ #view-home #homeHero .winterPrint::after{animation:none}
+ #view-home #homeHero .winterPrint::before{animation:lights52 7s ease-in-out infinite alternate}
+ #imgModal:not([hidden]){animation:none;backdrop-filter:none;background:radial-gradient(#17283f,#050d18 85%)}
+ #imgModal:not([hidden]) :is(.img-nav,#imgModalClose,#imgModalCap){animation:paperTurn .45s ease-out}
+}
+#view-home .base-card{flex-wrap:wrap}
+#view-home .base-acts{flex:1 1 auto;flex-wrap:wrap;max-width:100%}
+#view-home .base-acts>*{flex:1;min-width:0;white-space:normal}
+#view-home .fast52 button{padding-inline:0;min-width:0;white-space:nowrap}
+#homeHero .hero-pills [hidden]{display:none!important}
+#view-home #homeHero .hero-glass-panel .hero-title-row .hero-title{letter-spacing:.12em}
+html[data-theme] #homeHero .hero-cover-btn{border-color:var(--line);color:var(--ink)}
+#homeHero .hero-glass-panel .hero-pills .meta-pill{text-shadow:0 1px 6px #0a162c}
+#view-home #homeHero .hero-top-bar{justify-content:space-between}
+#view-home #homeHero[data-sky=night] .hero-top-bar .hero-kicker{color:#fff3d2}
+#view-home #homeHero .hero-glass-panel .hero-title-row .fd-hanko{margin-top:0}
+#view-home #homeHero .winterPrint .winterArt{width:max(100%,72cqh)}
+#view-home #homeHero .hero-glass-panel .hero-pills{background:none}
+@media(max-width:359px){
+ #view-home #homeHero .hero-top-bar .hero-kicker{font-size:10px}
+ #view-home #homeHero .hero-top-bar .hero-cover-btn{padding-inline:5px}
+ #view-home .fast52 button{font-size:12px}
+}
+#view-home .quick-tools{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 0}
+#view-home .quick-tools button{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:8px 0}
+#view-home .quick-tools .qt-txt small{display:none}
+#view-home .quick-tools .qt-ic{width:26px;height:26px}
+#view-home .quick-tools .qt-ic svg{width:24px;height:24px}
+#view-home .fast52 button svg{width:22px;height:22px;display:block;color:var(--acc)}
+#view-home #todayNextCard .today-acts a.go,#view-home #todayNextCard .today-acts button{font-size:14px;flex:1 1 auto;text-align:center}
+html[data-theme] #bnav button[aria-selected=true] .ic{color:var(--acc)}
+html[data-theme] #tripDialog input{color:var(--ink);background:var(--panel)}
+html[data-theme] #view-itin #itinSunsetBar>*{display:revert}
+#view-itin #itinSunsetBar{padding:6px 0}
+#view-itin #itinSunsetBar>:last-child{display:block}
+#view-itin #itinSub{color:var(--mute);margin:0}
+#view-itin #itinTitle{margin-bottom:4px}
+#view-home .base-card{overflow-wrap:anywhere}
+#view-home #homeHero .hero-title-row .hero-title{word-spacing:0}
+html[data-theme] #view-wish .wcard{border:0;border-top:1px solid var(--line);box-shadow:none;background:transparent}
+#settings52 input:focus-visible{outline:2px solid var(--acc)}
+#view-info #quickSos{margin-top:8px}
+#view-info button.btn-sm.sec{min-height:44px}
+#view-cost #view-cost #daily52.paid52{font-weight:700}
+#view-tix .tx-stub:not(.tx-used){background:linear-gradient(110deg,var(--card),var(--surface))}
+#view-tix .tx-stub .stop-name{font-size:17px}
+#view-home .today-acts button[data-viewtix52]{color:var(--acc)}
+#view-home .base-card{gap:10px}
+html.background52 *,html.background52 *::before,html.background52 *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){
+ #view-home #homeHero .hero-title-row .hero-title{animation:journalTitle 1.2s ease-out}
+ @keyframes journalTitle{0%{opacity:.1;transform:translateY(12px)}100%{opacity:1;transform:none}}
+ #homeHero .scene51:not([hidden]) .winterNight .lit51{animation-duration:2.8s}
+ #imgModal:not([hidden]) .img-modal-count{animation:paperTurn .34s ease-out}
+ #imgModal:not([hidden]) .img-modal-close{animation:paperTurn .34s ease-out}
+ #view-tix .tx-stub:not(.tx-used):active{transform:translateY(1px)}
+}
+@media(max-height:620px){
+ #view-home #homeHero{min-height:420px}
+ #view-home #homeHero .hero-glass-panel .hero-title-row{margin-top:8px}
+ #view-home #homeHero .hero-glass-panel #chapter52{margin-top:0}
+}
+@media(min-width:620px){
+ #view-home #homeHero .winterPrint .winterArt{height:100%;width:100%;mask-image:none}
+}
+</style>
 </head>
 <body>
 <dialog id="tripDialog" aria-labelledby="tripTitle">
@@ -3147,13 +3631,14 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
 <header class="topbar">
   <div class="brand">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M5 10h14M7 6v14M17 6v14M12 6v4"/><circle class="an-star" cx="19.5" cy="3.2" r="1.4" fill="var(--gold)" stroke="none"/></svg>
-    <span>關西八日行</span>
+    <span>關西旅誌</span>
   </div>
   <div class="hdr-acts">
-    <button class="sync-pill" id="topPullBtn" type="button" title="拉取雲端最新進度"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4.5-4.5M12 16l4.5-4.5M4 20h16"/></svg><span>拉取</span></button>
+    <button hidden class="sync-pill" id="topPullBtn" type="button" title="拉取雲端最新進度"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4.5-4.5M12 16l4.5-4.5M4 20h16"/></svg><span>拉取</span></button>
     <button class="sync-pill ok" id="topSyncBtn" type="button" title="上傳並同步至 Google 雲端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.26A7 7 0 1 0 4 14.5"/><path d="m9 15 2 2 4-4"/></svg><span id="topSyncTxt">同步</span></button>
     <button class="icon-btn" id="btnGlobalSearch" type="button" aria-label="全域搜尋" title="跨分頁一鍵搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="icon-btn ai-pulse-btn" id="btnOpenAiChat" type="button" aria-label="隨身關西 AI 助理" title="隨身關西 AI 助理" style="background:var(--gold-soft);border-color:rgba(178,138,79,.36);color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg></button>
+    <button class="icon-btn" id="journalMenu" aria-label="設定與同步" type="button"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切換深淺色" title="切換深淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
   </div>
   <span class="quiet-sync-dot" id="quietSyncDot" aria-hidden="true" title="離線未同步狀態"></span>
@@ -3164,7 +3649,14 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
 
 <main>
   <!-- 首頁總覽分頁（京都暖金和紙旅宿風） -->
-  <dialog id="choose51" aria-label="每日畫報"><strong>關西八景</strong><div id="days51"></div><div><button data-light="snow">白天</button><button data-light="night">夜晚</button></div><div><button id="auto51">回到自動</button><button id="done51">完成</button></div></dialog>
+  <dialog id="settings52" aria-label="旅誌設定">
+<h2>旅誌設定</h2>
+<div id="settingsTools"></div>
+<div id="settingsCover"></div>
+<div><button class="btn-sm sec" id="pull52">拉取雲端</button><button class="btn-sm sec" id="more52">同步與備份</button></div>
+<button class="btn-sm" id="close52">完成</button>
+</dialog>
+<dialog id="choose51" aria-label="每日畫報"><strong>關西八景</strong><div id="days51"></div><div><button data-light="snow">白天</button><button data-light="night">夜晚</button></div><div><button id="auto51">回到自動</button><button id="done51">完成</button></div></dialog>
 <div id="view-home">
     <section class="home-hero" id="homeHero">
       <svg class="hero-scene" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -3297,14 +3789,14 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
       <div class="hero-glass-panel">
         <div class="hero-title-row">
           <div>
-            <h1 class="hero-title">關西八日行</h1>
-            <p class="hero-sub">大阪 · 京都 · 奈良　冬日旅帖</p>
+            <h1 class="hero-title">大阪・冬之旅</h1>
+            <p class="hero-sub">大阪　京都　奈良</p>
           </div>
           <span class="fd-hanko" aria-hidden="true">冬<br>旅</span>
         </div>
         <div class="hero-pills">
           <span class="meta-pill acc" id="tripCountdown">計算倒數中…</span>
-          <span class="meta-pill tnum" id="jpClockPill"></span>
+          <span class="meta-pill tnum" id="jpClockPill"></span><button type="button" class="meta-pill" id="weather52" hidden></button>
           <button class="meta-pill hero-pill-btn" id="heroSfxPill" type="button" title="開關和風微音效（風鈴・完成提示）">音效開</button>
           <span class="meta-pill" id="topSyncMeta" style="display:none"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 尚無同步紀錄</span>
           <span class="meta-pill warn" id="offlineMeta" style="display:none"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.17-2.69M19 13a10 10 0 0 0-2.06-1.5M12 20h.01"/></svg> 離線快取中</span>
@@ -3526,7 +4018,8 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
       </div>
     </div>
     <div class="itin-sunset-bar" id="itinSunsetBar" hidden></div>
-    <div id="itinQuickPasses"></div>
+    <button class="btn-sm sec" id="next52" hidden></button><div id="itinQuickPasses"></div>
+    <details id="map52"><summary>當日路線地圖</summary>
     <div class="map-card map-sheet-wrap" id="itinMapCard">
       <div id="itinMap"></div>
       <div class="map-bar">
@@ -3539,6 +4032,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
       </div>
       <div class="map-sheet-handle" id="itinMapHandle" role="separator" aria-label="上下拖拉調整地圖高度" title="上下拖拉或點擊切換地圖高度"><i></i><span id="itinMapSizeLbl">中</span></div>
     </div>
+    </details>
     <div id="day8TaxBanner" hidden style="margin-bottom:12px">
       <details class="tax-cheat" open>
         <summary><span><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l3-2 4 2 4-2 3 2V3l-3 2-4-2-4 2zM9 9h6M9 13h6"/></svg> 關西機場 T1 退稅實戰全攻略（2026/11 新制）</span><span class="tc-chev">▼</span></summary>
@@ -3603,7 +4097,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
         </div>
         <div class="scan-res" id="tixScanRes" hidden></div>
       </div>
-      <label class="tk"><input type="checkbox" id="sortTickets"> 未使用票券依入場時間排列</label>
+      <label class="tk"><input type="checkbox" id="sortTickets"> 各組依入場時間排列</label>
       <button class="btn-sm sec" id="checkTix" type="button">檢查離線票券</button>
 <div id="tl"></div>
       <details class="manual-fold" id="tixManualFold">
@@ -3676,7 +4170,7 @@ img[data-waiting]{outline:1px dashed var(--warn);min-height:56px}
         <div class="scan-res" id="receiptScanRes" hidden></div>
       </div>
 
-      <div id="costDonut" class="cost-donut-card"></div>
+      <h3 id="daily52"></h3><div id="costDonut" class="cost-donut-card"></div>
       <details id="paidDays"><summary>每日已付摘要（舊資料沿用新增日）</summary><div id="paidByDay"></div></details>
       <div id="el"></div>
       <div class="sum" id="sum"></div>
@@ -4968,10 +5462,15 @@ function getDayQuickPasses(dayIdx){
     return nm.length>=2&&!/住宿|出發|返回|機場|逛街|購物|公園|市場|商圈|旅遊|回家/.test(nm);
   });
   var out=[];
-  for(var i=0;i<TX.length&&out.length<4;i++){
+  const slotDate=TX_SLOT_DAYS[dayIdx+1]?.v;
+  const indices=TX.map((_,i)=>i).sort((a,b)=>Number(TX[b]?.slotDay===slotDate)-Number(TX[a]?.slotDay===slotDate));
+  for(const i of indices){
+    if(out.length===4)break;
     var tx=TX[i];if(!tx||!tx.t)continue;
     var hay=String(tx.t||'')+'\n'+String(tx.d||'');
     var matched=dateRe.test(hay)||(kwRe&&kwRe.test(hay));
+    if(tx.used||(tx.slotDay&&tx.slotDay!==slotDate))continue;
+    if(tx.slotDay)matched=true;
     if(!matched&&stopKeys.length){
       for(var k=0;k<stopKeys.length;k++){
         if(hay.indexOf(stopKeys[k])!==-1){matched=true;break;}
@@ -5123,15 +5622,13 @@ function applyTheme(t){
     :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
   if($('themeColor'))$('themeColor').content=(mode==='dark')?'#141712':'#f8f4ec';
 }
-var THEME=ld('theme_v2','light');
+var THEME=ld('theme_v2','auto');
 applyTheme(THEME);
 $('themeBtn').onclick=function(){
-  THEME=(THEME==='dark')?'light':'dark';
+  THEME=({auto:'dark',dark:'light',light:'auto'})[THEME]||'auto';
   svLocal('theme_v2',THEME);
-
-  applyTheme(THEME);
   syncWinterCover();
-  toast(THEME==='dark'?'已切換為深松夜色模式':'已切換為京都靜謐苔綠風格');
+  toast($('themeBtn').title);
 };
 
 var KANJI_NUM=['壹','貳','參','肆','伍','陸','柒','捌'];
@@ -5543,8 +6040,7 @@ function switchView(v,keepHash,remember){
         view.hidden=(k!==v);
         view.style.display=(k===v)?'block':'none';
         if(k===v&&prevV!==v&&pi>=0&&ni>=0){
-          void view.offsetWidth;
-          view.classList.add(ni>pi?'slide-l':'slide-r');
+
         }
       }
       var btn=$('nav-'+k);
@@ -5557,19 +6053,11 @@ function switchView(v,keepHash,remember){
       dayTabs.style.display=(v==='itin')?'flex':'none';
     }
   };
-  if(prevV!==v&&typeof document.startViewTransition==='function'&&!_rmVt&&BNAV_READY){
-    try{
-      var _vt=document.startViewTransition(_applySwitch);
-      if(_vt){
-        if(_vt.ready&&_vt.ready.catch)_vt.ready.catch(function(){});
-        if(_vt.finished&&_vt.finished.catch)_vt.finished.catch(function(){});
-        if(_vt.updateCallbackDone&&_vt.updateCallbackDone.catch)_vt.updateCallbackDone.catch(function(){});
-      }
-    }catch(_){_applySwitch();}
-  }else{
-    _applySwitch();
+  _applySwitch();
+  if(prevV!==v){
+    if(typeof window.enterJournal==='function')window.enterJournal(v,ni>pi);
+    if(v==='home')syncWinterCover();
   }
-  if(prevV!==v&&typeof window.__cascadeView==='function')window.__cascadeView(v);
   if(prevV!==v&&typeof window.__haptic==='function')window.__haptic(5);
   var FAB_CFG={
     home:{lbl:'記一筆',title:'快速記一筆旅費支出',fold:'costManualFold',inp:'an',goTab:'cost'},
@@ -5662,6 +6150,7 @@ function showDay(i,keepScroll){
   resetItinEditParse();
   if(CUR_VIEW!=='itin')switchView('itin',true);
   else{
+    if(prevDay!==i&&window.turnScene)window.turnScene();
     if(prevDay!==i&&typeof sfxPaper==='function')sfxPaper();
     syncDayTabActive(true);
     renderDay({animate:false,dir:(prevDay!==i?(i>prevDay?'l':'r'):'')});
@@ -5899,7 +6388,7 @@ function dayPanel51(){
   if(!panel||!window.printLabels51)return;
   const source=document.querySelectorAll('#homeHero .scene51')[CUR];
   if(!source)return;
-  const art=source.querySelector('.winterNight').cloneNode(true);
+  const art=source.querySelector($('homeHero').dataset.sky==='night'?'.winterNight':'.winterDay').cloneNode(true);
   art.querySelectorAll('[id]').forEach(el=>{
     const key=el.id;
     el.id='strip51'+key;
@@ -5938,6 +6427,13 @@ function renderDay(opts){
   var firstTodoIdx=-1;
   for(var fi=0;fi<x.stops.length;fi++){if(!x.stops[fi].done){firstTodoIdx=fi;break;}}
   var jstFocus=calcJstTimelineFocus(CUR,opts&&opts.nowMs);
+  const focusStop=x.stops[firstTodoIdx];
+  const jump=$('next52');
+  if(jump){
+    jump.hidden=!focusStop;
+    jump.textContent=focusStop?'下一站　'+(focusStop.tm||'')+'　'+focusStop.n:'';
+    jump.onclick=()=>document.querySelector('#day [data-stopidx="'+firstTodoIdx+'"]')?.scrollIntoView({block:'center'});
+  }
   if($('itinSub'))$('itinSub').textContent='2027/'+x.d+'｜已完成 '+doneCnt+'/'+x.stops.length+' 站　點「已訪」可打勾記錄';
   if(typeof renderItinSunsetBar==='function')renderItinSunsetBar(CUR,x);
   var qpHtml=renderQuickPassesHtml(CUR);
@@ -6923,12 +7419,24 @@ function rt(overrideMs){
   $('stayTel').textContent='請查看私人住宿票券';
   if(tel)$('stayTel').innerHTML='<a class="tel" href="tel:'+tel[1].replace(/-/g,'')+'">'+tel[1]+'</a>';
   var order=TX.map((_,i)=>i);
+  var today=new Date((overrideMs??Date.now())+32400000).toISOString().slice(0,10);
+  const tripIndex=TX_SLOT_DAYS.findIndex(day=>day.v===today)-1;
+  const due=new Set(tripIndex<0?[]:getDayQuickPasses(tripIndex).map(pass=>TX[pass.idx]));
+  function ticketGroup(t){
+    if(t.used)return 2;
+    return t.slotDay===today||due.has(t)?0:1;
+  }
+
   if($('sortTickets').checked)order.sort(function(a,b){
     var key=t=>(t.used?'1':'0')+(t.slotDay||'9999')+(t.slotTime||'99:99');
     return key(TX[a]).localeCompare(key(TX[b]))||a-b;
   });
-  $('tl').innerHTML=order.map(function(i){
+  order.sort((a,b)=>ticketGroup(TX[a])-ticketGroup(TX[b]));
+  $('tl').innerHTML=order.map(function(i,position){
     var t=TX[i];
+    const group=ticketGroup(t);
+    const heading=!position||group!==ticketGroup(TX[order[position-1]])?
+      '<h3 class="txGroup52">'+['今日票券','未使用票券與憑證','已使用'][group]+'</h3>':'';
     var codes=extractCodes(t.d);
     var chips=codes.length?'<div class="code-chips">'+codes.map(function(c){return '<button class="code-chip" data-cp="'+E(c)+'" data-cpmsg="已複製代碼" type="button">📋 '+E(c)+'</button>'}).join('')+'</div>':'';
     var slotInfo=evalTxSlot(t,overrideMs);
@@ -6952,7 +7460,7 @@ function rt(overrideMs){
         +'<button class="btn-sm sec" data-tcancel="1" type="button">取消</button>'
         +'</div></div>';
     }
-    return '<div class="'+stubCls+'" data-txidx="'+i+'"><span class="v-seal'+(isUsed?'':' live')+'" aria-hidden="true">'+vTxSeal+'</span><div class="l1"><span class="nm">'+E(t.t)+' <button class="tag tag-btn '+tgClass(t.g)+'" data-tg="'+i+'" type="button" title="點擊切換狀態">'+E(t.g)+'</button></span>'
+    return heading+'<div class="'+stubCls+'" data-txidx="'+i+'"><span class="v-seal'+(isUsed?'':' live')+'" aria-hidden="true">'+vTxSeal+'</span><div class="l1"><span class="nm">'+E(t.t)+' <button class="tag tag-btn '+tgClass(t.g)+'" data-tg="'+i+'" type="button" title="點擊切換狀態">'+E(t.g)+'</button></span>'
       +'<div style="display:flex;align-items:center;gap:4px;flex:none">'
       +'<button class="cp-btn" data-tused="'+i+'" type="button" title="'+(isUsed?'取消已使用標記':'標記已剪票使用')+'">'+(isUsed?'已用':'剪票')+'</button>'
       +'<button class="cp-btn" data-cp="'+E(t.t+'\n'+t.d)+'" data-cpmsg="已複製票券內容" type="button">複製</button>'
@@ -7326,6 +7834,9 @@ function re(){
   $('paidByDay').textContent=Array.from(paidDays.keys()).sort().map(k=>k+'　'+nt(paidDays.get(k))).join('　／　')||'尚無已付紀錄';
   var all=sm[0]+sm[1]+sm[2];
   var L=function(n,v,b){return '<div class="row"><span>'+n+'</span><span>'+(b?'<b>':'')+nt(v)+' ≈ '+jp(v/EX.rate)+(b?'</b>':'')+'</span></div>'};
+  const localToday=new Date(Date.now()+32400000).toISOString().slice(0,10);
+  const spentToday=paidDays.get(localToday)||0;
+  $('daily52').textContent='今日已付　'+nt(spentToday);
   $('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('總花費合計',all,1);
   if($('costDonut')){
     var cd=$('costDonut'),C=2*Math.PI*48;
@@ -8877,6 +9388,7 @@ document.addEventListener('click',function(ev){
   else if(d.pin!==undefined){
     var idx=+d.pin,s=D[CUR].stops[idx],c=resolveStopCoords(s);
     if(c&&ITIN_MAP){
+      $('map52').open=true;
       $('itinMap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
       ITIN_MAP.setView(c,16);
       if(ITIN_MARKERS[idx])ITIN_MARKERS[idx].openPopup();
@@ -9103,6 +9615,7 @@ document.addEventListener('click',function(ev){
   else if(d.wpin!==undefined){
     var widx=+d.wpin,wobj=WISH[widx];
     if(wobj&&WISH_MAP&&typeof wobj.lat==='number'&&typeof wobj.lng==='number'&&isFinite(wobj.lat)&&isFinite(wobj.lng)){
+      $('wishTools52').open=true;
       $('wishMap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
       WISH_MAP.setView([wobj.lat,wobj.lng],17);
       if(WISH_MARKERS[widx])WISH_MARKERS[widx].openPopup();
@@ -9218,6 +9731,7 @@ document.addEventListener('click',function(ev){
   else if(d.npin!==undefined){
     var ni=+d.npin,np=NEAR_PLACES[ni];
     if(np&&WISH_MAP&&typeof np.lat==='number'&&typeof np.lng==='number'&&isFinite(np.lat)&&isFinite(np.lng)){
+      $('wishTools52').open=true;
       $('wishMap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
       WISH_MAP.setView([np.lat,np.lng],17);
       if(NEAR_MARKERS[ni])NEAR_MARKERS[ni].openPopup();
@@ -11926,6 +12440,11 @@ $('bagSave').onclick=function(){
 };
 function renderTodayCard(){
   var card=$('todayNextCard');if(!card)return;
+  if(getTripDayToday()>=D.length){
+    card.hidden=false;
+    card.innerHTML='<h2 class="panel-title">旅程回顧</h2><div class="today-acts"><button data-tday="7">回程行程</button><button data-summary52>旅費明細</button></div>';
+    return;
+  }
   var diff=getTripDayToday();
   var inTrip=(diff>=0&&diff<D.length);
   var dayIdx=inTrip?diff:0;
@@ -11933,7 +12452,7 @@ function renderTodayCard(){
   if(!dayObj||!Array.isArray(dayObj.stops)||!dayObj.stops.length){card.hidden=true;return;}
   card.hidden=false;
   var jstHour=(new Date(Date.now()+9*3600000)).getUTCHours();
-  var isNightWrap=inTrip&&jstHour>=21&&dayIdx<D.length-1;
+  var isNightWrap=inTrip&&jstHour>=21&&dayIdx<D.length-1&&dayObj.stops.every(s=>s.done);
   var isMorningFocus=inTrip&&jstHour<10;
   var stops=dayObj.stops;
   var doneCnt=stops.filter(function(s){return!!s.done}).length;
@@ -11987,9 +12506,17 @@ function renderTodayCard(){
       +'<a class="go" href="'+navHref+'" target="_blank" rel="noopener">'+uiIc('nav')+' 導航前往</a>'
       +'<button type="button" data-tday="'+dayIdx+'">完整 Day '+(dayIdx+1)+' →</button>'
       +'</div>'
-      +renderQuickPassesHtml(dayIdx);
+      +(inTrip?renderQuickPassesHtml(dayIdx):"");
   }
   card.innerHTML=h;
+  const acts=card.querySelector('.today-acts');
+  if(acts&&inTrip){
+    const pass=card.querySelector('.qpass-row');
+    if(pass)acts.after(pass);
+    else acts.insertAdjacentHTML('beforeend','<button type="button" data-viewtix52>開票券</button>');
+    const title=card.querySelector('.today-stop-name');
+    if(title&&!isNightWrap)title.parentNode.after(acts);
+  }
   if(typeof syncHomeTripHierarchy==='function')syncHomeTripHierarchy();
 }
 
@@ -12750,6 +13277,10 @@ function renderWxList(list,cacheStamp){
   wl.innerHTML=WX_CACHE.map(function(c,idx){
     if(!c)return '<div class="wx-row">'+cities[idx]+' · 暫無資料</div>';
     var now=Math.round(c.current.temperature_2m);
+    if(idx===destinationCity()&&Number.isFinite(now)&&c.current.temperature_2m!=null){
+      $('weather52').textContent=cities[idx]+' '+now+'°C';
+      $('weather52').hidden=false;
+    }
     var feel=c.current.apparent_temperature!=null?Math.round(c.current.apparent_temperature):null;
     var wind=c.current.wind_speed_10m!=null?Math.round(c.current.wind_speed_10m):null;
     var mn=Math.round(c.daily.temperature_2m_min[0]);
@@ -12972,7 +13503,14 @@ function syncWinterCover(){
     const seal=hero.querySelector('.fd-hanko');
     seal.replaceChildren(seals51[day][0],document.createElement('br'),seals51[day][1]);
   }
+  const changedSky=hero.dataset.sky!==sky;
   hero.dataset.sky=sky;
+  if(changedSky&&window.printLabels51)dayPanel51();
+  const mode=THEME==='auto'?(sky==='night'?'dark':'light'):THEME;
+  if(document.documentElement.dataset.theme!==mode)applyTheme(mode);
+  $('themeColor').content=mode==='dark'?'#101f32':'#f4f3ec';
+  $('themeBtn').title='外觀 · '+({auto:'自動日夜',dark:'冬夜',light:'雪日'})[THEME];
+  $('themeBtn').setAttribute('aria-label',$('themeBtn').title+'，切換外觀');
   const name=day===1&&sky==='night'?'冬夜町家':day===1?'薄雪京都':prints51[day];
   button.textContent=(skyPreview?'預覽':'自動')+' · '+name;
   button.title='切換八日畫報，依日本時間自動換景';
@@ -14651,6 +15189,342 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
       });
     }
   })();
+})();
+</script>
+<script>
+(function winterJournal(){
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const hero=$('homeHero');
+  function disableHiddenMotion(){
+    document.documentElement.classList.toggle('background52',document.hidden);
+  }
+  document.addEventListener('visibilitychange',disableHiddenMotion);
+  disableHiddenMotion();
+  const top=$('journalMenu').closest('header');
+  const label=top.querySelector('.brand span');
+  const tabNames={home:'關西旅誌',itin:'每日行程',tix:'票券夾',cost:'旅費',wish:'想去',buy:'想買',info:'資訊'};
+  function nameTab(view){
+    label.textContent=tabNames[view];
+    document.body.dataset.tab=view;
+  }
+  const home=$('view-home');
+  const trip=$('tripDialog');
+  trip.addEventListener('close',()=>{
+    if(CUR_VIEW==='home')animateJournal(hero.querySelector('.hero-title-row'),[{opacity:0,translate:'0 20px'},{opacity:1,translate:'0'}],680);
+  });
+  const imgDialog=$('imgModal');
+  new MutationObserver(()=>{
+    if(imgDialog.hidden)return;
+    const stage=$('imgModalStage');
+    if(!stage)return;
+    animateJournal(stage,[
+      {clipPath:'inset(0 0 0 0)',boxShadow:'inset 0 0 0 8px #edc68c88'},
+      {clipPath:'inset(0 0 0 0)',boxShadow:'inset 0 0 0 0 #edc68c00'}
+    ],390);
+  }).observe(imgDialog,{attributes:true,attributeFilter:['hidden']});
+  const find=selector=>document.querySelector(selector);
+  function animateJournal(node,frames,duration){
+    if(!node||motion.matches||!node.animate)return;
+    node.animate(frames,{duration,easing:'cubic-bezier(.2,.65,.25,1)'});
+  }
+  window.enterJournal=function(view,forward){
+    nameTab(view);
+    const root=$('view-'+view);
+    root.classList.remove('slide-l','slide-r');
+    animateJournal(root,[
+      {opacity:.24,transform:'translateX('+(forward?25:-25)+'px)'},
+      {opacity:1,transform:'none'}
+    ],320);
+  };
+  window.turnScene=function(){
+    const panel=$('postcard51');
+    const old=panel.querySelector('svg');
+    if(old&&!motion.matches){
+      const before=CUR;
+      old.remove();
+      requestAnimationFrame(()=>{
+        if(!panel.firstElementChild||CUR_VIEW!=='itin'||CUR!==before)return;
+        old.style.zIndex='1';
+        old.setAttribute('aria-hidden','true');
+        panel.append(old);
+        old.animate([{opacity:1},{opacity:0,transform:'translateX(-20px)'}],600).finished.then(()=>old.remove(),()=>old.remove());
+      });
+    }
+  };
+  nameTab(CUR_VIEW);
+  const skyName=document.createElement('div');
+  skyName.id='chapter52';
+  hero.querySelector('.hero-title-row').after(skyName);
+  function markCover(){
+    const i=Number(hero.dataset.day);
+    skyName.textContent=hero.dataset.sky==='night'?prints51[i]:['關西機場','京都町家','奈良公園','環球影城','道頓堀川','勝尾寺','梅田摩天輪','關西機場'][i];
+  }
+  markCover();
+  new MutationObserver(markCover).observe(hero,{attributes:true,attributeFilter:['data-day','data-sky']});
+  const syncPanel=$('settings52');
+  const controls=$('journalMenu');
+  controls.onclick=()=>syncPanel.showModal();
+  $('close52').onclick=()=>syncPanel.close();
+  $('pull52').onclick=()=>{
+    syncPanel.close();
+    $('topPullBtn').click();
+  };
+  $('more52').onclick=()=>{
+    syncPanel.close();
+    switchView('info');
+    $('cloudStatus').closest('section').scrollIntoView({block:'center'});
+  };
+  const settings=$('settingsTools');
+  settings.append($('themeBtn'),$('heroSfxPill'));
+  $('heroSfxPill').className='btn-sm sec';
+  $('settingsCover').append(find('.hero-cover-acts label'),$('btnResetHeroCover'));
+  $('weather52').onclick=()=>$('wxPanel').scrollIntoView({block:'start'});
+  const shortcutIcon=$('btnOpenMenuHome').querySelector('svg');
+  const reset=$('btnResetHeroCover');
+  const fileInput=$('heroCoverInput');
+  fileInput.addEventListener('change',()=>syncPanel.close());
+  reset.addEventListener('click',()=>syncPanel.close());
+  const shortcuts=find('#view-home .quick-tools');
+  const fast=document.createElement('div');
+  fast.className='fast52';
+  function shortcut(label,icon,action){
+    const button=document.createElement('button');
+    button.type='button';
+    button.innerHTML=uiIc(icon)+'<span>'+label+'</span>';
+    button.onclick=action;
+    fast.append(button);
+  }
+  shortcut('看行程','train',()=>showDay(Math.min(7,Math.max(0,getTripDayToday()))));
+  shortcut('亮票券','ticket',()=>switchView('tix'));
+  const photo=$('btnOpenMenuHome');
+  fast.append(photo);
+  shortcut('記一筆','receipt',()=>{
+    switchView('cost');
+    $('costManualFold').open=true;
+    $('an').focus();
+    $('costManualFold').scrollIntoView({block:'center'});
+  });
+  photo.title='菜單、車站與商品拍照辨識';
+  photo.replaceChildren(shortcutIcon,document.createTextNode('拍照翻譯'));
+  function arrangeHome(){
+    const day=getTripDayToday();
+    const next=$('todayNextCard');
+    const sprint=$('sprintCard');
+    const prep=[$('homePrepCompact'),$('todoPanel'),$('packPanel')];
+    const tools=[shortcuts,find('.concierge-row'),$('dailyOutCard')];
+    const weather=$('wxPanel');
+    const offline=$('homeOffline');
+    const base=find('#view-home .base-card');
+    const fx=$('homeRate').closest('section');
+    const order=day<0?[sprint,fast,offline,...prep,next,weather,...tools,fx,base]:
+      day>=8?[next,fx,fast,...prep,offline,base,weather,...tools,sprint]:
+      [sprint,next,fast,...tools,weather,base,...prep,offline,fx];
+    if(day===7)order.splice(2,0,base);
+    let anchor=hero;
+    for(const element of new Set(order)){
+      if(anchor.nextElementSibling!==element)anchor.after(element);
+      anchor=element;
+    }
+    home.dataset.stage=String(day);
+  }
+  arrangeHome();
+  setInterval(()=>{
+    if(document.hidden)return;
+    syncWinterCover();
+    if(home.dataset.stage!==String(getTripDayToday())){
+      arrangeHome();
+      renderTodayCard();
+      refreshTemp();
+      updateCountdown();
+      if(EDIT_TX<0)rt();
+    }
+  },60000);
+  const map=$('map52');
+  $('next52').style.scrollMarginTop='150px';
+  map.ontoggle=()=>{
+    if(map.open)refreshItinMap(true);
+  };
+  $('itinTitle').closest('.itin-hero-head').prepend($('postcard51'));
+
+
+
+
+  $('day').after(map,$('delayFold'));
+
+  const tools=document.createElement('details');
+  tools.id='tools52';
+  tools.innerHTML='<summary>健檢、匯出與編排</summary>';
+  $('itinTitle').parentElement.after(tools);
+  tools.append($('btnOpenSort').parentElement);
+  const tickets=$('tl');
+  const passesToday=document.createElement('div');
+  passesToday.id='quickTix52';
+  tickets.before(passesToday);
+  function todayTickets(){
+    const day=getTripDayToday();
+    passesToday.innerHTML=day>=0&&day<D.length?renderQuickPassesHtml(day):'';
+  }
+  new MutationObserver(todayTickets).observe(tickets,{childList:true});
+  todayTickets();
+  tickets.after($('tixScanBtn').closest('.scan-card'));
+  const ticketControls=$('sortTickets').closest('label');
+  tickets.before(ticketControls,$('checkTix'));
+  const scanWish=$('wishScanBtn').closest('.scan-card');
+  $('wishList').after(scanWish);
+  const costScan=$('receiptScanBtn').closest('.scan-card');
+  costScan.before($('costManualFold'));
+  $('el').after($('costDonut'),$('paidDays'),$('sum'));
+  const costTitle=find('#view-cost .box h2');
+  costTitle.after($('costManualFold'),costScan,$('daily52'));
+  const wishBox=$('wishSearch').closest('section');
+  const wishMap=$('wishMap').parentElement;
+  wishMap.before(wishBox);
+  const wishTools=document.createElement('details');
+  wishTools.id='wishTools52';
+  wishTools.innerHTML='<summary>地圖與附近推薦</summary>';
+  wishBox.before(wishTools);
+  wishTools.append(wishMap,$('nearRecBox'));
+  wishTools.ontoggle=()=>{
+    if(wishTools.open)refreshWishMap(true);
+  };
+  const searchArea=$('wishSearch').parentElement;
+  searchArea.after(wishTools);
+  const rate=$('rate').closest('.rate');
+  const ratePanel=document.createElement('details');
+  ratePanel.innerHTML='<summary>匯率換算與更新</summary>';
+  $('daily52').after(ratePanel);
+  ratePanel.append(rate,$('fxNote'),$('fxBtn'));
+  const summaryNote=$('view-cost').querySelector('.tab-banner p');
+  summaryNote.textContent='依消費日彙整已付金額';
+  const buyScan=$('buyScanBtn').closest('.scan-card');
+  $('buyList').after($('couponBox'),buyScan);
+  const info=$('view-info');
+  const flight=info.querySelector('section');
+  const stay=$('stayName').closest('section');
+  const phrases=stay.nextElementSibling;
+  flight.before(phrases,stay);
+  $('quickSos').after(phrases);
+  const emergency=flight.nextElementSibling;
+  if(emergency&&emergency.querySelector('h2')?.textContent.includes('緊急'))phrases.before(emergency);
+  const infoHead=info.querySelector('.tab-banner');
+  const language=document.createElement('button');
+  language.type='button';
+  language.className='btn-sm sec';
+  language.textContent='日語溝通與拍照翻譯';
+  language.onclick=()=>$('btnOpenJpHome').click();
+  phrases.before(language);
+  const infoTax=flight.querySelector('details.tax-cheat');
+  if(infoTax)flight.after(infoTax);
+  infoHead.querySelector('h2').textContent='航班與旅程備忘';
+  const helpHeader=infoHead.cloneNode(false);
+  helpHeader.innerHTML='<h2>旅途支援</h2>';
+  $('quickSos').after(helpHeader);
+
+  const wxChip=$('weather52');
+  wxChip.hidden=false;
+  function refreshTemp(){
+    const city=destinationCity();
+    const current=WX_CACHE?.[city]?.current;
+    wxChip.textContent=['大阪','京都','奈良'][city]+' '+(current&&Number.isFinite(current.temperature_2m)?Math.round(current.temperature_2m)+'°C':'天氣');
+  }
+  new MutationObserver(refreshTemp).observe($('wxList'),{childList:true});
+  refreshTemp();
+  const passes=$('todayNextCard');
+  passes.addEventListener('click',ev=>{
+    if(ev.target.closest('[data-viewtix52]'))switchView('tix');
+  });
+  const nav=$('bnav');
+  nav.addEventListener('keydown',event=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+    if(!event.target.closest('[data-v]'))return;
+    event.preventDefault();
+    const index=VIEWS.indexOf(CUR_VIEW);
+    const n=event.key==='Home'?0:event.key==='End'?6:(index+(event.key==='ArrowLeft'?6:1))%7;
+    $('nav-'+VIEWS[n]).focus({preventScroll:true});
+    switchView(VIEWS[n],false,true);
+  });
+  nav.addEventListener('click',ev=>{
+    if(ev.target.closest('[data-v="home"]')&&CUR_VIEW==='home'&&scrollY>10){
+      scrollTo(0,0);
+    }
+  },true);
+  const coupon=$('couponBox');
+  const couponJump=document.createElement('button');
+  couponJump.type='button';
+  couponJump.className='cp-btn';
+  couponJump.textContent='開優惠券';
+  couponJump.onclick=()=>coupon.scrollIntoView({block:'center'});
+  $('buyStatPills').before(couponJump);
+  const portrait=$('homeHero');
+  const sceneObserver=new MutationObserver(()=>{
+    const scene=portrait.querySelector('.scene51:not([hidden])');
+    animateJournal(scene,[{opacity:.25,scale:1.05},{opacity:1,scale:1}],600);
+  });
+  sceneObserver.observe(portrait,{attributes:true,attributeFilter:['data-day']});
+  const guideTitle=$('itinTitle');
+  const itineraryDate=$('itinSub');
+  itineraryDate.hidden=false;
+  const itineraryBox=guideTitle.closest('.itin-hero-head');
+  itineraryBox.querySelector('.hero-scene')?.remove();
+  itineraryBox.querySelector('h2').after(itineraryDate);
+  itineraryDate.after($('itinSunsetBar'),tools);
+
+  $('wishTools52').before($('wishAreaPills'),$('wishCatPills'));
+  const receiptLabel=$('receiptScanBtn');
+  receiptLabel.setAttribute('aria-label','拍照或選擇收據');
+  const stamp=hero.querySelector('.fd-hanko');
+  stamp?.setAttribute('aria-hidden','true');
+  $('view-wish').addEventListener('click',event=>{
+    if(event.target.closest('[data-wpin],[data-nearpin]'))wishTools.open=true;
+  },true);
+  const cover=hero.querySelector('.winterPrint');
+  if(window.IntersectionObserver){
+    let frame=0;
+    function depth(){
+      if(frame||motion.matches)return;
+      frame=requestAnimationFrame(()=>{
+        frame=0;
+        const offset=Math.max(0,-hero.getBoundingClientRect().top);
+        cover.style.setProperty('--depth52',Math.min(40,offset*.1)+'px');
+      });
+    }
+    new IntersectionObserver(entries=>{
+      if(entries[0].isIntersecting){
+        addEventListener('scroll',depth,{passive:true});
+        depth();
+      }else removeEventListener('scroll',depth);
+    }).observe(hero);
+    motion.addEventListener('change',()=>cover.style.removeProperty('--depth52'));
+  }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button)return;
+    if(button.hasAttribute('data-summary52'))switchView('cost');
+    if(button.hasAttribute('data-wvisit')){
+      const index=button.getAttribute('data-wvisit');
+      requestAnimationFrame(()=>{
+        const saved=find('[data-wvisit="'+index+'"]');
+        animateJournal(saved,[{scale:1},{scale:1.12,boxShadow:'0 0 16px var(--gold)'},{scale:1}],360);
+      });
+
+    }
+    if(button.hasAttribute('data-done')||button.hasAttribute('data-tdone')){
+      const rowIndex=button.dataset.done;
+      requestAnimationFrame(()=>{
+        const row=rowIndex!==undefined?find('#day [data-stopidx="'+rowIndex+'"]'):$('todayNextCard');
+        animateJournal(row,[{backgroundColor:'var(--gold-soft)',boxShadow:'inset 0 0 0 2px var(--gold)'},{backgroundColor:'var(--card)',boxShadow:'none'}],520);
+      });
+    }
+    if(button.matches('[data-done],[data-tdone],[data-bchkbtn]')){
+      animateJournal(find('#bnav button[aria-selected=true]'),[{scale:1},{scale:1.14,color:'var(--gold)'},{scale:1}],420);
+    }
+  },true);
+  new MutationObserver(()=>{
+    if(CUR_VIEW!=='cost'||motion.matches)return;
+    $('daily52').classList.remove('paid52');
+    void $('daily52').offsetWidth;
+    $('daily52').classList.add('paid52');
+  }).observe($('daily52'),{childList:true});
 })();
 </script>
 </body>
