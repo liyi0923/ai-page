@@ -7539,6 +7539,7 @@ async function resolveMapsInput(raw){
       if(r&&r.ok!==false){
         if(typeof r.lat==='number'&&typeof r.lng==='number'){parsed.lat=r.lat;parsed.lng=r.lng;}
         if(r.name)parsed.name=r.name;
+        parsed.mapSource=String(r.rawName||r.name||'');
         if(r.finalUrl)parsed.mapUrl=r.finalUrl;
         if(r.memo)parsed.memo=String(r.memo).trim();
         if(r.category)parsed.category=String(r.category).trim();
@@ -13442,6 +13443,25 @@ async function runAiFillPlaceNote(kind,btn){
   btn.disabled=true;btn.textContent='⏳ 產生中…';
   try{
     var r=null;
+    if(kind==='wishEdit'||kind==='wishAdd'){
+      var saved=kind==='wishEdit'?WISH[EDIT_WISH]:null;
+      var draft=saved?DRAFT_WISH_EDIT_GEO:DRAFT_WISH_GEO;
+      var link=/https?:\/\//i.test(raw)?raw:
+        draft&&draft.appliedName===raw?draft.mapUrl:saved&&saved.n===raw?saved.mapUrl:'';
+      var oldMemo=mEl.value;
+      var known=verifiedFishPlace(raw,link);
+      if(known)r=fishPlaceNote();
+      else{
+        if(!link){toast('請先貼上 Google Maps 店家連結，避免同名誤判');return;}
+        r=await resolveMapsInput(link);
+        if(!r||!r.mapSource||!r.memo){toast('無法取得店家資料，請確認地圖連結或手動填寫');return;}
+      }
+      if(!nEl.isConnected||!mEl.isConnected||nEl.value.trim()!==raw||mEl.value!==oldMemo)return;
+      if(!confirm((known?'旅伴確認的魚料理店':'地圖解析結果：'+r.mapSource)+'\n\nAI 草稿（請核對店家與內容）\n'+r.memo+'\n\n套用並取代備註？'))return;
+      mEl.value=r.memo;mEl.dataset.autofill='1';
+      if(known){$(map.areaEl).value=r.area;$(map.catEl).value=r.category;}
+      toast('已填入推薦草稿');return;
+    }
     if(/https?:\/\/[^\s]+/i.test(raw)){
       r=await resolveMapsInput(raw);
       if(r){
@@ -13454,24 +13474,12 @@ async function runAiFillPlaceNote(kind,btn){
         if(map.qEl&&r.name&&$(map.qEl)){$(map.qEl).value=r.name;delete $(map.qEl).dataset.manual;}
       }
     }else if(GAS_URL){
-      var saved=kind==='wishEdit'?WISH[EDIT_WISH]:null;
-      var link=saved&&saved.n===raw?saved.mapUrl:'';
-      r=verifiedFishPlace(raw,link)?fishPlaceNote():await gasPost({action:'describePlace',name:raw},25000);
-    
+      r=await gasPost({action:'describePlace',name:raw},25000);
     }else{
       throw new Error('尚未設定雲端 AI');
     }
     if(!r||!r.memo)throw new Error((r&&r.error)||'AI 暫時無法產生推薦');
     if(!nEl.isConnected||!mEl||!mEl.isConnected||nEl.value.trim()!==(r.name&&/^https?:/.test(raw)?r.name:raw))return;
-    if(kind==='wishEdit'||kind==='wishAdd'){
-      if(!confirm('推薦草稿（會取代備註）\n\n'+r.memo+'\n\n確認套用？'))return;
-      mEl.value=r.memo;mEl.dataset.autofill='1';
-      if(verifiedFishPlace(raw,link||raw)){
-        if($(map.areaEl))$(map.areaEl).value='京都・宇治';
-        if($(map.catEl))$(map.catEl).value='美食';
-      }
-      toast('已填入推薦草稿');return;
-    }
     if(mEl){mEl.value=r.memo;mEl.dataset.autofill='1';}
     if(map.areaEl&&r.area&&$(map.areaEl))$(map.areaEl).value=r.area;
     if(map.catEl&&r.category&&$(map.catEl))$(map.catEl).value=r.category;
