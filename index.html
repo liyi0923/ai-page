@@ -4269,10 +4269,6 @@ html[data-theme] #view-itin .itin-hero-head .itin-hero-inner .prog{color:var(--m
 html[data-theme] body #view-itin #postcard51 b{max-width:calc(100% - 24px);overflow-wrap:anywhere}
 html[data-theme] #dayTabs button[aria-selected=true] :is(b,span,small){color:var(--btn-ink)}
 </style><style>
-#view-home #homeHero[data-sky=snow]:not(.has-cover) .hero-glass-panel{
- background:linear-gradient(180deg,#15293e 0%,#15293e46 16%,transparent 42%),linear-gradient(109deg,#132b49bc 0%,#20385d52 29%,transparent 55%)!important
-}
-#view-home #homeHero[data-sky=snow] .hero-top-bar #btnHeroSky{background:#152c43bb}
 </style><style>
 .field61{display:flex;flex-direction:column;gap:4px;min-width:0;align-self:flex-end}
 .field61.full{flex:1 1 100%}
@@ -4316,7 +4312,7 @@ html:root[data-theme] body[data-tab=home] header.topbar :is(button,.brand,.brand
 html:root[data-theme] body nav.bnav #bnav button[aria-selected=true],
 html:root[data-theme] body nav.bnav #bnav button[aria-selected=true] :is(svg,span){color:var(--gold)!important}
 html:root[data-theme] body nav.bnav #bnav button[aria-selected=true]{box-shadow:inset 0 2px var(--gold);background:none}
-html:root[data-theme] body[data-tab=home]:not(.fold54) #view-home #homeHero{height:clamp(240px,37svh,389px);background:var(--bg)}
+
 #view-home #homeHero:not(.has-cover) #print56{mask-image:linear-gradient(black 48%,transparent 99%);opacity:1;filter:none}
 html body[data-tab=home] #view-home #homeHero .hero-glass-panel{background:none}
 html body[data-tab=home] #view-home #homeHero .hero-glass-panel .hero-title-row{
@@ -4442,6 +4438,225 @@ html[data-theme] body main :is(.btn-sm,.scan-btn,.cp-btn,.pill,.act-primary){fon
  #packList [data-pkx]{grid-area:1/4}
 }
 </style>
+<style>
+/* 八景畫報：頁首和水彩連成一幅，向下捲動時恢復實色。 */
+@media screen and (max-width:760px){
+  html:root[data-theme] body[data-tab=home]:not(.fold54) header.topbar:not(.is-scrolled){
+    background:linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 85%,transparent) 52%,transparent 100%)!important;
+    border-bottom:0!important;backdrop-filter:none;-webkit-backdrop-filter:none
+  }
+  html:root[data-theme] body[data-tab=home] #view-home #homeHero{
+    margin-top:calc(-1 * var(--mast,55px));
+    --frame-height:calc(clamp(260px,min(46svh,105vw),540px) + var(--mast,55px))
+  }
+}
+html:root[data-theme] body[data-tab=home] #view-home #homeHero{
+  --frame-height-desktop:clamp(325px,54svh,515px);
+  --mist:color-mix(in srgb,var(--bg) 90%,transparent);
+  --haze:color-mix(in srgb,var(--bg) 40%,transparent);
+
+  height:var(--frame-height,var(--frame-height-desktop))!important;margin-bottom:0;touch-action:pan-y pinch-zoom
+}
+#view-home #homeHero[data-day="0"]{--focus-x:84%}
+#view-home #homeHero[data-day="1"]{--focus-x:82%}
+#view-home #homeHero[data-day="2"]{--focus-x:76%}
+#view-home #homeHero[data-day="3"]{--focus-x:92%}
+#view-home #homeHero[data-day="4"]{--focus-x:36%}
+#view-home #homeHero[data-day="5"]{--focus-x:76%}
+#view-home #homeHero[data-day="6"]{--focus-x:100%}
+#view-home #homeHero[data-day="7"]{--focus-x:100%}
+#view-home #homeHero[data-sky=snow][data-day="1"]{--focus-x:69%}
+#view-home #homeHero[data-sky=snow][data-day="7"]{--focus-x:90%}
+#view-home #homeHero:not(.has-cover) #print56{
+  object-position:var(--focus-x,50%) 50%;mask-image:none;transform-origin:var(--focus-x,50%) 50%
+}
+@media screen and (max-width:760px){
+  #view-home #homeHero:not(.has-cover) #print56{
+    top:calc(var(--mast,56px) * .58);height:calc(100% - var(--mast,56px) * .58);
+    mask-image:linear-gradient(transparent,black 35px)
+  }
+}
+@media(min-width:370px) and (max-width:425px){
+  html body[data-tab=home] #view-home #homeHero:is([data-day="0"],[data-day="4"],[data-day="5"]) .hero-glass-panel .hero-title-row h1.hero-title{font-size:7.65vw!important}
+  html body[data-tab=home] #view-home #homeHero .hero-glass-panel .hero-title-row{gap:7px}
+  html[data-theme] body[data-tab=home] #view-home #homeHero .hero-top-bar .hero-cover-acts #btnHeroSky{padding-inline:3px}
+
+}
+html:root[data-theme] body[data-tab=home] #view-home #homeHero .hero-glass-panel{
+  min-height:0;mask-image:none;
+  background:linear-gradient(to top,var(--bg) 0%,var(--mist) 82px,var(--haze) 138px,transparent 190px)!important
+}
+#homeHero #openLandscape{
+  position:absolute;inset:0 0 113px;width:100%;z-index:2;background:none;border:0;cursor:zoom-in;
+  color:#fff;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 var(--edge56) 12px;
+  touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent
+}
+#openLandscape .ui-ic{width:21px;height:21px;filter:drop-shadow(0 1px 3px #0a1c2f) drop-shadow(0 0 1px #0a1c2f)}
+#view-home #homeHero.has-cover :is(#openLandscape,#sceneRail,#skySwitch,.sceneByline){display:none!important}
+#homeHero>.fineFlakes{pointer-events:none;mask-image:linear-gradient(transparent,black 18%,black 57%,transparent 84%)}
+#homeHero[data-sky="snow"]>.fineFlakes{opacity:.42}
+#homeHero.has-cover>.fineFlakes{display:none}
+html body[data-tab=home] #view-home #homeHero .hero-glass-panel .hero-title-row{
+  bottom:42px!important;z-index:2;gap:9px;align-items:center;margin:0
+}
+html body[data-tab=home] #view-home #homeHero .hero-glass-panel .hero-title-row h1.hero-title{
+  font:500 clamp(24px,8.3vw,45px)/1.33 var(--mincho)!important;letter-spacing:.045em!important;
+  color:var(--ink)!important;text-shadow:0 1px 14px var(--bg),0 0 6px var(--bg)!important
+}
+html body[data-tab=home] #view-home #homeHero .hero-glass-panel .hero-title-row .fd-hanko{
+  border-radius:3px;font-size:12px;line-height:1.12;width:21px;height:auto;letter-spacing:0;padding:3px;
+  box-shadow:0 0 10px var(--haze)
+}
+#view-home #homeHero .sceneByline{
+  position:absolute;inset:auto auto calc(48px + clamp(24px,8.3vw,45px) * 1.33) var(--edge56);
+  display:flex;align-items:center;gap:11px;letter-spacing:.12em;font:500 14px/1.25 var(--serif);
+  color:var(--ink);text-shadow:0 0 6px var(--bg),0 0 8px var(--bg),0 0 14px var(--bg)
+}
+#view-home .sceneByline time{font:600 20px/1.1 var(--figures);letter-spacing:.075em;font-variant-numeric:lining-nums}
+#view-home .sceneByline time::after{content:"";display:inline-block;width:28px;margin-left:11px;vertical-align:middle;height:1px;background:currentColor;opacity:.8}
+#view-home #homeHero .hero-top-bar{
+  position:absolute;top:auto!important;bottom:42px;right:calc(var(--edge56) - 6px);
+  margin:0;padding:0;display:flex;align-items:center;gap:0;z-index:5
+}
+#view-home #homeHero .hero-top-bar .hero-cover-acts{display:flex;align-items:center;gap:0}
+html[data-theme] body[data-tab=home] #view-home #homeHero .hero-top-bar :is(#skySwitch,#btnHeroSky){
+  border-radius:0;border:none;color:var(--ink);display:inline-flex;justify-content:center;align-items:center;
+  gap:6px;font:500 14px var(--sans);min-width:44px;min-height:44px;padding:4px 6px;background:none;text-shadow:0 0 8px var(--bg)
+}
+html[data-theme] body[data-tab=home] #view-home #homeHero .hero-top-bar :is(#skySwitch,#btnHeroSky)::before,
+html[data-theme] body[data-tab=home] #view-home #homeHero .hero-top-bar #btnHeroSky::after{display:none}
+#view-home #homeHero .hero-top-bar .ui-ic,#landscape svg{
+  display:block;width:20px;height:20px;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;fill:none
+}
+html[data-theme] body[data-tab=home] #view-home #homeHero.has-cover .hero-top-bar{display:none}
+#view-home #sceneRail{
+  position:absolute;bottom:0;inset-inline:calc(var(--edge56) - 4px);display:flex;z-index:3;align-items:center
+}
+#view-home #sceneRail button{position:relative;flex:1;height:44px;min-width:0;padding:0;border:0;background:none}
+#sceneRail button::before{
+  content:"";position:absolute;inset:21px 4px auto;height:2px;border-radius:2px;
+  background:var(--ink);opacity:.19
+}
+#sceneRail button[aria-pressed=true]::before{background:var(--gold);opacity:1;height:3px}
+#view-home #sceneLinks{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:3px}
+#sceneLinks button{background:none;color:var(--gold);border:0;padding:0;min-height:44px;font:500 15px var(--sans)}
+#sceneLinks #autoScene{color:var(--mute);font-size:14px}
+#sceneLinks #routeForScene::after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin:0 0 1px 7px}
+@media(max-width:369px){
+  #view-home #homeHero .hero-top-bar #btnHeroSky span{display:none}
+  html[data-theme] body[data-tab=home] #view-home #homeHero .hero-top-bar .hero-cover-acts #btnHeroSky{min-width:44px}
+  html body[data-tab=home] #view-home #homeHero .hero-glass-panel .hero-title-row{gap:6px}
+  html body[data-tab=home] #view-home #homeHero .hero-glass-panel .hero-title-row h1.hero-title{font-size:8vw!important}
+}
+@media(min-width:600px){
+  #view-home #homeHero .hero-top-bar{bottom:51px}
+}
+@media(max-height:525px) and (orientation:landscape){
+  body[data-tab=home] #view-home #homeHero{--frame-height:260px}
+}
+/* 天氣、出發倒數及下一站 */
+#view-home #time56{gap:0 8px;align-items:center}
+#view-home #time56 #tripCountdown:not([hidden]){flex:1 1 auto;gap:5px;font:500 14px/1.5 var(--sans)}
+#view-home #time56 #weather52:not([hidden]){color:var(--gold);min-height:44px;font-size:13px}
+#view-home #time56 #jpClockPill{font-size:13px}
+#view-home #time56:has(#tripCountdown:not([hidden])){border-bottom:1px solid var(--line);margin-bottom:14px}
+#view-home #todayNextCard .stop56 a.go{
+  color:var(--btn-ink);background:var(--btn-bg);border-radius:50px;padding:0 13px;gap:5px;justify-content:center
+}
+#view-home #todayNextCard .stop56{gap:8px 10px}
+#view-home #todayNextCard .more56 summary{min-height:44px;align-items:center;overflow-wrap:anywhere}
+#view-home #todayNextCard .stop56 .today-stop-name{text-wrap:balance}
+#view-home #todayNextCard details.more56 summary{text-wrap:pretty}
+#view-home #shelf56{margin:10px -5px 16px}
+#view-home #shelf56 button{position:relative}
+#view-home #shelf56 button+button::before{content:"";height:31px;width:1px;background:var(--line);position:absolute;left:0;top:calc(50% - 15px)}
+@media(max-width:360px){
+  #view-home #todayNextCard .stop56 a.go{padding-inline:10px}
+  #view-home #todayNextCard .stop56 .today-stop-name{font-size:18px}
+  #view-home #time56 #tripCountdown:not([hidden]){font-size:13px}
+}
+/* 日夜縮圖選景 */
+html:has(#choose51[open],#landscape[open]){overflow:hidden}
+html[data-theme] body #choose51{
+  width:min(520px,96vw);max-width:100%;max-height:94dvh;overscroll-behavior:contain;
+  padding:12px clamp(12px,4vw,22px);border:none;background:var(--bg);border-radius:18px
+}
+#choose51::backdrop,#landscape::backdrop{background:#07131ed6;backdrop-filter:blur(6px)}
+#choose51 :is(header,footer){display:flex;justify-content:space-between;align-items:center;gap:8px}
+#choose51 h2{font:500 22px var(--serif);letter-spacing:.08em;margin:0}
+#choose51 button{border:0;background:none;border-radius:0;color:var(--ink);padding:0;min-height:44px}
+#choose51 .skyChoice button{font:500 15px var(--sans);width:54px}
+#choose51 .skyChoice button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+#choose51 #days51{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#choose51 #days51 button{
+  display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;position:relative;isolation:isolate;overflow:hidden;
+  height:clamp(85px,15dvh,144px);border-radius:8px;padding:10px;color:#fff9ec;background:#132536;
+  font:500 clamp(13px,3.65vw,16px)/1.4 var(--serif);text-shadow:0 1px 4px #182634
+}
+#days51 img{position:absolute;z-index:-2;inset:0;height:100%;width:100%;object-fit:cover}
+#days51 button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 36%,#0e1d30dd)}
+#days51 time{font:600 17px/1.24 var(--figures);font-variant-numeric:lining-nums}
+#choose51 #days51 button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}
+#days51 button[aria-pressed=true]::after{
+  content:"";position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#ffde9f;box-shadow:0 0 0 3px #1b2d42b8
+}
+#choose51 footer button{padding:0 12px;font-size:15px}
+#choose51 #done51{color:var(--gold)}
+@media(orientation:landscape) and (min-width:615px){
+  html[data-theme] body #choose51{width:min(94vw,800px);padding:8px 16px}
+  #choose51 #days51{grid-template-columns:repeat(4,1fr);margin:6px 0;gap:8px}
+  #choose51 #days51 button{height:min(25dvh,138px)}
+}
+/* 展開原幅 */
+html[data-theme] body #landscape{
+  isolation:isolate;overflow:hidden;background:var(--bg);color:var(--ink);width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;
+  border-radius:0;border:0;padding:0;margin:0;overscroll-behavior:none;touch-action:pan-y pinch-zoom
+}
+#landscape[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#landscape :is(header,footer){display:flex;align-items:center;justify-content:space-between;padding:12px max(env(safe-area-inset-right),16px) 12px max(env(safe-area-inset-left),16px)}
+#landscape header{padding-top:calc(12px + env(safe-area-inset-top))}
+#landscape footer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#landscape button{min-width:48px;min-height:48px;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;font:500 16px var(--sans)}
+#landscape .fullPrint{position:absolute;inset:0;z-index:-1;display:grid;place-items:center;overflow:hidden}
+#landscape::before{content:"";position:absolute;inset:-5%;background:var(--wash-art) center/cover no-repeat;filter:blur(22px);opacity:.7;z-index:-2;pointer-events:none}
+#landscape footer{grid-row:3}
+#landscape header{background:linear-gradient(var(--bg),transparent)}
+#landscape header>div{display:flex;gap:14px}
+#landscape #frameScene{font-size:14px}
+@media(orientation:landscape){
+  #landscape #frameScene{display:none}
+  #landscape #wholeScene{max-height:100dvh}
+}
+@media(max-width:374px){
+  #choose51 #days51 button{gap:5px;padding:9px 6px}
+}
+
+#wholeScene{height:100%;width:100%;min-height:0;object-fit:contain;pointer-events:none}
+#landscape #landscapeDay{display:flex;flex-direction:column}
+#landscapeLabel{font:500 25px var(--serif);letter-spacing:.12em}
+#landscapeRoute{font:500 14px var(--sans);color:var(--gold)}
+@media(orientation:portrait){
+  #landscape.showWhole #wholeScene{height:auto}
+  #landscape:not(.showWhole) #wholeScene{
+    object-fit:cover;object-position:var(--scene-focus) center;
+    height:clamp(60%,140vw,88%);mask-image:linear-gradient(transparent,black 12%,black 82%,transparent)
+  }
+  #landscape footer{background:linear-gradient(transparent,var(--bg) 70%);padding-top:8svh}
+  #landscape header{padding-bottom:6svh}
+}
+@media(orientation:landscape){
+  #landscape :is(header,footer){color:#fffaf0;background:linear-gradient(#0d243af5,transparent)}
+  #landscape footer{background:linear-gradient(transparent,#0d243aef);align-self:end}
+  #landscapeRoute{color:#ffe9bd}
+  #landscape :is(header,footer) :is(svg,span,button){filter:drop-shadow(0 1px 3px #0c2136)}
+  #landscapeLabel{font-size:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #choose51[open],#landscape[open]{animation:reveal65 .32s ease-out}
+  #homeHero:not(.outOfView):not(.snowPaused) .paint56{translate:0 calc(-.4 * var(--depth52,0px))}
+  #sceneRail button::before{transition:opacity .35s,background-color .35s}
+}
+</style>
 </head>
 <body>
 <dialog id="packEditor" aria-labelledby="packEditTitle">
@@ -4493,9 +4708,42 @@ html[data-theme] body main :is(.btn-sm,.scan-btn,.cp-btn,.pill,.act-primary){fon
 <div><button class="btn-sm sec" id="pull52">拉取雲端</button><button class="btn-sm sec" id="more52">同步與備份</button></div>
 <button class="btn-sm" id="close52">完成</button>
 </dialog>
-<dialog id="choose51" aria-label="每日畫報"><strong>關西八景</strong><div id="days51"></div><div><button data-light="snow">白天</button><button data-light="night">夜晚</button></div><div><button id="auto51">回到自動</button><button id="done51">完成</button></div></dialog>
+<dialog id="choose51" aria-labelledby="scenesTitle">
+  <header>
+    <h2 id="scenesTitle">關西八景</h2>
+    <div class="skyChoice" role="group" aria-label="瀏覽時段">
+      <button type="button" data-light="snow">白天</button>
+      <button type="button" data-light="night">夜晚</button>
+    </div>
+  </header>
+  <div id="days51"></div>
+  <footer>
+    <button id="auto51" type="button">回到自動</button>
+    <button id="done51" type="button">關閉</button>
+  </footer>
+</dialog>
+<dialog id="landscape" aria-label="全螢幕賞景">
+  <header>
+    <button type="button" id="exitLandscape" aria-label="關閉賞景"><svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <div>
+      <button type="button" id="frameScene" aria-pressed="false">看全圖</button>
+      <button type="button" id="landscapeLight"></button>
+    </div>
+  </header>
+  <div class="fullPrint">
+    <img alt="" id="wholeScene">
+  </div>
+  <footer>
+    <button id="prevScene" type="button" aria-label="上一景"><svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button id="landscapeDay" type="button"><span id="landscapeLabel"></span><span id="landscapeRoute"></span></button>
+    <button id="nextScene" type="button" aria-label="下一景"><svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </footer>
+</dialog>
 <div id="view-home">
-    <section class="home-hero" id="homeHero">
+    <section class="home-hero" id="homeHero" aria-label="關西八景" aria-roledescription="輪播">
+      <button id="openLandscape" type="button" aria-haspopup="dialog" aria-label="放大賞景">
+        <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+      </button>
       <svg class="hero-scene" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="kySky" x1="0" y1="0" x2="1" y2="1">
@@ -4618,13 +4866,18 @@ html[data-theme] body main :is(.btn-sm,.scan-btn,.cp-btn,.pill,.act-primary){fon
       <div class="hero-top-bar">
         <p class="hero-kicker tnum">2027.01.03 — 01.10</p>
         <div class="hero-cover-acts">
-          <button class="hero-cover-btn" id="btnHeroSky" aria-haspopup="dialog" type="button" title="選擇每日畫報">自動</button>
+          <button type="button" id="skySwitch" aria-label="切換日夜"></button>
+          <button class="hero-cover-btn" id="btnHeroSky" aria-haspopup="dialog" type="button" aria-label="關西八景">
+            <svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+            <span>八景</span>
+          </button>
           <button class="hero-cover-btn" id="btnResetHeroCover" type="button" hidden title="恢復京都雪景">雪景</button>
           <label class="hero-cover-btn" title="換成你們自己的封面照片（自動同步三人）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>換封面<input id="heroCoverInput" type="file" accept="image/*"></label>
         </div>
       </div>
       <div class="hero-glass-panel">
-        <div class="hero-title-row">
+        <div class="sceneByline"><time id="sceneNumber"></time><span id="sceneCaption"></span></div>
+        <div class="hero-title-row" aria-live="polite" aria-atomic="true">
           <div>
             <h1 class="hero-title">大阪・冬之旅</h1>
             <p class="hero-sub">大阪　京都　奈良</p>
@@ -4639,8 +4892,12 @@ html[data-theme] body main :is(.btn-sm,.scan-btn,.cp-btn,.pill,.act-primary){fon
           <span class="meta-pill warn" id="offlineMeta" style="display:none"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.17-2.69M19 13a10 10 0 0 0-2.06-1.5M12 20h.01"/></svg> 離線快取中</span>
         </div>
       </div>
+      <div id="sceneRail" role="group" aria-label="選擇日期"></div>
     </section>
-
+    <div id="sceneLinks" hidden>
+      <button id="routeForScene" type="button"></button>
+      <button id="autoScene" type="button">返回自動換景</button>
+    </div>
     <div class="quick-tools">
       <button id="btnOpenJpHome" type="button"><span class="qt-ic" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4.5 7.5a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H12l-4.5 3.8V19h0a3 3 0 0 1-3-3V7.5z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><rect class="an-eq1" x="9.5" y="9.5" width="2" height="5.5" rx="1" fill="var(--acc)"/><rect class="an-eq2" x="13" y="8" width="2" height="7" rx="1" fill="var(--gold)"/><rect class="an-eq3" x="16.5" y="10" width="2" height="5" rx="1" fill="var(--acc)"/></svg></span><span class="qt-txt"><b>日語溝通</b><small>雙向語音・大字卡</small></span></button>
       <button id="btnOpenMenuHome" type="button"><span class="qt-ic" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4.5 10.5a2.5 2.5 0 0 1 2.5-2.5h2.2l1.4-2h6.8l1.4 2H21a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 21 22H7a2.5 2.5 0 0 1-2.5-2.5v-9z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><circle class="an-shutter" cx="14" cy="14.8" r="4.2" fill="none" stroke="var(--gold)" stroke-width="1.7"/><circle cx="14" cy="14.8" r="1.5" fill="var(--acc)"/><circle class="an-star" cx="21" cy="6.2" r="1.6" fill="var(--gold)"/></svg></span><span class="qt-txt"><b>拍照翻譯</b><small>菜單・月台・藥妝</small></span></button>
@@ -6466,6 +6723,7 @@ var THEME=ld('theme_v2','auto');
 applyTheme(THEME);
 $('themeBtn').onclick=function(){
   THEME=({auto:'dark',dark:'light',light:'auto'})[THEME]||'auto';
+  skyPreview=null;
   svLocal('theme_v2',THEME);
   syncWinterCover();
   toast($('themeBtn').title);
@@ -13472,7 +13730,7 @@ function renderTodayCard(){
   if(!isNightWrap&&nextIdx>=0){
     const heading=card.querySelector('.panel-title');
     const date=new Date(Date.UTC(2027,0,3+dayIdx));
-    const label=dayIdx===0&&!inTrip?'首日行程':'第'+'一二三四五六七八'[dayIdx]+'日';
+    const label=dayIdx===0&&!inTrip?'首日出發':'第'+'一二三四五六七八'[dayIdx]+'日';
     heading.textContent='一月'+['三','四','五','六','七','八','九','十'][dayIdx]+'日　週'+'日一二三四五六'[date.getUTCDay()]+'　·　'+label;
   }
   const acts=card.querySelector('.today-acts');
@@ -13976,7 +14234,7 @@ function updateCountdown(){
   var diff=getTripDayToday();
   if($('time56'))el.hidden=diff>=0&&diff<8;
   if(diff<0){
-    el.innerHTML=uiIc('clock')+' 距離 2027/1/3 出發還有 '+(-diff)+' 天';
+    el.textContent='1/3 出發 · 倒數 '+(-diff)+' 天';
   }else if(diff>=0&&diff<8){
     el.innerHTML='關西旅途進行中 · Day '+(diff+1)+' →';
     el.style.cursor='pointer';
@@ -14485,10 +14743,19 @@ function getAutoSkyId(at=new Date()){
   const minute=local.getUTCHours()*60+local.getUTCMinutes();
   return minute>=clockToMin(times.sunrise)&&minute<clockToMin(times.sunset)?'snow':'night';
 }
+function preferredSky(){
+  return THEME==='dark'?'night':THEME==='light'?'snow':getAutoSkyId();
+}
+var lastSceneDate;
 function syncWinterCover(){
   const hero=$('homeHero'),button=$('btnHeroSky');
   if(!hero||!button)return;
-  const day=previewDay??coverDay51(),sky=skyPreview||(THEME==='dark'?'night':THEME==='light'?'snow':getAutoSkyId());
+  const today=getTripDayToday();
+  if(lastSceneDate!==today){
+    lastSceneDate=today;
+    previewDay=skyPreview=null;
+  }
+  const day=previewDay??coverDay51(),sky=skyPreview||preferredSky();
   if(hero.dataset.day!==String(day)){
     hero.dataset.day=day;
     hero.querySelectorAll('.scene51').forEach((el,i)=>el.hidden=i!==day);
@@ -14501,21 +14768,18 @@ function syncWinterCover(){
     window.printLabels51=printNames59(sky);
     dayPanel51();
   }
-  const mode=THEME==='auto'?(sky==='night'?'dark':'light'):THEME;
+  const mode=sky==='night'?'dark':'light';
   if(document.documentElement.dataset.theme!==mode)applyTheme(mode);
   $('themeColor').content=mode==='dark'?'#142632':'#f8f5ed';
   $('themeBtn').title='外觀 · '+({auto:'自動日夜',dark:'冬夜',light:'雪日'})[THEME];
   $('themeBtn').setAttribute('aria-label',$('themeBtn').title+'，切換外觀');
-  const name=printNames59(sky)[day];
-  button.textContent=(skyPreview?'預覽':'自動')+' · '+name;
-  button.title='切換八日畫報，依日本時間自動換景';
-  button.setAttribute('aria-label',button.textContent+'，選擇日期和時段');
+  if(window.refreshCoverScene)window.refreshCoverScene();
 }
 (function initHeroSky(){
   const hero=$('homeHero');
   if(!hero)return;
   const snow=hero.querySelector('.fineFlakes');
-  for(let i=0;i<58;i++){
+  for(let i=0;i<34;i++){
     const flake=document.createElement('i');
     flake.style.setProperty('--x',(i*37.73%108)+'%');
     flake.style.setProperty('--pos',(i*53.9%100)+'%');
@@ -14537,27 +14801,6 @@ function syncWinterCover(){
   resumeSky();
   window.printLabels51=printNames59(hero.dataset.sky);
   dayPanel51();
-  const chooser=$('choose51');
-  function mark51(){
-    const labels=printNames59(hero.dataset.sky);
-    [...$('days51').children].forEach((el,i)=>{
-      el.textContent='1/'+(3+i)+' '+labels[i];
-      el.setAttribute('aria-pressed',i===Number(hero.dataset.day));
-    });
-    chooser.querySelectorAll('[data-light]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.light===hero.dataset.sky));
-  }
-  prints51.forEach((name,i)=>{
-    const b=document.createElement('button');
-    b.textContent='1/'+(3+i)+' '+printNames59(hero.dataset.sky)[i];
-    b.onclick=()=>{previewDay=i;skyPreview=hero.dataset.sky;syncWinterCover();mark51();};
-    $('days51').append(b);
-  });
-  chooser.querySelectorAll('[data-light]').forEach(el=>el.onclick=()=>{
-    previewDay=Number(hero.dataset.day);skyPreview=el.dataset.light;syncWinterCover();mark51();
-  });
-  $('auto51').onclick=()=>{previewDay=skyPreview=null;syncWinterCover();chooser.close();};
-  $('done51').onclick=()=>chooser.close();
-  $('btnHeroSky').onclick=function(ev){ev.stopPropagation();mark51();chooser.showModal();};
   if($('homeHero'))$('homeHero').addEventListener('click',function(ev){
     if(ev.target&&ev.target.closest('button,label,input,a'))return;
     if(!hero.classList.contains('has-cover')){
@@ -16251,15 +16494,6 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     }
   };
   nameTab(CUR_VIEW);
-  const skyName=document.createElement('div');
-  skyName.id='chapter52';
-  hero.querySelector('.hero-title-row').after(skyName);
-  function markCover(){
-    const i=Number(hero.dataset.day);
-    skyName.textContent=printNames59(hero.dataset.sky)[i];
-  }
-  markCover();
-  new MutationObserver(markCover).observe(hero,{attributes:true,attributeFilter:['data-day','data-sky']});
   const syncPanel=$('settings52');
   const controls=$('journalMenu');
   controls.onclick=()=>syncPanel.showModal();
@@ -16321,7 +16555,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
       day>=8?[...first,fx,...prep,offline,base,weather,sprint]:
       [...first,sprint,weather,base,...prep,offline,fx];
     if(day===7)order.splice(first.length+1,0,base);
-    let anchor=hero;
+    let anchor=$('homeMeeting')||$('sceneLinks');
     for(const element of new Set(order)){
       if(anchor.nextElementSibling!==element)anchor.after(element);
       anchor=element;
@@ -16483,7 +16717,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   $('view-wish').addEventListener('click',event=>{
     if(event.target.closest('[data-wpin],[data-nearpin]'))wishTools.open=true;
   },true);
-  const cover=hero.querySelector('.winterPrint');
+  const cover=hero;
   if(window.IntersectionObserver){
     let frame=0;
     function depth(){
@@ -16543,9 +16777,6 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
   function setTitle(){
     const day=Number(hero.dataset.day);
     dateLabel.textContent=titles[day]+'　1/'+(day+3);
-    const title=hero.querySelector('h1');
-    title.textContent=titles[day];
-    title.style.setProperty('--title-size',titles[day].length>2?'8.2cqw':'9.5cqw');
   }
   new MutationObserver(setTitle).observe(hero,{attributes:true,attributeFilter:['data-day']});
   setTitle();
@@ -16631,7 +16862,8 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     return box;
   }
   const meeting=panel($('homeHero'),'集合資訊');
-  $('homeHero').after(meeting);
+  meeting.id='homeMeeting';
+  $('sceneLinks').after(meeting);
   const agenda=panel($('delayResult').closest('details'),'今日調整與集合');
   const passes=panel($('tixManualFold'),'三人快速亮票');
   const shopping=panel($('buySearch').parentElement,'店家清單與優惠券');
@@ -17020,6 +17252,208 @@ const daylightArt59=["data:image/webp;base64,UklGRsAIAgBXRUJQVlA4ILQIAgBwaAadASr
 function printSource59(day,sky){
   return (sky==='snow'?daylightArt59:journalArt56)[day];
 }
+function mountWinterScenes(){
+  const hero=$('homeHero');
+  const artist=$('print56');
+  const gallery=$('choose51');
+  const reader=$('landscape');
+  const rail=$('sceneRail');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const names=['大阪・新世界','京都・東山','奈良・古都','大阪・影城','大阪・道頓堀','箕面・勝尾寺','大阪・梅田','臨空・歸途'];
+  const sun='<circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/>';
+  const moon='<path d="M20.9 14.2A9.3 9.3 0 0 1 9.8 3.1 9.2 9.2 0 1 0 20.9 14.2Z"/>';
+  const skyIcon=night=>'<svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true">'+(night?moon:sun)+'</svg>';
+  const activeDay=()=>Number(hero.dataset.day);
+  const sceneDate=i=>'01.'+String(i+3).padStart(2,'0');
+  let browserSky;
+  let currentKey='';
+  let slide=0;
+
+  function refresh(){
+    const i=activeDay(),sky=hero.dataset.sky,night=sky==='night';
+    const preview=previewDay!==null||skyPreview!==null;
+    const own=hero.classList.contains('has-cover');
+    const title=names[i],caption=printNames59(sky)[i];
+    const key=i+sky+own;
+    $('autoScene').textContent=THEME==='auto'?'返回自動換景':'結束預覽';
+    $('sceneLinks').hidden=own||!preview;
+    if(own&&reader.open)reader.close();
+    if(own&&gallery.open)gallery.close();
+    if(currentKey===key)return;
+    const first=!currentKey;
+    currentKey=key;
+    updatePrint56();
+    $('sceneNumber').dateTime='2027-01-'+String(i+3).padStart(2,'0');
+    $('sceneNumber').textContent=sceneDate(i);
+    $('sceneCaption').textContent=caption;
+    hero.querySelector('h1').textContent=title;
+    $('openLandscape').setAttribute('aria-label',title+'，'+caption+'，放大賞景');
+    $('btnHeroSky').setAttribute('aria-label','選擇關西八景，目前為一月'+(i+3)+'日'+caption);
+    $('skySwitch').innerHTML=skyIcon(!night);
+    $('skySwitch').title=night?'切換日景':'切換夜景';
+    $('skySwitch').setAttribute('aria-label',$('skySwitch').title);
+    $('landscapeLight').innerHTML=skyIcon(!night)+(night?'日景':'夜景');
+    $('landscapeRoute').textContent='查看 1/'+(i+3)+' 行程';
+    $('landscapeLabel').textContent=caption;
+    $('routeForScene').textContent='查看 1/'+(i+3)+' 行程';
+    for(const [j,b] of Array.from(rail.children).entries()){
+      b.setAttribute('aria-pressed',j===i);
+    }
+    if(reader.open)loadWhole();
+    if(!first&&!own&&!motion.matches&&!reader.open&&artist.animate){
+      const easing='cubic-bezier(.18,.7,.24,1)';
+      const panel=hero.querySelector('.hero-title-row');
+      panel.animate([{opacity:0,translate:'0 7px'},{opacity:1,translate:'0'}],{duration:490,easing});
+      if(slide)artist.animate([{transform:'translateX('+slide*10+'px) scale(1.065)'},{transform:'translateX(0) scale(1)'}],{duration:720,easing});
+    }
+    slide=0;
+  }
+  function choose(i,sky){
+    previewDay=i;
+    skyPreview=sky===preferredSky()?null:sky;
+    syncWinterCover();
+  }
+  function step(direction){
+    slide=direction;
+    choose((activeDay()+direction+names.length)%names.length,hero.dataset.sky);
+  }
+  function swapLight(){
+    const sky=hero.dataset.sky==='night'?'snow':'night';
+    skyPreview=sky===preferredSky()?null:sky;
+    syncWinterCover();
+  }
+  function automatic(){
+    previewDay=skyPreview=null;
+    syncWinterCover();
+    if(gallery.open)gallery.close();
+  }
+  function route(){
+    const day=activeDay();
+    if(reader.open)reader.close();
+    showDay(day);
+  }
+  function loadWhole(){
+    const pic=$('wholeScene');
+    reader.style.setProperty('--scene-focus',getComputedStyle(hero).getPropertyValue('--focus-x')||'50%');
+    pic.src=printSource59(activeDay(),hero.dataset.sky);
+    reader.style.setProperty('--wash-art','url("'+pic.src+'")');
+    pic.alt=names[activeDay()]+'，'+printNames59(hero.dataset.sky)[activeDay()];
+    if(!motion.matches&&pic.animate)pic.animate([{opacity:.4},{opacity:1}],{duration:420});
+  }
+  function showAlbum(sky){
+    browserSky=sky;
+    gallery.dataset.sky=sky;
+    for(const b of gallery.querySelectorAll('[data-light]'))b.setAttribute('aria-pressed',b.dataset.light===sky);
+    Array.from($('days51').children).forEach((b,i)=>{
+      b.firstElementChild.src=printSource59(i,sky);
+      b.lastElementChild.textContent=printNames59(sky)[i];
+      b.setAttribute('aria-pressed',i===activeDay()&&sky===hero.dataset.sky);
+    });
+  }
+  names.forEach((name,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.innerHTML='<img alt=""><time>'+sceneDate(i)+'</time><span></span>';
+    button.onclick=()=>{
+      choose(i,browserSky);
+      gallery.close();
+    };
+    $('days51').append(button);
+    const mark=document.createElement('button');
+    mark.type='button';
+    mark.title='1/'+(i+3)+' '+name;
+    mark.setAttribute('aria-label',mark.title);
+    mark.onclick=()=>choose(i,hero.dataset.sky);
+    rail.append(mark);
+  });
+  $('btnHeroSky').onclick=()=>{
+    showAlbum(hero.dataset.sky);
+    gallery.showModal();
+    gallery.scrollTop=0;
+  };
+  gallery.querySelectorAll('[data-light]').forEach(b=>b.onclick=()=>showAlbum(b.dataset.light));
+  $('done51').onclick=()=>gallery.close();
+  gallery.addEventListener('close',()=>{
+    if(!gallery.open)$('days51').querySelectorAll('img').forEach(pic=>pic.removeAttribute('src'));
+  });
+  $('auto51').onclick=()=>{
+    if(THEME!=='auto'){THEME='auto';svLocal('theme_v2',THEME)}
+    automatic();
+  };
+  $('autoScene').onclick=()=>{
+    automatic();
+    $('btnHeroSky').focus({preventScroll:true});
+  };
+  $('skySwitch').onclick=$('landscapeLight').onclick=swapLight;
+  $('routeForScene').onclick=$('landscapeDay').onclick=route;
+  $('exitLandscape').onclick=()=>reader.close();
+  $('prevScene').onclick=()=>step(-1);
+  $('nextScene').onclick=()=>step(1);
+  function frameScene(fit){
+    reader.classList.toggle('showWhole',fit);
+    $('frameScene').textContent=fit?'填滿畫面':'看全圖';
+    $('frameScene').setAttribute('aria-pressed',fit);
+  }
+  $('frameScene').onclick=()=>frameScene(!reader.classList.contains('showWhole'));
+  $('openLandscape').onclick=()=>{
+    frameScene(false);
+    loadWhole();
+    reader.showModal();
+    sfxChime();
+  };
+  reader.addEventListener('close',()=>{
+    if(reader.open)return;
+    reader.style.removeProperty('--wash-art');
+    $('wholeScene').removeAttribute('src');
+  });
+  const snow=hero.querySelector('.fineFlakes');
+  hero.insertBefore(snow,hero.querySelector('.hero-glass-panel'));
+  snow.setAttribute('aria-hidden','true');
+  for(const surface of [hero,reader]){
+    let start,swiped=false;
+    surface.addEventListener('click',ev=>{
+      if(swiped&&ev.detail>0){
+        ev.stopPropagation();
+        ev.preventDefault();
+        swiped=false;
+      }
+    },true);
+    surface.addEventListener('pointerdown',ev=>{
+      swiped=false;
+      start=null;
+      if(!ev.isPrimary||ev.button!==0||hero.classList.contains('has-cover'))return;
+      const button=ev.target.closest('button');
+      if(button&&button.id!=='openLandscape')return;
+      start={x:ev.clientX,y:ev.clientY,id:ev.pointerId};
+    });
+    surface.addEventListener('pointercancel',()=>{start=null});
+    surface.addEventListener('pointerup',ev=>{
+      const origin=start;
+      start=null;
+      if(!origin||origin.id!==ev.pointerId)return;
+      const dx=ev.clientX-origin.x;
+      if(Math.abs(dx)<44||Math.abs(dx)<1.6*Math.abs(ev.clientY-origin.y))return;
+      swiped=true;
+      step(dx<0?1:-1);
+    });
+    surface.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+      e.preventDefault();
+      step(e.key==='ArrowLeft'?-1:1);
+      if(rail.contains(e.target))rail.children[activeDay()].focus({preventScroll:true});
+    });
+  }
+  const header=document.querySelector('header.topbar');
+  function fitHeader(){
+    hero.style.setProperty('--mast',header.offsetHeight+'px');
+  }
+  fitHeader();
+  if(window.ResizeObserver)new ResizeObserver(fitHeader).observe(header);
+  new MutationObserver(refresh).observe(hero,{attributes:true,attributeFilter:['class']});
+  window.refreshCoverScene=refresh;
+  refresh();
+}
+
 function updatePrint56(){
   const hero=$('homeHero');
   const day=Number(hero.dataset.day);
@@ -17038,9 +17472,6 @@ function updatePrint56(){
     }
   }
   $('view-home').classList.toggle('manualNight56',THEME==='dark');
-  hero.querySelector('h1.hero-title').textContent=['大阪・新世界','京都・東山','奈良・古都','大阪・影城','大阪・道頓堀','箕面・勝尾寺','大阪・梅田','臨空・歸途'][day];
-  const light=hero.dataset.sky==='snow'?'白天':'夜晚';
-  $('btnHeroSky').setAttribute('aria-label','一月'+(day+3)+'日 '+light+'，切換每日畫報');
 }
 function arrangeStop56(card,inTrip,dayIdx,index){
   const title=card.querySelector('.today-stop-name');
@@ -17165,11 +17596,11 @@ function arrangeStop56(card,inTrip,dayIdx,index){
     heading.textContent=printNames59(sky)[i];
     panel.replaceChildren(print,heading);panel.hidden=false;
   };
-  updatePrint56();
   dayPanel51();
-  new MutationObserver(updatePrint56).observe(hero,{attributes:true,attributeFilter:['data-day','data-sky']});
+
 
   const scheme=matchMedia('(prefers-reduced-motion: reduce)');
+  mountWinterScenes();
   const caption=hero.querySelector('.hero-title-row');
   if(!scheme.matches&&caption.animate)caption.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:650,easing:'ease-out'});
 })();
