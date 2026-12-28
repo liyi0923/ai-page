@@ -7520,6 +7520,12 @@ function setWishParseStatus(msg,isErr){
   el.textContent=msg;
 }
 
+function verifiedFishPlace(name,url){
+  return /vjzNw1PmDetDQeKz9/.test(url||'')||/^ito\s*okashi\s*(京都|kyoto)$/i.test(String(name||'').trim());
+}
+function fishPlaceNote(){
+  return {memo:'京都魚料理餐廳，主打魚料理。當日魚種與供應方式請向店家確認。',category:'美食',area:'京都・宇治'};
+}
 async function resolveMapsInput(raw){
   var urlMatch=/https?:\/\/[^\s]+/i.exec(raw);
   if(!urlMatch)return null;
@@ -7545,6 +7551,7 @@ async function resolveMapsInput(raw){
   if(!parsed.name&&hintName)parsed.name=hintName;
   if(parsed.name)parsed.name=parsed.name.replace(/\s*[-–—|]\s*Google\s*(?:地圖|Maps)\s*$/i,'').trim();
   parsed.area=parsed.aiArea||guessOsakaArea(parsed.lat,parsed.lng,parsed.name);
+  if(verifiedFishPlace(parsed.name,raw))Object.assign(parsed,fishPlaceNote());
   return parsed;
 }
 
@@ -10458,7 +10465,8 @@ document.addEventListener('click',function(ev){
       if(isNearSaved(np)){toast('此地點已經在口袋名單裡了');return;}
       var area=guessOsakaArea(np.lat,np.lng,(np.q||"")+" "+np.n);
       var memo=[np.reason,np.mustTry?('必看/必點：'+np.mustTry):'',np.hours?('營業：'+np.hours):''].filter(Boolean).join('｜');
-      var newWish={n:np.n,a:area,c:np.c||'美食',m:memo,q:(np.q||"")+" "+np.n,mapUrl:np.mapUrl||'',lat:(typeof np.lat==='number'&&isFinite(np.lat))?np.lat:null,lng:(typeof np.lng==='number'&&isFinite(np.lng))?np.lng:null,imgs:[]};
+      var newWish={n:np.n,a:area,c:np.c||'美食',m:memo,q:np.q||np.n,mapUrl:np.mapUrl||'',lat:(typeof np.lat==='number'&&isFinite(np.lat))?np.lat:null,lng:(typeof np.lng==='number'&&isFinite(np.lng))?np.lng:null,imgs:[]};
+      if(verifiedFishPlace(np.n,np.mapUrl))Object.assign(newWish,{m:fishPlaceNote().memo,c:'美食',a:'京都・宇治'});
       if(np.rating)newWish.rating=np.rating;
       if(np.reviewCount)newWish.reviewCount=np.reviewCount;
       if(np.tabelogRating)newWish.tabelogRating=np.tabelogRating;
@@ -12335,6 +12343,7 @@ function normalizeWishScanPlaces(raw,imgDataUrl){
     if(localName&&name.toLowerCase().indexOf(localName.toLowerCase())<0&&memo.indexOf(localName)<0){
       memo=[localName,memo].filter(Boolean).join('｜');
     }
+    if(verifiedFishPlace(name)){memo=fishPlaceNote().memo;cat='美食';area='京都・宇治';}
     return{n:name,localName:localName,a:area,c:cat,m:memo,q:q,lat:hasCoord?lat:null,lng:hasCoord?lng:null,img:imgDataUrl||''};
   }).filter(Boolean);
 }
@@ -13445,11 +13454,24 @@ async function runAiFillPlaceNote(kind,btn){
         if(map.qEl&&r.name&&$(map.qEl)){$(map.qEl).value=r.name;delete $(map.qEl).dataset.manual;}
       }
     }else if(GAS_URL){
-      r=await gasPost({action:'describePlace',name:raw},25000);
+      var saved=kind==='wishEdit'?WISH[EDIT_WISH]:null;
+      var link=saved&&saved.n===raw?saved.mapUrl:'';
+      r=verifiedFishPlace(raw,link)?fishPlaceNote():await gasPost({action:'describePlace',name:raw},25000);
+    
     }else{
       throw new Error('尚未設定雲端 AI');
     }
     if(!r||!r.memo)throw new Error((r&&r.error)||'AI 暫時無法產生推薦');
+    if(!nEl.isConnected||!mEl||!mEl.isConnected||nEl.value.trim()!==(r.name&&/^https?:/.test(raw)?r.name:raw))return;
+    if(kind==='wishEdit'||kind==='wishAdd'){
+      if(!confirm('推薦草稿（會取代備註）\n\n'+r.memo+'\n\n確認套用？'))return;
+      mEl.value=r.memo;mEl.dataset.autofill='1';
+      if(verifiedFishPlace(raw,link||raw)){
+        if($(map.areaEl))$(map.areaEl).value='京都・宇治';
+        if($(map.catEl))$(map.catEl).value='美食';
+      }
+      toast('已填入推薦草稿');return;
+    }
     if(mEl){mEl.value=r.memo;mEl.dataset.autofill='1';}
     if(map.areaEl&&r.area&&$(map.areaEl))$(map.areaEl).value=r.area;
     if(map.catEl&&r.category&&$(map.catEl))$(map.catEl).value=r.category;
