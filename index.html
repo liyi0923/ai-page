@@ -15,8 +15,9 @@
 <title>2027 Osaka · Kyoto · Nara｜關西大阪八日行</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Shippori+Mincho:wght@600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Shippori+Mincho:wght@600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&display=swap&text=%E5%A4%A7%E9%98%AA%E3%83%BB%E6%96%B0%E4%B8%96%E7%95%8C%E4%BA%AC%E9%83%BD%E6%9D%B1%E5%B1%B1%E5%A5%88%E8%89%AF%E5%8F%A4%E5%BD%B1%E5%9F%8E%E9%81%93%E9%A0%93%E5%A0%80%E7%AE%95%E9%9D%A2%E5%8B%9D%E5%B0%BE%E5%AF%BA%E6%A2%85%E7%94%B0%E8%87%A8%E7%A9%BA%E6%AD%B8%E9%80%94%E5%86%AC%E6%97%A5%E9%97%9C%E8%A5%BF" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500&display=swap"></noscript>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""></noscript>
 <style>
@@ -55,7 +56,7 @@
   --glass-bdr:rgba(255,255,255,.86);
   --glass-shd:0 8px 26px rgba(72,84,52,.075),0 0 0 1px rgba(93,112,73,.12),inset 0 1px 0 rgba(255,255,255,.92);
   --serif:"Shippori Mincho","Noto Serif TC","Noto Serif","Songti TC",Georgia,serif;
-  --sans:"Chiron GoRound TC","Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
+  --sans:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 :root[data-theme="dark"]{
@@ -4112,7 +4113,9 @@ html:root[data-theme] {
  --glass:#f1f2f0ef;--glass-strong:#fafbf9fa;--glass-bdr:#203d3822;
  --shadow:0 2px 12px #142a3010;--shadow-lg:0 10px 36px #1226261c;--glass-shd:var(--shadow);
  --seal58:#a13826;--sky58:#162b42;--rule58:#cbd0cc;
- --serif:"Songti TC","Songti SC","Noto Serif TC","Shippori Mincho","Hiragino Mincho ProN",Georgia,serif;
+ --serif:"Noto Serif TC","Songti TC","Hiragino Mincho ProN",Georgia,serif;
+ --mincho:"Shippori Mincho",var(--serif);
+ --figures:"Cormorant Garamond",Georgia,var(--serif);
  --sans:"PingFang TC","Hiragino Sans","Noto Sans TC","Microsoft JhengHei",sans-serif
 }
 html:root[data-theme=dark]{
@@ -4163,7 +4166,7 @@ body[data-tab=home] #view-home #homeHero .hero-glass-panel #chapter52{
 #view-home #shelf56 button svg{stroke:var(--tea56);stroke-width:1.25}
 #view-home #todayNextCard .stop56 a.go,#view-home #dailyOutCard .dout-chip input:checked{color:var(--seal58)}
 #view-home #dailyOutCard .dout-chip input[type=checkbox]:checked{background:var(--seal58);border-color:var(--seal58)}
-#view-home #todayNextCard .stop56 .stop-time56{font-size:clamp(34px,11.2vw,49px);font-family:Georgia,var(--serif);font-variant-numeric:lining-nums}
+#view-home #todayNextCard .stop56 .stop-time56{font-size:clamp(34px,11.2vw,49px);font-family:var(--figures);font-weight:600;font-variant-numeric:lining-nums}
 #view-home #todayNextCard .stop56 .stop-time56.long56{font-size:18px}
 #view-home #todayNextCard .stop56 .today-stop-name{font:600 20px/1.5 var(--serif);letter-spacing:.065em}
 html[data-theme] body nav.bnav{
@@ -4320,7 +4323,7 @@ html body[data-tab=home] #view-home #homeHero .hero-glass-panel .hero-title-row{
  top:auto!important;bottom:12px!important;left:var(--edge56)!important;transform:none;display:flex;align-items:center;gap:10px
 }
 html body[data-tab=home] #view-home #homeHero .hero-glass-panel .hero-title-row h1.hero-title{
- writing-mode:horizontal-tb!important;font:600 clamp(25px,8vw,36px)/1.4 var(--serif)!important;
+ writing-mode:horizontal-tb!important;font:500 clamp(25px,8vw,36px)/1.4 var(--mincho)!important;
  color:var(--ink)!important;text-shadow:0 0 12px var(--bg)!important;letter-spacing:.06em!important
 }
 html body[data-tab=home] #view-home #homeHero .hero-glass-panel #chapter52{
@@ -4332,7 +4335,7 @@ html:root[data-theme] body main :is(.box,.soft-panel,.todo-panel,.base-card,.jou
  background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding-inline:4px
 }
 html:root[data-theme] body main :is(.wcard,.buy-card,.stop-card){padding-block:18px}
-html:root[data-theme] body main :is(.wcard-title,.buy-name,.stop-name-txt,.panel-title){font:600 18px/1.55 var(--serif);letter-spacing:.035em}
+html:root[data-theme] body main :is(.wcard-title,.buy-name,.stop-name-txt,.panel-title){font:500 18px/1.55 var(--serif);letter-spacing:.04em}
 html:root[data-theme] body main :is(.btn-sm,.scan-btn,.manual-fold summary){border-radius:9px}
 html:root[data-theme] body main :is(.tl-now,.is-next) .tl-node{background:var(--gold);color:var(--bg)}
 html:root[data-theme] body main #day .tl-item .pill-badge{font-variant-numeric:tabular-nums}
@@ -4341,7 +4344,7 @@ html:root[data-theme] body main #view-tix #tl .tx-stub:not(.tx-used):not(:has(.e
  color:var(--ink);background:var(--card);border:0;border-radius:13px;box-shadow:0 6px 15px #08162212
 }
 #view-tix #tl .tx-stub-perf{border-top:1px dashed #89775d;min-height:26px}
-#view-cost #sum .row span:last-child,.donut-center b{font-family:Georgia,var(--serif);font-variant-numeric:lining-nums}
+#view-cost #sum .row span:last-child,.donut-center b{font-family:var(--figures);font-weight:600;font-variant-numeric:lining-nums}
 html body #view-cost #sum .row:last-child{font-size:22px;color:var(--gold)}
 .art65{display:block;width:100%;height:clamp(112px,35vw,192px);object-fit:cover;mask-image:linear-gradient(black 58%,transparent)}
 html[data-theme] body main .art65+.tab-banner .tb-bg{display:none}
@@ -4396,6 +4399,26 @@ html body[data-tab=home] #view-home #homeHero .hero-glass-panel .hero-title-row 
 #view-tix #tl .tx-stub:has(.cover65) .l1{padding-right:21px}
 html:root[data-theme] body nav.bnav #bnav button[role=tab]{border-radius:0;background:transparent}
 #journal65 .pair65 .btn-sm{max-width:100%;white-space:normal}
+</style>
+<style>
+html[data-theme] body,html[data-theme] :is(button,input,select,textarea){font-family:var(--sans)}
+html[data-theme] body main :is(h2,h3,.stop-title,.tx-stub .nm,.daily-out-title,.today-stop-name){font-weight:500}
+html[data-theme] body header.topbar .brand{font-family:var(--serif);letter-spacing:.09em}
+html[data-theme] body[data-tab=home] header.topbar .brand{font-family:var(--mincho)}
+#view-home #todayNextCard .stop56 .stop-time56{font-family:var(--figures);font-weight:600;letter-spacing:-.015em}
+#view-home #todayNextCard .stop56 .today-stop-name{font-weight:500}
+#view-cost #sum .row span:last-child,#view-buy #buySum .row span:last-child,
+#view-cost .donut-center b,#view-buy .buy-price,#view-cost #el .ex .cv{
+ font-family:var(--figures);font-weight:600;font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere
+}
+#view-cost #sum .row span:last-child,#view-buy #buySum .row span:last-child{font-size:1.08em}
+#view-buy .buy-price,#view-cost #el .ex .cv{font-size:16px}
+html[data-theme] #dayTabs button span{letter-spacing:.08em}
+html[data-theme] #view-home #dailyOutCard .daily-out-head .daily-out-title>span,
+html[data-theme] #view-itin #itinTitle,html[data-theme] #dayTabs button b,
+html[data-theme] #view-cost #daily52,html[data-theme] #view-tix #tl .tx-stub .l1 .nm{font-weight:500}
+#view-cost #daily52 .paid66{font:600 1.12em var(--figures);font-variant-numeric:lining-nums tabular-nums}
+html[data-theme] body main :is(.btn-sm,.scan-btn,.cp-btn,.pill,.act-primary){font-family:var(--sans);font-weight:500}
 </style>
 </head>
 <body>
@@ -8665,7 +8688,10 @@ function re(){
   var L=function(n,v,b){return '<div class="row"><span>'+n+'</span><span>'+(b?'<b>':'')+nt(v)+' ≈ '+jp(v/EX.rate)+(b?'</b>':'')+'</span></div>'};
   const localToday=new Date(Date.now()+32400000).toISOString().slice(0,10);
   const spentToday=paidDays.get(localToday)||0;
-  $('daily52').textContent='今日已付　'+nt(spentToday);
+  const amount66=document.createElement('span');
+  amount66.className='paid66';
+  amount66.textContent=nt(spentToday);
+  $('daily52').replaceChildren('今日已付　',amount66);
   $('sum').innerHTML=L('已付',sm[0])+L('已訂（待付）',sm[1])+L('預計',sm[2])+L('總花費合計',all,1);
   if($('costDonut')){
     var cd=$('costDonut'),C=2*Math.PI*48;
