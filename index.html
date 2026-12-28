@@ -4420,8 +4420,41 @@ html[data-theme] #view-cost #daily52,html[data-theme] #view-tix #tl .tx-stub .l1
 #view-cost #daily52 .paid66{font:600 1.12em var(--figures);font-variant-numeric:lining-nums tabular-nums}
 html[data-theme] body main :is(.btn-sm,.scan-btn,.cp-btn,.pill,.act-primary){font-family:var(--sans);font-weight:500}
 </style>
+<style>
+#packList .chk{align-items:center;gap:6px}
+#packList .chk input{margin:0 5px 0 0}
+#packList .packText{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line;text-align:left}
+#packList .chk button{width:44px;height:44px;flex:none;padding:0;display:grid;place-items:center}
+#packList [data-packedit]{border:0;background:none;color:var(--gold)}
+#packList [data-packedit] svg{width:19px;height:19px}
+#packEditor{width:min(420px,94vw);max-height:85dvh;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface);color:var(--ink)}
+#packEditor::backdrop{background:#091a25ad}
+#packEditor h2{font:500 22px var(--serif);margin:0 0 16px}
+#packEditor label{display:block;font-size:14px}
+#packEditor textarea{display:block;margin:6px 0 10px;width:100%;font:16px/1.6 var(--sans);background:var(--card-sub);color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;padding:10px;resize:vertical}
+#packEditor footer{display:flex;gap:10px;margin-top:18px}
+#packEditor button{flex:1;min-height:44px}
+#packEditor output{color:var(--mute);font-size:14px}
+@media(max-width:400px){
+ #packList .chk{display:grid;grid-template-columns:auto 1fr 44px 44px;gap:3px}
+ #packList .bag-tag{grid-column:2;justify-self:start}
+ #packList [data-packedit]{grid-area:1/3}
+ #packList [data-pkx]{grid-area:1/4}
+}
+</style>
 </head>
 <body>
+<dialog id="packEditor" aria-labelledby="packEditTitle">
+  <form id="packEditForm">
+    <h2 id="packEditTitle">編輯個人行李</h2>
+    <label>品項與備註<textarea id="packText" rows="3" required></textarea></label>
+    <output id="packHint" for="packText"></output>
+    <footer>
+      <button class="btn-sm sec" id="packCancel" type="button">取消</button>
+      <button class="btn-sm" type="submit">儲存修改</button>
+    </footer>
+  </form>
+</dialog>
 <dialog id="tripDialog" aria-labelledby="tripTitle">
 <form id="tripForm">
 <h3 id="tripTitle">旅伴專用雲端</h3>
@@ -6023,6 +6056,7 @@ function svLocal(k,v){
       QUOTA_WARNED=true;
       toast('⚠️ 裝置儲存空間不足，請先同步至雲端或減少圖片');
     }
+    if(!SYNC_KEYS[k])return false;
   }
 }
 function sv(k,v){
@@ -11012,6 +11046,7 @@ document.addEventListener('click',function(ev){
     var arr=JP_PHRASES.filter(function(p){return p.cat===JP_CAT});
     if(arr[idx])openJpBigModal(formatJpPhraseItem(arr[idx]));
   }
+  else if(d.packedit!==undefined){editPackItem(+d.packedit);}
   else if(d.pkx!==undefined){
     var pi=+d.pkx;
     if(PACK[pi]&&confirm('確定要移除「'+PACK[pi].t+'」嗎？')){
@@ -13044,6 +13079,38 @@ else{
   });
   if(_pkDirty)svLocal('pack_v1',PACK);
 }
+function editPackItem(index){
+  const item=PACK[index];
+  if(!item)return;
+  const dialog=$('packEditor'),text=$('packText'),hint=$('packHint');
+  text.value=item.t;
+  text.oninput=function(){
+    const value=stripPackEmoji(text.value);
+    text.setCustomValidity(value?'':'請輸入行李品項');
+    const tag=detectPackTag(value);
+    hint.textContent=tag?'自動標記 · '+(tag==='carry'?'手提':'託運'):'僅儲存於這支手機';
+  };
+  text.oninput();
+  $('packCancel').onclick=()=>dialog.close();
+  $('packEditForm').onsubmit=function(event){
+    event.preventDefault();
+    const value=stripPackEmoji(text.value);
+    if(!value||PACK[index]!==item)return;
+    const old=item.t;
+    item.t=value;
+    if(svLocal('pack_v1',PACK)===false){
+      item.t=old;
+      hint.textContent='本機儲存失敗，請檢查裝置空間後重試。';
+      return;
+    }
+    dialog.close();
+    rpack();
+    document.querySelector('[data-packedit="'+index+'"]')?.focus({preventScroll:true});
+    toast('已更新個人行李');
+  };
+  dialog.showModal();
+  text.focus();
+}
 function rpack(){
   var el=$('packList'),pg=$('packProg'),bar=$('packBar');
   if(!el)return;
@@ -13054,7 +13121,9 @@ function rpack(){
     var pkTag=detectPackTag(c.t);
     var pkBadge=pkTag==='carry'?'<span class="bag-tag carry" style="cursor:default;flex:none">'+uiIc('bag')+'手提</span>':(pkTag==='check'?'<span class="bag-tag check" style="cursor:default;flex:none">'+uiIc('luggage')+'託運</span>':'');
     return '<div class="chk"><input type="checkbox" data-pk="'+i+'" aria-label="'+E(c.t||'必帶物品')+'"'+(c.d?' checked':'')+'>'
-      +'<span style="flex:1">'+E(c.t)+'</span>'+pkBadge
+      +'<span class="packText">'+E(c.t)+'</span>'+pkBadge
+      +'<button type="button" data-packedit="'+i+'" aria-label="編輯 '+E(c.t)+'" title="編輯行李">'
+      +'<svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 15.5 16.5 3a2 2 0 0 1 2.8 0L21 4.7a2 2 0 0 1 0 2.8L8.5 20 3 21zM14 5.5l4.5 4.5"/></svg></button>'
       +'<button class="x" data-pkx="'+i+'" type="button" title="刪除">×</button></div>';
   }).join('');
   if(typeof syncHomeTripHierarchy==='function')syncHomeTripHierarchy();
