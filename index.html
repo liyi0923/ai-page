@@ -4270,7 +4270,34 @@ html[data-theme] #dayTabs button[aria-selected=true] :is(b,span,small){color:var
  background:linear-gradient(180deg,#15293e 0%,#15293e46 16%,transparent 42%),linear-gradient(109deg,#132b49bc 0%,#20385d52 29%,transparent 55%)!important
 }
 #view-home #homeHero[data-sky=snow] .hero-top-bar #btnHeroSky{background:#152c43bb}
-</style></head>
+</style><style>
+.field61{display:flex;flex-direction:column;gap:4px;min-width:0;align-self:flex-end}
+.field61.full{flex:1 1 100%}
+.field61.half{flex:1 1 calc(50% - 6px)}
+.field61.short{flex:1 1 96px}
+.field61>span:first-child{font:600 13px/1.5 var(--sans,sans-serif);color:var(--ink);letter-spacing:.02em}
+.field61 :is(input,textarea,select){display:block;width:100%;min-width:0;box-sizing:border-box;min-height:44px}
+.journey55 .field61{display:inline-flex;vertical-align:bottom;max-width:100%;margin:4px 2px}
+.journey55 .field61 :is(input,select){margin:0}
+.clock61{position:relative;display:block}
+.clock61>span{display:none;pointer-events:none}
+.clock61[data-empty]:not(:focus-within)>input{color:transparent}
+.clock61[data-empty]:not(:focus-within)>span{display:flex;position:absolute;inset:2px;align-items:center;padding-left:10px;background:var(--card-sub);border-radius:10px;color:var(--ink);font-size:15px}
+#tb{align-self:flex-end;min-height:44px}
+</style>
+<script>
+function refreshClocks61(){
+  document.querySelectorAll('.clock61 input').forEach(function(input){
+    input.parentElement.toggleAttribute('data-empty',!input.value);
+  });
+}
+function validSlot61(day,start,end){
+  if(!day && (start||end)){toast('請選擇入場日期');return false;}
+  if(day && !start){toast('請填入場開始時間');return false;}
+  return true;
+}
+</script>
+</head>
 <body>
 <dialog id="tripDialog" aria-labelledby="tripTitle">
 <form id="tripForm">
@@ -4757,10 +4784,10 @@ html[data-theme] #dayTabs button[aria-selected=true] :is(b,span,small){color:var
       <details class="manual-fold" id="tixManualFold">
         <summary>＋ 手動新增票券／憑證</summary>
         <div class="add">
-          <input class="w" id="tn" placeholder="新增票券／交通名稱" aria-label="新增票券或交通名稱">
-          <textarea class="w" id="td" placeholder="日期、金額、訂位代號、連結…" aria-label="票券日期金額訂位代號備註"></textarea>
-          <select id="tslotDay" style="flex:1 1 42%" aria-label="指定入場日期（選填）">
-            <option value="">指定入場日（選填）</option>
+          <label class="field61 full"><span>票券名稱</span><input class="w" id="tn" placeholder="新增票券／交通名稱" aria-label="新增票券或交通名稱"></label>
+          <label class="field61 full"><span>票券明細（選填）</span><textarea class="w" id="td" placeholder="日期、金額、訂位代號、連結…" aria-label="票券日期金額訂位代號備註"></textarea></label>
+          <label class="field61 full"><span>指定入場日（選填）</span><select id="tslotDay" style="flex:1 1 42%" aria-label="指定入場日期（選填）">
+            <option value="">未指定</option>
             <option value="2027-01-03">1/3（Day 1）</option>
             <option value="2027-01-04">1/4（Day 2）</option>
             <option value="2027-01-05">1/5（Day 3）</option>
@@ -4769,14 +4796,14 @@ html[data-theme] #dayTabs button[aria-selected=true] :is(b,span,small){color:var
             <option value="2027-01-08">1/8（Day 6）</option>
             <option value="2027-01-09">1/9（Day 7）</option>
             <option value="2027-01-10">1/10（Day 8）</option>
-          </select>
-          <input id="tslotStart" type="time" style="flex:1 1 25%" aria-label="入場開始時間（選填）" title="入場開始時間">
-          <input id="tslotEnd" type="time" style="flex:1 1 25%" aria-label="入場結束時間（選填）" title="入場結束時間（選填）">
+          </select></label>
+          <label class="field61 half"><span>入場開始時間</span><span class="clock61"><input id="tslotStart" type="time" style="flex:1 1 25%" aria-label="入場開始時間（選填）" title="入場開始時間"><span aria-hidden="true">未指定</span></span></label>
+          <label class="field61 half"><span>入場結束時間（選填）</span><span class="clock61"><input id="tslotEnd" type="time" style="flex:1 1 25%" aria-label="入場結束時間（選填）" title="入場結束時間（選填）"><span aria-hidden="true">未指定</span></span></label>
           <div class="img-row">
             <label class="img-pick"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg> 插入憑證圖片<input type="file" accept="image/*" multiple data-imgkey="tix"></label>
             <span id="prev-tix"></span>
           </div>
-          <select id="tg" aria-label="票券狀態"><option>已訂</option><option>待訂</option><option>現場買</option></select>
+          <label class="field61 short"><span>票券狀態</span><select id="tg" aria-label="票券狀態"><option>已訂</option><option>待訂</option><option>現場買</option></select></label>
           <button id="tb" type="button">新增票券</button>
         </div>
       </details>
@@ -4836,8 +4863,8 @@ html[data-theme] #dayTabs button[aria-selected=true] :is(b,span,small){color:var
           <label>消費日（日本時間）<input type="date" id="expenseDay"></label>
           <input class="w" id="anote" placeholder="備註（選填：品項摘要、日期、免稅紀錄）" aria-label="支出備註">
           <input id="aa" type="number" inputmode="decimal" placeholder="金額" style="flex:1" aria-label="支出金額">
-          <select id="ac" aria-label="支出幣別"><option value="TWD">NT$</option><option value="JPY">¥</option></select>
-          <select id="as" aria-label="支出付款狀態"><option value="2">預計</option><option value="1">已訂</option><option value="0">已付</option></select>
+          <label class="field61 short"><span>幣別</span><select id="ac" aria-label="支出幣別"><option value="TWD">NT$</option><option value="JPY">¥</option></select></label>
+          <label class="field61 short"><span>付款狀態</span><select id="as" aria-label="支出付款狀態"><option value="2">預計</option><option value="1">已訂</option><option value="0">已付</option></select></label>
           <div class="img-row">
             <label class="img-pick"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1 2-2h2l1.5-2h5L16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg> 插入收據圖片<input type="file" accept="image/*" multiple data-imgkey="cost"></label>
             <span id="prev-cost"></span>
@@ -4882,12 +4909,12 @@ html[data-theme] #dayTabs button[aria-selected=true] :is(b,span,small){color:var
       <p class="tk" style="margin-top:0">依你目前 GPS 位置自動推薦附近熱門美食、景點或咖啡廳，結果會同步標記在上方地圖，喜歡可一鍵存進口袋名單。</p>
       <div class="pills" id="nearTypePills" style="margin-top:10px"></div>
       <div class="add" style="margin-top:4px">
-        <select id="nearRadius" style="flex:0 0 auto" aria-label="附近搜尋半徑">
+        <label class="field61 short"><span>搜尋範圍</span><select id="nearRadius" style="flex:0 0 auto" aria-label="附近搜尋半徑">
           <option value="800">步行 10 分內 (800m)</option>
           <option value="1500" selected>附近 1.5 公里</option>
           <option value="3000">附近 3 公里</option>
-        </select>
-        <input id="nearKw" style="flex:1" placeholder="選填條件（例：拉麵、燒肉、營業中、夜景）" aria-label="附近推薦關鍵字">
+        </select></label>
+        <label class="field61 half"><span>搜尋條件</span><input id="nearKw" style="flex:1" placeholder="選填條件（例：拉麵、燒肉、營業中、夜景）" aria-label="附近推薦關鍵字"></label>
         <button id="btnNearGps" type="button" style="flex:1 1 56%">用目前位置推薦</button>
         <button id="btnNearHotel" class="btn-sm sec" type="button" style="flex:1 1 36%">試用住宿附近</button>
       </div>
@@ -4920,20 +4947,20 @@ html[data-theme] #dayTabs button[aria-selected=true] :is(b,span,small){color:var
         <div class="add" style="margin-top:10px">
           <input class="w" id="wn" placeholder="貼上 Google Maps 連結，或輸入地點名稱" aria-label="Google Maps 連結或地點名稱">
           <p class="tk" id="wParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>
-          <select id="wa" style="flex:1 1 55%" aria-label="想去地點地區分類">
+          <label class="field61 half"><span>地區</span><select id="wa" style="flex:1 1 55%" aria-label="想去地點地區分類">
             <option value="心齋橋・美國村・堀江">心齋橋・美國村・堀江</option>
             <option value="難波・道頓堀・千日前">難波・道頓堀・千日前</option>
             <option value="日本橋・黑門市場">日本橋・黑門市場</option>
             <option value="通天閣・新世界・天王寺">通天閣・新世界・天王寺</option>
             <option value="梅田・北新地・本町">梅田・北新地・本町</option>
             <option value="奈良・其他地區">奈良・其他地區</option>
-          </select>
-          <select id="wc" style="flex:1 1 35%" aria-label="想去地點類型分類">
+          </select></label>
+          <label class="field61 half"><span>地點類型</span><select id="wc" style="flex:1 1 35%" aria-label="想去地點類型分類">
             <option value="美食">美食</option>
             <option value="購物">購物</option>
             <option value="景點">景點</option>
             <option value="伴手禮">伴手禮</option>
-          </select>
+          </select></label>
           <input id="wm" placeholder="備註（選填：必吃、必逛亮點）" style="flex:1" aria-label="想去地點備註">
           <button class="btn-sm sec" type="button" data-ainote="wishAdd" title="依地點名稱請 AI 自動寫必逛亮點與推薦">AI 補推薦</button>
           <button class="w" id="wb" type="button">加入並標記地圖</button>
@@ -5018,20 +5045,20 @@ html[data-theme] #dayTabs button[aria-selected=true] :is(b,span,small){color:var
         <summary>＋ 手動新增想買商品</summary>
         <div class="add">
           <input class="w" id="bn" placeholder="想買什麼？（例：合利他命 EX、小倉山莊仙貝、Salomon 鞋）" aria-label="想買商品名稱">
-          <select id="bc" style="flex:1 1 30%" aria-label="想買商品分類">
+          <label class="field61 half"><span>商品分類</span><select id="bc" style="flex:1 1 30%" aria-label="想買商品分類">
             <option value="藥妝">藥妝</option>
             <option value="零食伴手禮">零食伴手禮</option>
             <option value="服飾鞋包">服飾鞋包</option>
             <option value="動漫雜貨">動漫雜貨</option>
             <option value="電器">電器</option>
             <option value="代購">代購</option>
-          </select>
-          <select id="bbag" style="flex:1 1 30%" aria-label="行李打包分流">
+          </select></label>
+          <label class="field61 half"><span>行李分類</span><select id="bbag" style="flex:1 1 30%" aria-label="行李打包分流">
             <option value="">打包分流（選填）</option>
             <option value="carry">手提上機</option>
             <option value="check">託運行李</option>
             <option value="customs">海關核驗（上層）</option>
-          </select>
+          </select></label>
           <input id="bw" list="buyOwnerList" placeholder="誰要買（選填）" style="flex:1 1 30%" aria-label="購買對象">
           <datalist id="buyOwnerList">
             <option value="莞云">
@@ -7154,12 +7181,12 @@ function renderDay(opts){
         +'<p class="tk" id="eParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>'
         +'<input class="half" id="etm" value="'+E(s.tm||'')+'" placeholder="時間（選填）" aria-label="編輯景點時間">'
         +'<input class="half" id="ehop" value="'+E(s.hop||'')+'" placeholder="往下一站交通（選填）" aria-label="編輯往下一站交通">'
-        +'<select class="half" id="epay" aria-label="付款方式標記">'
+        +'<label class="field61 half"><span>付款方式</span><select class="half" id="epay" aria-label="付款方式標記">'
         +'<option value=""'+(curPay===''?' selected':'')+'>付款標記（自動判斷）</option>'
         +'<option value="cash"'+(curPay==='cash'?' selected':'')+'>現金優先</option>'
         +'<option value="ic"'+(curPay==='ic'?' selected':'')+'>僅限 IC 卡</option>'
         +'<option value="card"'+(curPay==='card'?' selected':'')+'>可刷卡</option>'
-        +'</select>'
+        +'</select></label>'
         +'<label class="half" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink);padding:4px 6px"><input type="checkbox" id="ehard"'+(isHard?' checked':'')+'>朱印硬時間警戒</label>'
         +'<div class="w" style="display:flex;gap:8px">'
         +'<input id="enote" value="'+E(s.note||'')+'" placeholder="備註（選填：必逛亮點／推薦）" style="flex:1" aria-label="編輯景點備註">'
@@ -7169,8 +7196,8 @@ function renderDay(opts){
         +'<input id="eq" value="'+E(s.q||s.n)+'" data-orig-q="'+E(s.q||s.n)+'" placeholder="Google 地圖搜尋字或連結（改名稱自動同步）" style="flex:1" aria-label="編輯地圖搜尋關鍵字">'
         +'<button class="btn-sm sec" type="button" data-syncq="itin" title="用上方景點名稱同步地圖位置">📍 同名稱</button>'
         +'</div>'
-        +'<select class="half" id="eday" aria-label="移動到哪一天">'+dayOpts+'</select>'
-        +'<select class="half" id="epos" aria-label="調整到第幾站">'+editPosOpts+'</select>'
+        +'<label class="field61 half"><span>行程日期</span><select class="half" id="eday" aria-label="移動到哪一天">'+dayOpts+'</select></label>'
+        +'<label class="field61 half"><span>站次</span><select class="half" id="epos" aria-label="調整到第幾站">'+editPosOpts+'</select></label>'
         +imgPickerHtml('edit','📷 新增／管理圖片')
         +'<div class="edit-acts">'
         +'<button class="btn-sm" data-save="'+k+'" type="button">儲存修改</button>'
@@ -7210,7 +7237,7 @@ function renderDay(opts){
     +'<div class="add" style="margin-top:10px">'
     +'<input class="w" id="in" placeholder="貼上 Google Maps 連結，或輸入景點名稱" aria-label="新景點名稱或地圖連結">'
     +'<p class="tk" id="iParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>'
-    +'<select class="w" id="ipos" aria-label="選擇插入位置">'+posOpts+'</select>'
+    +'<label class="field61 full"><span>插入位置</span><select class="w" id="ipos" aria-label="選擇插入位置">'+posOpts+'</select></label>'
     +'<input id="it" placeholder="時間（選填）" aria-label="新景點時間" style="width:7.2em">'
     +'<input id="inn" placeholder="備註（選填：必逛亮點）" aria-label="新景點備註" style="flex:1">'
     +'<button class="btn-sm sec" type="button" data-ainote="itinAdd" title="依景點名稱請 AI 自動寫必逛亮點與推薦">AI 補推薦</button>'
@@ -7877,14 +7904,14 @@ function rw(autoFit){
       h+='<div class="edit-form" id="wishEditForm">'
         +'<input class="w" id="ewn" value="'+E(w.n)+'" data-orig-n="'+E(w.n)+'" placeholder="貼上 Google Maps 連結，或輸入地點名稱" aria-label="編輯想去地點名稱">'
         +'<p class="tk" id="ewParseStatus" style="margin:-2px 2px 2px;flex:1 1 100%;color:var(--acc)" hidden></p>'
-        +'<select class="half" id="ewa" aria-label="編輯想去地區">'+WAREAS.slice(1).map(function(ar){return '<option value="'+E(ar)+'"'+(w.a===ar?' selected':'')+'>'+E(ar)+'</option>'}).join('')+'</select>'
-        +'<select class="half" id="ewc" aria-label="編輯想去分類">'+WCATS.slice(1).map(function(ct){return '<option value="'+E(ct)+'"'+(w.c===ct?' selected':'')+'>'+E(ct)+'</option>'}).join('')+'</select>'
-        +'<select class="w" id="ewpay" aria-label="編輯付款方式標記">'
+        +'<label class="field61 half"><span>地區</span><select class="half" id="ewa" aria-label="編輯想去地區">'+WAREAS.slice(1).map(function(ar){return '<option value="'+E(ar)+'"'+(w.a===ar?' selected':'')+'>'+E(ar)+'</option>'}).join('')+'</select></label>'
+        +'<label class="field61 half"><span>地點類型</span><select class="half" id="ewc" aria-label="編輯想去分類">'+WCATS.slice(1).map(function(ct){return '<option value="'+E(ct)+'"'+(w.c===ct?' selected':'')+'>'+E(ct)+'</option>'}).join('')+'</select></label>'
+        +'<label class="field61 full"><span>付款方式</span><select class="w" id="ewpay" aria-label="編輯付款方式標記">'
         +'<option value=""'+(curWPay===''?' selected':'')+'>付款標記（自動判斷）</option>'
         +'<option value="cash"'+(curWPay==='cash'?' selected':'')+'>現金優先</option>'
         +'<option value="ic"'+(curWPay==='ic'?' selected':'')+'>僅限 IC 卡</option>'
         +'<option value="card"'+(curWPay==='card'?' selected':'')+'>可刷卡</option>'
-        +'</select>'
+        +'</select></label>'
         +'<div class="w" style="display:flex;gap:8px">'
         +'<input id="ewm" value="'+E(w.m||'')+'" placeholder="備註（必吃、必逛亮點…）" style="flex:1" aria-label="編輯想去備註">'
         +'<button class="btn-sm sec" type="button" data-ainote="wishEdit">✨ AI 補推薦</button>'
@@ -8044,7 +8071,7 @@ function extractCodes(text){
   return out;
 }
 var TX_SLOT_DAYS=[
-  {v:'',lb:'指定入場日（選填）'},
+  {v:'',lb:'未指定'},
   {v:'2027-01-03',lb:'1/3（Day 1）'},
   {v:'2027-01-04',lb:'1/4（Day 2）'},
   {v:'2027-01-05',lb:'1/5（Day 3）'},
@@ -8123,12 +8150,12 @@ function rt(overrideMs){
     if(EDIT_TX===i){
       var curSd=t.slotDay||'';
       editHtml='<div class="edit-form" id="tixEditForm">'
-        +'<input class="w" id="etn" value="'+E(t.t)+'" placeholder="票券名稱" aria-label="編輯票券名稱">'
-        +'<select class="w" id="etg" aria-label="編輯票券狀態">'+TG_LIST.map(function(g){return '<option'+(t.g===g?' selected':'')+'>'+g+'</option>'}).join('')+'</select>'
-        +'<select id="etslotDay" style="flex:1 1 42%" aria-label="編輯指定入場日期">'+TX_SLOT_DAYS.map(function(o){return '<option value="'+E(o.v)+'"'+(curSd===o.v?' selected':'')+'>'+E(o.lb)+'</option>';}).join('')+'</select>'
-        +'<input id="etslotStart" type="time" value="'+E(t.slotTime||'')+'" style="flex:1 1 25%" aria-label="編輯入場開始時間">'
-        +'<input id="etslotEnd" type="time" value="'+E(t.slotEnd||'')+'" style="flex:1 1 25%" aria-label="編輯入場結束時間">'
-        +'<textarea class="w" id="etd" aria-label="編輯票券明細" style="min-height:76px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:11px;background:var(--card);color:var(--ink)" placeholder="日期、金額、訂位代號、連結…">'+E(t.d||'')+'</textarea>'
+        +'<label class="field61 full"><span>票券名稱</span><input class="w" id="etn" value="'+E(t.t)+'" placeholder="票券名稱" aria-label="編輯票券名稱"></label>'
+        +'<label class="field61 full"><span>票券狀態</span><select class="w" id="etg" aria-label="編輯票券狀態">'+TG_LIST.map(function(g){return '<option'+(t.g===g?' selected':'')+'>'+g+'</option>'}).join('')+'</select></label>'
+        +'<label class="field61 full"><span>指定入場日（選填）</span><select id="etslotDay" style="flex:1 1 42%" aria-label="編輯指定入場日期">'+TX_SLOT_DAYS.map(function(o){return '<option value="'+E(o.v)+'"'+(curSd===o.v?' selected':'')+'>'+E(o.lb)+'</option>';}).join('')+'</select></label>'
+        +'<label class="field61 half"><span>入場開始時間</span><span class="clock61"'+(t.slotTime?'':' data-empty')+'><input id="etslotStart" type="time" value="'+E(t.slotTime||'')+'" style="flex:1 1 25%" aria-label="編輯入場開始時間"><span aria-hidden="true">未指定</span></span></label>'
+        +'<label class="field61 half"><span>入場結束時間（選填）</span><span class="clock61"'+(t.slotEnd?'':' data-empty')+'><input id="etslotEnd" type="time" value="'+E(t.slotEnd||'')+'" style="flex:1 1 25%" aria-label="編輯入場結束時間"><span aria-hidden="true">未指定</span></span></label>'
+        +'<label class="field61 full"><span>票券明細（選填）</span><textarea class="w" id="etd" aria-label="編輯票券明細" style="min-height:76px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:11px;background:var(--card);color:var(--ink)" placeholder="日期、金額、訂位代號、連結…">'+E(t.d||'')+'</textarea></label>'
         +imgPickerHtml('tixEdit','📷 新增／管理圖片')
         +'<div class="edit-acts">'
         +'<button class="btn-sm" data-tsave="'+i+'" type="button">儲存修改</button>'
@@ -8155,12 +8182,14 @@ $('tb').onclick=function(){
   var sDay=$('tslotDay')?$('tslotDay').value:'';
   var sSt=$('tslotStart')?$('tslotStart').value:'';
   var sEn=$('tslotEnd')?$('tslotEnd').value:'';
+  if(!validSlot61(sDay,sSt,sEn))return;
   if(sDay&&sSt){newTx.slotDay=sDay;newTx.slotTime=sSt;if(sEn)newTx.slotEnd=sEn;}
   TX.push(newTx);
   DRAFT_IMGS.tix=[];syncStaticImgPrev('tix');$('tn').value=$('td').value='';
   if($('tslotDay'))$('tslotDay').value='';
   if($('tslotStart'))$('tslotStart').value='';
   if($('tslotEnd'))$('tslotEnd').value='';
+  refreshClocks61();
   if($('tixScanRes')){$('tixScanRes').hidden=true;$('tixScanRes').innerHTML='';}
   sv('tix',TX);rt();toast('已新增票券');
 };
@@ -8482,8 +8511,8 @@ function re(){
         +'<label>消費日 <input type="date" id="eeDay" value="'+E(e.entryDate||'')+'"></label>'
         +'<input class="w" id="eenote" value="'+E(e.note||'')+'" placeholder="備註（品項摘要、日期、免稅紀錄…）">'
         +'<input class="half" id="eea" type="number" inputmode="decimal" min="0" value="'+e.a+'" placeholder="金額">'
-        +'<select class="half" id="eec"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select>'
-        +'<select class="w" id="ees"><option value="0"'+(e.s===0?' selected':'')+'>已付</option><option value="1"'+(e.s===1?' selected':'')+'>已訂</option><option value="2"'+(e.s===2?' selected':'')+'>預計</option></select>'
+        +'<label class="field61 half"><span>幣別</span><select class="half" id="eec"><option value="TWD"'+(e.c==='TWD'?' selected':'')+'>NT$</option><option value="JPY"'+(e.c==='JPY'?' selected':'')+'>¥</option></select></label>'
+        +'<label class="field61 full"><span>付款狀態</span><select class="w" id="ees"><option value="0"'+(e.s===0?' selected':'')+'>已付</option><option value="1"'+(e.s===1?' selected':'')+'>已訂</option><option value="2"'+(e.s===2?' selected':'')+'>預計</option></select></label>'
         +imgPickerHtml('costEdit','📷 新增／管理收據圖')
         +'<div class="edit-acts">'
         +'<button class="btn-sm" data-esave="'+i+'" type="button">儲存修改</button>'
@@ -8944,13 +8973,13 @@ function rb(){
       if(EDIT_BUY===i){
         h+='<div class="edit-form" id="buyEditForm">'
           +'<input class="w" id="ebn" value="'+E(b.n)+'" placeholder="商品名稱" aria-label="編輯商品名稱">'
-          +'<select class="half" id="ebc" aria-label="編輯商品分類">'+BUY_CATS.slice(1).map(function(ct){return '<option value="'+E(ct)+'"'+((b.c||'藥妝')===ct?' selected':'')+'>'+E(ct)+'</option>'}).join('')+'</select>'
-          +'<select class="half" id="ebbag" aria-label="編輯行李打包分流">'
+          +'<label class="field61 half"><span>商品分類</span><select class="half" id="ebc" aria-label="編輯商品分類">'+BUY_CATS.slice(1).map(function(ct){return '<option value="'+E(ct)+'"'+((b.c||'藥妝')===ct?' selected':'')+'>'+E(ct)+'</option>'}).join('')+'</select></label>'
+          +'<label class="field61 half"><span>行李分類</span><select class="half" id="ebbag" aria-label="編輯行李打包分流">'
           +'<option value=""'+(bgKey===''?' selected':'')+'>未指定分流</option>'
           +'<option value="carry"'+(bgKey==='carry'?' selected':'')+'>手提上機</option>'
           +'<option value="check"'+(bgKey==='check'?' selected':'')+'>託運行李</option>'
           +'<option value="customs"'+(bgKey==='customs'?' selected':'')+'>海關核驗（放上層）</option>'
-          +'</select>'
+          +'</select></label>'
           +'<input class="w" id="ebw" list="buyOwnerList" value="'+E(b.who||'')+'" placeholder="誰要買" aria-label="編輯購買對象">'
           +'<input class="half" id="ebq" type="number" inputmode="numeric" min="1" value="'+qty+'" placeholder="數量" aria-label="編輯購買數量">'
           +'<input class="half" id="ebp" type="number" inputmode="decimal" min="0" value="'+(unit||'')+'" placeholder="預估單價 ¥" aria-label="編輯預估單價">'
@@ -10576,6 +10605,7 @@ document.addEventListener('click',function(ev){
     var eSd=$('etslotDay')?$('etslotDay').value:'';
     var eSt=$('etslotStart')?$('etslotStart').value:'';
     var eEn=$('etslotEnd')?$('etslotEnd').value:'';
+    if(!validSlot61(eSd,eSt,eEn))return;
     if(eSd&&eSt){nextTx.slotDay=eSd;nextTx.slotTime=eSt;if(eEn)nextTx.slotEnd=eEn;}
     TX[ti]=nextTx;
     EDIT_TX=-1;DRAFT_IMGS.tixEdit=[];
@@ -16326,6 +16356,12 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     element.textContent=label;
     return element;
   };
+  function labeledField(title,control){
+    const field=make('label');
+    field.className='field61';
+    field.append(make('span',title),control);
+    return field;
+  }
   function button(label,action){
     const element=make('button',label);
     element.type='button';
@@ -16406,7 +16442,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
         button('改用最新集合資料',()=>{journeyDrafts60.delete(activeDay);drawDay()}));
     }
     landmark.onchange=()=>{if(landmark.value)place.value=landmark.selectedOptions[0].text;remember()};
-    agenda.append(place,time,landmark,button('設定集合',()=>{
+    agenda.append(labeledField('集合地點',place),labeledField('集合時間（日本時間）',time),labeledField('集合照片（選填）',landmark),button('設定集合',()=>{
       if(activeDay!==CUR||day!==D[CUR]||version!==(day.meeting55?.version||'')){remember();drawDay();return}
       if(!place.value.trim()||!time.value)return toast('請填寫地點與時間');
       if(stale&&!confirm('目前集合為 '+(m?m.time+' '+m.place:'未設定')+'。要用這份草稿更新並請三人重新確認嗎？'))return;
@@ -16570,7 +16606,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
       people.forEach((name,k)=>owner.add(new Option(name,k)));
       owner.value=ticket.owner55??'';
       owner.onchange=()=>{ticket.owner55=owner.value;sv('tix',TX);tickets()};
-      row.append(owner,bundle,button(ticket.t,()=>openQuickPass(i)));
+      row.append(labeledField('持票人',owner),labeledField('同組票名',bundle),button(ticket.t,()=>openQuickPass(i)));
       if(String(ticket.owner55)===String(me))passList.prepend(row);
       else passList.append(row);
     });
@@ -16585,7 +16621,7 @@ if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
     if([...select.options].some(o=>o.value===shop))select.value=shop;
     shop=select.value;
     select.onchange=()=>{shop=select.value;shops()};
-    shopping.append(select,button(all?'看本人':'看三人',()=>{all=!all;shops()}));
+    shopping.append(labeledField('店家',select),button(all?'看本人':'看三人',()=>{all=!all;shops()}));
     const today=new Date(Date.now()+32400000).toISOString().slice(0,10);
     const history=make('details');
     history.append(make('summary','已過期'));
@@ -16883,6 +16919,12 @@ function arrangeStop56(card,inTrip,dayIdx,index){
   if(!scheme.matches&&caption.animate)caption.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:650,easing:'ease-out'});
 })();
 
+</script>
+<script>
+refreshClocks61();
+document.addEventListener('input',function(event){
+  if(event.target.matches('.clock61 input'))refreshClocks61();
+});
 </script>
 </body>
 </html>
