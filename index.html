@@ -4953,7 +4953,7 @@ function validSlot61(day,start,end){
             <option value="日本橋・黑門市場">日本橋・黑門市場</option>
             <option value="通天閣・新世界・天王寺">通天閣・新世界・天王寺</option>
             <option value="梅田・北新地・本町">梅田・北新地・本町</option>
-            <option value="奈良・其他地區">奈良・其他地區</option>
+            <option value="京都・宇治">京都・宇治</option><option value="奈良・其他地區">奈良・其他地區</option>
           </select></label>
           <label class="field61 half"><span>地點類型</span><select id="wc" style="flex:1 1 35%" aria-label="想去地點類型分類">
             <option value="美食">美食</option>
@@ -6473,7 +6473,7 @@ function DEF_EX(){return{rate:0.205,people:3,items:[
 {n:'餐飲・購物預算',a:0,c:'JPY',s:2,note:'金額待填'}
 ]}}
 
-var WAREAS=['全部','心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','奈良・其他地區'];
+var WAREAS=['全部','心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','京都・宇治','奈良・其他地區'];
 function DEF_WISH(){return[
 {n:'大丸百貨心齋橋店',a:'心齋橋・美國村・堀江',c:'購物',m:'百貨、寶可夢中心 DX',q:'大丸心斎橋店',lat:34.6733,lng:135.5012},
 {n:'心齋橋 PARCO',a:'心齋橋・美國村・堀江',c:'購物',m:'潮流品牌、動漫周邊',q:'心斎橋PARCO',lat:34.6743,lng:135.5011},
@@ -6534,7 +6534,7 @@ var COVER=ld('cover','');if(typeof COVER!=='string')COVER='';
 var LOCKER=ld('locker',null);if(!Array.isArray(LOCKER))LOCKER=[];
 var COUPONS=ld('coupons',null);if(!Array.isArray(COUPONS))COUPONS=[];
 
-var VALID_WAREAS=['心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','奈良・其他地區'];
+var VALID_WAREAS=['心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','京都・宇治','奈良・其他地區'];
 var VALID_WCATS=['美食','購物','景點','伴手禮'];
 var VALID_BUY_CATS=['藥妝','零食伴手禮','服飾鞋包','動漫雜貨','電器','代購'];
 var VALID_PAY_MODES=['ic','cash','card'];
@@ -7476,7 +7476,8 @@ var AREA_ANCHORS=[
 
 function guessOsakaArea(lat,lng,text){
   var t=String(text||'');
-  if(/奈良|京都|宇治|臨空|りんくう|勝尾寺|ユニバーサル|環球/.test(t))return '奈良・其他地區';
+  if(/京都|宇治|kyoto|\buji\b/i.test(t)&&!/奈良|大阪/.test(t))return '京都・宇治';
+  if(/奈良|臨空|りんくう|勝尾寺|ユニバーサル|環球/.test(t))return '奈良・其他地區';
   if(typeof lat!=='number'||typeof lng!=='number')return $('wa')?$('wa').value:'心齋橋・美國村・堀江';
   if(lng>135.62||lat>34.78||lat<34.58)return '奈良・其他地區';
   var best=AREA_ANCHORS[0].a,minD=1e9;
@@ -10455,9 +10456,9 @@ document.addEventListener('click',function(ev){
     var ni=+d.nsave,np=NEAR_PLACES[ni];
     if(np){
       if(isNearSaved(np)){toast('此地點已經在口袋名單裡了');return;}
-      var area=guessOsakaArea(np.lat,np.lng,np.q||np.n);
+      var area=guessOsakaArea(np.lat,np.lng,(np.q||"")+" "+np.n);
       var memo=[np.reason,np.mustTry?('必看/必點：'+np.mustTry):'',np.hours?('營業：'+np.hours):''].filter(Boolean).join('｜');
-      var newWish={n:np.n,a:area,c:np.c||'美食',m:memo,q:np.q||np.n,mapUrl:np.mapUrl||'',lat:(typeof np.lat==='number'&&isFinite(np.lat))?np.lat:null,lng:(typeof np.lng==='number'&&isFinite(np.lng))?np.lng:null,imgs:[]};
+      var newWish={n:np.n,a:area,c:np.c||'美食',m:memo,q:(np.q||"")+" "+np.n,mapUrl:np.mapUrl||'',lat:(typeof np.lat==='number'&&isFinite(np.lat))?np.lat:null,lng:(typeof np.lng==='number'&&isFinite(np.lng))?np.lng:null,imgs:[]};
       if(np.rating)newWish.rating=np.rating;
       if(np.reviewCount)newWish.reviewCount=np.reviewCount;
       if(np.tabelogRating)newWish.tabelogRating=np.tabelogRating;
@@ -12288,7 +12289,7 @@ if($('jpTransitInput'))$('jpTransitInput').addEventListener('change',async funct
 });
 
 /* 📸 美食／景點截圖 AI 一鍵匯入「想去」並標記地圖 */
-var WISH_VALID_AREAS=['心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','奈良・其他地區'];
+var WISH_VALID_AREAS=['心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','京都・宇治','奈良・其他地區'];
 var WISH_VALID_CATS=['美食','購物','景點','伴手禮'];
 var WISH_SCAN_PROMPT=
   '你是日本關西旅遊美食與景點截圖辨識助手。使用者會上傳 IG、Threads、小紅書、部落格或攻略截圖（可能含 1 間店，或是多店合集）。請辨識圖中推薦的餐廳、咖啡廳、商店或景點（最多 8 筆），忽略手機狀態列與社群按鈕，只回傳 JSON：places 陣列每筆包含 name(繁體中文店名或景點名)、localName(日文或英文原名，無則空字串)、area(從 ["心齋橋・美國村・堀江","難波・道頓堀・千日前","日本橋・黑門市場","通天閣・新世界・天王寺","梅田・北新地・本町","奈良・其他地區"] 擇一)、category(從 ["美食","購物","景點","伴手禮"] 擇一)、memo(特色或營業資訊最多40字)、mapsQuery(含城市與店名的 Google 地圖精準搜尋字)、lat(大約緯度，不確定填0)、lng(大約經度，不確定填0)。';
@@ -12327,7 +12328,7 @@ function normalizeWishScanPlaces(raw,imgDataUrl){
     var hasCoord=isFinite(lat)&&isFinite(lng)&&lat>=24&&lat<=46&&lng>=122&&lng<=146;
     var q=String((x&&x.mapsQuery)||'').trim()||(localName?(name+' '+localName):name);
     var area=String((x&&x.area)||'').trim();
-    if(WISH_VALID_AREAS.indexOf(area)<0)area=guessOsakaArea(hasCoord?lat:null,hasCoord?lng:null,q+' '+name);
+    if((area==='奈良・其他地區'&&guessOsakaArea(null,null,q+' '+name)==='京都・宇治')||WISH_VALID_AREAS.indexOf(area)<0)area=guessOsakaArea(hasCoord?lat:null,hasCoord?lng:null,q+' '+name);
     var cat=String((x&&x.category)||'').trim();
     if(WISH_VALID_CATS.indexOf(cat)<0)cat='美食';
     var memo=String((x&&x.memo)||'').trim();
