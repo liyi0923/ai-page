@@ -4771,7 +4771,18 @@ canvas.winterLight75{display:block;position:absolute;pointer-events:none;max-wid
 .links76{display:flex;gap:2px 16px;flex-wrap:wrap}
 .note76 a,.note76 button{color:var(--acc);font:inherit;text-underline-offset:3px;text-decoration:underline}
 .note76 button{padding:0;border:0;background:none;cursor:pointer}
-.links76 a,.credit76 a,.credit76 button{display:inline-flex;align-items:center;min-height:36px}
+.links76 a,.links76 button,.credit76 a,.credit76 button{display:inline-flex;align-items:center;min-height:36px}
+.links76 button.edit79-cta{font-weight:700}
+#hoursDialog79{max-width:min(440px,92vw);width:100%;border:1px solid var(--line-strong);border-radius:16px;padding:18px;background:var(--card);color:var(--ink);box-shadow:0 16px 42px rgba(20,24,18,.24)}
+#hoursDialog79::backdrop{background:rgba(20,24,18,.48);backdrop-filter:blur(3px)}
+#hoursDialog79 h3{margin:0 0 6px;font-size:17px;line-height:1.35}
+#hoursDialog79 .hours79-sub{margin:0 0 10px;font-size:12px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#hoursDialog79 .hours79-sub a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+#hoursDialog79 textarea{width:100%;box-sizing:border-box;min-height:112px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.5;resize:vertical}
+.hours79-prev{margin:10px 0 12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:12px;line-height:1.6;white-space:pre-line;color:var(--mute);font-variant-numeric:tabular-nums}
+.hours79-prev.ok{border-color:var(--acc);color:var(--ink)}
+.hours79-prev.err{border-color:var(--warn);color:var(--warn)}
+.hours79-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .credit76{font-size:11px}
 #estStatus76{font-size:12px;color:var(--mute);margin:6px 0;line-height:1.45}
 #estModal .jp-sheet-head h3{font-size:clamp(15px,4.3vw,19px)}
@@ -4868,6 +4879,17 @@ canvas.winterLight75{display:block;position:absolute;pointer-events:none;max-wid
     <button id="auto51" type="button">回到自動</button>
     <button id="done51" type="button">關閉</button>
   </footer>
+</dialog>
+<dialog id="hoursDialog79" aria-labelledby="hoursTitle79">
+  <h3 id="hoursTitle79">補營業時間</h3>
+  <div class="hours79-sub"><span>可直接貼 Google Maps 整段營業時間</span><a id="hoursMap79" href="#" target="_blank" rel="noopener noreferrer">開啟 Google 地圖查看</a></div>
+  <textarea id="hoursInput79" placeholder="例：15:00-02:00 週二休&#10;或直接貼上 Google Maps 的星期一～星期日營業時間" aria-label="營業時間內容"></textarea>
+  <div id="hoursPreview79" class="hours79-prev" role="status" aria-live="polite"></div>
+  <div class="hours79-acts">
+    <button type="button" class="btn-sm sec" id="hoursClear79" hidden>清除自訂</button>
+    <button type="button" class="btn-sm sec" id="hoursCancel79">取消</button>
+    <button type="button" class="btn-sm" id="hoursSave79" disabled>儲存並同步三人</button>
+  </div>
 </dialog>
 <dialog id="landscape" aria-label="全螢幕賞景">
   <header>
@@ -7105,6 +7127,7 @@ const hoursSources76=(()=>{
   spot('今宮戎十日戎夜市','夜市',null,'https://www.imamiya-ebisu.jp/tokaebisu',{kind:'varies',note:'祭典與攤販時間不同，請查十日戎活動公告。'});
   spot('GOKAGO|GOKAGO 京都|ゴカゴ','清水坂','1030-1800','https://gokago-kyoto.com/password',{store:true,kiyomizu:true});
   spot('Ito Okashi 京都|Ito Okashi Kyoto|京都いとおかし','京都店',{base:'0700-1430',0:'',7:'?'},'https://itookashi.co.jp/kyoto_itookashi/',{store:true,addressRe:/永養寺町\s*224|224\s*eiyojicho/i,xy:[35.000064,135.753886],note:'週日休息依餐廳名錄，出發前請確認。',extra:'https://tabelog.com/kyoto/A2601/A260201/26043440/'});
+  spot('Hanmadan (大阪鐵板炒牛腸)|Hanmadan|Hanmadan 大阪|Hanmadan はんまだん|Hanmadan はんまだん 大阪|Hammadan|はんまだん|はんまだん 大阪|韓式鐵板炒牛腸','恵美須西',{base:'1500-0200/0100',2:'',0:'1400-0200/0100',6:'1400-0200/0100',7:'1400-0200/0100'},'https://hanmadan.com/',{store:true,addressRe:/恵美須西\s*3[-−ー]?2[-−ー]?1[02]|ebisunishi.*3[- ]?2[- ]?1[02]|3\s*chome[- ]?2[- ]?1[02]\s*ebisunishi/i,xy:[34.65125,135.50298],note:'週二公休，料理最後點餐 01:00，飲料 01:30。'});
   return db;
 })();
 
@@ -7163,6 +7186,8 @@ function aliasesMatch77(a,b){
   return !!hoursSources76.get(a)?.some(r=>hoursSources76.get(b)?.includes(r));
 }
 function match76(p){
+  const custom79=typeof normalizeHours79==='function'?normalizeHours79(p?.hours79):null;
+  if(custom79)return [{scope:'',store:true,custom79:true,week:custom79.week,note:custom79.note||'',raw79:custom79.raw}];
   const name=key76(p.n),query=key76(p.q);
   const point=Number.isFinite(p.lat)&&Number.isFinite(p.lng)?[p.lat,p.lng]:null;
   const info=p.review65||p.mapFacts77;
@@ -7309,7 +7334,283 @@ function isWishOpenNow78(w,ms=Date.now()){
 function wishOpenSig78(ms=Date.now()){
   return WISH.map((w,i)=>isWishOpenNow78(w,ms)?i:'').filter(x=>x!=='').join(',');
 }
+/* Custom opening hours 79 (local parser + editor + cloud sync) */
+function normalizeHours79(h){
+  if(!h||typeof h!=='object'||!Array.isArray(h.week)||h.week.length!==8)return null;
+  const segRe=/^(?:|\?|\d{4}-\d{4}(?:\/\d{4})?(?: \d{4}-\d{4}(?:\/\d{4})?)*)$/;
+  const week=h.week.map(x=>typeof x==='string'?x.trim():'');
+  if(!week.every(x=>segRe.test(x)))return null;
+  if(!week.some(x=>x&&x!=='?'))return null;
+  const out={week,raw:String(h.raw||'').trim().slice(0,420)};
+  const note=String(h.note||'').trim().slice(0,120);
+  if(note)out.note=note;
+  return out;
+}
+
+function parseHoursText79(input){
+  const raw=String(input||'').trim();
+  if(!raw)return null;
+  const norm=raw.normalize('NFKC')
+    .replace(/\r\n?/g,'\n')
+    .replace(/[～〜~−‐‑–—ー]+/g,'-')
+    .replace(/[：]/g,':');
+
+  const dayMap={
+    '日':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,
+    '月':1,'火':2,'水':3,'木':4,'金':5,'土':6,
+    '祝':7,'sun':0,'mon':1,'tue':2,'wed':3,'thu':4,'fri':5,'sat':6
+  };
+
+  function fmtTime(hStr,mStr,apPre,apPost,isEnd){
+    let h=parseInt(hStr,10),m=mStr?parseInt(mStr,10):0;
+    if(!isFinite(h)||!isFinite(m)||m<0||m>59)return null;
+    const ap=(apPre||apPost||'').toLowerCase();
+    if(ap){
+      if(/^(?:pm|下午|午後|晚上|晚間)$/.test(ap)){
+        if(h>=1&&h<=11)h+=12;
+      }else if(/^(?:am|上午|午前|凌晨)$/.test(ap)){
+        if(h===12)h=0;
+      }
+    }
+    if(h===24&&m===0&&isEnd)return '2400';
+    if(h>=24&&h<=30)h=h%24;
+    if(h<0||h>23)return null;
+    return String(h).padStart(2,'0')+String(m).padStart(2,'0');
+  }
+
+  function extractTimes(clause){
+    if(/(?:24\s*(?:小時|時間|hours?|h\b)|全天開放|全日營業)/i.test(clause))return '0000-2400';
+    let work=clause;
+    let cut=null;
+    const loRe=/(?:\(|（)?\s*(?:L\.?\s*O\.?|ラストオーダー|最後(?:點餐|入場|入館|受付)|last\s*(?:order|entry))\s*[:.]?\s*(?:料理|食物|餐|food)?\s*[:.]?\s*(?:翌|深夜)?\s*(上午|下午|午前|午後|晚上)?\s*(\d{1,2})(?::(\d{2})|時(\d{2})?分?)?\s*(am|pm)?\s*(?:\)|）)?/ig;
+    work=work.replace(loRe,(_,ap1,hh,mm1,mm2,ap2)=>{
+      const c=fmtTime(hh,mm1||mm2||'0',ap1,ap2,true);
+      if(c&&!cut)cut=c;
+      return ' ';
+    });
+    const tPat='(?:翌|深夜)?\\s*(上午|下午|午前|午後|晚上|凌晨)?\\s*(\\d{1,2})(?::(\\d{2})|時(\\d{2})?分?)(?:\\s*(am|pm))?';
+    const rangeRe=new RegExp(tPat+'\\s*-\\s*'+tPat,'ig');
+    const slots=[];
+    let m;
+    while((m=rangeRe.exec(work))!==null){
+      const a=fmtTime(m[2],m[3]||m[4]||'0',m[1],m[5],false);
+      const b=fmtTime(m[7],m[8]||m[9]||'0',m[6],m[10],true);
+      if(a&&b&&!(a===b&&a!=='0000'))slots.push(a+'-'+b);
+    }
+    if(!slots.length){
+      if(/(?:休息|公休|店休|休館|定休日?|休業|不營業|closed|off)/i.test(clause))return '';
+      return null;
+    }
+    if(cut)slots[slots.length-1]=slots[slots.length-1]+'/'+cut;
+    return slots.join(' ');
+  }
+
+  function extractDays(text){
+    const days=new Set();
+    let s=text;
+    // Strip times & L.O. first so numbers don't confuse day parsing
+    s=s.replace(/\d{1,2}(?::\d{2}|時\d{0,2}分?)/g,' ');
+    if(/平日|weekdays?/i.test(s))[1,2,3,4,5].forEach(d=>days.add(d));
+    if(/土日祝|六日祝|六日及國定假日|週末及假日/.test(s))[0,6,7].forEach(d=>days.add(d));
+    else if(/週末|周末|土日|六日|weekends?/i.test(s))[0,6].forEach(d=>days.add(d));
+    if(/每日|每天|天天|全年|daily|every\s*day/i.test(s))[0,1,2,3,4,5,6,7].forEach(d=>days.add(d));
+    if(/國定假日|例假日|祝日|holidays?/i.test(s))days.add(7);
+
+    // Ranges like 週一-週五, 月-金, 水-日, Mon-Fri
+    const rangeTokens=[
+      [/(?:星期|週|周)?([日一二三四五六])\s*[-至到]\s*(?:星期|週|周)?([日一二三四五六])/g,1,2],
+      [/([日月火水木金土])(?:曜日)?\s*[-至到]\s*([日月火水木金土])(?:曜日)?/g,1,2],
+      [/\b(sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nes(?:day)?)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:ur(?:day)?)?)\s*-\s*(sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nes(?:day)?)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:ur(?:day)?)?)\b/ig,1,2]
+    ];
+    for(const [re] of rangeTokens){
+      s=s.replace(re,(_,a,b)=>{
+        const ka=a.length>1?a.slice(0,3).toLowerCase():a.toLowerCase();
+        const kb=b.length>1?b.slice(0,3).toLowerCase():b.toLowerCase();
+        const x=dayMap[ka],y=dayMap[kb];
+        if(x!=null&&y!=null){
+          let cur=x;
+          for(let step=0;step<7;step++){
+            days.add(cur);
+            if(cur===y)break;
+            cur=(cur+1)%7;
+          }
+        }
+        return ' ';
+      });
+    }
+    // Single weekday tokens (Chinese / Japanese / English)
+    s=s.replace(/(?:星期|週|周)([日一二三四五六](?:[、,・\s]*[日一二三四五六])*)/g,(_,g)=>{
+      for(const ch of g)if(dayMap[ch]!=null)days.add(dayMap[ch]);
+      return ' ';
+    });
+    s=s.replace(/([日月火水木金土])曜日/g,(_,ch)=>{if(dayMap[ch]!=null)days.add(dayMap[ch]);return ' ';});
+    s=s.replace(/\b(sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nes(?:day)?)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:ur(?:day)?)?)\b/ig,(_,w)=>{const d=dayMap[w.slice(0,3).toLowerCase()];if(d!=null)days.add(d);return ' ';});
+    // Compact Japanese kanji days (e.g. 月・水・木 or 火定休)
+    s=s.replace(/(?:^|[\s、,・/｜|])([日月火水木金土祝](?:[・、,][日月火水木金土祝])*)(?=[\s:：・、,/｜|休定]|$)/g,(_,g)=>{
+      for(const ch of g)if(dayMap[ch]!=null)days.add(dayMap[ch]);
+      return ' ';
+    });
+    // Compact Chinese single-char days at start of clause (e.g. 一三四五 15:00-02:00)
+    s=s.replace(/(?:^|[\s、,・/｜|])([日一二三四五六]{2,6})(?=[\s:：休公]|$)/g,(_,g)=>{
+      for(const ch of g)if(dayMap[ch]!=null)days.add(dayMap[ch]);
+      return ' ';
+    });
+    return [...days];
+  }
+
+  // Pull out explicit closed-day suffixes like "週二休", "星期二、三公休", "火曜定休" before splitting clauses
+  const offDays=new Set();
+  const offRe=/(?:每)?(?:(?:星期|週|周)([日一二三四五六](?:[、,・\s]*[日一二三四五六])*)|([日月火水木金土])(?:曜日)?(?:[、,・]([日月火水木金土])(?:曜日)?)*)\s*(?:公休|店休|休息|休館|定休日?|休)(?=$|[\s,、，。/｜|;；])/g;
+  let cleaned=norm.replace(offRe,(full,zh,jp1,jp2)=>{
+    const found=extractDays(full);
+    found.forEach(d=>offDays.add(d));
+    return ' ';
+  });
+
+  // Split into clauses: lines, then semicolons/pipes/slashes (preserving time/LO slashes like 02:00/01:00)
+  const rawClauses=[];
+  for(const line of cleaned.split('\n')){
+    const t=line.trim();
+    if(!t)continue;
+    const parts=t.split(/\s*(?:[;；｜|]|(?<!\d)\/(?!\d))\s*/);
+    for(const part of parts){
+      const p=part.trim();
+      if(!p)continue;
+      // Split inline day-group transitions like "平日 15:00-02:00 六日 14:00-02:00"
+      const sub=p.split(/\s+(?=(?:平日|週末|周末|土日祝|土日|六日祝|六日|星期[日一二三四五六]|週[日一二三四五六]|周[日一二三四五六]|[日月火水木金土]曜日|\b(?:sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nes(?:day)?)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:ur(?:day)?)?)\b))/i);
+      for(const sp of sub)if(sp.trim())rawClauses.push(sp.trim());
+    }
+  }
+
+  const week=Array(8).fill(null);
+  let baseRule=null;
+  let lastDays=[];
+  let sawAnyDay=false;
+
+  for(const clause of rawClauses){
+    const days=extractDays(clause);
+    const val=extractTimes(clause);
+    if(days.length){
+      sawAnyDay=true;
+      lastDays=days;
+      if(val!==null){
+        for(const d of days){
+          if(val==='')week[d]='';
+          else week[d]=week[d]&&week[d]!==val?(week[d]+' '+val):val;
+        }
+      }
+    }else if(val!==null){
+      if(lastDays.length&&sawAnyDay){
+        for(const d of lastDays){
+          if(val==='')week[d]='';
+          else week[d]=week[d]&&week[d]!==val?(week[d]+' '+val):val;
+        }
+      }else{
+        if(val!=='')baseRule=baseRule&&baseRule!==val?(baseRule+' '+val):val;
+      }
+    }
+  }
+
+  for(let i=0;i<8;i++){
+    if(week[i]===null){
+      if(i===7){
+        week[7]=week[0]!==null?week[0]:(baseRule||'');
+      }else{
+        week[i]=baseRule!==null?baseRule:'';
+      }
+    }
+  }
+  for(const d of offDays)week[d]='';
+  if(offDays.size&&week[7]===''&&!offDays.has(7)&&week[0]!=='')week[7]=week[0];
+
+  return normalizeHours79({week,raw});
+}
+
+function formatWeekSummary79(week){
+  const labels=['日','一','二','三','四','五','六'];
+  return labels.map((lb,i)=>{
+    const rule=week[i];
+    if(!rule)return '週'+lb+' 公休';
+    if(rule==='0000-2400')return '週'+lb+' 24小時';
+    const txt=slots76(rule).map(s=>hourText76(s.start)+'–'+hourText76(s.end)+(s.cut!=null?' (L.O. '+hourText76(s.cut)+')':'')).join('、');
+    return '週'+lb+' '+txt;
+  }).join('\n');
+}
+
+
 /* End public hours 76 */
+(function initHoursEditor79(){
+  let ctx=null;
+  const dlg=$('hoursDialog79');
+  if(!dlg)return;
+  const titleEl=$('hoursTitle79'),inputEl=$('hoursInput79'),prevEl=$('hoursPreview79');
+  const saveBtn=$('hoursSave79'),clearBtn=$('hoursClear79'),mapLink=$('hoursMap79');
+
+  function getTarget(){
+    if(!ctx)return null;
+    return ctx.day<0?WISH[ctx.index]:D[ctx.day]?.stops[ctx.index];
+  }
+  function updatePreview(){
+    const text=inputEl.value.trim();
+    if(!text){
+      prevEl.className='hours79-prev';
+      prevEl.textContent='貼上 Google Maps 營業時間，或輸入如「15:00-02:00 週二休」';
+      saveBtn.disabled=true;
+      return null;
+    }
+    const parsed=parseHoursText79(text);
+    if(!parsed){
+      prevEl.className='hours79-prev err';
+      prevEl.textContent='尚未辨識出時間格式，請包含起訖時間（例：11:00-21:00 或 15:00-02:00 週二休）。';
+      saveBtn.disabled=true;
+      return null;
+    }
+    const nowSt=status76({store:true,custom79:true,week:parsed.week});
+    prevEl.className='hours79-prev ok';
+    prevEl.textContent='現在：'+nowSt.label+'\n'+formatWeekSummary79(parsed.week);
+    saveBtn.disabled=false;
+    return parsed;
+  }
+  function openEditor(day,index){
+    ctx={day,index};
+    const item=getTarget();
+    if(!item)return;
+    titleEl.textContent=item.n||'補營業時間';
+    mapLink.href=safeHref(item.mapUrl,G(item.q||item.n));
+    inputEl.value=item.hours79?.raw||'';
+    clearBtn.hidden=!item.hours79;
+    updatePreview();
+    if(!dlg.open)dlg.showModal();
+    setTimeout(()=>inputEl.focus(),40);
+  }
+  function persist(nextHours){
+    const item=getTarget();
+    if(!item)return;
+    if(nextHours)item.hours79=nextHours;
+    else delete item.hours79;
+    if(ctx.day<0){sv('wish',WISH);rw(false);}
+    else{sv('itin',D);renderDay();}
+    dlg.close();
+    toast(nextHours?'已儲存營業時間並同步三人':'已清除自訂營業時間');
+  }
+  inputEl.addEventListener('input',updatePreview);
+  saveBtn.onclick=()=>{
+    const parsed=updatePreview();
+    if(parsed)persist(parsed);
+  };
+  clearBtn.onclick=()=>persist(null);
+  $('hoursCancel79').onclick=()=>dlg.close();
+  dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close();});
+  document.addEventListener('click',ev=>{
+    const btn=ev.target?.closest?.('[data-edithours79]');
+    if(!btn)return;
+    ev.preventDefault();
+    const [day,index]=btn.dataset.edithours79.split(',').map(Number);
+    if(Number.isInteger(day)&&Number.isInteger(index))openEditor(day,index);
+  });
+})();
+/* End custom opening hours 79 */
+
 
 function link76(url,label){
   return '<a href="'+E(safeHref(url))+'" target="_blank" rel="noopener noreferrer">'+E(label)+'</a>';
@@ -7318,7 +7619,7 @@ function describe76(r,p,day,now){
   const s=status76(r,now),warning=visit76(p,day,r);
   const estimated=!!s.info&&r.kind!=='sailing';
   const main=(r.scope?r.scope+' · ':'')+(estimated?'預計':'')+s.label;
-  return {state:s.state,main,warning,info:s.info,by:s.state==='holiday'?'僅列一般時段，假期是否營業請查當日公告。':s.state==='outside'?'':estimated?'日本時間 · 依'+(r.osm?'地圖資料':'公開時刻')+'推算，臨時異動請查原公告。':'日本時間 · 請查當日公告。'};
+  return {state:s.state,main,warning,info:s.info,by:s.state==='holiday'?'僅列一般時段，假期是否營業請查當日公告。':s.state==='outside'?'':r.custom79?'日本時間 · 依你填入的營業時間推算，臨時異動請查地圖或公告。':estimated?'日本時間 · 依'+(r.osm?'地圖資料':'公開時刻')+'推算，臨時異動請查原公告。':'日本時間 · 請查當日公告。'};
 }
 function hoursCard76(p,day,index){
   if(ignore76(p))return '';
@@ -7332,7 +7633,7 @@ function hoursCard76(p,day,index){
       +'<summary>'+uiIc('clock')+'<span>'+E(data.main)+'</span></summary>'
       +'<div class="note76"><div class="range76">'+E(data.info)+'</div>'
       +'<div class="basis76">'+E(data.by)+'</div>'+(r.note?'<div>'+E(r.note)+'</div>':'')
-      +'<div class="links76">'+src+(r.extra?link76(r.extra,r.extraTitle||'公休日來源'):'')+link76(map,'開啟地圖')+'</div>'+credit+'</div></details>'
+      +'<div class="links76">'+src+(r.extra?link76(r.extra,r.extraTitle||'公休日來源'):'')+link76(map,'開啟地圖')+(i===0?'<button type="button" class="'+(data.state==='unknown'?'edit79-cta':'')+'" data-edithours79="'+(day??-1)+','+index+'">'+(r.custom79?'修改時間':data.state==='unknown'?'補營業時間':'自訂時間')+'</button>':'')+'</div>'+credit+'</div></details>'
       +'<div class="arrival76"'+(data.warning?'':' hidden')+'>'+E(data.warning)+'</div>';
   }).join('');
 }
@@ -7551,6 +7852,8 @@ function normalizeAllState(){
         var o={n:nm,q:String(st.q||nm),tm:String(st.tm||''),note:String(st.note||'').replace(/20:10\s*登機/g,'20:10 起飛'),hop:String(st.hop||''),mapUrl:String(st.mapUrl||''),lat:la,lng:ln,done:!!st.done};
         const mf=facts77(st.mapFacts77);
         if(mf)o.mapFacts77=mf;
+        const h79=typeof normalizeHours79==='function'?normalizeHours79(st.hours79):null;
+        if(h79)o.hours79=h79;
         if(typeof st.hard==='boolean')o.hard=st.hard;
         if(typeof st.original55==='string')o.original55=st.original55;
         if(Number.isFinite(st.arrival55))o.arrival55=st.arrival55;
@@ -7615,6 +7918,8 @@ function normalizeAllState(){
     }
     if(w.reviewCount)o.reviewCount=String(w.reviewCount).slice(0,16);
     if(w.tabelogRating)o.tabelogRating=String(w.tabelogRating).slice(0,8);
+    const h79=typeof normalizeHours79==='function'?normalizeHours79(w.hours79):null;
+    if(h79)o.hours79=h79;
     if(Array.isArray(w.imgs)&&w.imgs.length)o.imgs=w.imgs.filter(function(u){return typeof u==='string'&&u;});
     else if(typeof w.img==='string'&&w.img)o.imgs=[w.img];
     return o;
@@ -11573,6 +11878,8 @@ document.addEventListener('click',function(ev){
         const same77=finalN===prevStop.n&&newQ===prevQ&&nextMapUrl===(prevStop.mapUrl||'');
         const mf=facts77(geo?.mapFacts)||(same77?facts77(prevStop.mapFacts77):null);
         if(mf)updatedStop.mapFacts77=mf;
+        const h79=same77&&typeof normalizeHours79==='function'?normalizeHours79(prevStop.hours79):null;
+        if(h79)updatedStop.hours79=h79;
         if(VALID_PAY_MODES.indexOf(snapPay)>=0)updatedStop.pay=snapPay;
         if(typeof snapHard==='boolean')updatedStop.hard=snapHard;
         var curK=D[dayIdx]?D[dayIdx].stops.indexOf(prevStop):-1;
@@ -11772,6 +12079,10 @@ document.addEventListener('click',function(ev){
           if(prevW.rating)updated.rating=prevW.rating;
           if(prevW.reviewCount)updated.reviewCount=prevW.reviewCount;
           if(prevW.tabelogRating)updated.tabelogRating=prevW.tabelogRating;
+          if(prevW.hours79&&mapUrl===(prevW.mapUrl||'')){
+            const h79=typeof normalizeHours79==='function'?normalizeHours79(prevW.hours79):null;
+            if(h79)updated.hours79=h79;
+          }
         }
         if(geo?.rawName65||geo?.mapFacts?.address||newM&&($('ewm')?.dataset.autofill==='1'||newM===geo?.memo)){
           const review=updated.review65||{name:'',address:'',source:'',checked:false};
@@ -13667,7 +13978,7 @@ if($('jpTransitInput'))$('jpTransitInput').addEventListener('change',async funct
 var WISH_VALID_AREAS=['心齋橋・美國村・堀江','難波・道頓堀・千日前','日本橋・黑門市場','通天閣・新世界・天王寺','梅田・北新地・本町','京都・宇治','奈良・其他地區'];
 var WISH_VALID_CATS=['美食','購物','景點','伴手禮'];
 var WISH_SCAN_PROMPT=
-  '你是日本關西旅遊美食與景點截圖辨識助手。使用者會上傳 IG、Threads、小紅書、部落格或攻略截圖（可能含 1 間店，或是多店合集）。請辨識圖中推薦的餐廳、咖啡廳、商店或景點（最多 8 筆），忽略手機狀態列與社群按鈕，只回傳 JSON：places 陣列每筆包含 name(繁體中文店名或景點名)、localName(日文或英文原名，無則空字串)、area(從 ["心齋橋・美國村・堀江","難波・道頓堀・千日前","日本橋・黑門市場","通天閣・新世界・天王寺","梅田・北新地・本町","奈良・其他地區"] 擇一)、category(從 ["美食","購物","景點","伴手禮"] 擇一)、memo(特色或營業資訊最多40字)、mapsQuery(含城市與店名的 Google 地圖精準搜尋字)、lat(大約緯度，不確定填0)、lng(大約經度，不確定填0)。';
+  '你是日本關西旅遊美食與景點截圖辨識助手。使用者會上傳 IG、Threads、小紅書、部落格或攻略截圖（可能含 1 間店，或是多店合集）。請辨識圖中推薦的餐廳、咖啡廳、商店或景點（最多 8 筆），忽略手機狀態列與社群按鈕，只回傳 JSON：places 陣列每筆包含 name(繁體中文店名或景點名)、localName(日文或英文原名，無則空字串)、area(從 ["心齋橋・美國村・堀江","難波・道頓堀・千日前","日本橋・黑門市場","通天閣・新世界・天王寺","梅田・北新地・本町","奈良・其他地區"] 擇一)、category(從 ["美食","購物","景點","伴手禮"] 擇一)、memo(特色或營業資訊最多40字)、mapsQuery(含城市與店名的 Google 地圖精準搜尋字)、lat(大約緯度，不確定填0)、lng(大約經度，不確定填0)、hoursText(僅當截圖畫面上明確寫出營業時間或公休日才抄寫，例「15:00-02:00 週二休」，沒寫必填空字串切勿推測)。';
 var WISH_SCAN_SCHEMA={
   type:'OBJECT',
   properties:{
@@ -13683,9 +13994,10 @@ var WISH_SCAN_SCHEMA={
           memo:{type:'STRING'},
           mapsQuery:{type:'STRING'},
           lat:{type:'NUMBER'},
-          lng:{type:'NUMBER'}
+          lng:{type:'NUMBER'},
+          hoursText:{type:'STRING'}
         },
-        required:['name','localName','area','category','memo','mapsQuery','lat','lng']
+        required:['name','localName','area','category','memo','mapsQuery','lat','lng','hoursText']
       }
     }
   },
@@ -13711,7 +14023,8 @@ function normalizeWishScanPlaces(raw,imgDataUrl){
       memo=[localName,memo].filter(Boolean).join('｜');
     }
     if(verifiedFishPlace(name)){memo=fishPlaceNote().memo;cat='美食';area='京都・宇治';}
-    return{n:name,localName:localName,a:area,c:cat,m:memo,q:q,lat:hasCoord?lat:null,lng:hasCoord?lng:null,img:imgDataUrl||''};
+    var hoursText=String((x&&x.hoursText)||'').trim().slice(0,200);
+    return{n:name,localName:localName,a:area,c:cat,m:memo,q:q,lat:hasCoord?lat:null,lng:hasCoord?lng:null,hoursText:hoursText,img:imgDataUrl||''};
   }).filter(Boolean);
 }
 
@@ -13777,7 +14090,7 @@ if($('wishScanInput'))$('wishScanInput').addEventListener('change',async functio
       resBox.innerHTML='<div class="scan-res-top"><span class="nm">✨ 共辨識出 '+dedup.length+' 處想去地點</span><span class="cv">取消勾選可排除</span></div>'
         +'<div class="scan-list">'+dedup.map(function(p,idx){
           var dup=WISH.some(function(w){return (w.n||'').toLowerCase()===p.n.toLowerCase();});
-          var sub=[p.c,p.a,p.m].filter(Boolean).join(' · ');
+          var sub=[p.c,p.a,p.hoursText?('營業 '+p.hoursText):'',p.m].filter(Boolean).join(' · ');
           return '<label class="scan-item"><input type="checkbox" data-wscanidx="'+idx+'"'+(dup?'':' checked')+'>'
             +(p.img?'<img src="'+E(p.img)+'" alt="">':'')
             +'<div class="scan-item-body"><div class="scan-item-name">'+E(p.n)+(dup?' <span class="tag">已在名單</span>':'')+'</div>'
@@ -13821,6 +14134,10 @@ function batchImportWishScan(){
       imgs:(keepImg&&p.img)?[p.img]:[]
     };
     item.auto70='c';
+    if(p.hoursText&&typeof parseHoursText79==='function'){
+      var ph79=parseHoursText79(p.hoursText);
+      if(ph79)item.hours79=ph79;
+    }
     if(item.m)item.review65={name:'',address:'',source:verifiedFishPlace(item.n)?'旅伴':'AI 草稿',checked:false};
     WISH.unshift(item);
     if(EDIT_WISH>=0)EDIT_WISH++;
@@ -15218,7 +15535,8 @@ if($('planModal'))$('planModal').addEventListener('click',function(ev){
     var dayIdx=+b.dataset.pickday,w=WISH[PLAN_WISH_IDX];
     if(D[dayIdx]&&w){
       const mf=facts77(w.review65);
-      D[dayIdx].stops.push({...(mf?{mapFacts77:mf}:{}),n:w.n,q:w.q||w.n,mapUrl:w.mapUrl||'',tm:'',note:w.m||'',hop:'',lat:typeof w.lat==='number'?w.lat:null,lng:typeof w.lng==='number'?w.lng:null,done:false,imgs:[]});
+      const h79=typeof normalizeHours79==='function'?normalizeHours79(w.hours79):null;
+      D[dayIdx].stops.push({...(mf?{mapFacts77:mf}:{}),...(h79?{hours79:h79}:{}),n:w.n,q:w.q||w.n,mapUrl:w.mapUrl||'',tm:'',note:w.m||'',hop:'',lat:typeof w.lat==='number'?w.lat:null,lng:typeof w.lng==='number'?w.lng:null,done:false,imgs:[]});
       sv('itin',D);
       closePlanModal();
       toast('已排入 Day '+(dayIdx+1)+' 行程！');
