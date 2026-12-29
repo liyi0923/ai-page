@@ -1,4 +1,5 @@
-const CACHE_NAME = 'osaka-2027-v77';
+const CACHE_NAME = 'osaka-2027-v78';
+const ART_CACHE = 'osaka-art-v1';
 const IMG_CACHE = 'osaka-img-v1';
 const CDN_CACHE = 'osaka-cdn-v1';
 const TILE_CACHE = 'osaka-tiles-v1';
@@ -8,6 +9,29 @@ const STATIC_ASSETS = [
   './icon-512.png',
   './icon-192-maskable.png',
   './icon-512-maskable.png'
+];
+const ART_ASSETS = [
+  './art/day-0.webp',
+  './art/day-1.webp',
+  './art/day-2.webp',
+  './art/day-3.webp',
+  './art/day-4.webp',
+  './art/day-5.webp',
+  './art/day-6.webp',
+  './art/day-7.webp',
+  './art/night-0.webp',
+  './art/night-1.webp',
+  './art/night-2.webp',
+  './art/night-3.webp',
+  './art/night-4.webp',
+  './art/night-5.webp',
+  './art/night-6.webp',
+  './art/night-7.webp',
+  './art/tab-tix.webp',
+  './art/tab-cost.webp',
+  './art/tab-wish.webp',
+  './art/tab-buy.webp',
+  './art/tab-info.webp'
 ];
 const CDN_WARM_ASSETS = [
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
@@ -34,6 +58,22 @@ self.addEventListener('install', function (event) {
         });
       });
       return Promise.all([htmlJob].concat(staticJobs));
+    }).then(function () {
+      // 預暖 21 張關西水彩底圖至獨立 ART_CACHE（已存在則跳過，未來升版免重抓）
+      return caches.open(ART_CACHE).then(function (artCache) {
+        var idx = 0;
+        function worker() {
+          if (idx >= ART_ASSETS.length) return Promise.resolve();
+          var asset = ART_ASSETS[idx++];
+          return artCache.match(asset).then(function (hit) {
+            if (hit) return;
+            return fetch(asset, { credentials: 'same-origin' }).then(function (res) {
+              if (res && res.status === 200) return artCache.put(asset, res);
+            });
+          }).catch(function () {}).then(worker);
+        }
+        return Promise.all([worker(), worker(), worker(), worker()]);
+      }).catch(function () {});
     }).then(function () {
       // 順手預暖 Leaflet 離線套件到獨立 CDN 快取（失敗不阻擋安裝）
       return caches.open(CDN_CACHE).then(function (cdn) {
@@ -118,6 +158,25 @@ self.addEventListener('fetch', function (event) {
             }
             return res;
           }).catch(function () { return cached || Response.error(); });
+        });
+      })
+    );
+    return;
+  }
+
+  // 關西水彩底圖（./art/*.webp）：存於獨立 ART_CACHE（升版不清空），快取優先秒開
+  if (url.origin === self.location.origin && /\/art\/[a-z0-9-]+\.webp$/i.test(url.pathname)) {
+    event.respondWith(
+      caches.open(ART_CACHE).then(function (cache) {
+        return cache.match(req).then(function (cached) {
+          if (cached) return cached;
+          return fetch(req, { credentials: 'same-origin' }).then(function (res) {
+            if (res && res.status === 200) {
+              const copy = res.clone();
+              event.waitUntil(cache.put(req, copy).catch(function () {}));
+            }
+            return res;
+          }).catch(function () { return Response.error(); });
         });
       })
     );
