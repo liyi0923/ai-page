@@ -4380,6 +4380,7 @@ html body main button[data-journal65=route]{width:100%;text-align:left;border-bl
 #journal65 .place69 .area69{color:var(--gold);font:500 14px/1.6 var(--sans);margin:2px 0 14px;letter-spacing:.04em}
 #journal65 .place69 .address69,#journal65 .place69 .alias69{font:500 16px/1.55 var(--sans);overflow-wrap:anywhere;letter-spacing:.01em}
 #journal65 .place69 .alias69{font-size:14px;color:var(--mute);margin-bottom:6px}
+#journal65 .place69 .ref71{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font:500 14px/1.45 var(--sans);overflow-wrap:anywhere;text-underline-offset:4px}
 #journal65 .place69 .hint69{color:var(--gold);font-size:14px}
 #journal65 .place69 .memo69{margin:14px 0 8px;font-size:15px;border-inline-start:2px solid var(--line-strong);padding-left:12px}
 #journal65 .place69 .links69,#journal65 .place69 .link69{display:flex;align-items:center;gap:6px;text-decoration:none}
@@ -7991,7 +7992,7 @@ function setWishParseStatus(msg,isErr){
 // Split only address-shaped text. Preserve commas and branch names in the shop name.
 function placeLink69(value){
   const link=String(value||'').trim();
-  return /^https:\/\/(?:maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(?:www\.)?google\.(?:com|co\.jp|com\.tw)\/(?:maps(?:[/?#]|$)|local\/)|maps\.google\.(?:com|co\.jp|com\.tw)\/)/i.test(link)&&!/[\\\s]/.test(link)?link:'';
+  return /^https:\/\/(?:maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(?:www\.)?google\.(?:com|co\.jp|com\.tw)\/(?:maps(?:[/?#]|$)|local\/)|maps\.google\.(?:com|co\.jp|com\.tw)(?:[/?#]|$))/i.test(link)&&!/[\\\s]/.test(link)?link:'';
 }
 function mapParts69(value){
   const text=String(value||'').replace(/\s*[-–—|]\s*Google\s*(?:地圖|マップ|Maps).*$/i,'').trim();
@@ -8023,9 +8024,115 @@ function mapFacts69(...values){
   }
   return {name,address};
 }
+// Local, branch-specific public references. Never key an address by array position.
+var directory71;
+function references71(){
+  if(!directory71){
+    const presets=new Map(DEF_WISH().map(w=>[w.n,w]));
+    directory71=[
+["大丸百貨心齋橋店","大丸心斎橋店","大阪市中央区心斎橋筋1-7-1","https://www.daimaru.co.jp/shinsaibashi/"],
+["心齋橋 PARCO","心斎橋PARCO","大阪市中央区心斎橋筋1-8-3","https://shinsaibashi.parco.jp/info/?gcd=facilities"],
+["Orange Street（橘子街）","立花通り（オレンジストリート）","大阪市西区南堀江 立花通り","https://osaka-info.jp/spot/tachibana-dori-orange-street/","street"],
+["ABC-MART GRAND STAGE 大阪店","ABC-MART GRAND STAGE OSAKA","大阪市中央区心斎橋筋2-8-3 ABC-MART心斎橋ビル","https://www.shinsaibashi.or.jp/stores/show/47/ja"],
+["Sports Lab by Atmos 心齋橋店","atmos 心斎橋店","大阪市中央区心斎橋筋2-7-6","https://www.atmos-tokyo.com/shop/store/shoplist/33"],
+["薩洛蒙大阪心齋橋店","サロモンストア 大阪 心斎橋","大阪市中央区心斎橋筋1-3-15","https://store.amersports.jp/detail/3/"],
+["Pet Paradise 心齋橋店","心斎橋筋ペットパラダイス","大阪市中央区心斎橋筋2-3-28 ロンドンビル 1F・2F","https://petparadisejapan.com/area/kinki/osaka/shinsaibashisuji-pet-paradise/"],
+["BATTEN YOKATO AMERIKAMURA","博多串焼き バッテンよかとぉ アメリカ村店","大阪市中央区西心斎橋2-4-11","https://r.gnavi.co.jp/3h4zbwux0000/"],
+["燒肉 Dotombori-Mitsuru 心齋橋店","道頓堀みつる 心斎橋店","大阪市中央区心斎橋筋1-3-6 矢野心斎橋ビル 1F・2F","https://yoyaku.toreta.in/dotonbori-mitsuru-shinsaibasi"],
+["Yakiniku Gorichan 心齋橋店","焼肉ごりちゃん 心斎橋店","大阪市中央区心斎橋筋1-3-13 茶茶心斎橋ビル 2F","https://www.hotpepper.jp/strJ003648662/"],
+["和牛燒肉 MowMow 南堀江店","和牛焼肉 モウモウ 南堀江店","大阪市西区南堀江1-20-19","https://yakinikuenninghorie.owst.jp/"],
+["道頓堀","道頓堀","大阪市中央区道頓堀","https://osaka-info.jp/experience/ja/osaka/spot/201","street"],
+["FREAK'S STORE 南海難波店","FREAK'S STORE なんばパークス店","大阪市浪速区難波中2-10-70 なんばパークス 4F","https://www.daytona-park.com/store/nambaparks"],
+["唐吉訶德 道頓堀店","ドン・キホーテ 道頓堀店","大阪市中央区宗右衛門町7-13","https://osaka-info.jp/spot/tourist-information-donki-dotonbori/"],
+["福太郎大阪燒","福太郎 本店","大阪市中央区千日前2-3-17","https://2951.jp/access.html"],
+["蟹道樂 道頓堀總店","かに道楽 道頓堀本店","大阪市中央区道頓堀1-6-18","https://douraku.co.jp/search/?area=3"],
+["板前燒肉一牛 道頓堀難波店","板前焼肉 一牛 難波道頓堀店","大阪市中央区道頓堀2-1-7","https://www.ichigyu.jp/shop/dotonbori"],
+["燒肉力丸 千日前店","焼肉力丸 千日前店","大阪市中央区千日前2-9-17 アムザ1000 2F","https://booking.ebica.jp/webrsv/vacant/e021003801/17881"],
+["黑門市場","黒門市場","大阪市中央区日本橋2-4-1","https://kuromon.com/jp/access/","market"],
+["燒肉園忍鬨 日本橋店","YAKINIKUEN 忍鬨 日本橋店","大阪市中央区日本橋1-18-4 南地ビル 1F","https://ningu-nipponbashi.com/access.html"],
+["Nonkiya（のんきや）","のんきや","大阪市浪速区恵美須東3-4-5","https://osakamania.jp/shop/oden_10/"],
+["FREAK'S STORE 天王寺MIO店","FREAK'S STORE 天王寺MIO店","大阪市天王寺区悲田院町10-48 天王寺MIO プラザ館 2F","https://www.daytona-park.com/store/tennoji/"],
+["香川烏龍麵 北新地店","香川","大阪市北区曽根崎新地1-5-25 曽根崎新地ビル 1F","https://tabelog.com/osaka/A2701/A270101/27000166/dtlmap"],
+["New Babe 豐崎店","ニューベイブ 豊崎店","大阪市北区豊崎3-6-2","https://newbabe.jp/shop_line_up/"],
+["肉屋金星 本町店","肉屋 金星 本町店","大阪市中央区南本町3-5-5 プラスビル 1F","https://www.scrum-works.jp/kinboshi"],
+["永旺夢樂城大和郡山","イオンモール大和郡山","奈良県大和郡山市下三橋町741","https://yamatokoriyama.aeonmall.jp/access"]
+].map(([title,name,address,url,type])=>{
+      const w=presets.get(title);
+      if(!w)return null;
+      const keys=[title,name,w.q].map(auditName70);
+      return {title,name,address,url,type,w,keys};
+    }).filter(Boolean);
+  }
+  return directory71;
+}
+function refByName71(name){
+  const key=auditName70(name);
+  if(!key||key.length<3)return null;
+  return references71().find(row=>row.keys.includes(key))||null;
+}
+function addressSource71(w,result){
+  const ref=refByName71(w.n);
+  if(!ref)return null;
+  const matches=name=>!name||ref.keys.includes(auditName70(name));
+  const originalQuery=w.q||'';
+  const citySuffix=/大阪|大和郡山/.test(ref.address)?(/大和郡山/.test(ref.address)?'奈良':'大阪'):'';
+  const localQuery=citySuffix&&originalQuery.endsWith(' '+citySuffix)?originalQuery.slice(0,-citySuffix.length-1):originalQuery;
+  const data=w.review65||{};
+  const stored=mapParts69(data.name);
+  if(!matches(originalQuery)&&!matches(localQuery)||!matches(stored.name)||(data.address||stored.address)&&
+     auditName70(data.address||stored.address)!==auditName70(ref.address))return null;
+  const near=(y,x)=>Number.isFinite(y)&&Number.isFinite(x)&&distMeters(y,x,ref.w.lat,ref.w.lng)<=250;
+  if(Number.isFinite(w.lat)&&Number.isFinite(w.lng)&&!near(w.lat,w.lng))return null;
+  if(w.mapUrl){
+    if(!placeLink69(w.mapUrl))return null;
+    const raw=mapParts69(result?.rawName||mapQuery69(w.mapUrl));
+    const page=mapParts69(result?.mapTitle);
+    const parsed=parseFullMapsUrl(w.mapUrl);
+    const pin=result?.placePin===true||/!3d[-\d.]+!4d[-\d.]+/.test(w.mapUrl);
+    if(!pin||!near(result?.lat??parsed.lat,result?.lng??parsed.lng))return null;
+    if(!matches(raw.name)||!matches(page.name)||!(page.name||raw.name))return null;
+    if((page.address||raw.address)&&auditName70(page.address||raw.address)!==auditName70(ref.address))return null;
+  }else if(!near(w.lat,w.lng)&&!(w.n===ref.title&&w.q===ref.w.q))return null;
+  return ref;
+}
+function refPlan71(w,ref){
+  const data=w.review65||{};
+  const review65={name:data.name||ref.name,address:data.address||ref.address,source:data.source||'',checked:false};
+  const audit={state:'matched',reference71:true};
+  if(data.source==='AI 草稿'&&w.m){audit.state='review';audit.reason='note';audit.note='unknown'}
+  return {patch:{review65},audit};
+}
+function linkedAddress71(w,target,r){
+  if(target.search||!placeLink69(r?.finalUrl))return null;
+  const raw=mapParts69(r.sharedPlace||r.rawName);
+  const query=mapParts69(mapQuery69(r.finalUrl));
+  if(r.sharedPlace&&query.name&&auditName70(query.name)!==auditName70(raw.name))return null;
+  if(!raw.name||!raw.address||(!r.sharedPlace&&(raw.address!==query.address||raw.name!==query.name)))return null;
+  const hasId=/[?&](?:ftid|query_place_id|cid)=[^&#]+|!1s0x[\da-f]+:0x[\da-f]+/i.test(r.finalUrl);
+  if(!hasId&&!r.sharedPlace&&!(r.placePin&&target.hasPin))return null;
+  if(!/[0-9０-９]/.test(raw.address))return null;
+  const k=auditName70(raw.name);
+  const city=mapArea69(raw.address,null,null)==='京都・宇治'?'京都':'';
+  if(![w.n,w.q].some(n=>auditName70(n)===k||city&&auditName70(n)===k+city))return null;
+  return raw;
+}
+function storedReference71(w){
+  const row=refByName71(w.n);
+  if(row&&w.review65?.address===row.address)return row;
+  return addressSource71(w);
+}
+function refLink71(ref){
+  const a=document.createElement('a');
+  a.className='ref71';
+  a.href=ref.url;a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=(ref.type==='street'?'街區範圍':ref.type==='market'?'市場位置':'地址來源')+' · '+new URL(ref.url).hostname.replace(/^www\./,'');
+  return a;
+}
+
 function normalizeAudit70(value){
   if(!value||!['matched','review'].includes(value.state))return null;
   const out={state:value.state};
+  if(value.reference71===true)out.reference71=true;
   if(['name','address','missing','distance','area','category','note','ambiguous','location'].includes(value.reason))out.reason=value.reason;
   if(VALID_WAREAS.includes(value.area))out.area=value.area;
   if(VALID_WCATS.includes(value.category))out.category=value.category;
@@ -8058,6 +8165,8 @@ function auditName70(text){
     .replace(/[\s・·._/’'()【】−–—-]+/g,'');
 }
 function auditTarget70(w){
+  const reference=!w.mapUrl&&addressSource71(w);
+  if(reference)return {reference};
   const original=placeLink69(w.mapUrl);
   const hasPin=Number.isFinite(w.lat)&&Number.isFinite(w.lng)&&w.lat>=24&&w.lat<=46&&w.lng>=122&&w.lng<=146;
   if(original)return {url:original,hasPin};
@@ -8071,12 +8180,21 @@ function planAudit70(w,target,r){
   const result={audit};
   const stop=reason=>{audit.reason=reason;return result};
   if(!target)return stop('missing');
+  if(target.reference)return refPlan71(w,target.reference);
   const page=mapParts69(r.mapTitle);
+  if(!page.address&&!target.search){
+    const ref=addressSource71(w,r);
+    if(ref)return refPlan71(w,ref);
+  }
+  const shared=(!page.address&&linkedAddress71(w,target,r))||null;
+  if(shared&&(!page.name||auditName70(page.name)===auditName70(shared.name))){
+    page.name=shared.name;page.address=shared.address;
+  }
   const pin=r.placePin===true&&Number.isFinite(r.lat)&&Number.isFinite(r.lng);
   if(!page.name||page.name.length>180)return stop('ambiguous');
   const key=auditName70(page.name);
   const display=auditName70(w.n),query=auditName70(w.q);
-  const listed=display===key||query===key;
+  const listed=display===key||query===key||!!(shared&&shared.name===page.name);
   if(display!==query&&[display,query].every(t=>/(店|支社|分館|branch)$/.test(t)))return stop('name');
   const placeholder=/^(未命名地點|Google Maps 地點)$/.test(w.n);
   if(!key||(!listed&&!(placeholder&&pin&&target.hasPin)))return stop('name');
@@ -8121,6 +8239,7 @@ function mapQuery69(url){
 }
 function mapArea69(address,lat,lng){
   const t=String(address||'').replace(/東京都/g,'Tokyo');
+  if(/大阪市中央区(?:南本町|本町|備後町|安土町)|大阪市北区(?:梅田|曽根崎新地|豊崎)/.test(t))return '梅田・北新地・本町';
   if(/京都[府市]|宇治市|(?:^|[^a-z])(?:kyoto|uji)(?:$|[^a-z])/i.test(t)&&!/大阪[府市]|奈良[市県縣]|\b(?:Osaka|Nara|Tokyo)\b/i.test(t))return '京都・宇治';
   if(/奈良[県縣市]|\bNara\b/i.test(t))return '奈良・其他地區';
   if(/Tokyo|神戸市|兵庫県|\bKobe\b/i.test(t))return '奈良・其他地區';
@@ -8183,14 +8302,17 @@ async function resolveMapsInput(raw){
   }
   if(!parsed.name&&hintName)parsed.name=hintName;
   if(parsed.name)parsed.name=parsed.name.replace(/\s*[-–—|]\s*Google\s*(?:地圖|Maps)\s*$/i,'').trim();
-  const facts=mapFacts69(parsed.mapTitle,parsed.rawName65,mapQuery69(parsed.mapUrl),mapQuery69(url));
+  const facts=mapFacts69(parsed.mapTitle,parsed.rawName65,r?.sharedPlace,mapQuery69(parsed.mapUrl),mapQuery69(url));
+  const reference=addressSource71({n:facts.name,mapUrl:parsed.mapUrl},r);
+  if(reference&&!facts.address)facts.address=reference.address;
   parsed.rawName65=facts.name||parsed.rawName65||'';
   parsed.mapFacts=facts;
   if(facts.name&&(!parsed.name||mapParts69(parsed.name).address))parsed.name=facts.name;
   const area=mapArea69(facts.address,parsed.lat,parsed.lng);
   const aiArea=VALID_WAREAS.includes(parsed.aiArea)?parsed.aiArea:'';
   const guess=guessOsakaArea(parsed.lat,parsed.lng,parsed.name);
-  if(area==='京都・宇治'||area==='奈良・其他地區')parsed.area=area;
+  if(reference)parsed.area=reference.w.a;
+  else if(area==='京都・宇治'||area==='奈良・其他地區')parsed.area=area;
   else if(aiArea&&aiArea!=='奈良・其他地區')parsed.area=aiArea;
   else if(area)parsed.area=area;
   else if(!facts.address&&/京都|宇治|\b(?:kyoto|uji)\b/i.test(parsed.name)&&guess==='京都・宇治')parsed.area=guess;
@@ -8555,9 +8677,10 @@ function rw(autoFit){
       +'<div class="place-meta-line">'+metaParts.join('<span>·</span>')+'</div>'
       +(w.m?'<div class="wcard-memo">'+lk(w.m)+'</div>':'');
     const review=WISH[w.i].review65;
-    if(EDIT_WISH!==w.i)h+='<button type="button" data-journal65="verify" data-index="'+w.i+'">'+(review?.checked?'已核對店家':WISH[w.i].audit70?.state==='matched'?'地圖吻合':WISH[w.i].audit70?'待確認':review?.address?'確認店家':'店家資料')+'　›</button>';
+    if(EDIT_WISH!==w.i)h+='<button type="button" data-journal65="verify" data-index="'+w.i+'">'+(review?.checked?'已核對店家':WISH[w.i].audit70?.state==='matched'?(WISH[w.i].audit70.reference71?'已帶入地址':'地圖吻合'):WISH[w.i].audit70?'待確認':review?.address?'確認店家':'店家資料')+'　›</button>';
     if(w.c==='美食')h+='<button type="button" data-journal65="food" data-index="'+w.i+'">替代餐廳　›</button>';
-    if(review?.address)h+='<p class="tk">'+E(review.address)+'</p>';
+    const savedAddr=review?.address||(!review?.checked&&!w.mapUrl&&addressSource71(WISH[w.i])?.address);
+    if(savedAddr)h+='<p class="tk">'+E(savedAddr)+'</p>';
     if(review?.source)h+='<p class="tk">推薦來源 · '+E(review.source)+'</p>';
     if(EDIT_WISH===w.i){
       var curWPay=w.pay||'';
@@ -17908,6 +18031,10 @@ document.addEventListener('input',function(event){
     const trusted=!!data.checked;
     const original=placeLink69(w.mapUrl);
     const local=trusted?data:mapFacts69(data.name,mapQuery69(original));
+    const reference=storedReference71(w);
+    if(!trusted&&reference&&!local.address&&!data.address){
+      local.name=local.name||reference.name;local.address=reference.address;
+    }
     const stored=mapParts69(data.name);
     const panel=make('div',null,'place69');
     panel.wishItem=w;
@@ -17961,9 +18088,17 @@ document.addEventListener('input',function(event){
     const actions=make('div',null,'links69');
     actions.append(link,retry);
     panel.append(areaLine,alt,loc,info);
+    let refNode;
+    function showReference(ref){
+      if(refNode)refNode.remove();
+      refNode=null;
+      if(ref&&ref.address===address.value){refNode=refLink71(ref);loc.after(refNode)}
+    }
+    showReference(reference);
     if(w.m)panel.append(make('p',w.m,'memo69'));
     const reason=auditReason70(w.audit70);
-    if(reason)panel.append(make('p',reason,'hint69'));
+    const issue=make('p',reason,'hint69');
+    if(reason)panel.append(issue);
     if(w.audit70?.category||w.audit70?.area){
       const restore=button('保留原分類',()=>{
         area.value=w.a;category.value=w.c;restore.hidden=true;render();
@@ -17977,19 +18112,20 @@ document.addEventListener('input',function(event){
     sheet.append(panel);
     let busy=false,warning='',lookupId=0,added=null;
     let pasted;
-    if(!trusted&&(!original&&!address.value||['distance','name','ambiguous','address'].includes(w.audit70?.reason))){
+    if(!trusted&&(!original&&(!address.value||reference)||['distance','name','ambiguous','address'].includes(w.audit70?.reason))){
       const prompt=make('label','Google Maps 連結（選填）','paste69');
       pasted=make('input');
       pasted.type='url';pasted.placeholder='貼上連結，自動帶入地址';
       prompt.append(pasted);
-      if(original)edit.prepend(prompt);else panel.insertBefore(prompt,info);
+      if(original||reference)edit.prepend(prompt);else panel.insertBefore(prompt,info);
       pasted.oninput=()=>{
         const url=placeLink69((pasted.value.match(/https?:\/\/[^\s]+/i)||[])[0]);
         ++lookupId;added=null;busy=false;
-        link.href=mapLink(w).href;
+        link.href=mapLink(w).href;showReference(null);
         if(!name.dataset.edited)name.value=url?w.n:stored.name||w.n;
         if(!address.dataset.edited)address.value=url?'':data.address||local.address||'';
         if(!area.dataset.edited)area.value=w.a;
+        if(!url)showReference(reference);
         if(url)lookup(url);
         else{warning=pasted.value?'請貼上 Google Maps 地點連結。':'';render()}
       };
@@ -17998,10 +18134,13 @@ document.addEventListener('input',function(event){
       const ready=!!(name.value.trim()&&address.value.trim());
       const changed=area.value!==w.a;
       areaLine.textContent=area.value+'　·　'+category.value;
-      alt.textContent=name.value.trim()!==w.n?'地圖店名　'+name.value:'';
+      alt.textContent=auditName70(name.value)!==auditName70(w.n)?'地圖店名　'+name.value:'';
       alt.hidden=!alt.textContent||edit.open;
       loc.textContent=address.value.trim();
       loc.hidden=!loc.textContent||edit.open;
+      if(refNode)refNode.hidden=edit.open;
+      if(address.dataset.edited&&refNode)refNode.hidden=true;
+      issue.hidden=!!(ready&&['missing','ambiguous','location','address'].includes(w.audit70?.reason));
       info.textContent=busy?'正在讀取地圖…':warning||(!ready?'可直接修改資料，稍後再確認。':'');
       info.hidden=!info.textContent;
       primary.disabled=busy||!!(pasted?.value&&!added);
@@ -18047,15 +18186,21 @@ document.addEventListener('input',function(event){
       if(seq!==lookupId||!sheet.open||!panel.isConnected)return;
       busy=false;
       if(result?.ok===false)result=null;
-      const facts=mapFacts69(result?.mapTitle,result?.rawName,mapQuery69(result?.finalUrl),mapQuery69(url));
+      const facts=mapFacts69(result?.mapTitle,result?.rawName,result?.sharedPlace,mapQuery69(result?.finalUrl),mapQuery69(url));
+      const ref=addressSource71({...w,mapUrl:url},result);
+      if(ref&&!facts.address){facts.name=ref.name;facts.address=ref.address}
       if(!name.dataset.edited&&(!data.name||pasted?.value)&&facts.name)name.value=facts.name.slice(0,180);
       if(!address.dataset.edited&&(!data.address||pasted?.value)&&facts.address)address.value=facts.address.slice(0,180);
+      showReference(ref);
       const coords=parseFullMapsUrl(url);
       const lat=result?.lat??coords.lat,lng=result?.lng??coords.lng;
       if(pasted?.value){
         added={url,lat,lng};link.href=url;
       }
-      if(!address.dataset.edited&&(!w.audit70?.reason||pasted))suggest(address.value,lat??w.lat,lng??w.lng);
+      if(!address.dataset.edited&&(!w.audit70?.reason||pasted)){
+        if(ref&&!area.dataset.edited&&!w.hold70?.includes('a'))area.value=ref.w.a;
+        else suggest(address.value,lat??w.lat,lng??w.lng);
+      }
       if(!address.value.trim()){
         warning=!navigator.onLine?'目前離線，連線後可重新讀取。':
           !tripPass&&!result?'請先解鎖雲端，或手動補上地址。':'地圖未提供完整地址，可手動補上。';
@@ -18065,9 +18210,9 @@ document.addEventListener('input',function(event){
         warning='地圖顯示「'+facts.name+'」，請確認分店。';
       render();
     }
-    if(!data.address&&!w.audit70?.reason)suggest(address.value,w.lat,w.lng);
+    if(!reference&&!data.address&&!w.audit70?.reason)suggest(address.value,w.lat,w.lng);
     render();
-    if(!trusted&&original&&(!address.value.trim()||!name.value.trim())&&!['distance','name','ambiguous'].includes(w.audit70?.reason))lookup(original);
+    if(!trusted&&original&&(!address.value.trim()||!name.value.trim())&&!['distance','name'].includes(w.audit70?.reason))lookup(original);
   }
   // Stage all changes and save once. Abandon a stopped run and ignore late replies.
   const auditBox=$('audit70'),allButton=$('checkAll70'),report=$('report70');
@@ -18087,7 +18232,7 @@ document.addEventListener('input',function(event){
     }
     auditBox.removeAttribute('aria-busy');
     const list=[];
-    let matched=0,kept=0,retries=0;
+    let matched=0,kept=0,retries=0,references=0;
     for(const [w] of failed)if(!WISH.includes(w)||verified(w))failed.delete(w);
     for(const w of WISH){
       const problem=failed.get(w);
@@ -18095,13 +18240,13 @@ document.addEventListener('input',function(event){
       if(problem||w.audit70?.state==='review'){
         if(problem)retries++;
         list.push({w,label:auditReason70(problem||w.audit70)});
-      }else if(w.audit70?.state==='matched')matched++;
+      }else if(w.audit70?.state==='matched'){if(w.audit70.reference71)references++;else matched++}
     }
-    const left=WISH.length-kept-matched-list.length;
+    const left=WISH.length-kept-matched-references-list.length;
     retryBatch.hidden=!retries;
-    report.textContent=!WISH.length?'加入店家後就能核對。':!list.length&&!matched&&!kept?
+    report.textContent=!WISH.length?'加入店家後就能核對。':!list.length&&!matched&&!kept&&!references?
       '比對地圖與 AI 草稿，保留手動修改。':
-      ['共 '+WISH.length+' 處',matched?'地圖吻合 '+matched:'',kept?'已確認 '+kept:'',left?'未核對 '+left:''].filter(Boolean).join(' · ');
+      ['共 '+WISH.length+' 處',matched?'地圖吻合 '+matched:'',references?'公開地址 '+references:'',kept?'已確認 '+kept:'',left?'未核對 '+left:''].filter(Boolean).join(' · ');
     attention.hidden=!list.length;
     attention.querySelector('summary').textContent='需要確認 '+list.length+' 處';
     const before=issues.scrollTop;
@@ -18138,7 +18283,7 @@ document.addEventListener('input',function(event){
         const entry=batch[cursor++],target=entry.target;
         try{
           let result;
-          if(target){
+          if(target&&!target.reference){
             if(!navigator.onLine)throw Error('offline');
             if(!fetched.has(target.url))fetched.set(target.url,gasPost({action:'resolveMap',url:target.url,metadataOnly:true},20000));
             result=await fetched.get(target.url);
