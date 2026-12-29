@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'">
+<title>留影｜合照取景測試</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091722;color:#f9f3e7;font:15px/1.5 system-ui,sans-serif;text-align:center}main{margin:auto;max-width:560px;padding:calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:48px}b,h1{font-family:serif;font-weight:500;letter-spacing:.12em}b{font-size:21px}small,#msg{color:#bccdd2;font-size:13px}button,select,a{color:inherit;background:#193040;border:1px solid #37505e;padding:9px 13px;border-radius:24px;font:inherit;min-height:44px;text-decoration:none;touch-action:manipulation}button:active{background:#425563}button:disabled{opacity:.5}.gold{background:#f2cc95;color:#172533;font-weight:bold;border:0;padding:12px 26px}#stage{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:linear-gradient(#18364a,#3e6071 58%,#142836);height:clamp(260px,calc(100svh - 295px),690px);margin:10px auto}video,canvas,#preview,#grid,#intro{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#intro{background:radial-gradient(ellipse at 60% 52%,#a987632e,transparent 58%),linear-gradient(#142c40,#345163 65%,#102434);display:grid;place-content:center}h1{font-size:30px;margin:16px 0 0}p{margin:12px auto 20px}#grid{background:linear-gradient(90deg,transparent 33%,#fff4 33%,transparent 33.4%,transparent 66%,#fff4 66%,transparent 66.4%),linear-gradient(transparent 33%,#fff4 33%,transparent 33.4%,transparent 66%,#fff4 66%,transparent 66.4%);pointer-events:none}#level{position:absolute;top:50%;left:35%;width:30%;height:2px;background:#ffd193;box-shadow:0 0 2px black}#count{position:absolute;top:35%;width:100%;font-size:74px;text-shadow:0 2px 8px black}#jp{position:absolute;top:10px;left:5%;width:90%;background:#091722c9;padding:9px;border-radius:10px}#shoot{width:76px;height:76px;padding:0;background:#fff9ed;border:5px double #0c1d29;outline:2px solid beige}#shoot:disabled{background:#f2cc95}#msg{margin:10px 0;min-height:20px}#opts{margin:10px 0}input{accent-color:#f2cc95;width:46%}#strip{display:flex;gap:10px;justify-content:center;margin-bottom:14px}#strip button{padding:2px;border-radius:9px;line-height:0}#strip img{height:58px;width:50px;object-fit:cover;border-radius:6px}#strip [aria-pressed=true]{outline:2px solid #f2cc95}#review .row>*{flex:1;padding:10px 3px}#preview{object-fit:contain;background:#01090e}footer{margin-top:16px;color:#99adb9;font-size:12px}[hidden]{display:none!important}@media(orientation:landscape) and (max-height:540px){main{max-width:100%;padding:8px 4vw;display:grid;grid-template-columns:55% 43%;gap:2%}header{display:none}#stage{height:92svh;width:100%;margin:0}aside{align-self:center}footer{display:none}h1{font-size:22px}p{margin:6px auto}}
+</style>
+<main>
+<header><b>留影</b><small>関西　／　相機試作 01</small><button hidden id="stop">關鏡頭</button></header>
+<div id="stage">
+<video playsinline muted autoplay></video><canvas hidden></canvas><div id="grid" hidden></div><div id="level" hidden></div>
+<div id="jp" hidden lang="ja">背景を合わせて、白いボタンを<br>押してください。</div><div id="count"></div>
+<img id="preview" hidden alt="拍攝成品">
+<div id="intro"><div>
+<svg viewBox="0 0 200 100" width="176" fill="none" stroke="#f2cc95" stroke-width="1.5"><path d="M10 28V8H34M166 8H190V28M190 72V92H166M34 92H10V72"/><circle cx="136" cy="32" r="13" fill="#f2cc95"/><path d="M18 76L70 34 126 77M99 56L116 46 181 76M46 54L66 49 74 54 83 45M26 80H174"/></svg>
+<h1>把風景留給三個人</h1><p>先拍下喜歡的構圖<br>再請路人對著疊影拍合照</p>
+<button class="gold" id="start">開啟後鏡頭</button></div></div>
+</div>
+<aside>
+<div id="msg" role="status">請允許使用相機，照片不會上傳。</div>
+<div hidden id="live">
+<div class="row" id="opts"><select id="delay" aria-label="倒數秒數"><option value="0">即拍</option><option value="3">3 秒</option><option value="5">5 秒</option><option value="10">10 秒</option></select>
+<button id="tilt">水平儀</button><button id="switch">切鏡頭</button></div>
+<button id="lock" class="gold">鎖定構圖</button>
+<div hidden id="hand">
+<label class="row">疊影濃度<input id="alpha" type="range" min="0" max="85" value="36"><span id="percent">36%</span></label>
+<div class="row" style="margin-top:10px"><button id="back">重構圖</button><button id="shoot" aria-label="拍攝三張"></button><span style="width:72px">三連拍</span></div></div>
+</div>
+<div id="review" hidden><div id="strip"></div><div class="row"><button id="again">再拍</button><a id="save">下載</a><button id="share" class="gold">分享／儲存</button></div></div>
+<footer>僅在本頁暫存 · 離開前請先儲存照片</footer>
+</aside></main>
+<script>
+const $=id=>document.getElementById(id),v=document.querySelector('video'),ghost=document.querySelector('canvas'),msg=s=>$('msg').textContent=s,show=(id,on)=>$(id).hidden=!on;
+let stream,front=false,shots=[],sel=0,seq=0,locked=false,busy=false,ratio=0;
+function release(){stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null}
+function clearShots(){shots.forEach(s=>URL.revokeObjectURL(s.url));shots=[];$('strip').replaceChildren();$('preview').removeAttribute('src')}
+function unlock(){locked=false;ghost.hidden=true;ghost.width=1;show('hand',false);show('jp',false);show('lock',true);show('opts',true);msg('對好背景後鎖定構圖，請保持手機方向。')}
+function stop(){seq++;release();unlock();busy=false;$('count').textContent='';$('shoot').disabled=false;$('start').disabled=false;['grid','live','stop','level'].forEach(id=>show(id,false));show('intro',true);msg('鏡頭已關閉。')}
+async function start(){
+ stop();const n=seq;$('start').disabled=true;msg('正在開啟相機…');
+ try{
+ if(!navigator.mediaDevices?.getUserMedia)throw Error('unsupported');
+ const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:front?'user':'environment'},width:{ideal:1920},height:{ideal:1440}}});
+ if(n!==seq){s.getTracks().forEach(t=>t.stop());return}
+ stream=s;v.srcObject=s;await v.play();if(n!==seq)return;
+ show('intro',false);['grid','live','stop'].forEach(id=>show(id,true));unlock()
+ }catch(e){if(n!==seq)return;stop();msg(e.name==='NotAllowedError'?'請在 Safari 網站設定允許相機，再試一次。':'無法開啟鏡頭，請用 Safari 開啟 HTTPS 測試頁，並關閉其他相機。')}
+}
+function frame(out){
+ const w=v.videoWidth,h=v.videoHeight,r=$('stage').clientWidth/$('stage').clientHeight;
+ if(!w||!h||v.readyState<2)throw Error();
+ const a=Math.min(w,h*r),b=a/r;out.width=Math.round(a);out.height=Math.round(b);
+ out.getContext('2d').drawImage(v,(w-a)/2,(h-b)/2,a,b,0,0,out.width,out.height)
+}
+$('start').onclick=start;$('stop').onclick=stop;$('switch').onclick=()=>{front=!front;start()};
+$('alpha').oninput=()=>{ghost.style.opacity=$('alpha').value/100;$('percent').textContent=$('alpha').value+'%'};$('alpha').oninput();
+$('lock').onclick=()=>{try{frame(ghost)}catch{msg('鏡頭尚未就緒，請稍後再試。');return}
+ratio=ghost.width/ghost.height;locked=true;ghost.hidden=false;show('jp',true);show('hand',true);show('opts',false);show('lock',false);msg('請對齊背景，按白色快門。疊影不會拍進照片。')};
+$('back').onclick=unlock;
+new ResizeObserver(()=>{if(locked&&Math.abs($('stage').clientWidth/$('stage').clientHeight-ratio)>.05){if(busy)stop();else unlock();msg('畫面比例已改變，請重新構圖。')}}).observe($('stage'));
+$('tilt').onclick=async()=>{try{
+ if(!window.DeviceOrientationEvent)throw Error();
+ if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')throw Error();
+ window.ondeviceorientation=e=>{if(!stream||e.gamma==null||e.beta==null)return;
+ const angle=(screen.orientation?.angle??window.orientation??0)*Math.PI/180;
+ const x=Math.sin(e.gamma*Math.PI/180)*Math.cos(e.beta*Math.PI/180),y=Math.sin(e.beta*Math.PI/180);
+ const deg=Math.asin(Math.max(-1,Math.min(1,x*Math.cos(angle)+y*Math.sin(angle))))*180/Math.PI;
+ show('level',true);$('level').style.transform='rotate('+(-deg)+'deg)';$('level').style.background=Math.abs(deg)<2?'#84f4c5':'#ffd193'};
+ msg('水平線僅供參考，接近水平時呈綠色。')
+ }catch{msg('無法讀取方向感測器，請使用九宮格對齊。')}};
+const wait=t=>new Promise(r=>setTimeout(r,t));
+function choose(i){sel=i;const s=shots[i];$('preview').src=s.url;$('save').href=s.url;$('save').download=s.file.name;show('share',!!navigator.canShare?.({files:[s.file]}));[...$('strip').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));msg('第 '+(i+1)+' 張／共 3 張 · 請選擇喜歡的照片儲存')}
+$('shoot').onclick=async()=>{
+ if(busy||!locked)return;busy=true;const n=seq;$('shoot').disabled=true;show('back',false);show('jp',false);
+ try{
+ for(let i=Number($('delay').value);i;i--){$('count').textContent=i;await wait(1000);if(n!==seq)return}
+ const c=document.createElement('canvas'),files=[];
+ for(let i=0;i<3;i++){
+ $('count').textContent=(i+1)+'/3';frame(c);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));if(n!==seq)return;if(!blob)throw Error();
+ files.push(new File([blob],'Kansai-'+Date.now()+'.jpg',{type:'image/jpeg'}));
+ if(i<2){await wait(380);if(n!==seq)return}
+ }
+ stop();clearShots();show('intro',false);show('preview',true);show('review',true);
+ shots=files.map((file,i)=>{const url=URL.createObjectURL(file),btn=document.createElement('button'),img=new Image();img.src=url;img.alt='選第 '+(i+1)+' 張';btn.append(img);btn.onclick=()=>choose(i);$('strip').append(btn);return {url,file}});choose(0)
+ }catch{if(n===seq){stop();msg('拍攝中斷，請重新開啟鏡頭。')}}finally{show('back',true)}
+};
+$('share').onclick=async()=>{try{await navigator.share({files:[shots[sel].file]})}catch(e){if(e.name!=='AbortError')msg('請改用下載或長按照片儲存。')}};
+$('again').onclick=()=>{if(!confirm('確定重新拍攝？未儲存的照片會消失。'))return;clearShots();show('review',false);show('preview',false);start()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!shots.length)stop()});
+window.addEventListener('pagehide',()=>{if(!shots.length)stop()});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></html>
