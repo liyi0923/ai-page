@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>留影 · 畫質比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1923;color:#f9f4ea;font:15px/1.6 system-ui,sans-serif}main{max-width:600px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font:500 25px/1.3 serif;letter-spacing:.09em;margin:0}small,footer{color:#aabbc6;font-size:13px}header small{color:#efcb95;letter-spacing:.1em}p{color:#c5d3da;margin:13px 0}button{font:inherit;min-height:45px;border:1px solid #40525d;border-radius:14px;background:#192d3b;color:inherit;padding:9px 12px;touch-action:manipulation}button:active{opacity:.75}button:disabled{opacity:.45}.gold,[aria-pressed=true]{color:#152633;background:#edca94;border-color:transparent;font-weight:600}.row{margin:12px 0}.row button{flex:1}#box{position:relative;overflow:hidden;width:100%;height:clamp(245px,49svh,560px);background:radial-gradient(ellipse at 50% 80%,#394b53,#132738);border-radius:16px;isolation:isolate;user-select:none;-webkit-user-select:none}#box.compare{touch-action:none;cursor:ew-resize}video,img,#clip,#welcome{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}img{object-fit:cover;-webkit-touch-callout:none}#welcome{pointer-events:auto;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px}#welcome svg{width:130px}#line{position:absolute;top:0;height:100%;border-left:2px solid white;pointer-events:none;filter:drop-shadow(0 1px 3px #15212c)}#line b{position:absolute;top:50%;transform:translate(-52%,-50%);background:#fff;color:#132738;border-radius:50%;width:40px;height:40px;font:23px/38px system-ui;text-align:center}#badge{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}#badge span{background:#08141edf;padding:4px 9px;border-radius:7px;font-size:13px}input{accent-color:#edca94;width:100%;height:28px;margin:0}footer{border-top:1px solid #304451;padding-top:12px;margin-top:15px}#meta{font-variant-numeric:tabular-nums;color:#eccd9d;display:block;margin-top:8px}#zoom button{padding:6px}#snap{width:100%}[hidden]{display:none!important}
+</style>
+<main>
+<header><h1>留影 · 畫質比較</h1><small id="step">01 / 03</small></header>
+<p id="note" role="status">找一個有小字或細節的靜止場景，固定手機，兩次都用後鏡頭、相同方向與倍率。</p>
+<div id="box">
+<div id="welcome"><svg viewBox="0 0 150 100" fill="none" stroke="#edca94" stroke-width="1.6"><path d="M8 33V10H36M114 10H142V33M8 68V90H36M114 90H142V68M75 2V98M16 74L51 38L92 76M82 66L106 44L135 74"/><circle cx="101" cy="28" r="9"/></svg><button id="start" class="gold">開啟網頁相機</button></div>
+<video playsinline autoplay muted hidden></video>
+<img id="native" alt="系統照片" hidden>
+<div id="clip" hidden><img id="web" alt="網頁照片"></div>
+<div id="line" hidden><b>‹ ›</b></div><div id="badge" hidden><span>網頁</span><span>系統</span></div>
+</div>
+<small id="meta"></small>
+<button hidden id="snap" class="gold">拍下網頁照片</button>
+<div id="compare" hidden>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="左右比較">
+<div class="row" id="zoom"><button>1×</button><button>2×</button><button>4×</button><button id="center">置中</button></div>
+<small>拖白線比較。放大後，從白線以外的位置拖動兩張照片。</small>
+</div>
+<div id="second" hidden><div class="row"><button id="take" class="gold">用系統相機拍</button><button id="choose">從相簿選</button></div>
+<input hidden type="file" id="capture" accept="image/*" capture="environment"><input hidden type="file" id="album" accept="image/*"></div>
+<button id="reset" hidden>重新測試</button>
+<footer>照片只在本頁暫存，不上傳。網頁取用相機影格，系統照片依手機交給瀏覽器的檔案顯示。比較時會置中裁切顯示，兩張視角可能略有不同。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=document.querySelector('video'),box=$('box'),a=$('web'),b=$('native'),note=t=>$('note').textContent=t,show=(id,on)=>$(id).hidden=!on;
+let stream,gen=0,z=1,x=0,y=0,drag=null;
+function stop(){stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;v.hidden=true}
+function clearImg(im){if(im.src)URL.revokeObjectURL(im.src);im.removeAttribute('src')}
+function reset(){
+ gen++;stop();clearImg(a);clearImg(b);box.className='';box.style.height='';drag=null;
+ for(const id of ['clip','line','badge','native','snap','compare','second','reset'])show(id,false);
+ show('welcome',true);$('start').disabled=false;$('snap').disabled=false;$('step').textContent='01 / 03';$('meta').textContent='';note('固定手機，對準有小字或細節的景物，兩次拍攝保持同一方向。');zoom(1)
+}
+$('reset').onclick=reset;
+$('start').onclick=async()=>{
+ const n=++gen;$('start').disabled=true;note('正在開啟後鏡頭…');
+ try{
+ const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2880},aspectRatio:{ideal:4/3}}});
+ if(n!==gen){s.getTracks().forEach(t=>t.stop());return}
+ stream=s;v.srcObject=s;v.hidden=false;await v.play();if(n!==gen)return;
+ show('welcome',false);show('snap',true);show('reset',true);note('等對焦穩定再拍攝。畫面上下或左右的空白不會存入照片。')
+ }catch(e){if(n===gen){reset();note('無法開啟相機。請使用 Safari，確認網站相機權限後重試。')}}
+};
+function fit(){if(a.naturalWidth)box.style.height=Math.round(Math.min(box.clientWidth*a.naturalHeight/a.naturalWidth,innerHeight*.64))+'px'}
+function size(im){return im.naturalWidth+' × '+im.naturalHeight}
+$('snap').onclick=async()=>{
+ const n=gen;$('snap').disabled=true;
+ try{
+ const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);stop();
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.98));c.width=1;if(n!==gen)return;
+ a.src=URL.createObjectURL(blob);await a.decode();if(n!==gen)return;
+ fit();show('clip',true);$('clip').style.clipPath='none';show('snap',false);show('second',true);$('step').textContent='02 / 03';$('meta').textContent='網頁 '+size(a);note('記住畫面邊緣，保持位置，再用系統相機拍同一景物。建議選 1×、4:3。')
+ }catch{if(n===gen){reset();note('影格擷取失敗，請重新開啟鏡頭。')}}
+};
+function split(n){n=Math.min(100,Math.max(0,n));$('split').value=n;$('line').style.left=n+'%';$('clip').style.clipPath='inset(0 '+(100-n)+'% 0 0)'}
+function move(){
+ const lim=(d,m)=>Math.min(m,Math.max(-m,d));
+ x=lim(x,box.clientWidth*(z-1)/2);y=lim(y,box.clientHeight*(z-1)/2);
+ for(const im of [a,b])im.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'
+}
+function zoom(k){z=k;x=y=0;move();[1,2,4].forEach((num,i)=>$('zoom').children[i].setAttribute('aria-pressed',num===z))}
+[1,2,4].forEach((k,i)=>$('zoom').children[i].onclick=()=>zoom(k));$('center').onclick=()=>zoom(z);
+$('split').oninput=e=>split(+e.target.value);
+function slide(e){split((e.clientX-box.getBoundingClientRect().left)*100/box.clientWidth)}
+box.onpointerdown=e=>{
+ if(!box.className||drag)return;
+ const slideMode=z===1||Math.abs(e.clientX-$('line').getBoundingClientRect().left)<26;
+ drag={id:e.pointerId,s:slideMode,x:e.clientX-x,y:e.clientY-y};box.setPointerCapture(e.pointerId);if(slideMode)slide(e)
+};
+box.onpointermove=e=>{if(drag?.id!==e.pointerId)return;if(drag.s)slide(e);else{x=e.clientX-drag.x;y=e.clientY-drag.y;move()}};
+box.onlostpointercapture=()=>drag=null;
+window.onresize=()=>{fit();move()};
+for(const [button,input] of [['take','capture'],['choose','album']]){
+ $(button).onclick=()=>$(input).click();
+ $(input).onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ const n=++gen,url=URL.createObjectURL(f),test=new Image();test.src=url;
+ try{await test.decode();if(n!==gen){URL.revokeObjectURL(url);return}
+ clearImg(b);b.src=url;await b.decode();if(n!==gen)return;
+ for(const id of ['native','line','badge','compare'])show(id,true);
+ box.className='compare';split(50);zoom(1);$('step').textContent='03 / 03';$('meta').textContent='網頁 '+size(a)+'　系統 '+size(b);
+ note('左側是網頁，右側是系統照片。拖到兩端切換整張，放大比較細節。')
+ }catch{URL.revokeObjectURL(url);if(n===gen)note('無法預覽這張照片，請改選 JPEG 或重新拍攝。')}
+ }
+}
+window.onpagehide=()=>{if(stream)reset()};document.onvisibilitychange=()=>{if(document.hidden&&stream)reset()};
+</script></html>
