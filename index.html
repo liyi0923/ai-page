@@ -4174,6 +4174,11 @@ html[data-theme] body nav.bnav{
  transform:none;translate:none;background:var(--nav-bg);border-radius:0;box-shadow:none;border:0;border-top:1px solid var(--line)
 }
 html[data-theme] body[data-tab=home] nav.bnav{background:var(--paper56);border-color:var(--line56)}
+@media (display-mode: standalone){
+ /* Avoid root rubber-banding and backdrop sampling on the fixed PWA controls. */
+ html,body{overscroll-behavior-y:none}
+ nav.bnav,#fabQuickAdd{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 html[data-theme] body nav.bnav #bnav{max-width:760px;background:none;box-shadow:none;margin-inline:auto}
 html[data-theme] body nav.bnav #bnavSlider{background:none;box-shadow:none}
 html[data-theme] body nav.bnav #bnav button[aria-selected=true],
