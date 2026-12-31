@@ -2,6 +2,7 @@
 <html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="osaka-release" content="v81">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="關西八日行">
@@ -6451,8 +6452,18 @@ var CLOUD_BUSY=false,PENDING_PUSH=false,AUTO_PUSH_TIMER=null,QUOTA_WARNED=false,
 function markCloudDirty(){try{localStorage.setItem('cloud_dirty_at',String(Date.now()));}catch(_){}if(typeof window.__syncDirtyUi==='function')window.__syncDirtyUi();}
 function clearCloudDirty(){try{localStorage.removeItem('cloud_dirty_at');}catch(_){}if(typeof window.__syncDirtyUi==='function')window.__syncDirtyUi();}
 function isCloudDirty(){try{return!!localStorage.getItem('cloud_dirty_at');}catch(_){return false;}}
-function getCloudBaseRev(){try{var v=Number(localStorage.getItem('cloud_base_rev'));return(isFinite(v)&&v>=0)?v:0;}catch(_){return 0;}}
-function setCloudBaseRev(r){try{if(typeof r==='number'&&isFinite(r)&&r>=0)localStorage.setItem('cloud_base_rev',String(Math.floor(r)));}catch(_){}}
+var CLOUD_BASE_REV=0;
+try{
+  var storedCloudRev=Number(localStorage.getItem('cloud_base_rev'));
+  if(Number.isSafeInteger(storedCloudRev)&&storedCloudRev>=0)CLOUD_BASE_REV=storedCloudRev;
+}catch(_){}
+function getCloudBaseRev(){return CLOUD_BASE_REV;}
+function setCloudBaseRev(r){
+  if(!Number.isSafeInteger(r)||r<0)return;
+  // The revision describes this tab's state, even when another tab updates storage.
+  CLOUD_BASE_REV=r;
+  try{localStorage.setItem('cloud_base_rev',String(r));}catch(_){}
+}
 function clearEditDraftImgs(){
   ['edit','costEdit','tixEdit','wishEdit','buyEdit'].forEach(function(k){DRAFT_IMGS[k]=[];});
 }
@@ -11204,8 +11215,9 @@ function refreshAfterImgUpload(){
 
 var CLOUD_BASE_SNAP=ld('osaka.base',null),RETRY_PUSH_TIMER=null;
 function cloneSnapObj(x){try{return JSON.parse(JSON.stringify(x));}catch(_){return null;}}
-function captureCloudBaseSnap(){
-  CLOUD_BASE_SNAP=cloneSnapObj({rev:getCloudBaseRev(),D:D,CK:CK,TX:TX,EX:EX,WISH:WISH,BUY:BUY,SEATS:SEATS,COVER:COVER,LOCKER:LOCKER,COUPONS:COUPONS});
+function captureCloudBaseSnap(payload){
+  var trip=payload||{D,CK,TX,EX,WISH,BUY,SEATS,COVER,LOCKER,COUPONS};
+  CLOUD_BASE_SNAP=cloneSnapObj({...trip,rev:getCloudBaseRev()});
   try{localStorage.setItem('osaka.base',JSON.stringify(CLOUD_BASE_SNAP));}
   catch(_){try{localStorage.removeItem('osaka.base');}catch(e){}}
 }
@@ -11230,15 +11242,19 @@ function mergeValue(b,l,s,label){
 function mergeFields(b,l,s){
   var result={};
   Object.keys(Object.assign({},b,l,s)).forEach(function(k){
-    if(k==='imgs')result[k]=unionImgs(l[k],s[k]);
-    else result[k]=mergeValue(b&&b[k],l[k],s[k],l.n||l.t||'資料');
+    if(k==='imgs'){
+      const baseImages=new Set(b?.imgs||[]);
+      const localImages=new Set(l.imgs||[]);
+      const serverImages=new Set(s.imgs||[]);
+      result[k]=unionImgs(l.imgs,s.imgs).filter(u=>!baseImages.has(u)||(localImages.has(u)&&serverImages.has(u)));
+    }else result[k]=mergeValue(b&&b[k],l[k],s[k],l.n||l.t||'資料');
   });
   return result;
 }
 function mergeArray3Way(baseArr,localArr,serverArr,rawKeyFn){
   var hasBase=Array.isArray(baseArr);
   function toKeyedMap(arr){
-    var m=new Map(),counts={};
+    var m=new Map(),counts=Object.create(null);
     (Array.isArray(arr)?arr:[]).forEach(function(it){
       if(!it||typeof it!=='object')return;
       var rk=rawKeyFn(it)||JSON.stringify(it).slice(0,80);
@@ -11251,9 +11267,14 @@ function mergeArray3Way(baseArr,localArr,serverArr,rawKeyFn){
   var bMap=hasBase?toKeyedMap(baseArr):new Map();
   var lMap=toKeyedMap(localArr);
   var sMap=toKeyedMap(serverArr);
-  var order=[],seenK={};
-  lMap.forEach(function(_,k){if(!seenK[k]){seenK[k]=1;order.push(k);}});
-  sMap.forEach(function(_,k){if(!seenK[k]){seenK[k]=1;order.push(k);}});
+  const common=k=>bMap.has(k)&&lMap.has(k)&&sMap.has(k);
+  const localKeys=[...lMap.keys()],serverKeys=[...sMap.keys()];
+  const baseOrder=JSON.stringify([...bMap.keys()].filter(common));
+  const localOrder=JSON.stringify(localKeys.filter(common));
+  const serverOrder=JSON.stringify(serverKeys.filter(common));
+  if(localOrder!==baseOrder&&serverOrder!==baseOrder&&localOrder!==serverOrder)throw Error('清單順序有兩份修改');
+  const order=new Set(localOrder===baseOrder&&serverOrder!==baseOrder
+    ? [...serverKeys,...localKeys] : [...localKeys,...serverKeys]);
   var res=[];
   order.forEach(function(k){
     var inB=hasBase&&bMap.has(k),inL=lMap.has(k),inS=sMap.has(k);
@@ -11290,7 +11311,10 @@ function smartMergeCloudState(srv){
         function(st){return normMergeKey(st.n)+'|'+normMergeKey(st.q||st.n);}
     );
       const baseDay=base.D[di];
-      const mergedDay={...svDay,d:ldDay.d||svDay.d,t:ldDay.t||svDay.t,stops:mStops};
+      const mergedDay={...svDay,
+        d:mergeValue(baseDay.d,ldDay.d,svDay.d,'行程日期'),
+        t:mergeValue(baseDay.t,ldDay.t,svDay.t,'行程標題'),
+        stops:mStops};
       mergedDay.shift55=mergeValue(baseDay.shift55,ldDay.shift55,svDay.shift55,'延誤');
       const local=ldDay.meeting55,remote=svDay.meeting55;
       if(local&&remote&&local.version===remote.version){
@@ -11327,18 +11351,21 @@ function smartMergeCloudState(srv){
     );
     var mSeats=mergeFields(base.SEATS||{},SEATS||{},srv.SEATS||{});
     var mCover=mergeValue(base.COVER,COVER,srv.COVER||'','封面');
+    var baseRate=base.EX?.rate||0.205;
+    var localRate=(AUTO_FX&&FX_DATE===todayStamp())?baseRate:EX?.rate||baseRate;
+    var mRate=mergeValue(baseRate,localRate,srv.EX?.rate||baseRate,'匯率');
     return {
       ok:true,
       merged:{
         v:11,D:mergedD,CK:mCk,TX:mTx,
-        EX:{rate:(EX&&EX.rate)||(srv.EX&&srv.EX.rate)||0.205,people:3,items:mExItems},
+        EX:{rate:mRate,people:3,items:mExItems},
         WISH:mWish,BUY:mBuy,SEATS:mSeats,COVER:mCover,LOCKER:mLocker,COUPONS:mCoupons
       }
     };
   }catch(_){return {ok:false};}
 }
-function applyPayloadToLocalState(p,srvRev){
-  var keepFreshFx=(AUTO_FX&&FX_DATE===todayStamp()&&EX&&EX.rate>0)?EX.rate:null;
+function applyPayloadToLocalState(p,srvRev,keepDeviceRate=true){
+  var keepFreshFx=(keepDeviceRate&&AUTO_FX&&FX_DATE===todayStamp()&&EX&&EX.rate>0)?EX.rate:null;
   D=p.D;
   if(Array.isArray(p.CK))CK=p.CK;
   if(Array.isArray(p.TX))TX=p.TX;
@@ -11382,7 +11409,6 @@ async function cloudPush(silent,force,mergeDepth,confirmedRev){
   clearTimeout(RETRY_PUSH_TIMER);RETRY_PUSH_TIMER=null;
   PENDING_PUSH=false;
   CLOUD_BUSY=true;
-  var startRev=LOCAL_REV;
   updateCloudUi('正在上傳最新進度到 Google 雲端…',true);
   var origCover=COVER,uploadedAny=false,state=null,uploadedUrlCache={};
   try{
@@ -11434,9 +11460,14 @@ async function cloudPush(silent,force,mergeDepth,confirmedRev){
         throw new Error('偵測到剛新增的圖片尚未上傳，即將自動補傳');
       }
     }
-    var saveRes=await gasPost({action:'save',payload:savePayload,baseRev:force?confirmedRev:getCloudBaseRev(),force:!!force},45000);
-    if(saveRes&&typeof saveRes.serverRev==='number')setCloudBaseRev(saveRes.serverRev);
-    if(LOCAL_REV===startRev){clearCloudDirty();captureCloudBaseSnap();}
+    const sentRev=LOCAL_REV;
+    const snapshot=cloneSnapObj(savePayload);
+    if(!snapshot)throw Error('無法建立同步快照');
+    var saveRes=await gasPost({action:'save',payload:snapshot,baseRev:force?confirmedRev:getCloudBaseRev(),force:!!force},45000);
+    if(!Number.isSafeInteger(saveRes?.serverRev)||saveRes.serverRev<=getCloudBaseRev())throw Error('雲端未確認新版本');
+    setCloudBaseRev(saveRes.serverRev);
+    captureCloudBaseSnap(snapshot);
+    if(LOCAL_REV===sentRev)clearCloudDirty();
     else PENDING_PUSH=true;
     var tStr=new Date().toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
     CLOUD_BUSY=false;
@@ -11453,12 +11484,12 @@ async function cloudPush(silent,force,mergeDepth,confirmedRev){
     CLOUD_BUSY=false;
     if(e&&e.conflict){
       PENDING_PUSH=false;
-      if(e.serverPayload&&(!mergeDepth||mergeDepth<1)){
+      if(e.serverPayload&&Number.isSafeInteger(e.serverRev)&&e.serverRev>0&&(!mergeDepth||mergeDepth<1)){
         var mRes=smartMergeCloudState(e.serverPayload);
         if(mRes&&mRes.ok){
-          applyPayloadToLocalState(mRes.merged,typeof e.serverRev==='number'?e.serverRev:getCloudBaseRev());
+          applyPayloadToLocalState(mRes.merged,e.serverRev,false);
+          captureCloudBaseSnap(e.serverPayload);
           markCloudDirty();
-          if(typeof window.__flashQuietSyncOk==='function')window.__flashQuietSyncOk();
           return cloudPush(silent,false,(mergeDepth||0)+1);
         }
       }
@@ -11510,7 +11541,7 @@ async function cloudPull(silent){
   try{
     var json=await gasPost({action:'load'},25000);
     var tStr=new Date().toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    if(json.empty||!json.payload){
+    if(json.empty===true&&json.serverRev===0){
       setCloudBaseRev(0);
       CLOUD_BUSY=false;
       updateCloudUi('雲端尚無資料（'+tStr+'），可按「立即上傳到雲端」建立首份資料。',true);
@@ -14773,8 +14804,8 @@ function nextTiming(stop,day,idx){
   var t=extractFirstClock(stop.tm);
   if(!t||/最晚|之前|退房|開賣|前$/.test(stop.tm))return '';
   var taiwan=(day===0&&idx<2)||(day===7&&idx===D[7].stops.length-1);
-  var now=new Date(Date.now()+(taiwan?8:9)*3600000);
-  var delta=clockToMin(t)-now.getUTCHours()*60-now.getUTCMinutes();
+  var target=Date.UTC(2027,0,3+day,0,clockToMin(t))-(taiwan?8:9)*3600000;
+  var delta=target/60000-Math.floor(Date.now()/60000);
   return '<p class="tk">'+uiIc('clock')+(taiwan?'台灣':'日本')+'時間 · '+(delta>0?'距預定時間 '+delta+' 分鐘':delta<0?'已過預定時間 '+(-delta)+' 分鐘':'已到預定時間')+'</p>';
 }
 

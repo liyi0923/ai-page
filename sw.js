@@ -1,4 +1,6 @@
-const CACHE_NAME = 'osaka-2027-v80';
+const RELEASE = 'v81';
+const CACHE_NAME = 'osaka-2027-' + RELEASE;
+const RELEASE_MARKER = '<meta name="osaka-release" content="' + RELEASE + '">';
 const ART_CACHE = 'osaka-art-v1';
 const IMG_CACHE = 'osaka-img-v1';
 const CDN_CACHE = 'osaka-cdn-v1';
@@ -40,24 +42,25 @@ const CDN_WARM_ASSETS = [
 const MAX_IMG_ENTRIES = 80;
 const MAX_TILE_ENTRIES = 240;
 
+async function fetchReleaseHtml() {
+  const res = await fetchWithTimeout('./index.html', { cache: 'reload', credentials: 'same-origin' }, 8000);
+  if (res.status !== 200 || !(await res.clone().text()).includes(RELEASE_MARKER)) {
+    throw new Error('首頁與離線版本不符：' + RELEASE);
+  }
+  return res;
+}
+
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) {
-      // 只抓一次 1.5 MB 的 index.html 並同時寫入 ./ 與 ./index.html，非 200 直接中止安裝避免洗掉舊快取
-      const htmlJob = fetch('./index.html', { cache: 'reload', credentials: 'same-origin' }).then(function (res) {
-        if (!res || res.status !== 200) throw new Error('index.html HTTP ' + (res && res.status));
-        return Promise.all([
-          cache.put('./index.html', res.clone()),
-          cache.put('./', res)
-        ]);
+    fetchReleaseHtml().then(async function (html) {
+      const cache = await caches.open(CACHE_NAME);
+      const staticJobs = STATIC_ASSETS.map(async function (asset) {
+        const res = await fetch(asset, { cache: 'reload', credentials: 'same-origin' });
+        if (res.status !== 200) throw new Error(asset + ' HTTP ' + res.status);
+        await cache.put(asset, res);
       });
-      const staticJobs = STATIC_ASSETS.map(function (asset) {
-        return fetch(asset, { cache: 'reload', credentials: 'same-origin' }).then(function (res) {
-          if (!res || res.status !== 200) throw new Error(asset + ' HTTP ' + (res && res.status));
-          return cache.put(asset, res);
-        });
-      });
-      return Promise.all([htmlJob].concat(staticJobs));
+      await Promise.all(staticJobs);
+      await cache.put('./index.html', html);
     }).then(function () {
       // 預暖 21 張關西水彩底圖至獨立 ART_CACHE（已存在則跳過，未來升版免重抓）
       return caches.open(ART_CACHE).then(function (artCache) {
@@ -183,25 +186,32 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
+  // 首頁與離線版本一起更新。快取仍可用時不抓取其他版本的 HTML。
+  if (url.origin === self.location.origin && req.mode === 'navigate') {
+    event.respondWith((async function () {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match('./index.html');
+      if (cached) return cached;
+      try {
+        const html = await fetchReleaseHtml();
+        await cache.put('./index.html', html.clone()).catch(function () {});
+        return html;
+      } catch (_) {
+        return Response.error();
+      }
+    })());
+    return;
+  }
+
   // 同源資源：快取優先秒開＋背景更新（SWR，嚴格限定目前 CACHE_NAME，日本地鐵／弱訊號體感秒開）
   if (url.origin === self.location.origin) {
-    const isNav = req.mode === 'navigate';
     event.respondWith(
       caches.open(CACHE_NAME).then(function (cache) {
-        const lookup = isNav
-          ? cache.match('./index.html').then(function (h) { return h || cache.match('./'); })
-          : cache.match(req);
-        const netReqUrl = isNav ? './index.html' : req.url;
-        return lookup.then(function (cached) {
-          if (cached && !isNav && STATIC_ASSETS.some(asset => new URL(asset, self.location.href).href === req.url)) return cached;
-          const revalidate = fetchWithTimeout(netReqUrl, { cache: 'no-cache', credentials: 'same-origin' }, 8000)
+        return cache.match(req).then(function (cached) {
+          if (cached && STATIC_ASSETS.some(asset => new URL(asset, self.location.href).href === req.url)) return cached;
+          const revalidate = fetchWithTimeout(req.url, { cache: 'no-cache', credentials: 'same-origin' }, 8000)
           .then(function (res) {
             if (!res || res.status !== 200) return res;
-            if (isNav) {
-              const c1 = res.clone();
-              const c2 = res.clone();
-              return Promise.all([cache.put('./', c1), cache.put('./index.html', c2)]).catch(function () {}).then(function () { return res; });
-            }
             const c1 = res.clone();
             return cache.put(req, c1).catch(function () {}).then(function () { return res; });
           });
@@ -213,11 +223,6 @@ self.addEventListener('fetch', function (event) {
             if (!res || res.status >= 500) throw new Error('Server error ' + (res && res.status));
             return res;
           }).catch(function () {
-            if (isNav) {
-              return cache.match('./index.html').then(function (h2) {
-                return h2 || cache.match('./').then(function (h3) { return h3 || Response.error(); });
-              });
-            }
             return Response.error();
           });
         });
