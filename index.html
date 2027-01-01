@@ -2,7 +2,7 @@
 <html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="osaka-release" content="v85">
+<meta name="osaka-release" content="v86">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="關西八日行">
@@ -7251,7 +7251,7 @@ function match76(p){
     if(published)return [{...published,catalog84:true}];
     const official=custom79.official85;
     if(official)return [{scope:'',store:true,shop83:true,week:custom79.week,dates:official.dates,
-      url:official.url,sourceDate:official.date,note:[official.note,formatOfficialDates85(official.dates)].filter(Boolean).join(' · ')}];
+      url:official.url,sourceDate:official.date,extra:official.osmUrl,extraTitle:'來源地點 © OpenStreetMap contributors',note:[official.note,formatOfficialDates85(official.dates)].filter(Boolean).join(' · ')}];
     const osm=custom79.osm82;
     return [{scope:'',store:osm?.store??true,custom79:!osm,osm:!!osm,week:custom79.week,
       note:custom79.note||'',raw79:custom79.raw,url:osm?.url,sourceDate:osm?.date}];
@@ -7418,6 +7418,7 @@ function normalizeHours79(h){
     const dates=Object.fromEntries(Object.entries(official.dates||{}).slice(0,20)
       .filter(([date,value])=>/^20\d{2}-\d{2}-\d{2}$/.test(date)&&typeof value==='string'&&segRe.test(value)));
     out.official85={url:official.url,date:official.date,dates,note:String(official.note||'').slice(0,180)};
+    if(/^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(official.osmUrl||''))out.official85.osmUrl=official.osmUrl;
   }
   if(getPublishedHours84(h.public84))out.public84={key:h.public84.key,url:h.public84.url};
   if(typeof h.public83==='string'&&Object.hasOwn(shopHours83,h.public83))out.public83=h.public83;
@@ -9399,7 +9400,7 @@ function wishHoursMessage82(geo){
   if(published)return '已帶入內建公開時段。可展開時間卡核對時段與公告。';
   const source=geo.hours79?.osm82;
   return source?'已帶入 OpenStreetMap 營業時段（'+source.date+' 快照），可展開時間卡核對或修正。':
-    '地點可儲存；現有資料沒有這家分店的時段。可貼官網分店頁查詢，或在時間卡手動補上。';
+    '地點可儲存；現有資料沒有這家分店的時段。會先比對分店官網，也可在時間卡手動補上。';
 }
 
 function geocodeWishPlace(query){
@@ -9423,6 +9424,86 @@ function geocodeWishPlace(query){
 
 var WISH_PARSE_T=null,WISH_PARSE_SEQ=0;
 const WISH_OFFICIAL_JOBS85=new Map();
+let wishWebsiteIndex86;
+function loadWishWebsites86(){
+  if(!wishWebsiteIndex86){
+    wishWebsiteIndex86=fetch('./data/kansai-websites.json').then(response=>{
+      if(!response.ok)throw Error('website snapshot unavailable');
+      return response.json();
+    }).then(data=>{
+      const index=new Map();
+      for(const row of data.places){
+        for(const key of new Set(row[3].map(key76))){
+          if(!key)continue;
+          if(!index.has(key))index.set(key,[]);
+          index.get(key).push(row);
+        }
+      }
+      return {date:data.date,index};
+    }).catch(error=>{wishWebsiteIndex86=null;throw error;});
+  }
+  return wishWebsiteIndex86;
+}
+function strictWebsiteMatch86(geo,index){
+  const name=key76(geo.name),matches=index.get(name)||[];
+  const point=Number.isFinite(geo.lat)&&Number.isFinite(geo.lng);
+  const address=geo.mapFacts?.address||'',block=wishAddressBlock84(address);
+  const candidates=matches.filter(row=>{
+    const candidateBlock=wishAddressBlock84(row[5]);
+    const sameBlock=block&&candidateBlock&&block[0]===candidateBlock[0]&&block[1]===candidateBlock[1];
+    if(block&&candidateBlock&&!sameBlock)return false;
+    if(point)return distMeters(geo.lat,geo.lng,row[1],row[2])<=35;
+    return !!(sameBlock||address&&row[5]&&key76(address)===key76(row[5]));
+  });
+  if(candidates.length!==1)return {reason:candidates.length?'ambiguous':'no_branch'};
+  const [id,,,,sites,osmAddress]=candidates[0];
+  const urls=[...new Set(sites.map(publicHoursUrl85).filter(url=>{
+    if(!url)return false;
+    const entry=new URL(url);
+    // A domain root, a general language landing page, or a store list cannot prove a branch.
+    return (entry.pathname.split('/').filter(Boolean).length>0&&
+      !/^\/(?:index(?:\.html?)?|ja(?:_jp)?|en(?:_[a-z]+)?|shop|shops|store|stores|locations)\/?$/i.test(entry.pathname))||
+      entry.searchParams.size>0;
+  }))];
+  if(urls.length!==1)return {reason:urls.length?'multiple_urls':'no_website'};
+  const type={n:'node',w:'way',r:'relation'}[id[0]];
+  if(!type||!/^\d+$/.test(id.slice(1)))return {reason:'no_branch'};
+  return {url:urls[0],osmUrl:'https://www.openstreetmap.org/'+type+'/'+id.slice(1),address:osmAddress};
+}
+function creditWishWebsite86(status,candidate,date){
+  if(!candidate?.osmUrl)return;
+  const link=document.createElement('a');
+  link.href=candidate.osmUrl;link.target='_blank';link.rel='noopener noreferrer';
+  link.textContent='OpenStreetMap 地點';
+  const credit=document.createElement('a');
+  credit.href='https://www.openstreetmap.org/copyright';credit.target='_blank';credit.rel='noopener noreferrer';
+  credit.textContent='© OpenStreetMap contributors（ODbL）';
+  status.append(' · ',link,' · ',credit,' · '+date);
+}
+async function discoverWishWebsite86(geo,sequence){
+  const status=$('wishOfficialStatus85');
+  if(!navigator.onLine||!tripPass){
+    status.textContent='連網並解鎖後，才可查已比對分店的官網時段。';return;
+  }
+  let data;
+  try{data=await loadWishWebsites86();}
+  catch(_){
+    if(sequence===WISH_PARSE_SEQ&&DRAFT_WISH_GEO===geo)status.textContent='分店官網目錄暫時無法讀取，可手動提供官網。';
+    return;
+  }
+  if(sequence!==WISH_PARSE_SEQ||DRAFT_WISH_GEO!==geo||$('wishOfficialUrl85').value)return;
+  const candidate=strictWebsiteMatch86(geo,data.index);
+  const messages={
+    no_branch:'已辨識 Maps 地點，OpenStreetMap 目錄無法精確配對同一分店，可手動提供官網。',
+    ambiguous:'OpenStreetMap 有多個接近的分店候選，需要手動確認官網。',
+    no_website:'已在 OpenStreetMap 配對分店，但找不到可用的分店官網網址。',
+    multiple_urls:'分店資料有不同官網連結，需要手動確認。'
+  };
+  if(candidate.reason){status.textContent=messages[candidate.reason];return;}
+  geo.osmWebsite86={...candidate,date:data.date};
+  $('wishOfficialUrl85').value=candidate.url;
+  await readOfficialWish85();
+}
 function formatOfficialDates85(dates){
   return Object.entries(dates||{}).sort(([a],[b])=>a.localeCompare(b)).map(([date,rule])=>{
     const label=rule==='?'?'時段待確認':!rule?'休業':
@@ -9444,11 +9525,22 @@ function publicHoursUrl85(value){
 }
 function officialBranchMatches85(geo,result){
   if(!result.address||key76(result.name)!==key76(geo.name))return false;
+  const address=result.address.normalize('NFKC');
+  if(!/(?:\b\d{3}-\d{4}\b|丁目|番地|Chome|[市区].*\d)/i.test(address))return false;
   const expected=geo.mapFacts?.address;
-  if(!expected)return /(?:\b\d{3}-\d{4}\b|丁目|番地|Chome|\d{1,3}-\d{1,4}-\d{1,4})/i.test(result.address.normalize('NFKC'));
-  if(key76(expected)===key76(result.address))return true;
-  const a=wishAddressBlock84(expected),b=wishAddressBlock84(result.address);
-  return !!(a&&b&&a[0]===b[0]&&a[1]===b[1]);
+  const osmAddress=geo.osmWebsite86?.address;
+  const known=expected||osmAddress;
+  if(!known||key76(known)===key76(address))return true;
+  const a=wishAddressBlock84(known),b=wishAddressBlock84(address);
+  if(a)return !!(b&&a[0]===b[0]&&a[1]===b[1]);
+  if(expected)return false;
+  // Partial OSM addresses often supply a ward and postcode but no house number.
+  // The exact name and pin have already been matched independently.
+  const postcode=value=>value.match(/\b(\d{3})-?(\d{4})\b/)?.slice(1).join('');
+  const zip=postcode(known),otherZip=postcode(address);
+  if(zip&&otherZip&&zip!==otherZip)return false;
+  const locality=known.split(/\s+/).filter(part=>/[都道府県市区町村]$/.test(part));
+  return locality.length?locality.every(part=>key76(address).includes(key76(part))):!!(zip&&zip===otherZip);
 }
 function showOfficialWish85(visible){
   $('wishOfficial85').hidden=!visible;
@@ -9463,6 +9555,7 @@ async function readOfficialWish85(){
   const url=publicHoursUrl85(input.value);
   if(!url){status.textContent='請提供公開 HTTPS 官網的分店頁。';return;}
   if(!tripPass||!navigator.onLine){status.textContent='查官網時段需要連網並解鎖旅伴功能。';return;}
+  const discovered=geo.osmWebsite86?.url===url?geo.osmWebsite86:null;
   const sequence=WISH_PARSE_SEQ,key=JSON.stringify([geo.mapUrl,url]);
   let job=WISH_OFFICIAL_JOBS85.get(key);
   if(!job){
@@ -9472,24 +9565,30 @@ async function readOfficialWish85(){
     WISH_OFFICIAL_JOBS85.set(key,job);
   }
   status.textContent='正在查分店官網…';
+  if(discovered)creditWishWebsite86(status,discovered,discovered.date);
   const result=await job;
   if(result.reason)WISH_OFFICIAL_JOBS85.delete(key);
   if(sequence!==WISH_PARSE_SEQ||DRAFT_WISH_GEO!==geo||publicHoursUrl85(input.value)!==url)return;
   const messages={invalid_source:'這個網址無法作為公開分店官網。',provider_unavailable:'官網查詢服務目前無法使用。',
     source_unreadable:'官網無法讀取或未能取得可核對的來源證據。',not_official:'無法確認這是店家發布的分店頁。',
     missing_hours:'已讀到官網，但頁面沒有可確認的營業時間。',quota:'官網查詢暫達用量上限。',busy:'同一來源正在查詢，稍後可再試。'};
-  if(result.reason){status.textContent=messages[result.reason]||'官網時段待確認。';return;}
+  if(result.reason){
+    status.textContent=messages[result.reason]||'官網時段待確認。';
+    if(discovered)creditWishWebsite86(status,discovered,discovered.date);
+    return;
+  }
   if(result.url!==url||!officialBranchMatches85(geo,result)){
     status.textContent='官網分店名稱或地址不符，時段未套用。';return;
   }
   const hours=normalizeHours79({week:result.week,raw:formatWeekSummary79(result.week).replaceAll('翌日 ',''),
-    official85:{url,date:result.date,dates:result.dates,note:result.note}});
+    official85:{url,date:result.date,dates:result.dates,note:result.note,osmUrl:discovered?.osmUrl}});
   if(!hours?.official85){status.textContent='官網時段格式待確認。';return;}
   geo.hours79=hours;
   const weekly=formatWeekSummary79(result.week).replaceAll('\n',' · ');
   status.textContent='已讀取官網（'+result.date+' 核對） · 官網地址 '+result.address+' · '+weekly+(formatOfficialDates85(hours.official85.dates)?' · 日期例外 '+formatOfficialDates85(hours.official85.dates):'')+
     (result.note?' · '+result.note:' · 假日或臨時異動請查公告');
   setWishParseStatus('已辨識「'+geo.name+'」。已帶入官網時段，加入後可在時間卡手動修正。',false,url);
+  if(discovered)creditWishWebsite86(status,discovered,discovered.date);
 }
 $('wishOfficialRead85').onclick=readOfficialWish85;
 $('wishOfficialUrl85').addEventListener('input',()=>{
@@ -9536,6 +9635,7 @@ $('wn').addEventListener('input',function(){
     showOfficialWish85(!p.hours79);
     setWishParseStatus('已辨識「'+p.name+'」。'+(address?'地址：'+address+'。':'')+wishHoursMessage82(p),false,source);
     if(!p.hours79&&knownOfficial){$('wishOfficialUrl85').value=knownOfficial;readOfficialWish85();}
+    else if(!p.hours79)discoverWishWebsite86(p,mySeq);
   },350);
 });
 if($('wm'))$('wm').addEventListener('input',function(){delete $('wm').dataset.autofill;});
