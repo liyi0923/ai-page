@@ -1,4 +1,4 @@
-const RELEASE = 'v82';
+const RELEASE = 'v83';
 const CACHE_NAME = 'osaka-2027-' + RELEASE;
 const RELEASE_MARKER = '<meta name="osaka-release" content="' + RELEASE + '">';
 const ART_CACHE = 'osaka-art-v1';

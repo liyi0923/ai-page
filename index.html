@@ -2,7 +2,7 @@
 <html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="osaka-release" content="v82">
+<meta name="osaka-release" content="v83">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="關西八日行">
@@ -7202,9 +7202,35 @@ function osm76(p,name,point,addr,strict=false){
 function aliasesMatch77(a,b){
   return !!hoursSources76.get(a)?.some(r=>hoursSources76.get(b)?.includes(r));
 }
+// Shop-published facts, matched independently of any particular shared URL.
+const shopHours83={
+  'ohno-shinsekai':{
+    names:['燒肉 Ohno – 新世界','焼肉おお乃 ～新世界～','Yakiniku Ohno Shinsekai','Yakiniku Oono Shinsekai'],
+    name:'焼肉おお乃 ～新世界～',postal:'5560002',block:'2-5-11',floor:2,
+    url:'https://yakiniku-ohno-shinsekai.foodre.jp/',checked:'2027-01-01',
+    week:Array(8).fill('1130-2300/2200'),
+    dates:{'2026-12-31':'','2027-01-01':'','2027-01-02':'','2027-01-03':'?','2027-01-04':'?','2027-01-05':'?'},
+    regular:'僅晚餐營業 · 開始時間請查店家公告',
+    note:'店家公告：12/31–1/2 休業，1/3 恢復晚餐，1/6 恢復午餐。一般 11:30–23:00，最後點餐 22:00。'
+  }
+};
+function matchShopHours83(name,address){
+  const normalized=String(address||'').normalize('NFKC');
+  const floor=normalized.match(/(?:^|\s)(\d+)(?:F|階)(?=\s|$)/i);
+  const text=normalized.replace(/[−‐‑–—]/g,'-')
+    .replace(/(?:^|\s)\d+(?:F|階)(?=\s|$)/gi,' ')
+    .replace(/\s*(?:丁目|Chome)\s*-?\s*/gi,'-');
+  const block=block77(text);
+  if(!block)return null;
+  return Object.entries(shopHours83).find(([,record])=>
+    record.postal===block[0]&&record.block===block[1]&&(!floor||Number(floor[1])===record.floor)&&record.names.some(alias=>key76(alias)===key76(name))
+  )||null;
+}
 function match76(p){
   const custom79=typeof normalizeHours79==='function'?normalizeHours79(p?.hours79):null;
   if(custom79){
+    const shop=custom79.public83&&shopHours83[custom79.public83];
+    if(shop)return [{...shop,scope:'',store:true,shop83:true,sourceDate:shop.checked}];
     const osm=custom79.osm82;
     return [{scope:'',store:osm?.store??true,custom79:!osm,osm:!!osm,week:custom79.week,
       note:custom79.note||'',raw79:custom79.raw,url:osm?.url,sourceDate:osm?.date}];
@@ -7366,6 +7392,7 @@ function normalizeHours79(h){
   const out={week,raw:String(h.raw||'').trim().slice(0,420)};
   const note=String(h.note||'').trim().slice(0,120);
   if(note)out.note=note;
+  if(typeof h.public83==='string'&&Object.hasOwn(shopHours83,h.public83))out.public83=h.public83;
   if(/^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(h.osm82?.url||'')&&
      /^\d{4}-\d{2}-\d{2}$/.test(h.osm82?.date||'')){
     out.osm82={url:h.osm82.url,date:h.osm82.date,store:h.osm82.store!==false};
@@ -7655,7 +7682,7 @@ function hoursCard76(p,day,index){
     const data=describe76(r,p,day,now);
     const map=safeHref(p.mapUrl,G(p.q||p.n));
     const src=r.url?link76(r.url,r.osm?'查看地圖資料':r.week?'時刻來源':'查看公告'):'';
-    const credit=r.osm?'<div class="credit76">'+link76('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors')+' · ODbL · '+E(r.sourceDate||regional76?.date||'')+' <button type="button" data-osm76>下載時刻資料</button></div>':'';
+    const credit=r.shop83?'<div class="credit76">店家公告 · '+E(r.sourceDate)+' 核對</div>':r.osm?'<div class="credit76">'+link76('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors')+' · ODbL · '+E(r.sourceDate||regional76?.date||'')+' <button type="button" data-osm76>下載時刻資料</button></div>':'';
     return '<details class="hours76" data-h76="'+(day??-1)+','+index+','+i+'" data-state="'+data.state+'">'
       +'<summary>'+uiIc('clock')+'<span>'+E(data.main)+'</span></summary>'
       +'<div class="note76"><div class="range76">'+E(data.info)+'</div>'
@@ -8859,12 +8886,20 @@ function parseFullMapsUrl(url){
   return res;
 }
 
-function setWishParseStatus(msg,isErr){
+function setWishParseStatus(msg,isErr,source){
   var el=$('wParseStatus');if(!el)return;
   if(!msg){el.hidden=true;el.textContent='';return;}
   el.hidden=false;
   el.style.color=isErr?'var(--warn)':'var(--acc)';
   el.textContent=msg;
+  if(source){
+    const link=document.createElement('a');
+    link.href=source;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.textContent='查看店家公告';
+    el.append(' ',link);
+  }
 }
 
 // Split only address-shaped text. Preserve commas and branch names in the shop name.
@@ -9208,13 +9243,22 @@ function wishMapIdentity82(raw){
   if(short)return {short:true,url:link};
   const place=/^\/maps\/place\/[^/]+/.test(url.pathname);
   const placeId=url.searchParams.get('query_place_id')||'';
+  const ftid=url.searchParams.get('ftid')||'';
+  const query=url.searchParams.get('q')||'';
+  const mapsEntry=/^\/maps\/?$/.test(url.pathname)||
+    (url.pathname==='/'&&/^maps\.google\.(com|co\.jp|com\.tw)$/.test(url.hostname));
+  const sharedPlace=mapsEntry&&/^0x[0-9a-f]+:0x[0-9a-f]+$/i.test(ftid)&&!!query.trim();
   const feature=/!1s(0x[0-9a-f]+:0x[0-9a-f]+)/i.exec(url.href)?.[1];
-  if(!place&&!(/^\/maps\/search\/?$/.test(url.pathname)&&url.searchParams.get('api')==='1'&&/^[A-Za-z0-9_-]{10,}$/.test(placeId)))return null;
-  const parts=mapParts69(parseFullMapsUrl(link).name);
+  if(!place&&!sharedPlace&&!(/^\/maps\/search\/?$/.test(url.pathname)&&url.searchParams.get('api')==='1'&&/^[A-Za-z0-9_-]{10,}$/.test(placeId)))return null;
+  // A dash can be part of the branch name. Split at the numbered address first.
+  const addressStart=sharedPlace&&query.match(/\s+(?=(?:\d+\s*(?:F|階)\s+)?\d+\s*(?:Chome|丁目|-\d+-\d+))/i);
+  const parts=addressStart?{name:query.slice(0,addressStart.index).trim(),address:query.slice(addressStart.index).trim()}:
+    mapParts69(parseFullMapsUrl(link).name);
   const data=url.pathname+'/'+(url.searchParams.get('data')||'');
   const pin=[...data.matchAll(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/g)];
   const point=place&&pin.length===1?[Number(pin[0][1]),Number(pin[0][2])]:null;
-  return {url:link,name:parts.name||'',address:parts.address||'',point,id:feature||placeId};
+  const id=sharedPlace?ftid.toLowerCase():feature?.toLowerCase()||placeId;
+  return {url:link,name:parts.name||'',address:parts.address||'',point,id};
 }
 function sameWishMap82(a,b){
   if(a&&a===b)return true;
@@ -9239,6 +9283,13 @@ async function resolveWishLink82(raw){
   const geo={name:place.name,mapUrl:place.url,lat,lng,hoursLink82:true,
     area:mapArea69(place.address,lat,lng)||guessOsakaArea(lat,lng,place.name)};
   if(place.address)geo.mapFacts={name:place.name,address:place.address};
+  const publication=matchShopHours83(place.name,place.address);
+  if(publication){
+    const [id,shop]=publication;
+    geo.name=shop.name;
+    geo.hours79=normalizeHours79({week:shop.week,raw:'11:30-23:00 L.O. 22:00',public83:id});
+    return geo;
+  }
   const record=osm76(geo,key76(place.name),place.point,place.address,true);
   if(record){
     const week=record.week.slice();
@@ -9248,6 +9299,8 @@ async function resolveWishLink82(raw){
   return geo;
 }
 function wishHoursMessage82(geo){
+  const shop=geo.hours79?.public83&&shopHours83[geo.hours79.public83];
+  if(shop)return '已帶入店家公告（'+shop.checked+' 核對）。'+shop.note;
   const source=geo.hours79?.osm82;
   return source?'已帶入 OpenStreetMap 營業時段（'+source.date+' 快照），可展開時間卡核對或修正。':
     '營業時間待確認：開放資料未能確認這家分店的時段。';
@@ -9299,7 +9352,7 @@ $('wn').addEventListener('input',function(){
       $('wm').value=p.memo;
       $('wm').dataset.autofill='1';
     }
-    setWishParseStatus('已辨識「'+p.name+'」。'+wishHoursMessage82(p),!p.hours79);
+    setWishParseStatus('已辨識「'+p.name+'」。'+wishHoursMessage82(p),!p.hours79,shopHours83[p.hours79?.public83]?.url);
   },350);
 });
 if($('wm'))$('wm').addEventListener('input',function(){delete $('wm').dataset.autofill;});
@@ -12184,10 +12237,11 @@ document.addEventListener('click',function(ev){
         }
         const oldHours=normalizeHours79(prevW.hours79);
         const sameHoursPlace=geo?.hoursLink82?sameWishMap82(mapUrl,prevW.mapUrl):samePlace&&mapUrl===(prevW.mapUrl||'');
-        if(oldHours&&!oldHours.osm82&&!sameHoursPlace&&
+        const manualHours=oldHours&&!oldHours.osm82&&!oldHours.public83;
+        if(manualHours&&!sameHoursPlace&&
           !confirm('地點已變更，原本手動儲存的營業時段將移除。要繼續嗎？'))return;
         if(geo?.hoursLink82||(sameHoursPlace&&prevW.hoursLink82))updated.hoursLink82=true;
-        if(sameHoursPlace&&oldHours&&!oldHours.osm82)updated.hours79=oldHours;
+        if(sameHoursPlace&&manualHours)updated.hours79=oldHours;
         else if(geo?.hours79)updated.hours79=geo.hours79;
         else if(sameHoursPlace&&oldHours&&!geo?.hoursLink82)updated.hours79=oldHours;
         if(geo?.rawName65||geo?.mapFacts?.address||newM&&($('ewm')?.dataset.autofill==='1'||newM===geo?.memo)){
